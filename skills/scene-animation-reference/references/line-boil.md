@@ -19,7 +19,7 @@ picsart_scene_apply_preset { "scene": "...", "layerId": "cat", "preset": "line_b
 ```
 
 To boil one outline, give that `path` item (or the `group` holding several) a `name` in the layer's
-`content.items` and pass it as `item`: `{"type": "path", "name": "tail", "closed": false, "vertices":
+`content.items` and give it as `item`: `{"type": "path", "name": "tail", "closed": false, "vertices":
 [...]}`, then
 
 ```json
@@ -40,7 +40,7 @@ the places; a re-render gives the same boil.
   rect is `M x,y h w v h h -w Z`), then remove the parametric item. An `item` naming one of them is
   refused (`shape_item_not_a_path`).
 - A path whose vertices move on their own tracks is refused (`shape_path_driven_twice`).
-- A path whose outline is still an `$eval` reference is refused (`unresolved_param_ref`): resolve the scene first.
+- A path whose outline is still a `{"$eval": …}` reference is refused (`unresolved_param_ref`): resolve the scene first.
 - A keyframed whole-outline `vertices` track keeps its keyframes and boils on top of them.
 - It does not stack. Applying it again, or applying it over an outline that already has an
   expression (a `loopOut`), replaces that expression, and the result's `notes` say so.

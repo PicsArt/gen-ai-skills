@@ -97,7 +97,7 @@ the layers on and around it.
 
 | Scenario | Recipe |
 |---|---|
-| **Type-on over a real screenshot** | The prompt types itself on the actual UI: one rectangle per line of the prompt, in the input's exact background colour (or a mask per line), shrinks from left to right, line after line, so each line uncovers as if typed. Anchor each rectangle at its right edge so it shrinks toward it. Use it when the real screen must be seen; the re-typed bubble in the screen-recording-layouts skill is for when it doesn't. |
+| **Type-on over a real screenshot** | The prompt types itself on the actual UI: one rectangle per line of the prompt, in the input's exact background colour (or a mask per line), shrinks from left to right, line after line, so each line uncovers as if typed. Anchor each rectangle at its right edge so it shrinks toward it. Use it when the real screen must be seen; the re-typed bubble in the screen-recording-layouts skill (when it is among your skills) is for when it doesn't. |
 | **Prompt card** | A translucent rounded card slides in ~80 px with a fade; its lines then stagger in, each rising ~10 px over ~0.25 s, the key line in the accent colour. |
 | **Inset** | A cropped region of the recording (a second media layer on the same source, masked) slides in ~120 px inside a rounded, bordered frame, holds ~1.3 s, fades out. The border follows its content (see *Craft for any motion* in `motion-design-craft`). |
 | **Phone-frame pop** | A portrait recording in a phone frame pops in with `scale_pop` from ~0.85 (resolve its params from `get_capabilities`) plus a ~0.3 s fade, over a blurred copy of the same video at ~60% opacity that fills the frame behind it. |

@@ -10,7 +10,7 @@ user-invocable: false
 
 # Reuse and customize a catalog item
 
-When you read `picsart_scene_capabilities` or the recipe index (`picsart_scene_recipe` without `name`), pass `useCase: "scene-template-remix"`: the answer leads with what this job reads and names the rest in one line.
+When you read `picsart_scene_capabilities` or the recipe index (`picsart_scene_recipe` without `name`), give `useCase: "scene-template-remix"`: the answer leads with what this job reads and names the rest in one line.
 
 Served checks: `picsart_scene_check_contracts` runs contract records and reusable templates, `picsart_scene_check_motion` runs frame-complete motion records, and `picsart_scene_inspect` pages large sources; the one remaining limit is that pixel records have no automated checker, so inspect full-resolution rendered frames for them.
 
@@ -104,7 +104,7 @@ Read types, defaults, ranges and descriptions; retain existing bindings not bein
 Use parameters while they express the change. Declared slots constrain bindings, not all
 possible edits to detached source. Follow any supplied design-preservation contract;
 otherwise preserve unrelated layout, styling, timing and assets from the user's scene.
-To make a motion preset's knob a scene parameter, pass `expose` when applying it instead of promoting by hand: `picsart_scene_apply_preset` with `expose: {"distance": "heroDistance"}` keeps the preset's arithmetic as an `$eval` over the scene parameter `heroDistance`, declared from the preset's own spec (a number parameter of that name already there is shared). Number params only.
+To make a motion preset's knob a scene parameter, give `expose` when applying it instead of promoting by hand: `picsart_scene_apply_preset` with `expose: {"distance": "heroDistance"}` keeps the preset's arithmetic as a `{"$eval": …}` expression over the scene parameter `heroDistance`, declared from the preset's own spec (a number parameter of that name already there is shared). Number params only.
 
 Preserve relationships by construction: shared motion belongs on the component owner, and related
 dimensions/positions should derive from one parameter source. Do not detach a label into duplicate
@@ -162,7 +162,7 @@ motion checks and painted stability; rebase times and targets after nesting.
 
 1. Validate the assembled host with `picsart_scene_validate`.
 2. Query actual ids/scopes and root-time geometry with `picsart_scene_query_layout`; to align one layer to another's placement over time, compute the offset (the `computing-values` recipe) and write it live. Use `picsart_scene_lint_layout` for supported overlap, off-canvas and relationship checks.
-3. Derive expected relations and values from design intent, then bind actual targets and clock windows after nesting, retiming or count changes. Run those records with `picsart_scene_check_contracts` (a reusable `template` with `targets`, `numbers` and `clock` where intent repeats) and read pass, fail or inconclusive per contract; a verdict is not a whole-scene coverage report. Containment does not imply centering, and shared motion can preserve a wrong initial offset. Use the UI alignment negative-control method from `linked-element-motion`, then restore the intended scene.
+3. Derive expected relations and values from design intent, then bind actual targets and clock windows after nesting, retiming or count changes. Run those records with `picsart_scene_check_contracts` (a reusable `template` with `targets`, `numbers` and `clock` where intent repeats) and read `pass`, `fail` or `inconclusive` per contract; a verdict is not a whole-scene coverage report. Containment does not imply centering, and shared motion can preserve a wrong initial offset. Use the UI alignment negative-control method from `linked-element-motion`, then restore the intended scene.
 4. Inspect full-resolution `picsart_scene_contact_sheet` images at entrance, intermediate change, hold and exit; set `resolution` to the composition dimensions. Watch continuous video for motion and record checks not run as unverified.
 
 For a reusable handoff, test realistic variations relevant to its advertised inputs:

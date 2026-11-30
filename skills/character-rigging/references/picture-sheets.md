@@ -55,8 +55,9 @@ Draw it twice and keep the one with the pure white background and the cleanest l
 > thigh, the top's hem a clear edge over the trousers, slim thighs and a rounded hip behind them, plain
 > clothes with no folds, plain white background. For a cut-out animation rig.
 
-- The first character of a film names the drawing style in words; every later one passes the first one's base
-  picture as the reference ("Same drawing style as this boy").
+- The first character of a film names the drawing style in words and passes the film style's still as its
+  reference (visual-styles' `references/film-flow.md`, "The style picture"); every later one passes the first
+  one's base picture as the reference ("Same drawing style as this boy"), with that still last.
 - Each garment named with its colour, from the look the user gave or chose. Each character in a film has its own
   main outfit colour from the style's palette; blue is never the default.
 - Plain clothes with no folds; a hem, a sleeve seam, a waistband and a shoe top drawn as lines; hair short, tied

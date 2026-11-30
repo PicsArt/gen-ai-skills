@@ -87,7 +87,7 @@ drifts from one picture to the next.
 
 Every new picture passes an earlier picture of the same cartoon in `imageUrls` as its style reference: the first
 character's base for a new character, a creature, a prop or a set; the pose's own base for a pose or a part edit.
-Only the very first base is drawn without a reference. That keeps the outline weight, the one hard shade tone,
+The very first base passes [the style picture](film-flow.md#the-style-picture) as its reference, and every new picture passes it last. That keeps the outline weight, the one hard shade tone,
 the white rim light on one side, the flat saturated colour and the body proportions the same from the first
 picture to the last.
 
@@ -305,8 +305,8 @@ whoosh on the dash, one deep hit with a short ring-out on the impact frame, a lo
 
 1. **Pictures:** as [Pictures](#pictures) says: quote with `picsart_preflight`, generate with
    `picsart_generate`, every later pose an edit of the first.
-2. **Poses:** remove the white up to the outline and save each as a transparent picture; save the character with
-   `picsart_asset_save`, every pose in `referenceImages`.
+2. **Poses:** remove the white up to the outline and save each as a transparent picture; save the character once,
+   its scene and every pose together, as [Rules every style shares](../SKILL.md#rules-every-style-shares) says.
 3. **World:** one scene larger than the frame holding the grounds, the lines, the poses and the effects. Each
    redraw of the lines, the burst and the dust is its own layer with a `start` and a `duration` of two frames
    (four in a wait), and each pose is a media layer that lasts as long as its hold.

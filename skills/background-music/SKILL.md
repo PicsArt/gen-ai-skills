@@ -10,6 +10,9 @@ A talking video is often nearly done and still feels dry: no energy between the 
 at the seams. A bed fixes that, as long as it stays under the voice. Drafting the brief costs
 nothing; the generation charges credits.
 
+A video whose music leads it, with little or no speech (an ad, a montage, a slideshow, a motion
+piece), is the music-scoring skill's: its drop, beats and ending are fitted to the cut there.
+
 ## The brief
 
 **Draft it on the final picture.** A bed scored on a cut that is still changing is scored twice.
@@ -40,7 +43,8 @@ they will fight the dialogue.
 1. Pick a model from `picsart_model_catalog` with `inputType: "music"` and
    `purpose: "generate"`, and read its fields with `picsart_model_params`. Use its instrumental
    switch when it has one, and leave any `lyrics` field empty: lyrics are what a voice sings, and
-   a brief put there is sung.
+   a brief put there is sung. The music-scoring skill's references say how each music model
+   holds a length and reads a prompt.
 2. Ask for a bed **about a tenth longer than the video**, rounded up to the second, within the
    model's own limit: music models tend to come back short. The mix trims a longer bed; a shorter
    one leaves silence at the end.

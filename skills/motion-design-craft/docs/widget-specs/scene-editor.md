@@ -9,7 +9,7 @@ edit-request layer (pins on the frame, marked stretches of the timeline).
 Replaces the old scene inspector for pair review. It is the panel the designer watches
 each pair in and approves or sends back.
 
-## What we pass — a scene document, never video
+## What we give — a scene document, never video
 
 For motion design we always open a **scene document**, not clips:
 
@@ -22,7 +22,7 @@ picsart_scene_editor({
 })
 ```
 
-**Always pass `purpose: "motion"`.** It gives the designer the motion tools and hides the footage
+**Always give `purpose: "motion"`.** It gives the designer the motion tools and hides the footage
 tools (trim, split, speed and the rest), which have nothing to act on in a scene with no video.
 Left out, a scene with no video in it still opens as motion, but say it: a scene that carries a
 video layer would otherwise open as a cut.
@@ -48,8 +48,8 @@ The editor plays a timeline with a playhead, so the whole scene lets the designe
 look. "Whole scene so far" = every composed frame up to now (later, uncomposed frames aren't there
 yet). This matches the skill's rule that a shown result is always the reel, never one seam alone.
 
-- **Pass `sceneUrl` whenever you hold one** — the `sceneUrl` a tool returned, or the reply's
-  `documentUrl` — so the document is not written out again; otherwise pass `scene`. `scene` takes
+- **Give `sceneUrl` whenever you hold one** — the `sceneUrl` a tool returned, or the reply's
+  `documentUrl` — so the document is not written out again; otherwise give `scene`. `scene` takes
   precedence over `sceneUrl`, `media` and `videoUrl` (`media`/`videoUrl` are the film/clip path —
   not ours).
 - **Open the scene as it is.** A `scene_ref` stays a reference; change a placed scene through its
@@ -92,15 +92,15 @@ Sent when the designer files a verdict:
 ```
 
 - **`verdict`** — `"approved"`: the pair is accepted → flip that seam `approved: true` in
-  `motion.json` and advance to the next pair. `"needs_changes"`: another pass; the comments say
+  `motion.json` and advance to the next pair. `"needs_changes"`: another round; the comments say
   what and where.
 - **`documentUrl` supersedes your copy when `edited` is true.** It is the scene as the designer
   left it, with any edits they committed applied, as a hosted JSON file. Use *it*, not the scene you
-  opened, for everything after — pass the URL, never the document: apply further changes with
+  opened, for everything after — give the URL, never the document: apply further changes with
   `picsart_scene_patch` **to `documentUrl`** (as its `scene`), then reopen the editor on the
   result. When `edited` is false, it is unchanged from what you opened.
 - **`document` arrives instead of `documentUrl` only when the copy could not be stored** — the same
-  scene inline. Pass that as `scene` to the same tools, and to the editor.
+  scene inline. Give that as `scene` to the same tools, and to the editor.
 - **`comments` = pins on the picture; `timelineComments` = marked stretches** — the edit-request
   channels. A pin carries its own **`instruction`** (the designer's words) and its moment; a stretch
   its own **`text`** and its `start`/`end` seconds, so they say *where* a change goes. Fold each

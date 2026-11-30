@@ -52,7 +52,7 @@ picture reaches you (`sheet` is null), say that you did not look, as `picsart-vi
 ## Running a skill's script
 
 A skill's text says to run `python3 scripts/<name>.py`. Run it with the `Bash` tool, from the
-skill's own folder: the base directory Claude Code names when it loads the skill. Pass the input as
+skill's own folder: the base directory Claude Code names when it loads the skill. Give the input as
 a file in the session's scratch or working directory, not inline.
 
 If `python3` is missing, say so in one line, then go on with the Picsart tools, as picsart-video-rules

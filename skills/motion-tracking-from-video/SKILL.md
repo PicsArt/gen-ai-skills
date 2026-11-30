@@ -46,7 +46,8 @@ its `targets` schema allows: one `t0`/`t1` holds for every target, and each must
 4. **Work out the easing** of each move from the dense samples (below).
 5. **Place it on a layer** (below), as keyframes with `timeMode: "layer"`.
 6. **Check it.** Export your render of the same window, track it with the same targets, and compare
-   the two with `picsart_media_track_motion_diff` and their speed profiles (below).
+   the two with `picsart_media_track_motion_diff`.
+   Compare their speed profiles too.
 
 ## What the tracker cannot see
 
@@ -58,7 +59,8 @@ It measures where texture goes, frame to frame. Some changes have no texture to 
 | a fade or a twinkle | stills either side and through it; the tracker has no alpha (below) |
 | non-rigid motion: a flap, a bend, a wobble | track the centre only, and build the shape change as a loop |
 | a small idle loop: bobbing, swaying, breathing | track over several cycles, at least one and a half: a sway in rotation comes back as a `sine` expression; build any other loop from the cycles you measured |
-| motion blur on a fast move | track it again with `"estimator": "segmentation"`, whose centre stays on the smear, and read it with `fit_motion.py --min-confidence 0.2`; check the smeared positions against cropped stills, one a frame. Each move says how many of its samples were smeared (`blurred`) |
+| motion blur on a fast move | track it again with `"estimator": "segmentation"`, whose centre stays on the smear; check the smeared positions against cropped stills, one a frame |
+| reading the fit of a blurred move | read it with `fit_motion.py --min-confidence 0.2`; each move says how many samples were smeared (`blurred`) |
 
 ## Illustrated templates
 
@@ -99,8 +101,9 @@ Too tight on a compressed source and the keyframes chase codec noise.
 - **Coming in from off screen**: while the object is clipped by the frame edge, a box around it is
   biased. Start at its first visible frame with a box on the textured part already in view (a
   photo's face, not its edge), with `"estimator": "features"`, so the fit follows the content, not
-  the clipped outline. `fit_motion.py` then marks the move `startsBeforeWindow`: build the entrance
-  from off screen so it crosses the edge at the measured speed.
+  the clipped outline. Build the entrance from off screen so it crosses the edge at the measured
+  speed.
+  `fit_motion.py` marks such a move `startsBeforeWindow`.
 - **Clip the window, not the keyframes.** A fit over frozen samples emits false keyframes at the
   tail. Track again with an earlier `t1`; never prune the keyframes by hand.
 - **A track that is covered, then reacquired.** After the confidence collapses, the later samples can
@@ -146,7 +149,8 @@ Too tight on a compressed source and the keyframes chase codec noise.
 ## The feel of each move: easing
 
 The fitted `animations` give each segment's easing, and the report at `resultUrl` holds every
-sample (`t`, `x`, `y`, `rotation`, `scale`, `confidence`). Save that report (as a file, where you
+sample (`t`, `x`, `y`, `rotation`, `scale`, `confidence`).
+Save that report (as a file, where you
 run commands) and read each move's timing curve from it:
 
 ```
@@ -175,7 +179,8 @@ every target and channel it measured, so a channel measured still again loses it
 same id and channel from another report are replaced.
 
 Use the tracker's own fitted keyframes and easings where the scene takes them (a preset or a
-`cubic_bezier`); take `fit_motion.py`'s keyframes only where it does not, such as a spring with
+`cubic_bezier`).
+Take `fit_motion.py`'s keyframes only where it does not, such as a spring with
 more than one swing. Either way, the numbers that describe the move come from `fit_motion.py`.
 A move it marks `startsBeforeWindow`, or not `settled`, was tracked over too short a window:
 widen it and track again.
@@ -202,8 +207,9 @@ reads them as below, and its tests pin it. Look at the stills when one matters.
 
 - **Build each move from its numbers**: its from and to, its duration, its curve (the preset, the
   fitted `cubic_bezier`, or the spring's keyframes) and its overshoot.
-- **Keep the order and the stagger.** The moves start in the reference's order, each `staggerAfter`
-  the one before it, scaled to the scene's time like every keyframe.
+- **Keep the order and the stagger.** The moves start in the reference's order, each as long after
+  the one before it as in the reference, scaled to the scene's time like every keyframe.
+  `fit_motion.py` gives that gap as `staggerAfter`.
 - **Match a text animation by its mechanism**, not only its timing: a wipe, letters one by one, a
   line rising, or a mask reveal that follows a moving object (a sticker that wipes the title in as
   it passes). Read the mechanism from cropped stills of the reveal, one per frame, and track the
@@ -235,7 +241,7 @@ and `estimator`. The tracker reports the centre of the box you drew, so another 
 point, and a card tracked by its face against one tracked by its corner reads 150 px apart while
 both move alike.
 
-Then measure the deviation with the starting offset removed:
+Then measure the deviation.
 
 ```
 python3 scripts/fit_motion.py diff ref-track.json our-track.json --offset <ref second 0 minus ours>
@@ -247,11 +253,11 @@ Both tracks are read at every sample time of either, over the time both cover. F
 - `moveDev`: the deviation once the starting offset is removed, which is the move itself.
 
 The move passes on `moveDev`, within the threshold the use case sets. The placement is the layout:
-report it, and fix it when the layout should match. `picsart_media_track_motion_diff` gives the raw
-`maxDev`, `meanDev` and `worstT` for the same pair. A number replaces "it looks about right".
+report it, and fix it when the layout should match.
+`picsart_media_track_motion_diff` gives the raw `maxDev`, `meanDev` and `worstT` for the same pair. A number replaces "it looks about right".
 
-**Then check the feel.** A linear move can pass the position check against one that eases. Compare
-the two speed profiles:
+**Then check the feel.** A linear move can satisfy the position check against one that eases. Compare
+the two speed profiles.
 
 ```
 python3 scripts/fit_motion.py compare ref-track.json our-track.json --offset <ref second 0 minus ours>
@@ -260,15 +266,16 @@ python3 scripts/fit_motion.py compare ref-track.json our-track.json --offset <re
 Per move it checks the start, the duration, where the peak speed comes (not when both moves are
 linear: a linear move has no peak) and how big it is, the overshoot, the swings and the curve's
 name, and says which differ. `speed` writes each target's
-speed over time as CSV, to show the two side by side. Fix the measured differences and check
-again while each correction makes progress. If the evidence or a tool limit prevents a match,
-report the remaining difference with its numbers and cause. ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) whether to accept that
-approximation or change the approach; never label it a pass.
+speed over time as CSV, to show the two side by side.
+Fix the measured differences and check again while each correction makes progress. If the
+evidence or a tool limit prevents a match, report the remaining difference with its numbers and
+cause. ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) whether to accept that approximation or change the approach; never label it an OK.
 
-- **Like for like.** The same targets, the same boxes, the same window, the same tolerance and the
-  same `--min-confidence` on both sides. Your
-  render tracked from its own second 0 against the reference from its second 4 is a 4 s offset, not
-  a mismatch.
+- **Like for like.** The same targets, the same boxes, the same window and the same tolerance on
+  both sides.
+  The same `--min-confidence` too.
+  Your render tracked from its own second 0 against the reference from its second 4 is a 4 s
+  offset, not a mismatch.
 - **What the deviation says.** A constant offset is geometry: a position or a size. A deviation
   that grows and shrinks along a move is easing. One that peaks at a beat's start or end is timing.
 

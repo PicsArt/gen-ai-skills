@@ -13,7 +13,7 @@ argument-hint: '[a long video or its link, a short to copy, how many]'
 
 # Make clips
 
-When you read `picsart_scene_capabilities` or the recipe index (`picsart_scene_recipe` without `name`), pass `useCase: "make-clips"`: the answer leads with what this job reads and names the rest in one line.
+When you read `picsart_scene_capabilities` or the recipe index (`picsart_scene_recipe` without `name`), give `useCase: "make-clips"`: the answer leads with what this job reads and names the rest in one line.
 
 One long video becomes several clips, each one moment that stands on its own. A clip cut from
 talking footage lives on its words. The framing can be perfect and the clip is

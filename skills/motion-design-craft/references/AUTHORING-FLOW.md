@@ -31,7 +31,7 @@ instead of reading exact values.
 `picsart_scene_capabilities` schema sections (the shapes you author against — **narrow it**:
 `["schemaSummary"]` or `["schema:<Definition>"]`; the full `schema` is ~200KB+ and overflows context,
 so if a call ever does, lean on the catalog sections + references, don't re-call it blind) · `picsart_scene_fonts` (fonts, if any text is live — with
-its `query` live-searching a font not in the bundled snapshot) · `picsart_scene_capabilities` (real easings/presets/limits; pass
+its `query` live-searching a font not in the bundled snapshot) · `picsart_scene_capabilities` (real easings/presets/limits; give
 `sections` by their exact names, e.g. `["easing", "motionPresets", "limits"]` — the list is in
 `TOOL-ROUTING.md`; never `["all"]`).
 
@@ -187,7 +187,7 @@ size for crispness.
 - **One Figma design = one Drive folder; every related asset goes there, never loose.** Before the
   first upload, `picsart_drive_create_folder` with `path: "Motion Projects/<Figma design name>"`
   (take the name from the Figma file, e.g. "Spring Sale reel"; idempotent — existing segments
-  are reused). Remember the returned `folderUid` in `motion.json` and pass it on **every** `upload`
+  are reused). Remember the returned `folderUid` in `motion.json` and give it on **every** `upload`
   batch (`files[]`, up to 10 per call) for this project — layer assets, re-grabs, and any artifact
   the designer asks to save. Assets dumped at the Drive root (or scattered "wherever") pollute the
   designer's Drive and are untraceable to the design they belong to.
@@ -205,7 +205,7 @@ One `media` layer per asset, positioned by §4 (`bounds` = node size, `fit:"cont
 - **Occlusion:** any layer that must *cover* moving content (a sticky header over a scroll, an
   overlay) needs an **opaque `color` backing** above the content and under the header, so content
   scrolls *under* it — a semi-transparent gradient alone **leaks** (content shows through). Then
-  **run `layout_lint` first when it's available** — it's a cheap automatic pass that flags box
+  **run `layout_lint` first when it's available** — it's a cheap automatic round that flags box
   overlaps and wrong z-order across the whole timeline, so catch what you can there before rendering.
   Then **verify at the deepest scroll** with a `contact_sheet` frame, not just the start (the lint is
   opacity-blind, so this frame check is what catches a semi-transparent leak — additive to the lint).

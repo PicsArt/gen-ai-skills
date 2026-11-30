@@ -52,7 +52,7 @@ Preview at most 8 `times` per `picsart_scene_contact_sheet` call; set `resolutio
 | `handoff` | Geometry matches between explicitly chosen outgoing/incoming moments. Not identity, velocity continuity, paint equivalence, or proof of no gap between those moments. |
 | `motion_range` | A selected subject's evaluated scalar stays within declared inclusive `min`/`max`. Channels: root-pixel `centerX`, `centerY`, `width`, `height`; reported `rotationDeg`; `effectiveOpacity` in [0,1]. Available off-canvas boxes are allowed; box channels require unrotated, nondegenerate geometry. Missing evidence is inconclusive. Not authored scale, velocity, accumulated turns, or painted alpha. |
 
-The assertion vocabulary records intent; run it with `picsart_scene_check_contracts` and read pass, fail or inconclusive per contract. Do not invent assertions or treat missing targets as evidence of a pass. Contract checks and explicit query comparisons do not inspect masks, blur or stroke paint, and painted motion in exported video is not tracked automatically; those require rendered evidence.
+The assertion vocabulary records intent; run it with `picsart_scene_check_contracts` and read `pass`, `fail` or `inconclusive` per contract. Do not invent assertions or treat missing targets as evidence of a `pass`. Contract checks and explicit query comparisons do not inspect masks, blur or stroke paint, and painted motion in exported video is not tracked automatically; those require rendered evidence.
 
 ### Absolute motion checks without ad hoc calculations
 
@@ -69,7 +69,7 @@ can check planned peak/landing values. Choose sampling to include the actual ext
 Read `motion.observedMin`, `motion.observedMax`, `motion.maxError`, `motion.unit` and the verdict.
 Extrema are null when no value was measured. Failure evidence includes `actual`, `min`, `max`,
 and `unit`; `maxErrorPx` is not the degrees/opacity score. Limits include their endpoints and have
-no extra hidden tolerance: put the accepted band into min/max. A tiny numeric range may pass a
+no extra hidden tolerance: put the accepted band into min/max. A tiny numeric range may succeed a
 still-moving subject; range compliance does not establish zero velocity or mathematical rest.
 Rotation is the query's reported angle, not unwrapped accumulated turns; use visual review at wraps.
 
@@ -93,7 +93,7 @@ Apply these checks to the rows below where the query measures the intended quant
 
 Remaining relative-speed ratios, damping envelopes, exact trajectories and clearance comparisons
 need explicit query comparisons against the acceptance card. Spin rates use shortest angular
-steps; they cannot prove turn counts. No frame-complete pass proves sub-frame behavior, shutter
+steps; they cannot prove turn counts. No frame-complete round proves sub-frame behavior, shutter
 samples, or pixel quality. Keep the rendered checks in every applicable row.
 
 | Motion/concept | Samples and numerical acceptance | Inspect rendered frames and playback |

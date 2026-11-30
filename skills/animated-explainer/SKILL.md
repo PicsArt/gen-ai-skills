@@ -13,7 +13,7 @@ argument-hint: '[the idea to explain, and who it is for]'
 
 # Make an explainer
 
-When you read `picsart_scene_capabilities` or the recipe index (`picsart_scene_recipe` without `name`), pass `useCase: "animated-explainer"`: the answer leads with what this job reads and names the rest in one line.
+When you read `picsart_scene_capabilities` or the recipe index (`picsart_scene_recipe` without `name`), give `useCase: "animated-explainer"`: the answer leads with what this job reads and names the rest in one line.
 
 Read picsart-video-rules first. A narrator explains one idea and the picture grows with the voice. A request that asks to explain something comes here, with a host character only when the user wants one. A request that names a story, or a character's journey, goes to animated-story, which this use case never loads: the stages below reach the shared skills directly.
 
@@ -44,7 +44,7 @@ Turn the request into one paragraph and ASK (with `picsart_ask`, found as picsar
   problem felt before the how. The problem and the stakes are brisk, the solution is one plain sentence with one clear
   hold, how it works is the slowest (one scene per step, each held), and the payoff holds on one end card.
 - **The size** the request names: ratio and length decide, and nothing here caps either.
-- **A host**, yes or no. A host is a character the viewer meets: one from the saved library or the ready-made cast.
+- **A host**, yes or no. A host is a character the viewer meets: one from the saved library or the ready-made cast, or a new one drawn in the picked style.
 - **The sound**, suggested here in plain text with a yes or no for each: a narrator's voice (the explainer is built around it) and a quiet music bed under it. Each says what it costs; the user is free to say no to either, and no audio is made or paid for without that yes and the credit quote. Captions are on by default, in one line the user can say no to. None of these is a separate question.
 
 Facts come from the user's source text when they send one. A number that is not in the source is marked illustrative.
@@ -83,7 +83,7 @@ Write it as people speak: contractions and short sentences. Pace it with arithme
 about 2.2 to 2.3 words a second, about 2.0 for technical or number-heavy lines. As a budget, 30 s is about 69 words,
 60 s about 138, 90 s about 207. A scene lasts its words
 divided by that, plus about 0.4 s; a silent beat holds at least 1 s. About 19 words fill a 9 s scene, and few scenes
-should pass 26. If a scene's words do not fit the picture it needs, trim the script and never stretch the motion.
+should exceed 26. If a scene's words do not fit the picture it needs, trim the script and never stretch the motion.
 
 One idea to a scene: a scene that carries two is split. Write a worked example into the script, not an abstraction: the
 explanation shows one case and then names the rule.
@@ -186,8 +186,8 @@ the delivery: 2 to 3 words when it is fast and punchy, 3 to 5 conversational, 4 
 a pause of 150 ms or more, or at the word limit. One group shows at a time, in at most 2 lines, for at least about 0.8 s, and gone before the next begins. Size the
 text to fit the width and keep it in the safe area, clear of the picture's key parts. A caption never repeats an action the host does.
 
-**A host**, only when the plan has a character (the user asked for a presenter; otherwise no cast board, no library widget, no lookup): pick the character as character-rigging's Cast says, on the cast board
-(`picsart_asset_choose_characters`, never `picsart_scene_picker`; it holds the saved characters and the ready-made cast, and a lookup draws nothing first), and place it by `library:` uri. The host
+**A host**, only when the plan has a character (the user asked for a presenter; otherwise no cast board, no library widget, no lookup): pick a saved or ready-made one on the cast board
+(`picsart_asset_choose_characters` with `flow: "cartoon"` and the chosen style's id as `style`, never `picsart_scene_picker`; it holds the saved cartoon characters and the ready-made cast, and a lookup draws nothing first), or make a new one in the picked style as its recipe draws one (a part sheet through character-rigging's "Cartoon character rigs", or the style's own shapes) and save it once. Place it by `library:` uri. The host
 asks the question in stage 1's opening and reacts to the answer at the end, and acts only the beats character-rigging's
 actions give. Each action reads once. The host's own lines are voiced as the script says, and its mouth moves on them as
 lip-sync-lines says; a host without the viseme mouth set speaks as narration, and the user is told.
@@ -196,7 +196,7 @@ Lay a music bed under the voice only when the user said yes to it in stage 1, du
 Validate the root with `picsart_scene_validate`.
 
 **Round 2.** The captions here are timed at the estimate and the film is silent. Open the root in `picsart_scene_editor`
-(one card, the whole film) and ask OK / I pinned changes; fix the scenes the pins point at before stage 5. Before that card opens, run one `picsart-staging:critic-art` pass on the contact sheet (that critic only, not the full panel) that answers one question, "what object is this?"; a wrong answer is fixed before the user sees it.
+(one card, the whole film) and ask OK / I pinned changes; fix the scenes the pins point at before stage 5. Before that card opens, run one `picsart-staging:critic-art` round on the contact sheet (that critic only, not the full panel) that answers one question, "what object is this?"; a wrong answer is fixed before the user sees it.
 
 ## 5. The voice and the timing table
 
@@ -256,7 +256,7 @@ This is your own check, run before the last card and again before export; the us
 ## 7. Export
 
 `picsart_scene_export` at the size the request named (default 1080 by 1920, 30 fps) for the root scene. DELIVER the
-`downloadUrl`, naming each check that failed its bar before any praise. Offer to save the scenes to the library as
-kind `story` with `picsart_scene_library_save`, and do it only on a yes.
+`downloadUrl`, naming each check that failed its bar before any praise. Save the approved scenes to the library as
+kind `story` with `picsart_scene_library_save`, and say where they are kept.
 
 Ideas for the diagram, whiteboard, counter and recap rules from iart-ai/explainer-video-skills, MIT.

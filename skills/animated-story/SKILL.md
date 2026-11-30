@@ -13,7 +13,7 @@ argument-hint: '[who is in it and what happens]'
 
 # Make a cartoon
 
-When you read `picsart_scene_capabilities` or the recipe index (`picsart_scene_recipe` without `name`), pass `useCase: "animated-story"`: the answer leads with what this job reads and names the rest in one line.
+When you read `picsart_scene_capabilities` or the recipe index (`picsart_scene_recipe` without `name`), give `useCase: "animated-story"`: the answer leads with what this job reads and names the rest in one line.
 **Read the capabilities once, in slices.** Call `picsart_scene_capabilities` with `useCase: "animated-story"` and no `sections`
 first: that returns the index, small, with each section's name and size. Then ask only for the sections the step needs
 (`sections: ["motionPresetList"]` for presets, `["template:<uri>"]` for one template, `["look:<id>"]` for one look), once
@@ -125,25 +125,25 @@ face and controls. Draw the character to them, save it as above, and before any 
 the look or say what to change. No shot is built before they approve it.
 
 **Only when the plan has a character** (a story of scenery or objects has no cast step, board or lookup). One character at a time. **Episode:** each character is cast once and reused in every shot, placed by its
-`library:` uri as below and never inlined, so it is the same drawing in every shot. The pick is the cast board, `picsart_asset_choose_characters`: one card per character, never one per view, and never
+`library:` uri as below and never inlined, so it is the same drawing in every shot. The pick is the cast board, `picsart_asset_choose_characters`, with `flow: "cartoon"` and the chosen style's id as `style`, so it offers only the saved characters drawn in this style: one card per character, never one per view, and never
 `picsart_scene_picker`. The board lists the user's saved characters itself, as the first cards of every character's Ready-made tab, each with its
-picture and its style tag, a scene-library rig and a saved portrait alike, so look nothing up first: a lookup draws nothing
+picture and its style tag, only their saved cartoon characters, never a film's pictured people, so look nothing up first: a lookup draws nothing
 (picsart-video-rules, "A lookup draws nothing"), and `picsart_scene_library_list` opens the Drive browser, so it is
 called only when the user asks to browse. **If the board shows no saved character, never say "pick from your characters"**: the ready-made
 cast and the new-character options are what it offers, as for a new user. With saved ones on it, those stay offered too.
-The answer's `choice: "saved"` names the card: with a `libraryId` it is ready to use (`library:<libraryId>`); with only an `assetId`
-(a portrait or turnaround, no rig) it has no `library:` id, so it is "make a cartoon of your saved character": the build step below
+The answer's `choice: "saved"` names the card: with a `libraryId` it is ready to use (`library:<libraryId>`). A film character's
+portrait or turnaround is not on this board; when the user brings one, it has no `library:` id, so it is "make a cartoon of your saved character": the build step below
 runs with that picture as the reference, then the in-action review, then a save to the scene library, and never straight to Pick.
 **A saved character carries the style it was drawn in, as the tag `style:<style id>`** (the id of the chosen style's row in
-the style index), which the board shows on the card. Never pick a character for the user, and never leave a saved one out. If the user takes a
-character from another style or of unknown style, say once that it will not match the film's style and offer to draw it
+the style index), which the board shows on the card. Never pick a character for the user, and never leave a saved one out. If the user asks for a saved
+character from another style, open the board again without `style`, say once that it will not match the film's style and offer to draw it
 again in this style; then do what they choose. The board asks which:
 a saved or ready-made one,
 a new one described in their words,
 or one built from a part sheet they drew.
 Or one cut from a single finished picture of the character, or a Spine rig they bring.
 
-A character built here must pass character-rigging's `references/character-rules.md`: plan its poses and its cover map
+A character built here must satisfy character-rigging's `references/character-rules.md`: plan its poses and its cover map
 (§4 and §5) before its sheet is drawn, so every covered part is drawn whole on the sheet.
 
 **Pick.** A saved character is a scene in the library, placed by reference so a second scene with the same
@@ -186,13 +186,13 @@ character), then an open line for the user's own. Each gets its own main outfit 
 **From one picture.** Follow character-rigging's `references/cut-from-one-picture.md`, and read its "The first call" before the first `picsart_scene_cut_parts` call (a set piece cut from the set picture too):
 1. The picture is the user's own, received with `picsart_drive_upload_ask` (`accept: 'image'`), or one drawn to that
    reference's Input spec in the film's chosen style (its recipe says how its characters look) and the look settled above: quote it with
-   `picsart_preflight`, then SPEND (quote it in one line, then get the yes with `picsart_ask`, found as picsart-video-rules says, "Yes, go ahead" / "Yes, up to N credits for this task" / "No", else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says), and draw it with `picsart_generate`. The user's own picture is cut as it came.
+   `picsart_preflight`, then SPEND (quote it in one line, then get the yes with `picsart_ask`, found as picsart-video-rules says, "Yes, go ahead" / "Yes, up to N credits for this task" / "No", else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says), and draw it with `picsart_generate`, with the style picture last in `imageUrls` (visual-styles' `references/film-flow.md`, "The style picture"). The user's own picture is cut as it came.
    The cut parts are pictures, so the character's look comes from the picture: the style's treatments of a whole
    layer (stepping on twos, a shadow, a look) apply to it, and the ones that redraw a path (an outline stroke,
    `line_boil`, a line drawn on) do not.
    The cut tool cuts along a continuous dark outline, or a light rim with `labels.regions.edge: "light"`. In a
    style whose `cast` is `pictures`, a picture with any other edge is cut by hand (character-rigging's
-   `references/cut-any-edge.md`); in any other style, say it cannot be cut and offer the other cast options.
+   `references/cut-any-edge.md`); in any other style, try the photo cut (step 3), else say it cannot be cut and offer the other cast options.
 2. Call `picsart_scene_cut_parts` with `seedMap: "base"` first and read the seeds off its numbered picture,
    then cut. Cut a side or three-quarter view: a front view's sleeves and elbows do not hold yet, so a
    front-facing character is cast from a part sheet or a ready-made one. A side-view character that walks is
@@ -202,10 +202,10 @@ character), then an open line for the user's own. Each gets its own main outfit 
    part, so look at `check.overlay` instead: the marked pixels must lie only on parts a sheet redrew.
 3. Look at the reference's Gate poses on one `picsart_scene_contact_sheet`, then place the `sceneUrl` in the
    review scene and run the in-action review below on the view that was cut (one view, labelled): every part present and
-   attached, no hole at a joint, feet on the floor. The user accepts it or
-   retries once; after two failed cuts, stop and say what failed, as for a sheet.
+   attached, no hole at a joint, feet on the floor. The user accepts it or retries once. A cut that still fails after its fix falls back once
+   to the reference's photo cut when it allows (SPEND (quote it in one line, then get the yes with `picsart_ask`, found as picsart-video-rules says, "Yes, go ahead" / "Yes, up to N credits for this task" / "No", else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says) its edits, then review it here); else stop and say what failed, as for a sheet.
 4. Save the accepted character with `picsart_scene_library_save`: `kind: "character"`, `scene` its
-   `sceneUrl`, the picture in `referenceImages`. Add the tag `style:<id>` to `tags` (`<id>` the chosen style's id from the style index), so the library records the style it was drawn in. It is reused from the library, never cut again.
+   `sceneUrl`, the picture in `referenceImages` (after a photo cut, every edit, key and marker too). Add the tag `style:<id>` to `tags` (`<id>` the chosen style's id from the style index), so the library records the style it was drawn in. It is reused from the library, never cut again.
 
 **The in-action review.** Once the rig is built, the user reviews the character in action in ONE `picsart_scene_editor` opening, never
 in a still picture first and then an actions test. The scene holds the views the build has, front, three-quarter and side, one after
@@ -220,7 +220,7 @@ as changes to the sheet or the build, and save only after the user accepts.
 **A dog or cat.** Build it with `picsart_scene_build_model` `character: {animal: {species: "cat"}}` (`dog` or `cat`; the shape dials and `look` are optional):
 a four-legged rig, side view only, actions `idle` and `walk`, no sheet and no spend. It covers only a dog and a cat. Any other four-legged animal (a horse, a fox, a cow) goes the custom part-sheet path: a side-view SVG sheet of named parts built with `character.family: "quadruped"`, as character-rigging's rig-build reference lays out; a biped sheet comes out upright. There is no quadruped template.
 
-**A Spine rig.** The user brings the export of a rig made in Spine: the skeleton `.json` (a binary `.skel` is refused: ask for the JSON export), its `.atlas` and the PNG pages, or one `.zip` of them. Receive the files with `picsart_drive_upload_ask` (one `.zip` is simplest), then call `picsart_scene_import_spine` with `archiveUrl`, or with `skeletonUrl`, `atlasUrl` and `pages` (each page file name as the atlas lists it, to its URL). It spends nothing and returns `sceneUrl` (the editable rig, its animations as actions), `playbackUrl` (the rig playing its default action) and a `report`. Tell the user in plain words which animations the report left out and what it approximated. Open `playbackUrl` in `picsart_scene_editor` and REVIEW it by eye: every part present, attached and in the right front-to-back order, then play the animation they named. A refusal names the thing to fix (an unsupported attachment or constraint, a page that does not match its atlas): pass it on and ask for a fixed export, never retry unchanged. A Spine rig plays its own animations, not the standard walk and gestures: animate it with the action names the import lists. Save the accepted rig with `picsart_scene_library_save` (`kind: "character"`, tag `style:<id>`) so it is placed by its `library:` uri; if the save refuses a rig with no shape layer or standard control, place it by its `sceneUrl`.
+**A Spine rig.** The user brings the export of a rig made in Spine: the skeleton `.json` (a binary `.skel` is refused: ask for the JSON export), its `.atlas` and the PNG pages, or one `.zip` of them. Receive the files with `picsart_drive_upload_ask` (one `.zip` is simplest), then call `picsart_scene_import_spine` with `archiveUrl`, or with `skeletonUrl`, `atlasUrl` and `pages` (each page file name as the atlas lists it, to its URL). It spends nothing and returns `sceneUrl` (the editable rig, its animations as actions), `playbackUrl` (the rig playing its default action) and a `report`. Tell the user in plain words which animations the report left out and what it approximated. Open `playbackUrl` in `picsart_scene_editor` and REVIEW it by eye: every part present, attached and in the right front-to-back order, then play the animation they named. A refusal names the thing to fix (an unsupported attachment or constraint, a page that does not match its atlas): relay it and ask for a fixed export, never retry unchanged. A Spine rig plays its own animations, not the standard walk and gestures: animate it with the action names the import lists. Save the accepted rig with `picsart_scene_library_save` (`kind: "character"`, tag `style:<id>`) so it is placed by its `library:` uri; if the save refuses a rig with no shape layer or standard control, place it by its `sceneUrl`.
 
 **Their own sheet.** The user sends one SVG drawn to character-rigging's part-sheet layout, received with
 `picsart_drive_upload_ask` (`accept: 'image'`). Run `picsart_scene_build_model` with `character: {svg, check: true}` first and
@@ -233,19 +233,19 @@ there, feet on the floor. Save the accepted character with `picsart_scene_librar
 
 The background follows the chosen style's recipe. For any anime style that is the SVG band layout (a 2D place, below) and then one paint-over that keeps it, as painted-anime.md lays out, never a free text-to-image plate. Otherwise it is one of:
 - a generated background plate, for a style whose recipe does not say otherwise, in the cartoon's ratio, one image: quote it with `picsart_preflight`, then SPEND (quote it in one line, then get the yes with `picsart_ask`, found as picsart-video-rules says, "Yes, go ahead" / "Yes, up to N credits for this task" / "No", else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says),
-  generate it with `picsart_generate` and declare it as an asset;
+  generate it with `picsart_generate`, with the style picture last in `imageUrls`, and declare it as an asset;
 - a plain or gradient background from the capabilities;
 - the user's own picture in the cartoon's ratio, received with `picsart_drive_upload_ask` (`accept: 'image'`) and declared as an asset;
 - a 2D place drawn as one SVG of depth bands, built with `picsart_scene_build_place`, saved with `picsart_scene_library_save`, and started from for each shot.
 
-A set is one picture, never generated in layers (cartoon-film §3). Set the floor line where the characters stand, and say where it is. Its nature moves a little the whole time (cartoon-film §3, "The set lives").
-For a sitter, give `picsart_scene_cut_parts` a floor and `bands.seats`. Mark the underside of the pelvis with `at` and the soles with `feet`, both in picture pixels. Check the seated figure and the standing outline on the cut's check picture. Pass the cut's returned `bands.seats` list directly to `picsart_scene_build_place` in `picture.seats`. Set `standing: false` if the chair has no room to stand.
-Place the rig with `motionPreset:on_floor`. Pass the character's `size` (for example, 0.6 for a child). For a sliding sit, set `at` to the seat's pelvis x on the feet row. For planted feet, use the seat's `feet` point. Apply `motionPreset:acting` with `travel: "in_place"` to the rig. Then apply `motionPreset:sit_on` with the seat id in `params.seat`. `sit_on` keeps the size set by `on_floor`. For a planted sit, follow character-rigging's rig-act reference for the initial placement. Run `picsart_scene_lint_layout` with a relationship like `{"kind":"on_floor","members":[{"id":"kid"}],"seat":"bench","size":0.6}`. Use this shot's rig layer id, seat id and character size.
+A set is one picture, never generated in layers (cartoon-film §3). Set the floor line where the characters stand, and say where it is. Its nature moves a little the whole time (cartoon-film §3, "The set lives"). **Every place is saved once:** any place but a plain or gradient one is saved with `picsart_scene_library_save` (`kind: "location"`, its pictures in `referenceImages`, tagged `style:<style id>`) once the user accepts it, and each shot starts from it with `picsart_scene_apply_template` (`uri: "library:<id>"`, mode `bootstrap`).
+For a sitter, give `picsart_scene_cut_parts` a floor and `bands.seats`. Mark the underside of the pelvis with `at` and the soles with `feet`, both in picture pixels. Check the seated figure and the standing outline on the cut's check picture. Give the cut's returned `bands.seats` list directly to `picsart_scene_build_place` in `picture.seats`. Set `standing: false` if the chair has no room to stand.
+Place the rig with `motionPreset:on_floor`. Give the character's `size` (for example, 0.6 for a child). For a sliding sit, set `at` to the seat's pelvis x on the feet row. For planted feet, use the seat's `feet` point. Apply `motionPreset:acting` with `travel: "in_place"` to the rig. Then apply `motionPreset:sit_on` with the seat id in `params.seat`. `sit_on` keeps the size set by `on_floor`. For a planted sit, follow character-rigging's rig-act reference for the initial placement. Run `picsart_scene_lint_layout` with a relationship like `{"kind":"on_floor","members":[{"id":"kid"}],"seat":"bench","size":0.6}`. Use this shot's rig layer id, seat id and character size.
 
 ## 4. Prop
 
 Only when a beat needs one, and one prop per character, one of:
-- a small generated image: quote it, then SPEND (quote it in one line, then get the yes with `picsart_ask`, found as picsart-video-rules says, "Yes, go ahead" / "Yes, up to N credits for this task" / "No", else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says), generate it, remove its background with
+- a small generated image: quote it, then SPEND (quote it in one line, then get the yes with `picsart_ask`, found as picsart-video-rules says, "Yes, go ahead" / "Yes, up to N credits for this task" / "No", else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says), generate it with the style picture last in `imageUrls`, remove its background with
   `picsart_image_remove_bg`, and check its alpha edges;
 - a shape;
 - the user's own picture with a transparent background (PNG or SVG), received with
@@ -263,7 +263,7 @@ A prop that falls, is dropped, lands or plops uses `picsart_scene_apply_preset` 
 - a generated voice: write the narration lines now, but make the voice only after the user accepts the first render
   (**Order**, below): then quote it with `picsart_preflight`, SPEND (quote it in one line, then get the yes with `picsart_ask`, found as picsart-video-rules says, "Yes, go ahead" / "Yes, up to N credits for this task" / "No", else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says), and generate it as voice-over-generation says;
 - the user's own recording, received with `picsart_drive_upload_ask` (`accept: 'audio'`) and transcribed with
-  `picsart_media_transcribe` for its timing (pass `text` when you have the script);
+  `picsart_media_transcribe` for its timing (give `text` when you have the script);
 - the lines as captions, with no voice.
 
 A child character's lines take a child's voice, cast as voice-over-generation says; say which voice was picked.
@@ -284,7 +284,7 @@ music the user sends, received with `picsart_drive_upload_ask` (`accept: 'audio'
 **Rig abilities, one call each** (`picsart_scene_apply_preset`, `layerId` the rig layer):
 - A jump moves the layer in stage px: `{"preset":"jump","layerId":"kid","params":{"start":1,"height":40,"landX":200,"landY":-60}}` (`landY` -60 onto a 60 px stool,
   +60 off it); the result's `phases` (`takeoff`, `top`, `landing`) are the seconds to key sounds to.
-- A walk's `distance` and `stride` are rig px, not stage px: the layer moves `distance` x its scale x its fit, so pass S / (scale x fit) for S stage px.
+- A walk's `distance` and `stride` are rig px, not stage px: the layer moves `distance` x its scale x its fit, so give S / (scale x fit) for S stage px.
   `{"preset":"walk_cycle","layerId":"kid","params":{"distance":960,"from":"rest","start":1}}`. Before `start` the layer holds the
   walk's first pose; the default `from` `walking` is mid-stride, so a character who stands, then walks, takes `from` `rest`.
 - A held prop sits under the whole near arm and under the head, so a jar hugged at the chest is behind the arm: `{"heldBy":"right","rightHandToHeld":1}` in the rig layer's `content.parameters`.
@@ -326,7 +326,7 @@ The same keys twice are `copyAnimation`; the same layer several times (three sta
 
 **Land on a socket, not on arithmetic.** A prop that lands on, sits on or is held by a character targets one of its sockets (`{"layer": "kid", "socket": "head"}`; character-rigging's sockets and held props). `picsart_scene_query_layout` boxes check the result; they are never the target.
 
-**A prop is drawn once, as SVG.** Import the whole drawing with `picsart_scene_import_svg_path` (`svg`, the markup), save the scene with `picsart_scene_library_save` (`kind: "template"`), and place it by reference like a character. Never type a prop as shape items.
+**A prop is drawn once, as SVG.** Import the whole drawing with `picsart_scene_import_svg_path` (`svg`, the markup, or `svgUrl`, its URL), save the scene with `picsart_scene_library_save` (`kind: "template"`), and place it by reference like a character. Never type a prop as shape items.
 
 **Check a value before it is written.** A point on a rotated or parented layer (a lid on a tilted rack), a wobble, positions on an orbit, rig px against stage px, the times to key a sound: `picsart_scene_evaluate_expressions` gives what the expression returns at the times you list, without writing the scene (the recipe on computing values; find it in the `picsart_scene_recipe` index). Then write the same text as the live `expression`, never baked keys, and verify with `picsart_scene_query_layout` at the same times.
 
@@ -350,7 +350,7 @@ A fade of a prop or any layer is keyed in `animations.opacity`, never `transform
 `animate` pair `{"op":"animate","layer":"stick","property":"opacity","keys":[[4,1],[4.5,0]]}`. To add one key to a
 track that exists, add to the `keyframes` array (`"path":"animations/opacity/keyframes"`), never to `…/keyframes/0`.
 
-Check it with `picsart_scene_check_motion` per beat, as the self-check before export says, before the editor review.
+Check it with `picsart_scene_check_motion` per beat, as the self-check before the editor review says.
 A foot's travel over a window is one `value_range` check on the rig's `foot` parts, with the `window` it reads, for
 example `{"version":1,"timeSpace":"root","fps":10,"window":{"start":0,"end":6},"checks":[{"id":"feet","target":{"rig":"fox","parts":["foot"]},"kind":"value_range","channel":"centerY","min":-400,"max":400}]}`;
 for a foot or hand that must keep moving use `kind: "must_move"` with `min`, `within` and its own `window`.
@@ -397,8 +397,8 @@ Validate the root with `picsart_scene_validate`.
 
 **Episode:** check each shot yourself first (below), then the root; the user's reviews are the rounds of stage 1.
 
-Render the busiest beat for 3 to 5 seconds first, then the whole clip, and look at every beat of it,
-not one still. Review it as motion-review says, with the review loop of cartoon-film §7 (stills at the extreme moments
+Check the busiest beat's 3 to 5 seconds first, then the whole clip, with the self-check's tools below on the live
+scene, never an export, and look at every beat of it, not one still. Review it as motion-review says, with the review loop of cartoon-film §7 (stills at the extreme moments
 on one contact sheet, sent to the user) and, for a character built here, character-rules' Check. The checks that matter:
 - no torn, floating or missing part in any frame, and the far hand never vanishes in a walk;
 - planted feet do not slip, the walk starts and stops cleanly, and the character stays on the floor line;
@@ -410,15 +410,15 @@ on one contact sheet, sent to the user) and, for a character built here, charact
 - every camera move, cut and transition passed the camera review of cartoon-film §7 (start, middle and end of
   each move, both sides of each cut and transition).
 
-**Self-check before export (required; export does not start without it).** The check is run by tools over the
+**Self-check before the editor review (required; neither the editor nor the export starts without it).** The check is run by tools over the
 whole window, from 0 to the composition `duration`, never over one beat and never from memory. Do these in order, and name the
-results in your reply to the user before any export call: (1) `picsart_scene_contact_sheet` at about 2 frames a
+results in your reply to the user before you open the editor: (1) `picsart_scene_contact_sheet` at about 2 frames a
 second over the whole clip, looked at and sent to the user; (2) `picsart_scene_check_motion` at 10 fps over the whole
 window (one call up to 100 s; a longer clip in consecutive bounded windows, each under the tool's 1000-frame limit, that together cover 0 to `duration`) on each character's foot and hand part layers and on the layer of any held prop, and `picsart_scene_lint_layout` at a frame in each beat;
 (3) every point, reach and hand-over: `picsart_scene_query_layout` at the beat's time and compare the hand with its target
 (a point that misses its target by more than a hand's width is a failure); (4) the voice-fit check below; (5) the beat check of Beats: motion and order, one `picsart_scene_check_motion` per beat on the character, on the background layers and on any prop, and the first appearance of each layer against its beat. A clip that was not
-watched end to end by this check is not exported, and you never tell the user you have not watched it: run the check
-first. Fix each failure through its own path and render again, before any export:
+watched end to end by this check is not opened for review or exported, and you never tell the user you have not watched it: run the check
+first. Fix each failure through its own path and check again, before you open the editor:
 - no stretch longer than 1 s where the characters, their hands and their feet all hold still (`observedMin` and
   `observedMax` flat over that stretch in `picsart_scene_check_motion`), except the ending hold: add a beat or an idle,
   or shorten the clip (Voice fit);
@@ -455,7 +455,7 @@ you opened, unless they said in words to skip the review.
 
 ## 7. Export
 
-Only after the editor review in stage 6 is approved (or skipped at the user's word; where the host cannot draw the editor, its fallback review on a draft preview export stands in): the final `picsart_scene_export`, 1080 by 1920 (16:9: 1920 by 1080) at 30 fps (an episode: the root scene). DELIVER the `downloadUrl`, naming each check that failed its bar and each shortfall you saw in the frames (a point that stops short of its target, a finish not applied) before any praise, and never saying the brief was met when you saw it was not, and for each character whether it was loaded from the library or newly drawn (DELIVER in picsart-video-rules), naming any character whose style is not the film's (or is unknown) as a style mismatch. Offer to save the scene to
-the library as kind `story` with `picsart_scene_library_save`, and do it only on a yes. Say where each
+Only after the editor review in stage 6 is approved (or skipped at the user's word; where the host cannot draw the editor, its fallback review on a draft preview export stands in): the final `picsart_scene_export`, 1080 by 1920 (16:9: 1920 by 1080) at 30 fps (an episode: the root scene). DELIVER the `downloadUrl`, naming each check that failed its bar and each shortfall you saw in the frames (a point that stops short of its target, a finish not applied) before any praise, and never saying the brief was met when you saw it was not, and for each character whether it was loaded from the library or newly drawn (DELIVER in picsart-video-rules), naming any character whose style is not the film's (or is unknown) as a style mismatch. Save the approved scene to
+the library as kind `story` with `picsart_scene_library_save` (an episode: each shot's scene and the root scene), and say where it is kept. Say where each
 described
 character is kept.

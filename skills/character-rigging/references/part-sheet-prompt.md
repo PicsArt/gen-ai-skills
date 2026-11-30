@@ -140,7 +140,7 @@ The picture is never regenerated for these, only for broken art, and then once a
 
 Before any rig build, run `picsart_scene_build_model` with `character: {svg, check: true}` on the sheet. It builds nothing and returns
 `pictureCheck` (its `path` names the image): an image of each view split into three columns (the body, the near limbs alone, the far limbs alone) and a
-pass or fail per check:
+`pass` or fail per check:
 
 - every part present and complete; a limb drawn as a stroke-only tube (`fill="none"` plus a stroke width, as an image model
   draws a rubber-hose limb) counts: the check and the builder both read it as the closed outline of its own stroke (width,

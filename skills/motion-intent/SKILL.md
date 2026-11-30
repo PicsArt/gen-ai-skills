@@ -182,7 +182,7 @@ pattern from `picsart_scene_recipe motion-pattern-library` and fetch its **Valid
 it maps each construction to existing tools
 and states what they cannot establish. Set targets from the design, not from the output being tested.
 After execution, record measured / visually inspected / unchecked evidence separately. Fix a failed
-beat and rerun its window and adjacent seams; do not widen tolerances merely to obtain a pass.
+beat and rerun its window and adjacent seams; do not widen tolerances merely to obtain a `pass`.
 
 ## Before calling a beat done
 

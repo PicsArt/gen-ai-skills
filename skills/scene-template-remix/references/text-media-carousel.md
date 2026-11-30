@@ -99,7 +99,7 @@ Negative controls: move the outro 100px horizontally to fail its center contract
 or set `foreground:false` on the `title-above` reference's parameters to remove
 the half-mask and fail right-region stability. Restore the scene and rerun the
 **same** checks; do not widen tolerances. Pixel analysis requires host rendering
-and its Python analysis dependency; unavailability is not a pass.
+and its Python analysis dependency; unavailability is not an OK.
 
 For the real customized scene, query word spacing/one-line height, convergence,
 the full shrink window and cut activity at `cut-1/fps`, `cut`, `cut+1/fps`.

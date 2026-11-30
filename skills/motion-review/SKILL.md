@@ -112,7 +112,7 @@ Keep a short ordered set of actionable changes; do not manufacture polish findin
 Apply this before you call any rendered scene, character, rig or acceptance video "working". The
 author of a render tends to confirm it; look for the ways it fails.
 
-**Pass 0, the viewer pass, comes before everything below.** Watch the whole clip once at normal speed
+**Round 0, the viewer round, comes before everything below.** Watch the whole clip once at normal speed
 before you extract a frame or take a measurement. Write down what a viewer notices within three
 seconds, most serious first:
 
@@ -125,7 +125,7 @@ seconds, most serious first:
 7. a character is in the wrong place.
 
 The measurements and frame crops below (the limb-join check, tracking, pixel checks) come after this, and
-only to confirm or locate what the viewer pass found. A small measured nit (a few pixels, a few percent
+only to confirm or locate what the viewer round found. A small measured nit (a few pixels, a few percent
 a frame) is listed as minor and never blocks; a viewer-level defect can.
 
 1. **Name the intended action in one sentence** ("both hands hold the ball at chest height"). Judge
@@ -145,7 +145,7 @@ a frame) is listed as minor and never blocks; a viewer-level defect can.
    open it yourself. One still or the endpoints hide mid-motion tears, drift and pops. For sync between
    two things (mouth and voice, hand and prop), track both per frame (`picsart_media_track_motion`); stills hid a mouth
    drift that per-frame tracking caught.
-5. **Check what the viewer sees, not what you built.** A metric on the mechanism can pass while the
+5. **Check what the viewer sees, not what you built.** A metric on the mechanism can succeed while the
    picture is wrong: a grip socket landed within 0.55 px of the ball while the drawn hand stopped a
    hand-width short. Check the drawn result: contact between silhouettes, limbs bending the
    anatomical way, nothing passing through a body or prop, near and far parts in the right draw

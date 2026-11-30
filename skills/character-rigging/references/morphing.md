@@ -167,7 +167,7 @@ by the same ×1.25 (shorten the vertical ones by ×0.8) so the widened body stay
   `blinkRight`; moods `happy`, `angry`, `sad`, `relaxed`, `surprised`. Consonants borrow the nearest
   vowel at a lower weight.
 - A listener with a mood (surprised, happy…) shows that mood's own mouth. To keep a listener's mouth closed, key `speech` to 1 for the listen span, or keep the mood under 0.25.
-- Mood geometry owns the corners, brows and lids; `aa`, `ih`, `ou`, `ee`, `oh` own the aperture and speech shape, whatever the mood strength. `speech` 1 reserves the aperture through the whole dialogue, pauses and closures included (a surprised O closes on m, b, p only inside that window); `speech` 0 restores the mood's resting mouth. Pass `visemes: ["aa","ih","ou","ee","oh","speech"]` to `lipSync:visemes` and merge every returned track into the rig instance's parameters. A mood change eases 0.4 s from the evaluated current weights: key the current values, then the next recipe 0.4 s later with `ease_in_out` on the outgoing keys, and clear the outgoing mood weights; never reset to neutral at the change or step-select a mouth drawing to change a vector mood.
+- Mood geometry owns the corners, brows and lids; `aa`, `ih`, `ou`, `ee`, `oh` own the aperture and speech shape, whatever the mood strength. `speech` 1 reserves the aperture through the whole dialogue, pauses and closures included (a surprised O closes on m, b, p only inside that window); `speech` 0 restores the mood's resting mouth. Give `visemes: ["aa","ih","ou","ee","oh","speech"]` to `lipSync:visemes` and merge every returned track into the rig instance's parameters. A mood change eases 0.4 s from the evaluated current weights: key the current values, then the next recipe 0.4 s later with `ease_in_out` on the outgoing keys, and clear the outgoing mood weights; never reset to neutral at the change or step-select a mouth drawing to change a vector mood.
 - On a rig built from a sheet, `happy` blends the closed mouth into the smile by morphing its outline (the smile is the closed mouth's own points moved, so a smile grows with the dial); `sad`, `angry` and `surprised` switch drawings at 0.25. A blink sweeps lids in the head's own skin colour down and up over the eye until they meet, with the lash line on the upper lid's edge, and the eye keeps its shape underneath. A turn slides the features over the head by up to 30% of its width and narrows them by the turn's cosine (never under 0.8), as the head narrows; a glance may carry the pupil 12% past the white's rim.
 - Visemes cross-fade: at any moment the viseme weights sum to about 1, each segment eased, with a
   short hold on a stressed vowel.
@@ -179,11 +179,11 @@ by the same ×1.25 (shorten the vertical ones by ×0.8) so the widened body stay
   seconds; `visemes` the face's mouth controls; `start` the scene second at which the transcript's 0
   plays (the voice layer's `start`, less its `trim.in`; default 0), so a word at 2.45 s in the
   transcript keys at `start` + 2.45 s on the scene clock; `audio` the id of the scene's audio layer carrying the
-  voice: it sets `start` (do not pass both), and the voice's pauses are measured so the mouth closes in them;
+  voice: it sets `start` (do not give both), and the voice's pauses are measured so the mouth closes in them;
   `silences` spans in transcript seconds that replace that measurement; `analysisJob` the job id a refusal names
   when that measurement is still running, passed verbatim to read it instead of starting another; `end` the scene second where keying stops;
   `speaker` picks one singer's segments, `gain` scales the opening.
-- Replacement drawings: pass `mouthShapes` mapping each drawing's name to its number on a `mouth`
+- Replacement drawings: give `mouthShapes` mapping each drawing's name to its number on a `mouth`
   dial (`{"rest": 0, "aa": 1, "oh": 2}`) and a `mouth` track of `step` keys, one drawing per frame,
   joins the others. A viseme without a drawing takes its nearest one.
 - "Make this character say the line" is `lipSync:visemes` on the rig. "Make this photo talk" is not: that

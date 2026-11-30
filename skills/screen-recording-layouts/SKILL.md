@@ -132,10 +132,10 @@ keys before subsampling the remaining grid. Nested canvases clip both estimates 
 measurements; text masks in `mask.clip` use their owner's playback clock and inherit only the
 host's depth, with the enclosing camera on its own clock. Legacy `mask.layer` is also read,
 with `clip` taking precedence. When a finding is close,
-measure the layer with `picsart_scene_query_layout` and pass its box in `measured`, by layer id.
+measure the layer with `picsart_scene_query_layout` and give its box in `measured`, by layer id.
 A visible layer it cannot place (a captions layer, or words moved by an expression or an unknown
 clock) is listed in `unmeasured` and `ok` stays false:
-measure it on a frame with `picsart_scene_query_layout` and pass its box in `measured`.
+measure it on a frame with `picsart_scene_query_layout` and give its box in `measured`.
 
 ## Covering private data
 

@@ -1,7 +1,8 @@
 # A traced SVG as shapes
 
 A vectorizer's SVG (30+ `<path>`, each with its own `fill`, a `translate(...)`, a viewBox such as
-`0 0 1311 2048` for a 640×1000 picture) comes in whole with `picsart_scene_import_svg_path` and `svg` in place of `d`:
+`0 0 1311 2048` for a 640×1000 picture) comes in whole with `picsart_scene_import_svg_path` and `svg` in place of `d`
+(or `svgUrl`, the file's Picsart URL, when you cannot read its markup):
 
 ```json
 { "scene": "<handle>", "layerId": "art", "svg": "<svg viewBox=\"0 0 1311 2048\" width=\"640\" height=\"1000\" ...>…</svg>",

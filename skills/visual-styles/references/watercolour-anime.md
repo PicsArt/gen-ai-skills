@@ -89,7 +89,8 @@ last.
   first.
 - **Every new picture passes an earlier picture of the same cartoon as its style reference** (`imageUrls`): a
   later character passes the earlier bases, a creature, a prop or a set passes a character base, an edit passes
-  the picture it changes. Only the first base has no reference.
+  the picture it changes. The first base passes [the style picture](film-flow.md#the-style-picture) as its reference, and every new picture
+  passes it last.
 - **Keep the same in every prompt:** the medium's words (transparent watercolour on white paper, pale washes with
   soft wet edges, pigment pooling at the edge of a wash, paper grain, thin soft brown pencil lines that break, no
   black line, no cel shading), soft even light, no shadow, and a plain white background. A shorter "watercolour
@@ -310,7 +311,8 @@ is allowed.
    Nano Banana 2 (`gemini-3.1-flash-image`), 2K, 9:16 for a character, every later picture with the earlier
    bases as references.
 2. **Characters:** cut by hand as [Cutting a soft edge](#cutting-a-soft-edge) says, each piece saved as a
-   transparent picture; save each character with `picsart_asset_save`, every picture in `referenceImages`.
+   transparent picture; save each character once, rig and pictures together, as
+   [Rules every style shares](../SKILL.md#rules-every-style-shares) says.
 3. **Page:** set, characters and effects in one `scene` asset, the paper on its `scene_ref`.
 4. **Check:**
    - Look at every piece alone on a strong flat colour, then at the widest pose of every joint, zoomed in.

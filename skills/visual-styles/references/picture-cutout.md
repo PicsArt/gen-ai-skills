@@ -40,7 +40,9 @@ same in every look; the look is picked first and held for the whole film.
 
 Any look the image model draws can be used; the table holds the ones proven so far. Pick one with the user, from
 the story's mood, or take the look of the user's own picture. Every picture after the first character's base passes that base as
-its reference and repeats the look's style line, so the whole film keeps one hand.
+its reference and repeats the look's style line, so the whole film keeps one hand. When the look picked is the
+one this style's tile shows, the first base and every new picture also pass [the style picture](film-flow.md#the-style-picture)
+last; another look takes the user's own picture of it, when they brought one.
 
 | Look | Style line for every prompt | Where the cut goes | Shapes |
 |---|---|---|---|
@@ -266,7 +268,8 @@ steps), birdsong.
    2 (`gemini-3.1-flash-image`), 2K, with the first base as reference. Characters are 9:16; sets are 16:9, or 21:9
    for a pan.
 2. **Characters:** `picsart_scene_cut_parts` on the base with `seedMap: "base"` first, then with its sheets and
-   `poses`, `rig: "humanoid-side"`. Save each with `picsart_asset_save`, every picture in `referenceImages`. A
+   `poses`, `rig: "humanoid-side"`. Save each once, rig and pictures together, as
+   [Rules every style shares](../SKILL.md#rules-every-style-shares) says. A
    light-edged look passes `labels.regions.edge: "light"` ([Cutting a light-edged look](#cutting-a-light-edged-look)).
 3. **Motion:** walks come from the rig's walk action at one pace per height, never keyed by hand. Drawn poses swap
    in mid-move. The set's moving pieces follow [Moving the set](#moving-the-set).

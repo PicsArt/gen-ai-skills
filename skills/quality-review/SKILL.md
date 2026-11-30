@@ -13,7 +13,7 @@ user-invocable: false
    warnings too.
 2. **Lint the layout.** `picsart_scene_lint_layout` over the timeline; on a long scene, narrow
    `t0`/`t1` to the part in question. Each of its `findings` is a sustained overlap between layers
-   that should not touch. For a pair placed together on purpose, pass `allow: ["idA:idB"]`. A text
+   that should not touch. For a pair placed together on purpose, give `allow: ["idA:idB"]`. A text
    box is the font's line box, so a clean lint is not proof and it can flag empty space. If the tool is not in your list, or fails because the
    query build is unavailable, skip to the frames.
 3. **Measure.** For a flagged pair, or a use-case question about where something sits (inside a
@@ -29,22 +29,23 @@ user-invocable: false
    - when the use case built it in a style, run the visual-style skill's `adherence.py` on it,
      and check the frames against that skill's list of defaults that look machine-made;
    - **the first frame is a real moment**: the payoff, or the problem it solves, as the
-     retention-hooks skill's hook rules say. Not a login screen, an empty app or a title on a plain
-     canvas;
+     retention-hooks skill's hook rules (when it is among your skills) say. Not a login screen, an
+     empty app or a title on a plain canvas;
    - **every second has something new**: no stretch over 3 s where nothing moves, appears or
-     changes, unless it is a hold the use case asked for. First run `scripts/timing.py` on
+     changes, unless it is a hold the use case asked for.
+     First run `scripts/timing.py` on
      `{ scene }`, from this skill's folder: from the JSON alone it flags every stretch over 8 s
      with no change (`dead_air`), every block of words held under 0.3 s a word or 1 s
      (`short_hold`), and every block over 10 words, or a step label over 6 (`too_many_words`).
      Typed holds add only the typing remaining in each visible span, including after retiming or
      trimming. Text and caption masks in `mask.clip` or legacy `mask.layer` need rendered review;
      the script rejects them.
-     Pass the measured reveals inside a clip as `changes`; the JSON cannot see them. Then look
-     at the frames for the 3 s: motion inside a clip is only on them;
+     Give the measured reveals inside a clip as `changes`; the JSON cannot see them.
+     Then look at the frames for the 3 s: motion inside a clip is only on them;
    - **not one move everywhere**: when every beat has the same push or the same entrance, vary
      what the use case's skills allow;
-   - **words inside the safe zone** of the destination the use case names: run the screen-recording-layouts skill's
-     `safe_zone.py` with its profile, and fix each finding. Readable at the frame's width.
+   - **words inside the safe zone** of the destination the use case names, readable at the frame's width.
+     Run the screen-recording-layouts skill's `safe_zone.py` with its profile, and fix each finding.
 
    Fix each finding, or keep it and say why in the review line ("the app itself is navy, so the
    canvas follows it").
@@ -52,7 +53,8 @@ user-invocable: false
 
 **The brief, item by item.** When the use case has a brief (the message, the destinations, the
 length, the hook, the call to action, the steps), grade the build against it one item at a time,
-never as one judgement of the whole. From this skill's folder, run
+never as one judgement of the whole.
+From this skill's folder, run
 `python3 scripts/checklist.py <file>` on `{ brief, scene }`, with the destinations as the screen-recording-layouts
 skill's safe-zone profiles. It turns the brief into yes-or-no questions and grades the ones the
 scene answers: the length, words by 0.5 s, the hook's words, the call to action at the end, the
@@ -80,8 +82,9 @@ with taste each look at it through one lens: the first-principles critic (the co
 video solves), the radical (the concept), the interface designer (the UI on screen), the story
 editor (the message and the script), the growth strategist (the stop, the drops, the ending) and
 the art director (the look). Each sees only frames every 0.5 s, the source stills (the real UI or
-footage the video depicts), the words, the goal, the destination and the cold watch's gap list when one ran, and returns a verdict, problems with their times, and fixes. `scripts/critics.py`
-picks the frames and lays the notes side by side. Where critics agree it is a must-fix, weighed
+footage the video depicts), the words, the goal, the destination and the cold watch's gap list when one ran, and returns a verdict, problems with their times, and fixes.
+`scripts/critics.py` picks the frames and lays the notes side by side.
+Where critics agree it is a must-fix, weighed
 against the first-principles critic's core sentence; a new concept goes to the user as a choice,
 never applied silently. So does a shot a critic would swap in an edit of the user's footage: it
 is a proposal, shown to the user as a rendered A/B, never a silent change to the plan. A draft that looks different from its source is a must-fix.
@@ -94,10 +97,10 @@ It also gets the source stills, so a design that drifts from the real app is cau
 Its `rethink` of a shot the user saw and kept is a proposal too: an A/B, never a silent swap.
 Each check here is a gate the use case's flow names (CHALLENGE, CRITICS, QC), never a step to
 drop: where no agent can be started, run it yourself from its brief in this skill's references,
-and write its verdict into the project record as the edit-pipeline skill says.
+and write its verdict into the project record, as the edit-pipeline skill says when it is among your skills.
 
 **The set.** When one delivery holds several shorts cut from the same footage, judge them together
-once each has passed alone, with the retention-hooks skill's `what-a-cut-is` question 8: is each a
+once each has passed alone, with the retention-hooks skill's `what-a-cut-is` question 8 (when it is among your skills): is each a
 different kind of story from the others? Two that tell one story are one short: offer the other
 slot to a different question. Judge it as a series:
 
@@ -114,17 +117,17 @@ inspector who did not make it and never sees why it was made that way: camera st
 used range, lips against the voice, each cut against its word, shot lengths, legible text,
 captions, repeated or clipped lines, the locked meaning map, and every keeper of a version the
 user saw: one dropped with no line the user will read fails the draft, and, when a reference's
-format is in the record, the reference match (`scripts/reference_match.py` reads it from the
-scene). It reports only critical and
+format is in the record, the reference match.
+`scripts/reference_match.py` reads it from the scene.
+It reports only critical and
 major findings, each with its method and confidence, and marks what it could not see or hear as
-open, never as a pass. `scripts/inspection.py` reads its report back.
+open, never as an OK.
+`scripts/inspection.py` reads its report back.
 
 | Read this | Before you |
 |---|---|
 | `references/qc-inspector.md` | check a draft of an edit of the user's footage, or a fix to one |
-| `references/cold-watch.md` | write a viewer track
-, or run the cold watch on a draft
-|
+| `references/cold-watch.md` | write a viewer track, or run the cold watch on a draft |
 | `references/cold-watch-comparer.md` | mark a cold watch's accounts against the track (the comparer's prompt) |
 | `references/critic-panel.md` | run the critic panel on a draft |
 | `references/challenger.md` | go on from a decision the use case names, or show a quote |
@@ -138,8 +141,8 @@ the renderer refuses, and the error names it rarely. Find it before changing any
    one frame.
 3. Keep the scene as it is. Tell the user which feature fails, with the error and the smallest
    scene that shows it, and offer a way round it that keeps the look where one exists (for a mask,
-   the screen-recording-layouts skill's nested panel). Never reshape the
-   whole scene to guess past it.
+   the screen-recording-layouts skill's nested panel, when it is among your skills). Never reshape
+   the whole scene to guess past it.
 
 **Before a film's cut is reviewed.** From this skill's folder, run
 `python3 scripts/cut_check.py <file>` on `{ scene, allowed?, shots?, places? }`: the cut's scene,
@@ -148,7 +151,7 @@ the shot each clip shows (keyed by clip id, with its size and angle when the sho
 the place each shows. From the scene alone it finds the joins, moves and overlays a viewer reads
 as a glitch: two takes of one shot, or two shots of one size and angle, cut together
 (`same-scene-cut`), or a cut hidden under a quick move (`hidden-take-change`); different shots of
-one place are coverage and pass, a short dissolve between takes (`ghost`), a move of the picture, or of a layer covering 40% of the frame or more, that starts or stops in
+one place are coverage and fine, a short dissolve between takes (`ghost`), a move of the picture, or of a layer covering 40% of the frame or more, that starts or stops in
 one frame (`pop-move`), an overlay gone for a frame or two (`blink`), a zoom over a still picture
 (`zoom-idle`), and a screen held still inside its span (`screen-still`). Nothing inside a span is
 flagged except `screen-still`. It prints `{ ok, errors, warnings, unchecked, skipped }`: fix each error as
@@ -159,7 +162,9 @@ and the joins, overlays and screens are still checked.
 
 **Before you hand over an export.** An export can differ from its scene: another size, a dropped
 frame rate, a missing sound track, a silent last second. Probe the file with
-`picsart_media_probe`, which is free, and from this skill's folder run
+`picsart_media_probe`, which is free, and check its size, frame rate, length and sound track
+against the scene.
+From this skill's folder run
 `python3 scripts/qc.py <file>` on `{ scene, probe, audio? }`: the scene you exported, the probe as
 it returned, and in `audio` only what a tool measured (loudness, true peak, the sound's length, an
 energy curve). It prints `{ ok, errors, warnings, unchecked }`:
@@ -180,7 +185,9 @@ to export.
 
 Before a short is built, voiced or generated, review its script: is it worth making, what is its
 why, and which lines to rewrite. A video whose footage never shows its result is dropped before it
-costs anything. The review runs `scripts/script_review.py`; the reference below has its steps.
+costs anything.
+The review runs `scripts/script_review.py`.
+The reference below has its steps.
 
 | Read this | Before you |
 |---|---|

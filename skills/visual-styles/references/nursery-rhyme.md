@@ -33,9 +33,12 @@ always reads as the word being sung.
 - **SVG art, imported as paths.** Every animal and place is one SVG drawn by `picsart_generate` with
   `gpt-image-2.6-sunburst`, `extra` `{"outputFormat": "svg", "complexity": "medium"}` (1:1 for an animal, 9:16
   for a place; an opaque background, since a transparent one is refused for SVG). Bring it in with
-  `picsart_scene_import_svg_path` `svg`: every path keeps its own fill and stroke in paint order. Ask for each
-  moving part as its own `<g id>` and import each part onto its own shape layer, so the head, a flipper or the eyes
-  turn about their own pivot (the bottom centre of a head's box, a flipper's shoulder corner, the eyes' centre).
+  `picsart_scene_import_svg_path`: `svg` with the markup when you can read the file, else `svgUrl` with the
+  generation's URL. Every path keeps its own fill and stroke in paint order, as editable shapes, so the animal can
+  be saved as a character; never place the SVG as a picture. Ask for each moving part as its own `<g id>` and, with
+  the markup, import each part onto its own shape layer, so the head, a flipper or the eyes turn about their own
+  pivot (the bottom centre of a head's box, a flipper's shoulder corner, the eyes' centre); by `svgUrl`, pass
+  `perPathLayers: true` and group a part's layers under one parent.
 - **Soft shading inside the SVG.** The prompts ask for solid colours with the shade drawn as a few overlapping
   lighter and darker shapes of the same hue, one thin warm-dark outline, round joins. No gradients, filters,
   masks, clip paths, text or transforms, so every shape imports.
@@ -127,7 +130,7 @@ it sings, so it stays the same animal.
 
 ## Scene features used
 
-`picsart_scene_import_svg_path` (`svg`, one shape layer per part), `stroke` with `lineCap` round, text `stroke`
+`picsart_scene_import_svg_path` (`svg` or `svgUrl`, one shape layer per part), `stroke` with `lineCap` round, text `stroke`
 with `order` `fill-over-stroke`, `drop_shadow`, `blendMode` `soft_light` on the brush layers, a `composition`
 content with `mask.clip` (strokes clipped to a part), `film_grain`, layer `parentId` (a flipper on its body, a sheep riding the moon) and Lua `expression` tracks for the sway, breath,
 bob and twinkle.

@@ -35,8 +35,10 @@ three-quarter view for two-person shots, the front view for a close-up and the s
 
 Do not write joint-end sentences in the prompt; they make the picture worse.
 
-**A second person is a recolour of the first sheet**, not a second generation: swap the hair, top, trousers
-and skin fills in the SVG, rebuild, and the new rig has the same controls and the same drawn face.
+**A second person of the same build is a recolour of the first sheet**: swap the hair, top, trousers and skin
+fills in the SVG, rebuild, and the new rig has the same controls and the same drawn face. A person of another
+build, age or look gets a sheet of their own from the prompt above, only its slots changed; an animal comes
+through the four-legged flow below, as the hound did.
 
 **On a part sheet** the limbs are two pieces each, as in every style. The builder caps and joins outlined
 elbows and knees itself, so draw nothing extra at a joint: no cuffs, rings or overlap marks.
@@ -114,3 +116,4 @@ title card, a dot-grid transition and a circle-to-rectangle morph, all 16:9 and 
 **Not proven, so not in this recipe:** a seated person (the shirt hem frays and the trousers show patches at the
 hip when the hips bend), a wagging animal, crowds.
 **Not proven:** the root-rate dot grid was shown on six dots over a flat wall, sampled between 12 fps steps, not between two full shots.
+**Not proven:** two people from two separate sheets in one shot, side by side.

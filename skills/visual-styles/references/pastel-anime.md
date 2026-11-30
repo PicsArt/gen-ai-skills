@@ -62,7 +62,8 @@ Night and interiors darken the whole picture with a grade, never by redrawing.
 
 ## Characters
 
-The first character's base names the style in words. Draw it twice and keep the cleaner:
+The first character's base names the style in words and passes [the style picture](film-flow.md#the-style-picture) as its reference; every new
+character, creature, prop and set passes it last. Draw it twice and keep the cleaner:
 
 > Anime character for 2D cut-out animation, full body, <view and pose, below>. <who they are: age, hair, eyes,
 > expression>, <outfit and its colours>. Clean cel shading, thin clean outlines, soft even light, no shadows,
@@ -204,7 +205,7 @@ steps.
    Nano Banana 2 (`gemini-3.1-flash-image`), 2K, 9:16 for a character, every later picture with the earlier
    bases as references.
 2. **Characters:** cut by hand along the tinted line, each piece saved as a transparent picture; save each
-   character with `picsart_asset_save`, every picture in `referenceImages`.
+   character once, rig and pictures together, as [Rules every style shares](../SKILL.md#rules-every-style-shares) says.
 3. **Motion:** walks from the rig's walk action; a drawn pose swaps in mid-move.
 4. **Check:**
    - Look at every piece alone on a flat colour, then at the widest pose of every joint, zoomed in.

@@ -1,6 +1,6 @@
 ---
 name: scene-3d-authoring
-description: Build a 3D scene (a composition whose space is 3d) — models (imported, ready-made or built from your own Blender script), camera, lighting presets, floor, groups and parenting, model parameters, 3D motion presets (drop_in, fly_in_arc, snap_settle, bounce, idle_bob, wiggle, turntable; camera orbit, dolly, push_in, crane, whip_pan) — then render and measure it. Use when making a product or toy showcase, a build-up sequence of parts, an object that builds itself and then moves (drives, walks, unfolds), a turntable, a 3D title or any 3D document, or when 3D motion lands wrong, sinks into the floor or fails to evaluate. Not for a 2D cartoon character, face or mascot (shapes and the cartoon rig templates, in the character-rigging skill when it is among your skills), nor for flat layers in depth (photo cards that flip, a camera orbiting cards or panels) — that is a 2D scene with layer depth and the composition camera, in scene-animation-reference.
+description: Build a 3D scene (a composition whose space is 3d) - models (imported, ready-made or built from your own Blender script), camera, lighting presets, floor, groups and parenting, model parameters, 3D motion presets (drop_in, fly_in_arc, snap_settle, bounce, idle_bob, wiggle, turntable; camera orbit, dolly, push_in, crane, whip_pan) - then render and measure it. Use when making a product or toy showcase, a build-up sequence of parts, an object that builds itself and then moves (drives, walks, unfolds), a turntable, a 3D title or any 3D document, or when 3D motion lands wrong, sinks into the floor or fails to evaluate. Not for a 2D cartoon character, face or mascot (shapes and the cartoon rig templates, in the character-rigging skill when it is among your skills), nor for flat layers in depth (photo cards that flip, a camera orbiting cards or panels) - that is a 2D scene with layer depth and the composition camera, in scene-animation-reference.
 metadata:
   category: authoring
   version: '1.1'
@@ -10,7 +10,7 @@ user-invocable: false
 
 # 3D scenes — models, light, motion, render
 
-Pass `useCase: "scene-3d-authoring"` when you read `picsart_scene_capabilities` or the recipe index.
+Give `useCase: "scene-3d-authoring"` when you read `picsart_scene_capabilities` or the recipe index.
 
 Tools in order: `picsart_scene_import_model` or `picsart_scene_build_model`, `picsart_scene_preview_model` (a job: `picsart_job_status`), `picsart_scene_patch` / `picsart_scene_apply_preset`, `picsart_scene_validate`, `picsart_scene_contact_sheet`, `picsart_scene_export`.
 
@@ -188,7 +188,7 @@ A character is a group built once and played many times: the scene declares **co
   freezes the arms under a playing walk, and the validator warns `scene_ref_parameter_overrides_action`. To change the
   part, bind an expression over `value`; to leave it to the action, bind nothing.
 - **Not here.** Per-layer keyframes inside the scene do not mix with a stack; only controls do. A bound
-  scene's constant `$eval`s read the bound or default value, never the playing action; only a layer's expression
+  scene's constant `{"$eval": …}` expressions read the bound or default value, never the playing action; only a layer's expression
   reading `getParameters()` follows it.
 
 ## Lights
@@ -237,7 +237,7 @@ facing +z; `lit: false` shows it at its own colours.
 ## Motion presets
 
 `picsart_scene_apply_preset` with `preset: "motionPreset:<id>"` puts a preset on a 3D object
-(`layerId`) or on the camera (no `layerId`). Defaults are tuned; pass only what you change. `orbit`,
+(`layerId`) or on the camera (no `layerId`). Defaults are tuned; give only what you change. `orbit`,
 `dolly` and `push_in` also name a 2D composition-camera preset; on a 3D scene the 3D one below
 applies. Every `motionPresets` entry of `picsart_scene_capabilities` says its `space`; keep the
 entries whose `space` is `3d`.
@@ -301,7 +301,7 @@ Where a node or point lands under parenting and the camera, or an orbit or dolly
   ```
 
 - **Text goes over it in 2D.** A 3D object is a model, a card or a group — no text drawn in 3D. A
-  title is a 2D scene playing the 3D one through a `scene_ref` whose `parameters` pass the caller's
+  title is a 2D scene playing the 3D one through a `scene_ref` whose `parameters` carry the caller's
   values on, with the text layer beside it; render and export that 2D scene as it is.
 - **Measure, don't eyeball.** Render a check view: a side or top `camera`, no `shutterAngle`, a
   small `width`/`height`, and a contact sheet with `times` around the motion — exact frames to

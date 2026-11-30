@@ -83,7 +83,7 @@ A pull-back to a wide two-shot lets one character's reaction read during the oth
 
 Only hand a custom transition to `custom-transitions` after the semantic relationship, vector
 or reset, and any visual carrier are decided and the shipped catalog has been checked. The custom
-definition must then pass its own full-window five-sample gate. Claims of duration independence need
+definition must then clear its own full-window five-sample gate. Claims of duration independence need
 two materially different durations; claims of aspect independence need 16:9 and 9:16 evidence.
 
 ### 4. Identify the visual carrier
@@ -151,7 +151,7 @@ role at its own root-time moment. This complete example needs query targets `out
 Check it as a `handoff` contract with `picsart_scene_check_contracts`, with explicit outgoing and incoming `moments`, or use `picsart_scene_query_layout` separately at those moments and compare each box edge with the independent design requirement. An outgoing layer ending at 2 seconds is not alive at exactly 2: choose its intended last visible frame, not an arbitrary epsilon. A moving last frame differs from an extrapolated endpoint. Use actual query composition scopes to disambiguate repeated ids; a handoff verdict covers only those two moments.
 
 Read the named status and `handoff.outgoing` / `handoff.incoming`: both timestamped observations
-are returned even on a pass. `maxErrorPx` is the largest absolute left/top/right/bottom edge
+are returned even on a `pass`. `maxErrorPx` is the largest absolute left/top/right/bottom edge
 difference in root pixels. Thus same-center size jumps fail too. Both boxes must be usable,
 on-canvas and unrotated; missing/ambiguous/rotated/unavailable geometry is inconclusive, while a
 known absent role fails. One `checkedSamples` means one compared pair, not an inspected interval.
@@ -173,7 +173,7 @@ of visibility, rotation or paint order. Text boxes are font-metric envelopes, no
 text deltas are approximate; boards whose comparable layers do not pair report `unrelated`.
 
 The tolerance is for **edges**, not independent center/width/height tolerances: a centered width
-change of 2 px moves each edge by 1 px and can pass `tolerancePx:1`. If the design specifies separate
+change of 2 px moves each edge by 1 px and can satisfy `tolerancePx:1`. If the design specifies separate
 dimension tolerances, report that unsupported intent rather than claiming this check is equivalent.
 In each role observation, `available` means the query sample exists; use `matches` and the named
 status to establish whether the target resolved. `available:true` with `matches:0` is not a match.

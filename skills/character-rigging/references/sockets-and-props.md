@@ -108,7 +108,10 @@ Set `held` and `heldBy` by merging them into the rig layer's `content.parameters
   id) or `targetX`, `targetY` (rig px from the resting wrist, + down), and `crouch` (a cut-out rig takes the planted-feet depth from
   its own legs) and `bow` (default 3.5, a 70° bow that reaches a ball on the floor on every cut-out rig measured; where the palm already reaches
   the spot with less, set 2.4 to 2.8 for a squat and a lean instead of a near-flat fold: check the palm against the spot with
-  `picsart_scene_query_layout`); the palm, a tenth of the arm past the wrist, lands on the spot. The grip closes at `start` +
+  `picsart_scene_query_layout`); the palm, a tenth of the arm past the wrist, lands on the spot. A prop on a table or a stool is in
+  reach standing: set `bow` 0 to 1 and `crouch` 0, and check the palm the same way. At a table or stool bow (`bow` 1.5 or less)
+  the free arm holds its place by the hips. The hold fades as the bow deepens: by the floor bow (3.5) the free arm hangs beside
+  the picking arm or keeps its authored pose. The grip closes at `start` +
   `duration` / 2, the touch: swap the two copies on that frame (the apply result's `phases.touch`). **The preset moves the hand,
   never the prop**: a `pick_up` with no `held` bound to that hand from the touch leaves the ball on the ground while the hand rises
   empty, and validation warns `pick_up_without_prop`. Every carry or hold gesture (a pick-up, a catch, a hand-over, a lift) does the
@@ -149,12 +152,12 @@ Set `held` and `heldBy` by merging them into the rig layer's `content.parameters
   its next action) or `"style": "toss"` (a wind-up, an arc `height` px high over a `flight` of 0.6 s, `spin` turns). The giver's
   held copy steps off as the next copy steps on (a flight layer between the grips, then the receiver's held copy in its `side`
   hand), so exactly one copy shows on every frame. A reach on each hand's grip carries the arms, taking the larger of its mix and
-  the hand's `HandIk`; the receiver's next gesture eases that reach off. Apply it again on the receiver to pass the prop back or on
+  the hand's `HandIk`; the receiver's next gesture eases that reach off. Apply it again on the receiver to hand the prop back or on
   (each hand's `<layer>_<side>Reach` marker records its passes in `content.propPasses`). Stand the two close enough for a
-  hand-over: a pass whose hands cannot meet is refused with `prop_hands_apart`, naming how many px closer to step, and one whose
+  hand-over: a hand-over whose hands cannot meet is refused with `prop_hands_apart`, naming how many px closer to step, and one whose
   faces overlap where the hands meet (hair may touch) with `prop_heads_touch`, naming how many px farther apart to stand (a rig
   whose arms are too short for both passes `style: "toss"`); facing the camera, hand over with the hands nearer each other (the
-  left kid's `left`). Pass round props: a mirrored character (`scale` x negative) draws the prop mirrored. For a prop that flies
+  left kid's `left`). Hand over round props: a mirrored character (`scale` x negative) draws the prop mirrored. For a prop that flies
   in from the stage, step the held clip's opacity from 0 to 1 at the contact frame, where the flying layer ends.
 - A hand that carries the prop does not read its `HandToHeld`. `HandToHeld` turns the arm's IK on at least that much, so leave
   `<side>HandIk` at 0. The prop's animations, looks and effects ride along.

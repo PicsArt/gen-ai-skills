@@ -49,7 +49,7 @@ Structure adapted from cth9191/animate (MIT); the content is our own.
 | `woodcut` | black ink block with tapered white gouge marks carved in by steps | [woodcut](references/woodcut.md) |
 | `line-boil-sketch` | pencil outlines that wobble every frame, drawn on stroke by stroke | [line-boil-sketch](references/line-boil-sketch.md) |
 | `brick-toy` | toy bricks on a desk, filmed close: glossy studs, dark seams, shallow focus, figures on twos (3D) | [brick-toy](references/brick-toy.md) |
-| `blocky-world` | a blocky voxel world of 1 m blocks with 8×8 texels: teal turf, orange soil, warm grey stone, hard sun shadows, a slow camera, stepped terrain, two walking characters, Tilo and Boro (3D) | [blocky-world](references/blocky-world.md) |
+| `blocky-world` | a blocky voxel world of 1 m blocks with 8×8 texels: teal turf, orange soil, warm grey stone, hard sun shadows, a slow camera, stepped terrain, walking blocky figures: the ready-made Tilo and Boro, or new ones built from part models (3D) | [blocky-world](references/blocky-world.md) |
 | `swiss-grid` | a typographic poster on a visible grid: one red circle, a bar, a huge headline | [swiss-grid](references/swiss-grid.md) |
 | `pictogram` | a counted-icon infographic with one accent row and a growing bar chart | [pictogram](references/pictogram.md) |
 | `bauhaus-poster` | primary shapes and black bars sliding into a poster, a half circle turning over | [bauhaus-poster](references/bauhaus-poster.md) |
@@ -149,6 +149,24 @@ Other graphic styles (Swiss, pictogram and others) are not offered until they ar
 
 ## Rules every style shares
 
+- **Every character is saved once, in the library, with its rig.** However it was made (a part sheet, a picture
+  cut into a puppet, the style's shapes, poses drawn as pictures, a rig the user brought), save the accepted
+  character with `picsart_scene_library_save`: `kind: "character"`, `scene` its `sceneUrl`, every picture it was
+  made from in `referenceImages` (the base, its sheets, its drawn poses), and the tag `style:<id>` in `tags`. Place
+  it in every shot by its `library:` uri. Never save a cartoon character with `picsart_asset_save`: that keeps the
+  pictures and loses the rig. If the library refuses a figure with no standard control and no shape layer, place
+  it by its `sceneUrl`. One character is one library folder: its scene, every file the scene names and its
+  actions are kept there. Only what the user approved is saved, never a draft, and a character, place or scene the
+  user approves again after a change is saved under the same name, where it replaces the old one.
+- **Every place is saved once, in the library.** A place the cartoon makes (a band place from
+  `picsart_scene_build_place`, or a generated plate or the user's picture in the scene that holds it, with its floor
+  line) is saved with `picsart_scene_library_save`: `kind: "location"`, `scene` its `sceneUrl`, its pictures in
+  `referenceImages`, and the tag `style:<id>`. Each shot starts from a copy: `picsart_scene_apply_template` with
+  `uri: "library:<id>"` and mode `bootstrap`. A plain or gradient background is not saved. Never save a cartoon
+  place with `picsart_asset_save`.
+- **Every accepted scene is saved.** Save each scene the user accepted with `picsart_scene_library_save`,
+  `kind: "story"` (an episode: each shot's scene and the root scene that joins them) and the tag `style:<id>`, so the
+  cartoon is kept as an editable document with its files and actions, not only as its render. Say where it was saved.
 - **Originality.** Each style is a way of drawing, not a franchise. Draw your own characters, props and
   compositions: no look-alike of a famous character, no copy of a famous artwork's composition, no named
   studio's logo, title card or catch phrase. A character is original when its silhouette, costume and face are

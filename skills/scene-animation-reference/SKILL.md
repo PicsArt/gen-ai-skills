@@ -232,7 +232,7 @@ of every `transforms[]` entry. Use this offset formula only with compatible pare
 and intended Placement motion. For shared transform-stack motion, use an owner instead. Self-reads
 of the property being defined and cyclic dependencies are refused. Consult the current expression
 schema for available getters; there is no arbitrary live shape-size or text-metrics getter.
-Unlike `$eval`, this is a per-frame dependency. Validate and query the actual delayed/nested instance;
+Unlike `{"$eval": …}`, this is a per-frame dependency. Validate and query the actual delayed/nested instance;
 local `time` formulas on separately started layers need clock mapping even when their text matches.
 
 A value that follows a parameter through drawn poses is a `by` track (see `character-rigging`, "Poses keyed to a dial", when it is among your skills),
@@ -332,7 +332,7 @@ Four presets write a number parameter's `default`, applied with `picsart_scene_a
 (`motionPreset:<id>` and `"parameter": "<name>"`); the layers read the parameter, so one value drives
 every part that shares it.
 
-On a cartoon rig (a `scene_ref` layer drawing `scene://rig-humanoid` or `rig-face`), pass the rig
+On a cartoon rig (a `scene_ref` layer drawing `scene://rig-humanoid` or `rig-face`), give the rig
 layer as `layerId` and its control as `parameter` (`random_pulse` on `blink`, `cycle` on `breath`):
 the track is bound on that layer, so each instance moves on its own. The rigs and `walk_cycle` are in
 `character-rigging` when it is among your skills.
@@ -479,7 +479,7 @@ not decode on iOS).
 ## Validate the mechanism and its result
 
 For reversals, jumps, overshoot, acceleration peaks or settling, inspect the actual output-frame times. Read [Frame-complete motion validation](references/frame-motion-validation.md) for independent thresholds and coverage limits. Run `picsart_scene_check_motion` with an explicit root-time window and the actual export FPS; explicit queries cover only the times actually requested. Do not claim frame-complete evidence unless every relevant frame and channel was compared. Construct rigid relationships with a shared owner or supported binding first; numerical checks do not replace ownership or visual inspection.
-For painted results (a label centered in its box, padding around ink, a region that must hold still) read [Rendered pixel assertions](references/pixel-validation.md) after the geometry and motion checks pass.
+For painted results (a label centered in its box, padding around ink, a region that must hold still) read [Rendered pixel assertions](references/pixel-validation.md) after the geometry and motion checks succeed.
 
 Read `picsart_scene_recipe motion-pattern-library` and fetch its **Validation by pattern** reference before accepting a motion. Use its **mechanics** rows for pivots/transform order, easing, local clocks, expressions, text selectors, and motion blur;
 use its pattern rows for the intended beat. `picsart_scene_validate` accepts structure, not choreography.

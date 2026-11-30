@@ -2,7 +2,7 @@
 
 A short animated tale of several scenes: a few rigged characters, painted sets, props, narration and
 voices. This is the order of work and the rules that keep the scenes one film. Characters are built as
-[rig-build.md](rig-build.md) and [cut-out-puppet.md](cut-out-puppet.md) describe and must pass
+[rig-build.md](rig-build.md) and [cut-out-puppet.md](cut-out-puppet.md) describe and must satisfy
 [character-rules.md](character-rules.md).
 A character or a set piece cut from one picture with `picsart_scene_cut_parts`: read "The first call" in
 [cut-from-one-picture.md](cut-from-one-picture.md) before the first call, and follow it.
@@ -64,7 +64,8 @@ the plot, camera and cuts); 5 Time inside a scene; 6 One document per scene, joi
   the image model has no transparent option, remove the background with `picsart_image_remove_bg` and
   check the alpha edges. Leave out drawn steam or smoke that the scene animates.
 - **A character that runs with a prop** (a kite string, a jar): the `pick_up` preset (`aimAt` the spot, `start`,
-  `duration`) crouches, reaches and rises, and the touch is at `start` + `duration` / 2 (the result's `phases.touch`): swap the stage copy for the
+  `duration`) crouches, reaches and rises (from a table or a stool, `bow` 0 to 1 and `crouch` 0: the hand reaches it standing),
+  and the touch is at `start` + `duration` / 2 (the result's `phases.touch`): swap the stage copy for the
   held one there. The preset moves only the hand: bind `held` with `heldBy` the picking side beginning at the touch, inside the grip
   (never over the fingers), and release it at the drop (end `held`, start the stage copy at the hand), or the viewer sees the hand
   reach for the ball and leave it (validation warns `pick_up_without_prop`). When the action carries on in the next shot layer
@@ -255,7 +256,7 @@ transition, on one sheet. On those frames check:
 - screen direction holds across the seam, and the next scene's first action starts after the
   transition ends.
 
-Then render the scene and look at stills at its extreme moments (a widest step, a full reach, each swap and
-each seam) as one contact sheet (`picsart_scene_contact_sheet`). Send them to the user and fix what they
-mark. Watch the whole scene once before sending the video. When a preview has an upload limit, send a
-smaller export and keep the full-quality render.
+Then check the live scene and look at stills at its extreme moments (a widest step, a full reach, each swap and
+each seam) as one contact sheet (`picsart_scene_contact_sheet`), and check the whole window with
+`picsart_scene_check_motion` before the user sees it. Send the sheet, open the scene in `picsart_scene_editor`
+and fix what the user pins there. Export only as picsart-video-rules' "Preview and export" says.

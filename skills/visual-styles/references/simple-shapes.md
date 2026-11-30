@@ -37,12 +37,14 @@ balloon, a kite). Never reuse a character's clothing colour behind that characte
 
 No generated sheet: the figure is the shape-built catalog rig, so it never has more detail than primitives (the mechanism for a figure of your own is [shapes-character](shapes-character.md)). Proportions about 7 heads tall with a round head; a face of dots, brows and a mouth the rig's own dials move. Use `rig-humanoid` (three-quarter, for walking across) and `rig-humanoid-front` (front, for facing the
 camera), placed as `scene_ref` layers with `fit: none` and the same scale for both, anchored at the sole
-(about rig y 1000) on the floor line. Vary a cast with the rig's own dials, not new drawings: `outfit` (front
+(about rig y 1000) on the floor line. Vary a cast of people with the rig's own dials: `outfit` (front
 rig), `hairStyle`, `faceShape`, `headSize` and the colour parameters (`skinColor`, `hairColor`,
 `shirtColor`, `pantsColor`, `dressColor`). A girl is the soft face and a hairstyle together (`faceStyle` 1,
 `lashes` 1, `blush` 1, a lip colour in `mouthColor`, `hairStyle` 3, 4 or 5, `faceShape` 2, `headSize` 0.8; the
 ponytail's bow takes `ribbonColor`, kept off the hero red). Scale a hero to at least 40% of the frame height (0.75 puts the
-figure at about 55% of 1080).
+figure at about 55% of 1080). A character the dials cannot give (an animal, a robot, a creature) is drawn from the
+same primitives under the same even line, as [shapes-character](shapes-character.md) builds one, and placed at the
+rig figures' scale.
 
 They act: a walk in (`walk_cycle` with `steps` and `from` `rest`), a wave, a point at the hero object, and a
 reaction for each beat. Their faces are small, so act a reaction with the body too, big enough to read at 1x:
@@ -96,7 +98,7 @@ When a character comes through the SVG part-sheet flow (the `character-rigging` 
 
 ## Originality guard
 
-The figures are our own rig; build your own places. Never imitate a known show's or app's flat-shape
+The figures are the catalog rig or your own, drawn from primitives; build your own places. Never imitate a known show's or app's flat-shape
 characters, sets or palette; primitives under one even line are the style.
 
 ## Proven on
@@ -104,3 +106,5 @@ characters, sets or palette; primitives under one even line are the style.
 The red ball (10 s, 16:9): a boy walks into a park, a girl waves, a red ball bounces in between them, both
 startle (hands to the chest, head back), he points at it, and both smile and hop off a crouch with a squash,
 under drifting clouds.
+**Not proven:** a figure drawn from primitives beside the rig figures in this style's line (shape-drawn figures,
+a bear among them, are proven in tone-on-tone-flat).

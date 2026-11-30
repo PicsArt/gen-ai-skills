@@ -91,7 +91,7 @@ the shaped text, wrapped lines included, in any alignment:
   `alignment` also aligns the wrapped lines inside the box.
 - Other layers can't read the box size, so stacking boxes by height means giving each one its
   line count.
-- In a template, the validator refuses `$eval` segment text outside a `$each` body.
+- In a template, the validator refuses `{"$eval": …}` segment text outside a `$each` body.
 
 `roundness` is ONE number for all four corners — a `rect` has no per-corner radius,
 and neither does the `rounded_corners` look. Design around it rather than hunting for it.

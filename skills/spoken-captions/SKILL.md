@@ -81,7 +81,7 @@ the new layers on top. A phrase it had to cut short comes back in `notes`.
   shot without a transcript or a clip past the reel's end gets none, and a highlight on a muted
   clip or one past the end is refused.
 - **Highlights** all go on one `captions` layer, one segment per phrase, each on a pill the
-  renderer fits to the measured words. Pass `highlightStyle` to change the look; the font follows
+  renderer fits to the measured words. Give `highlightStyle` to change the look; the font follows
   the scene-building-basics skill.
 
 ### Word cards and the hook (a reference's format)
@@ -128,7 +128,7 @@ Highlights are a few lines worth reading, not subtitles.
 - **Big, high-contrast, inside the platform's safe band and off the face.** The use case names
   the band. With captions on too, keep the two in different bands.
 
-### The muted pass and the context line
+### The muted round and the context line
 
 A short cut from talking footage must work with the sound off:
 

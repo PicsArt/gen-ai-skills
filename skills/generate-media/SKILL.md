@@ -2,7 +2,7 @@
 name: generate-media
 description: Make an image, a video, a voice line, a sound or a song from a prompt, or edit a picture or product photo - remove or replace its background, enhance or upscale it, or turn it into a vector - or relight a video they already have, with a new light, time of day or weather - with a model that fits, its settings checked and its price quoted before anything is charged. Also answers questions about models, prices, credits and Drive. Use when the user asks to generate, make or create an image, a video or audio, to edit a picture, to browse the models, or about a price, their credits or their Drive files. Load it first, before any tool, when they say not to ask, to work unattended, or set a spend limit. Not for a video ad, promo or commercial (movie-producer). Load it before calling any Picsart model, generation or image tool.
 metadata:
-  uses: film-shot-generation, sd25-pe, sd2-pe
+  uses: film-shot-generation, sd25-pe, sd2-pe, music-scoring
   title: Generate media
   short-description: Make or edit images, video, voice, sound and music
   argument-hint: '[what to make or edit]'
@@ -25,7 +25,7 @@ Before acting on a stage, load the skills in its row that apply to this job, als
 |---|---|---|
 | 1. What to make, and from what | ASK | — |
 | 2. The user's files, as URLs | — | — |
-| 3. The model and its settings | ASK | film-shot-generation, sd2-pe, sd25-pe |
+| 3. The model and its settings | ASK | film-shot-generation, sd2-pe, sd25-pe, music-scoring |
 | 4. The quote | SPEND | — |
 | 5. Run it | — | film-shot-generation |
 | 6. Show it | SHOW | — |
@@ -101,8 +101,10 @@ An edit skips this stage. For `picsart_generate`:
      `3:4` and `auto`. Recheck the live schema; send neither `reasoningEffort` nor `negativePrompt`;
    - anything else: `picsart_model_catalog` with the `mode`, `purpose: "generate"`, the
      `inputType` (`t2v` or `i2v` for a video, `tts` for a voice line, `sfx` for a sound, `music`
-     for a song) and `acceptsImage` or `acceptsVideo` when the user brought one. Take the first
-     row that holds the frame, the length and the inputs the request needs.
+     for a song, `v2a` for music written to a video) and `acceptsImage` or `acceptsVideo` when
+     the user brought one. Take the first row that holds the frame, the length and the inputs the
+     request needs. Music for a video they give (an ad, a montage, a reel) follows the
+     music-scoring skill: music models differ in how they hold a length.
 
    Never name the model to the user unless they asked about models (picsart-video-rules's Tools).
 2. **Its settings.** For anything beyond `prompt`, read `picsart_model_params` for that model,

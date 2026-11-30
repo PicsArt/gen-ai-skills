@@ -16,9 +16,9 @@ At each decision point the use case names, before the work that follows it:
 - the design: the UI laid over the footage or recreated from it, the first time it is built. Here
   it also asks "why does this look different from the source?" of every layout, component, colour
   or word the source stills do not have;
-- the moments and the cut of a short from longer footage: it asks the retention-hooks skill's
-  `what-a-cut-is` questions 1 to 3 and 6 (the viewer's question by second two, its answer on
-  screen, the picture for every claim, one continuous situation);
+- the moments and the cut of a short from longer footage: when the retention-hooks skill is among your skills, it asks its
+  `what-a-cut-is` questions 1 to 3 and 6 (the viewer's question by second two, its answer on screen, the picture for
+  every claim, one continuous situation);
 - every SPEND, before the quote is shown: what the money buys, and whether a free or cheaper step
   would answer the same question first.
 
@@ -74,7 +74,8 @@ line what the challenger said ("Challenger: stop — one draft take first, befor
 
 ## Record it
 
-A use case that keeps a project record (the edit-pipeline skill's) writes each verdict into its
+A use case that keeps a project record (the edit-pipeline skill's, when it is among your skills) writes each
+verdict into its
 `challenges` before going on: `stage` (the record stage the decision belongs to: `story` for the
 moments, the map or the mapping, `plan` for the cut, its opener or the route), `decision`,
 `verdict`, `why`, `cheaper` and `date`. The question the decision leads to, an ASK or a SPEND, is

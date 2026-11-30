@@ -25,7 +25,7 @@ Two inputs deliberately separate geometry from timing:
 exact wrapped phase is transparent. A wrapped position jumps from end to start:
 that jump is intentional only while paint is hidden. Check opacity at the seam,
 and motion within each continuous travel interval, not a global no-jump claim.
-At high speed a narrow fade may pass between output frames; inspect whole playback.
+At high speed a narrow fade may occur between output frames; inspect whole playback.
 
 `globalScale`, `scaleDepth`, `scaleMin` and `depthAngleDeg` control 2D depth scale,
 not depth sorting. `depthAngleDeg` and `rotationFollow` accept numbers or dynamic
@@ -80,7 +80,7 @@ The following illustrative pixel record specifies red paint at the midpoint with
 Negative controls: remove both spatial tangents (midpoint must fail), replace phase
 with `return -time/4` (rightward motion must fail), or change red to the background
 color (pixel presence must fail). Restore the original and rerun **unchanged** checks.
-Never widen tolerances to make a wrong curve pass.
+Never widen tolerances to make a wrong curve succeed.
 
 After changing cards, curves, phase or hosts, rebase targets, expected bounds, root
 times and pixel regions. Run `picsart_scene_lint_layout` over entry, extrema and seams; off-canvas

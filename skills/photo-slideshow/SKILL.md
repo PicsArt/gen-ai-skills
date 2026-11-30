@@ -10,9 +10,9 @@ user-invocable: false
 
 # Photo promo / slideshow
 
-When you read `picsart_scene_capabilities` or the recipe index (`picsart_scene_recipe` without `name`), pass `useCase: "photo-slideshow"`: the answer leads with what this job reads and names the rest in one line.
+When you read `picsart_scene_capabilities` or the recipe index (`picsart_scene_recipe` without `name`), give `useCase: "photo-slideshow"`: the answer leads with what this job reads and names the rest in one line.
 
-Assumes the font asset from picsart_scene_fonts (a `live.fonts` entry), and that picsart_scene_patch returns the patched scene you pass to the next tool.
+Assumes the font asset from picsart_scene_fonts (a `live.fonts` entry), and that picsart_scene_patch returns the patched scene you give to the next tool.
 
 The most common scene job: N photos, one after another, a transition at each seam, a title.
 Every value below was validated and rendered at 1080x1920; the whole scene is in
@@ -166,7 +166,7 @@ Rules that follow:
 
 `font.family` is a NAME. Search the catalog with `picsart_scene_fonts({ query: "gilroy" })` and put a
 returned `key` in `font.family`. The example uses `gilroy-bold`, which that query returns and
-which is also in the list `picsart_scene_fonts()` gives with no query. Pass `licenseType: "commercial"` to list only faces cleared
+which is also in the list `picsart_scene_fonts()` gives with no query. Give `licenseType: "commercial"` to list only faces cleared
 for commercial use; personal-licence faces are listed too otherwise.
 The renderer has no system fonts, so a CSS name such as `Inter` is refused with
 `unknown_font_family`, and the refusal lists the closest keys.
@@ -185,7 +185,7 @@ A bare `.ttf` URL in `font.family` also renders, but it loses the font's name.
 
 Author the scene once. Then edit it with `picsart_scene_patch` ops anchored on ids
 (`{ op: "set", layer: "title", path: "content/text", value: "…" }`) rather than re-sending the
-document. A patch returns the patched scene as `scene`: pass it as the next tool's
+document. A patch returns the patched scene as `scene`: give it as the next tool's
 `scene` (patch, validate, contact sheet, export). A successful patch has already been validated, so don't validate again until you
 hand-edit.
 

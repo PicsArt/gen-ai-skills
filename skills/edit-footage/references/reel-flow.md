@@ -338,7 +338,7 @@ Header "First draft".
 
 When the user said "just make it", state the passes in one line and take the recommended draft.
 With several reels, the passes run for one reel at a time, the strongest first. Save the answer to
-`passes`, and at each pass after this say where you are in one line: "Pass 1 of 3 · the cut".
+`passes`, and at each round after this say where you are in one line: "Round 1 of 3 · the cut".
 
 ## 6. Plan the cut
 
@@ -438,7 +438,7 @@ of position in a 1080-wide frame, 0.03 of scale and 3°, and `fit_motion.py comp
 placement (`startOffset`) is the layout, said beside it. Fix a move outside those limits and
 check again while corrections make progress. If the evidence or a tool limit prevents a match,
 report which part differs, by how much and why. ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) whether to accept that approximation
-or change the approach before the cut's REVIEW; an unresolved difference is not a pass.
+or change the approach before the cut's REVIEW; an unresolved difference is not an OK.
 
 Then run the QC inspector on the take's draft, as SKILL.md's step 9 says, and fix what it
 finds; write its findings as the `qc` stage's `verdict` (QC). Then run quality-review's critic panel (the six `critic-*` agents when you have them, or each critic from its brief, as quality-review's critic panel says) on the take the
@@ -492,6 +492,7 @@ For a music-first job (`references/reel-jobs.md`), the bed was chosen and genera
 here it is only laid under the approved scene and reviewed.
 A music-first job whose bed is the user's own track (`references/reel-jobs.md`) received it before
 stage 4; here it is only laid under the approved scene and reviewed.
+Either way, it is laid and its fit checked against the final cut as the music-scoring skill says.
 
 **Offer it once the picture is settled**: the cut approved, and the highlights too when there are
 any. Never offer it bare. ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) with the options below, header "Music".
@@ -547,7 +548,7 @@ or unlisted). When the full video is on someone else's channel, name the show in
 first comment instead.
 
 When the brief has no `analytics`, offer once, in one line, to read the posted reel's numbers in
-about a week from screenshots. With more reels to go, the next one starts at its first pass. Then
+about a week from screenshots. With more reels to go, the next one starts at its first round. Then
 offer one next step: another platform's length, or another take.
 
 ## When something fails

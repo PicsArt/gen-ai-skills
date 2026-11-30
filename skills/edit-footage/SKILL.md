@@ -2,8 +2,8 @@
 name: edit-footage
 description: Make videos from the user's own footage, or copy a reel's structure onto their script - a vertical reel, a highlight reel, a montage, a photo slideshow, a lesson filmed to camera, B-roll under a voice-over, an interview with B-roll, or a remix of a reference reel (a talking head or a skit included) - cut on the words, checked, choices shown as A/Bs. Use for "edit my footage", "edit my video", "make a reel from this", "remix this reel with my script". Not for several clips from one long video (make-clips), a screen recording, a short film from a script or idea with no reference reel, or rebuilding a reference's animation with the user's photos (recreate-video).
 metadata:
-  uses: edit-pipeline, reel-structure, footage-analysis, footage-reframing, speech-aware-cutting, retention-hooks, realistic-color-grade, background-music, scene-building-basics, spoken-captions, quality-review, film-finishing, edit-on-your-computer, screen-recording-layouts, face-hiding, photo-slideshow, caption-decorations, quick-merge-and-export, screen-recording-zoom, film-cast-design, film-shot-generation, film-cutting, ai-presenter, voice-over-generation, motion-design-craft, motion-pattern-library, scene-template-remix, custom-transitions, linked-element-motion, visual-style, resting-frame-rules, motion-review, motion-tracking-from-video
-  optional: realistic-color-grade, background-music, spoken-captions, edit-on-your-computer, face-hiding, photo-slideshow, caption-decorations, quick-merge-and-export, screen-recording-zoom, film-cast-design, film-shot-generation, film-cutting, ai-presenter, voice-over-generation, motion-design-craft, motion-pattern-library, scene-template-remix, custom-transitions, linked-element-motion, visual-style, resting-frame-rules, motion-review, motion-tracking-from-video
+  uses: edit-pipeline, reel-structure, footage-analysis, footage-reframing, speech-aware-cutting, retention-hooks, realistic-color-grade, background-music, music-scoring, scene-building-basics, spoken-captions, quality-review, film-finishing, edit-on-your-computer, screen-recording-layouts, face-hiding, photo-slideshow, caption-decorations, quick-merge-and-export, screen-recording-zoom, film-cast-design, film-shot-generation, film-cutting, ai-presenter, voice-over-generation, motion-design-craft, motion-pattern-library, scene-template-remix, custom-transitions, linked-element-motion, visual-style, resting-frame-rules, motion-review, motion-tracking-from-video
+  optional: realistic-color-grade, background-music, music-scoring, spoken-captions, edit-on-your-computer, face-hiding, photo-slideshow, caption-decorations, quick-merge-and-export, screen-recording-zoom, film-cast-design, film-shot-generation, film-cutting, ai-presenter, voice-over-generation, motion-design-craft, motion-pattern-library, scene-template-remix, custom-transitions, linked-element-motion, visual-style, resting-frame-rules, motion-review, motion-tracking-from-video
   title: Edit your footage
   short-description: Edit your footage into a reel or a finished video
   argument-hint: '[your footage or script, a reference, a brief]'
@@ -13,7 +13,7 @@ argument-hint: '[your footage or script, a reference, a brief]'
 
 # Edit your footage
 
-When you read `picsart_scene_capabilities` or the recipe index (`picsart_scene_recipe` without `name`), pass `useCase: "edit-footage"`: the answer leads with what this job reads and names the rest in one line.
+When you read `picsart_scene_capabilities` or the recipe index (`picsart_scene_recipe` without `name`), give `useCase: "edit-footage"`: the answer leads with what this job reads and names the rest in one line.
 
 Everything made from the user's own footage runs here, and so does a reference reel's structure
 copied onto their script. One intake picks the **job**, and the job picks the steps. The steps
@@ -73,12 +73,12 @@ go: after each, go straight on unless its row has a gate for this job.
 | 3. Read the footage (`log`; reel 3) | CHALLENGE (reel), SPEND, ASK (gyro) | footage-analysis, footage-reframing, edit-on-your-computer (on-disk) |
 | 4. Takes, when someone speaks (`takes`) | ASK | speech-aware-cutting |
 | 5. Look and sound (`look`) | ASK, SPEND | realistic-color-grade, background-music |
-| 6. The map: the meaning map, the moments, or the script on the beats (`story`; reel 4, remix 4) | CHALLENGE, REVIEW (edit), ASK (reel/remix) | retention-hooks, speech-aware-cutting (reel), reel-structure (remix) |
+| 6. The map: the meaning map, the moments, or the script on the beats (`story`; reel 4, remix 4) | CHALLENGE, REVIEW (edit), ASK (reel/remix) | retention-hooks, speech-aware-cutting (reel), music-scoring (reel), reel-structure (remix) |
 | 7. Plan: the cut, the passes, the route (`plan`; reel 5-6, remix 5) | CHALLENGE, SPEND (someone-speaks), ASK (reel/remix) | edit-pipeline, speech-aware-cutting, screen-recording-layouts (remix), screen-recording-zoom (remix), ai-presenter (remix), photo-slideshow (remix), film-cast-design (remix) |
 | 8. Build (`build`; reel 7, remix 6-8) | SPEND (remix), REVIEW (remix) | footage-reframing, scene-building-basics, spoken-captions, photo-slideshow (reel/remix), quick-merge-and-export (reel), face-hiding (reel), film-shot-generation (remix), voice-over-generation (remix), film-cutting (remix), motion-design-craft (style), motion-pattern-library (style), scene-template-remix (style), custom-transitions (style), linked-element-motion (style), caption-decorations (style), visual-style (style), motion-tracking-from-video (reference) |
 | 9. The independent check and the reference match (`qc`; reel 8, remix 8) | SPEND, QC, ASK (reel) | quality-review, footage-reframing (reel), resting-frame-rules (style), motion-review (style), motion-tracking-from-video (reference) |
 | 10. Critics, on the first full draft (`critics`; reel 8, remix 8) | CRITICS | quality-review |
-| 11. Review (`review`; reel 9-11, remix 6-9) | CHALLENGE (reel), REVIEW, ASK (edit/reel), SPEND (reel) | spoken-captions (reel/remix), caption-decorations (reel), screen-recording-layouts (reel), background-music (reel) |
+| 11. Review (`review`; reel 9-11, remix 6-9) | CHALLENGE (reel), REVIEW, ASK (edit/reel), SPEND (reel) | spoken-captions (reel/remix), caption-decorations (reel), screen-recording-layouts (reel), background-music (reel), music-scoring (reel) |
 | 12. Finish (`finish`; remix 9) | REVIEW (remix) | film-finishing, edit-on-your-computer (on-disk), background-music (remix) |
 | 13. Deliver (`deliver`; reel 12, remix 10) | DELIVER | reel-structure (remix) |
 
@@ -397,7 +397,7 @@ Never before the map was approved and the check, the critics and the review ran,
 Never skip one on your own. When the user explicitly asks to skip one, say its risk in one line;
 on their yes, record the skip as `skipped: user`, as the edit-pipeline skill says, and go on.
 Then DELIVER the files, the cut list (order, source file or link, in, out, the phrase each shot serves) and a
-short note the user can pass on. A file replacing one already delivered goes beside it; the old one is
+short note the user can hand on. A file replacing one already delivered goes beside it; the old one is
 removed only on a yes.
 
 ## When something fails

@@ -26,7 +26,7 @@ flattening a card/component/screen. (Rasterizing what should stay live is the sl
 
 ## 4. One Drive folder per project
 Before the first upload, `picsart_drive_create_folder` with `path: "Motion Projects/<project name>"`
-(idempotent), remember the returned `folderUid`, and pass it on **every** upload for this project.
+(idempotent), remember the returned `folderUid`, and give it on **every** upload for this project.
 Nothing lands loose in the Drive root.
 
 ## 5. Text is live; fonts are a resolved URL

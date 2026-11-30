@@ -148,7 +148,7 @@ Discover each preset's params; row padding/size/gap/offset use font-em units, wh
 uses pixels. Changing copy or wrapping changes measured boxes. Not every highlight preset
 smoothly travels between words; do not promise a motion behavior from a name.
 
-Fetch `caption-decorations` before deeper editing. Use a unique local
+Fetch `caption-decorations`, when it is among your skills, before deeper editing. Use a unique local
 `type:"decoration"` asset for a measured procedural shape (`boxW`/`boxH` are resolved after
 row geometry), or `type:"scene"` plus row `content:{kind:"scene_ref",sceneRef:...}` for arbitrary
 artwork. Follow the row schema: do not paste visual-layer `assetId`, `fit` or `bounds` fields.

@@ -29,7 +29,7 @@ about the product, so it is the app's own screen made larger, never a different 
   It covers the look as well as the words: every element maps to something that still shows.
 - **Your own words go in labels, not in the UI**: a `tag` on a card ("kept wide") points at a
   fact the states show; a chip or a bubble holds only the app's own text.
-- **A thumbnail is a still of the recording**, through the privacy pass like every still.
+- **A thumbnail is a still of the recording**, through the privacy round like every still.
 - Where honesty needs proof (a result the product made, a claim a viewer would doubt), one frame of
   the real recording goes beside the redraw: the hook or the payoff, held.
 

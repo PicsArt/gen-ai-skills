@@ -44,7 +44,7 @@ step; `outro.steps` is that one step, so the ending holds the payoff; `outro.cta
 shot? Did the draft's cold watch meet its floor, the hook included? Can a beginner tell
 what to click from each step alone? Is each feature line what the step gets done, not the clicks?
 Does the short make sense with no other short before it? Is anything private left on screen that
-the privacy pass did not cover?
+the privacy round did not cover?
 
 **Review line:** "Would you stop for the first two seconds? Could someone new follow each
 step? Say where it drags."
@@ -164,7 +164,7 @@ the user's voice ran over two steps, so both play at 1×.
 
 **Check questions**: does each chapter card's title match its first step? Is each step's response
 inside the frame at its peak, and its text readable at 1920 wide? Is any caption or step line over
-the box a push landed on? Is anything private left on screen that the privacy pass did not cover?
+the box a push landed on? Is anything private left on screen that the privacy round did not cover?
 
 **Review line:** "Check each step holds long enough to follow, and say where it drags." With the
 user's voice kept, add where it runs over two steps. Under the user's own voice, default to no

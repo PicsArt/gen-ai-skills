@@ -212,5 +212,5 @@ Without the generator you lose its `assert`s, so pin each invariant explicitly w
 after every `picsart_scene_patch` — solved pivots agreeing, entry travel long enough, one selection at a
 time, bounds sane.
 
-Each `picsart_scene_patch` returns the patched scene as `scene`: pass that as `scene` to the next
+Each `picsart_scene_patch` returns the patched scene as `scene`: give that as `scene` to the next
 patch, query, contact sheet or translate.

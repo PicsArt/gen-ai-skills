@@ -41,7 +41,7 @@ PNG — that's the defaulting mistake that softens the ad at every scale but the
 at (see `design-layer-import`).
 
 **`motion[].kind` labels above are DESCRIPTIVE project state — NOT `apply_preset` ids.**
-Each is *realized* through a real scene mechanism, and you must map it, not pass the label to the
+Each is *realized* through a real scene mechanism, and you must map it, not give the label to the
 engine: `slide` → `apply_preset("motionPreset:slide_in")`; `tap_pulse` → **`apply_preset("motionPreset:tap_pulse")`
 — this IS a real preset** (verified on current builds; a one-shot dip to ~0.92 and back, `at` = when it
 fires, `appliesTo` includes `shape`; older text here said it didn't exist — that's out of date);

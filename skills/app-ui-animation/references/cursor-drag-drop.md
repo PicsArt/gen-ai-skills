@@ -57,5 +57,5 @@ and `cardWidth*1.5 + 144`. Use those formulas when constructing checks for edite
 
 Retiming or nesting requires shifted windows; changing the count/index requires new row IDs.
 Negative controls: detach the pointer, move the landing point, reveal confirmation early,
-overflow a label, request a nonexistent index. Each corresponding check must become a non-pass.
-Report analysis, pixel evidence and visual inspection separately; no pass guarantees arbitrary edits.
+overflow a label, request a nonexistent index. Each corresponding check must stop returning `pass`.
+Report analysis, pixel evidence and visual inspection separately; no `pass` guarantees arbitrary edits.

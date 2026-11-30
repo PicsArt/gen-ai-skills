@@ -58,7 +58,7 @@ Hand-keyed motion goes in as `animate` pairs (`picsart_scene_patch`, see scene-b
 - Keep stable semantic ids and distinguish definitions from instances. Query ids/scopes are for evaluated geometry, not guessed edit addresses.
 - Save revisions and explicitly update parent references when a child changes. An old parent does not silently follow a new child.
 - Recheck every affected instance's parameters, assets, duration and seams. Keep unrelated components unchanged.
-- Split work by component ownership only when parallel work is already authorized; one integration pass assembles accepted revisions.
+- Split work by component ownership only when parallel work is already authorized; one integration round assembles accepted revisions.
 
 ### Inspect authored structure before evaluating it
 

@@ -65,7 +65,7 @@ cannot carry both — either rebuild the beat from elements or ship the state ch
   acceleration give two objects different starts *and* different spans — a lighter object leaves
   first and crosses in less time.
 - A reveal can avoid animating a corner radius entirely: grow a rounded window until its corners
-  pass outside the canvas. Size it `≥ canvas / box` and the rounding simply leaves the frame.
+  move outside the canvas. Size it `≥ canvas / box` and the rounding simply leaves the frame.
 
 ## Camera moves
 

@@ -286,7 +286,7 @@ Write frames-of-layers and the target (schema in the `animate-design` skill). Ea
 a `layers[]` with `id`, `role`, `type`, `transform`, `asset`/`content`, and `matchKey`
 where it recurs; `matched[]` is assembled from the keys.
 
-## Gate to pass Stage 1
+## Gate to clear Stage 1
 
 Print it with ✓/✗ before compose:
 

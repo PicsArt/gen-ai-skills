@@ -22,7 +22,7 @@ AI-generated video:
    alone.
 3. **Light colour grain over the whole frame**, as a camera sensor's.
 
-Every pass is subtle on purpose. If the change is visible at a glance, it is too strong.
+Every round is subtle on purpose. If the change is visible at a glance, it is too strong.
 
 The footage decides the grain, not the wording: a request that names only the colours still gets
 grain when the footage is perfectly smooth, as AI renders are, and none when it is already noisy
@@ -78,13 +78,13 @@ softened). For control over those, see the last section.
 
 ## Traps
 
-- **The skin pass needs a person in frame.** With nobody segmented it does nothing, so footage
+- **The skin round needs a person in frame.** With nobody segmented it does nothing, so footage
   without people gets the grade and the grain only.
 - **The layer must render its own media.** If the host layer also carries `effects`, or is a
   `scene_ref`, its source is drawn as a nested composition, which is never segmented, so the shine
   correction is skipped. Keep the host's own `effects` empty, and put any other effect on an
   adjustment layer above it.
-- **Some targets skip the skin pass.** The grade and the grain still render there.
+- **Some targets skip the skin round.** The grade and the grain still render there.
 - **It is a static look.** In a layer's `looks`, list it before any look that moves or pads its
   subject, or validation refuses the order.
 

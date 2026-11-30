@@ -30,7 +30,7 @@ The script is known, so align it to the transcript; never search the transcript 
 3. The cue time is the start of that transcript word. Subtract the scene's start (its first spoken word) so the time is in the scene's own clock.
 4. That time is the cue parameter's `default`; the layer's `start` is `{"$eval": "<cue> - <lead>"}`.
 
-The engine's cue resolver, which does steps 2 to 4 and the checks below in one pass, runs only on a local checkout and is not served here: follow the steps above.
+The engine's cue resolver, which does steps 2 to 4 and the checks below in one round, runs only on a local checkout and is not served here: follow the steps above.
 
 ## Checks
 

@@ -12,7 +12,7 @@ skill's core keys. The reel jobs also keep:
 - `moments`: the picked ones, by source and range;
 - `reframes`: per video, its saved reframe and its corrected file, as the footage-reframing skill says;
 - `takes`: here the planned takes (clip lists), not a speaker's best take of a line, and for each
-  reel the latest approved scene URL at each pass;
+  reel the latest approved scene URL at each round;
 - `cut`: the cut the user chose or their words set (`clean`, `story`, `vibe` or `match`),
   as `references/reel-flow.md` says (Which cut);
 - `style` and `stylesTried`, for a reel made in a style from the library: the style's id, and
