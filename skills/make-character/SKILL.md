@@ -38,7 +38,7 @@ When the user brings a photo of the real person, the photo is the character, as 
 
 ## 2. Their look
 
-ASK with `picsart_asset_choose_characters`, with no `film` and this one character: their @tag as `id`,
+ASK with `picsart_asset_choose_characters`, with no `film`, `flow: "film"` and this one character: their @tag as `id`,
 `name`, who they are as `role`, and the descriptor's lines as `story`. The card opens on the
 ready-made characters, with the look you `suggested` picked, and keeps your lines on its story tab.
 Then act on `character_chooser_feedback` as film-cast-design's The starting point says:

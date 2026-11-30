@@ -69,7 +69,7 @@ catalogue presets drive a cut-out unchanged: `wave`, `point`, `think`, `walk_cyc
 
 The torso is one picture, so a dress, skirt or coat tail is its lower rows: draw one torso drawing that reaches as far down as
 the garment does, with no separate skirt piece. When it reaches below the thigh root (the hip joint plus one grid step) the rig skins
-it over the legs, so the legs pass behind it and the waist stays one picture; a shirt that ends above the thigh root stays one
+it over the legs, so the legs go behind it and the waist stays one picture; a shirt that ends above the thigh root stays one
 rigid piece. A shape torso is skinned on its outline's control points, a picture torso gets a mesh at the limbs' 12 px step, and
 either draws the plain picture at rest.
 
@@ -113,7 +113,7 @@ Run the pose set, then the checks; judge frames, never a mean pixel diff (it can
 - **Poses.** Rest; each joint at its min and max; the shipped presets (walk, jog, wave, point, think, breath) with their defaults,
   sampled across their window, not once at the midpoint (`think` aims at the rig's chin: never hand-set targets); every view; the near
   AND the far side of every limb and hand, extremes included.
-- **Numbers that pass.** No hole, opening, stray fragment or flat patch wider than a hair; a shoulder cap adds 0 px outside the rest
+- **Numbers that succeed.** No hole, opening, stray fragment or flat patch wider than a hair; a shoulder cap adds 0 px outside the rest
   silhouette; a limb piece's drawn axis lies along its bone within 3°; no wrist step over 20 px per frame; the far side has the near
   side's hue, only darker; every garment region has one owner (sleeve, puff and cap on the upper arm, cuff on the forearm, strap, vest
   edge, collar and hood on `torsoOverArm`, skirt on the garment picture); a hand's length against the face is the same on every view

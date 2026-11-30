@@ -14,7 +14,7 @@ ROOT layers, never layers inside nested compositions. `parameters[name]` keys a
 number, boolean, text, color, vec2 or vec3 parameter declared by that scene. Structural
 bindings (paths, assets, lists, animations and clips) are refused as `action_body_invalid`.
 Action bodies take time keyframes and the usual easing
-and numeric `min`/`max`; no `$eval`, `by` or expressions. Keys start at zero. `duration`
+and numeric `min`/`max`; no `{"$eval": …}`, `by` or expressions. Keys start at zero. `duration`
 defaults to the last key; give a longer duration for an end hold. Rest is the static
 layer transform or the parameter's declared default. If that default is animated,
 the action uses its value at time zero as rest: the keyed action replaces the default

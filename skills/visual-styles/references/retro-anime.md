@@ -75,9 +75,9 @@ pass, never a second pass.
 
 Once a cartoon is in this style, every character, creature, prop and background in it is made from the prompts
 below, used as written with only the `<slots>` changed, so the look holds from the first picture to the last.
-The first character's base is the only picture made without a reference. Every picture after it passes an earlier
-picture of the same cartoon as its style reference (`imageUrls`): the first character's base always, and for an
-edit, the picture being edited.
+The first character's base passes [the style picture](film-flow.md#the-style-picture) as its reference. Every picture after it passes an earlier
+picture of the same cartoon as its style reference (`imageUrls`): the first character's base always, with the style
+picture last, and for an edit, the picture being edited.
 
 Every character, creature and set comes from one model and the same settings, so the cast and the places match:
 
@@ -100,7 +100,7 @@ Characters are cut from generated pictures (`cast: pictures`), by the route of
 eyes are what the period's drawing has and a shape sheet draws too cleanly; the pass softens a picture's line
 into the frame, while a vector line under the same blur stays even and reads as modern.
 
-The first character's base names the style in words and is drawn without a reference. Draw it twice and keep the cleaner one: it is the style reference for the whole cartoon.
+The first character's base names the style in words and passes [the style picture](film-flow.md#the-style-picture), last in `imageUrls`. Draw it twice and keep the cleaner one: it is the style reference for the whole cartoon.
 
 > Character from a 1990s hand-drawn TV anime, drawn as a painted animation cel photographed on film. <view and
 > pose, below>. <who they are: age, hair, eyes, expression>, <outfit and its colours>. Flat cel colours with one
@@ -294,7 +294,8 @@ Check each name with `picsart_scene_capabilities` (`look:analog_film_finish`, `e
 
 1. **Pictures:** quote every batch with `picsart_preflight`, then `picsart_generate` with the settings in
    [Pictures](#pictures-model-and-settings), every later picture with the earlier bases as references.
-2. **Characters:** cut as [picture cut-out](picture-cutout.md) says; save each with `picsart_asset_save`.
+2. **Characters:** cut as [picture cut-out](picture-cutout.md) says; save each once, rig and pictures together, as
+   [Rules every style shares](../SKILL.md#rules-every-style-shares) says.
 3. **Scene:** build `drawn` and check it with no pass first, then wrap it in `gate` and the film.
 4. **Check:** a `picsart_scene_contact_sheet` across the film, one frame at full size for the grain and the
    faces, and two neighbouring frames for the weave.

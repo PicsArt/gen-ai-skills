@@ -35,7 +35,7 @@ fire, is a scene with its own pictures, never a state.
 ## The starting point
 
 Only when the plan has a character: draft every descriptor first, as below. Then OFFER the cast board once: `picsart_asset_choose_characters`
-with the film's title as `film` and the whole cast (at most 12 a board), each character's
+with the film's title as `film`, `flow: "film"` (so it offers only the user's saved film characters, never a cartoon) and the whole cast (at most 12 a board), each character's
 descriptor lines as `story`. Every card opens on the ready-made characters; a card left with nothing
 picked keeps those lines, so a board sent untouched changes nothing. It is an offer, not a gate: it spends nothing, and a reply that ignores it keeps every
 character as the story has them.

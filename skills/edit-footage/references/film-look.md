@@ -76,7 +76,7 @@ measured:
 
   It prints each item as `pass` or `flag`, with the gap. A flag is fixed in the look, or kept with
   a one-line reason.
-- **Without commands**, the numbers are `open`, never a pass. Lay the board and the look side by
+- **Without commands**, the numbers are `open`, never an OK. Lay the board and the look side by
   side with `picsart_media_video_stills` and its `compareWith`, and judge them by eye.
 
 Write the result into `look.check` as the script printed it (`{"ok", "items"}`), or just its

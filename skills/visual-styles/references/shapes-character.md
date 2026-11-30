@@ -77,8 +77,9 @@ character with no standard control parameter) and place it in every shot by the 
             "content": {"kind": "scene_ref", "assetId": "clerk", "fit": "none", "parameters": {"headTurn": {"keyframes": [...]}}}}]
 ```
 
-Never redraw the figure per shot. A second person is the same asset mirrored (negative `scale` x) or a copy
-saved with other colours. Act by keying the dials on the placing layer.
+Never redraw the figure per shot. Every other character is its own figure, drawn the same way and saved once; a
+twin or a crowd can be the same asset mirrored (negative `scale` x) or a copy saved with other colours. Act by
+keying the dials on the placing layer.
 
 ## Talk
 

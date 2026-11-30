@@ -48,7 +48,7 @@ entrance for titles, lines and the call to action.
    `python3 scripts/style.py <style> brand.json`. The style keeps its bones; the brand gives its
    colours. A brand colour that would make the words unreadable is refused with the role it
    breaks: keep that role from the style.
-4. Pass the style's id, and the brand when there is one, in the builder's spec as `style` and
+4. Give the style's id, and the brand when there is one, in the builder's spec as `style` and
    `brand`. The builder resolves them; never copy colours into the spec by hand.
 
 ## Defaults that look machine-made

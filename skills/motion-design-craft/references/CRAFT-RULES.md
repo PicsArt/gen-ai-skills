@@ -16,7 +16,7 @@ The rules that make motion read as designed, for every pair you author.
   time to actually see what arrives, at least the important parts. A move into a **dense** frame — a
   grid, many cards, lots of new elements — takes a **longer, wider-spaced stagger** and a **longer
   hold** than a move into a sparse one; a fast cut into a busy screen reads as a blur and nothing
-  registers. A sparse destination gets a quicker pass. **Density can override the energy register:**
+  registers. A sparse destination gets a quicker entrance. **Density can override the energy register:**
   "energetic" sets the character, but a packed frame still needs enough time to land — never sacrifice
   legibility for snappiness. *Example:* frame 1 is a single icon → frame 2 is a 6-card
   content grid, so the cards stagger in over a generous window (not a fast simultaneous pop) and
@@ -31,7 +31,7 @@ The rules that make motion read as designed, for every pair you author.
   little or nothing). So: **fast page-change ≠ fast content reveal** — a quick nav in, then content
   that settles at a speed matched to what's on the page.
 - **Scroll speed is content-driven — there is no fixed value; pace it to what the viewer needs from
-  the pass.** Two ends of the range, and most scrolls sit between:
+  the scroll.** Two ends of the range, and most scrolls sit between:
   - **Scroll to READ** — the content going by *is* the point (the viewer should register what passes)
     → **slower**, legible; don't outrun the eye.
   - **Scroll to ARRIVE** — the scroll is just transit past simple/known/repetitive content to land on
@@ -69,7 +69,7 @@ The rules that make motion read as designed, for every pair you author.
   sits there" problem). Rhythm: motion → land → brief settle → next motion, never a long empty
   stare between beats. If the reel overshoots the target duration, trim the **holds**, not the
   motion. **Default to a tight hold — the burden is on the long one:** a frame with nothing
-  that needs dwelling on (no text to read, no beat that needs to land) gets only a brief pass,
+  that needs dwelling on (no text to read, no beat that needs to land) gets only a brief look,
   never padding. Length must be **earned** by the frame's content, not granted by default.
 - **The whole reel should read as ONE continuous velocity — carry it across every beat.** A template
   feels authored when it moves at a **coherent, single velocity/rhythm from start to finish**, each

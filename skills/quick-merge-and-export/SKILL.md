@@ -13,7 +13,7 @@ Three short jobs, each a fixed chain of tools. Every tool takes media by URL. No
 path, a `file://` URI or inlined file bytes, and such a source is refused before anything renders.
 For a file the user has only on their device, call `picsart_drive_upload_ask`: it opens a
 drag-and-drop upload. The call itself returns no URL; the file's URL arrives on the user's next
-turn, as widget context (or in their message), so read it there before going on. Pass `detected_files` when you can see the file
+turn, as widget context (or in their message), so read it there before going on. Give `detected_files` when you can see the file
 name, and `known_urls` to offer URLs already made in this conversation.
 
 ## Merge several videos into one
@@ -35,16 +35,20 @@ The montage template plays its clips one after another and renders one file.
 
    It prints the complete `picsart_scene_apply_template` arguments: `uri:
    "scene://montage"`, `mode: "bootstrap"`, and `parameters` with `transition`,
-   `transitionDuration` and `clips`. Omit `--width` and `--height`: the canvas matches the largest
-   clip and the frame rate follows the clips. Pass both only to deliberately change the aspect
-   or size. For a smaller output file, use `picsart_scene_export`'s `resolution`. Pass
-   `--transition ""` for a hard cut. Use `fit` and `align` when a clip's shape differs from the
-   output's, as with portrait and landscape clips in one montage.
+   `transitionDuration` and `clips`. Omit `--width` and `--height`.
+   Without `width` and `height` in `parameters`, the canvas matches the largest clip and the frame
+   rate follows the clips. Give both only to deliberately change the aspect or size. For a smaller
+   output file, use `picsart_scene_export`'s `resolution`.
+   Give `--transition ""` for a hard cut.
+   Use `fit` and `align` when a clip's shape differs from the output's, as with portrait and
+   landscape clips in one montage.
 
-   **Without a shell, write the script's output yourself.** The template's clips do not take the
-   input shape above. Each clip becomes `duration` (`out` minus `in`) plus a `content` object
-   that carries the probed asset, the trim, `fit` and `align`. A hard cut is `transition: ""` with
-   `transitionDuration: 0`. Here clip 1 is trimmed to 0–4 s of a 12 s clip, then a hard cut to
+   **Without a shell, write the script's output yourself.**
+   The template's clips do not take the input shape above. Each clip becomes `duration` (`out`
+   minus `in`) plus a `content` object that carries the probed asset, the trim, `fit` and `align`.
+   A crossfade is `transition: "crossfade"` with a `transitionDuration` such as 0.4; a hard cut is
+   `transition: ""` with `transitionDuration: 0`. Here clip 1 is trimmed to 0–4 s of a 12 s clip,
+   then a hard cut to
    all 8 s of clip 2:
 
    ```json
@@ -88,7 +92,7 @@ comes out up to a frame short of the target. That is expected, not an error.
    `["template:<uri>"]` for a template.
 2. Call `picsart_scene_validate` on it.
 3. Call `picsart_scene_export` with `mediaType` (`mp4`, `png` and the others it lists), and
-   optionally `resolution`, `fps`, `duration` and `startTime`. Pass `fileName`, a short name from
+   optionally `resolution`, `fps`, `duration` and `startTime`. Give `fileName`, a short name from
    the scene's subject, so a file saved to Drive gets a real name. It replies with a job receipt
    by default; follow it as picsart-video-rules says until it reports `urls`.
 

@@ -39,13 +39,13 @@ for layer:
 
 A panel is geometry plus paint. Keep the geometry editable so corners, paths and placement can change. From the design the user shared, construct the shape from measured geometry, then apply supported CSS fill, outer shadow or gradient paint with `picsart_scene_import_figma_paint`. That tool edits an existing layer here; it does not accept a complete design node.
 
-The hosted paint importer takes CSS strings, not design-file color profiles. Preserve the actual source colors through the user's design/export workflow and inspect rendered output; do not pass unsupported profile or node arguments or claim automatic profile conversion.
+The hosted paint importer takes CSS strings, not design-file color profiles. Preserve the actual source colors through the user's design/export workflow and inspect rendered output; do not supply unsupported profile or node arguments or claim automatic profile conversion.
 
 | Figma paint (as CSS) | → scene item |
 |---|---|
 | solid / alpha fill (`rgba(...)`, `#rrggbbaa`) | shape `fill` (alpha → the item's `opacity`) |
 | outer `box-shadow` | `drop_shadow` effect |
-| `linear-`/`radial-gradient(...)` | `gradientFill` (pass the element `size` — CSS carries only an angle) |
+| `linear-`/`radial-gradient(...)` | `gradientFill` (give the element `size` — CSS carries only an angle) |
 | **inset `box-shadow`** | **no scene equivalent** — returned in `skipped`; keep an SVG for *that glow only* |
 
 Either way the tool returns `applied` and `skipped`, so you know precisely what converted and what

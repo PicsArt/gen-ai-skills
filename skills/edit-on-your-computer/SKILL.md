@@ -27,7 +27,7 @@ Keep everything for one edit in one folder beside the footage, never inside it:
 | `work/` | copies you change (a graded file, a conformed master), never an original |
 | `exports/` | each version's draft, and the final files; a new file goes beside an old one |
 
-Quote every path you pass to a command; folder names often have spaces.
+Quote every path you give to a command; folder names often have spaces.
 
 ## ffmpeg first
 
@@ -273,7 +273,7 @@ Type the braces once, as here (Gyroflow's help prints them doubled). ProRes take
 it is; for an HEVC output instead (`'codec': 'H.265/HEVC'`), a 4:2:2 10-bit source needs
 `'pixel_format': 'P010LE'`. Never run `--export-project`: it writes a `.gyroflow` file beside the
 original, in the footage folder, whatever output path you give. When Gyroflow says the lens
-is unknown, pass the lens profile's JSON file as another input after the original, with no flag
+is unknown, give the lens profile's JSON file as another input after the original, with no flag
 (`gyroflow "<original>" "<lens profile>.json" -p …`); never guess one. Settings saved as a preset go
 in with `--preset <file>`. It exits 0 on
 success, 1 when the render failed and 2 on a bad argument: on 1 or 2, keep that source as shot,
@@ -319,7 +319,7 @@ reference, since no single hue figure survives a frame whose colours sit either 
 added to the `grep`, is taken on the board's stills and on the same frames in the chosen look;
 edit-footage's `scripts/look_check.py` compares them. A
 drift is fixed at the look, before the review, and said in one line when it is the user's own
-choice; a figure that could not be read is `open`, never a pass. Where ffmpeg is not here, the use
+choice; a figure that could not be read is `open`, never an OK. Where ffmpeg is not here, the use
 case compares stills of both by eye instead.
 
 ## The final check, on this computer

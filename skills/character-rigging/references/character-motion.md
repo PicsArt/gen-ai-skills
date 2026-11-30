@@ -195,7 +195,7 @@ hop off with a second jump whose `landY` is the seat's height. Move the prop wit
 Four presets write a number parameter's `default`, applied the same way (`"parameter": "<name>"`);
 the layers read the parameter, so one value drives every part that shares it.
 
-On a cartoon rig (a `scene_ref` layer drawing `scene://rig-humanoid` or `rig-face`), pass the rig
+On a cartoon rig (a `scene_ref` layer drawing `scene://rig-humanoid` or `rig-face`), give the rig
 layer as `layerId` and its control as `parameter` (`random_pulse` on `blink`, `cycle` on `breath`):
 the track is bound on that layer, so each instance moves on its own. The rigs and `walk_cycle` are in
 [SKILL.md](../SKILL.md) §0.

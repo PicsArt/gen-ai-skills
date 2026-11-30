@@ -61,3 +61,6 @@ Apply the steer to the slots it touches and redraft the whole brief; never appen
 - "More cinematic": strings and pads over drums, slower, more sustain, sparser.
 
 Keep the new brief as short as the old one, so what changed reads plainly against it.
+
+A track that leads the cut (a drop on the logo, an ending on the end card) needs a timeline and
+contrast words this page does not cover: the music-scoring skill's prompt grammar has them.

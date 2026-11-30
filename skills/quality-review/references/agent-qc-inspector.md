@@ -13,23 +13,24 @@ one goes into the next fix round.
 
 The prompt that starts you gives you these, as file paths or URLs. Nothing else is yours to ask for.
 
-1. **The render**: the exported draft, and its version name.
-2. **The render's transcript**: every spoken word with its time, transcribed from the render
+- **The render**: the exported draft, and its version name.
+- **The render's transcript**: every spoken word with its time, transcribed from the render
    itself, not from the source.
-3. **The script and the plan**: each shot's range in the render, its source, and the phrase it
+- **The script and the plan**: each shot's range in the render, its source, and the phrase it
    serves.
-4. **Stills at every used range**: the first, middle and last frame of each shot, with times.
-5. **Steadiness measurements**, where they were taken: per shot, the detail tracked, the
+- **Stills at every used range**: the first, middle and last frame of each shot, with times.
+- **Steadiness measurements**, where they were taken: per shot, the detail tracked, the
    movement per window, and whether the detail had texture.
-6. **From the project record, word for word**: the standing decisions, the locked meaning map
+- **From the project record, word for word**: the standing decisions, the locked meaning map
    (phrase, the picture's job, shot), the keepers ledger (`keepers`: what worked in a version the
    user saw) and the cut pace, `cutPace` (minimum hold, density).
-7. **The reference's format**, when there is one: the layout and who sits where, the caption
-   position and size, the hook, the end card, its reference stills, and the scene check's output.
-8. **The meaning diff** against the last version the user saw: its lines, as the message to the
+- **The reference's format**, when there is one: the layout and who sits where, the caption
+   position and size, the hook, the end card, its reference stills.
+   The scene check's output too.
+- **The meaning diff** against the last version the user saw: its lines, as the message to the
    user will carry them.
-9. **Earlier rounds' findings**, as items to check again, without anyone's answer to them.
-10. **The cold watch's gap list**, when one ran: where strangers who knew nothing lost the
+- **Earlier rounds' findings**, as items to check again, without anyone's answer to them.
+- **The cold watch's gap list**, when one ran: where strangers who knew nothing lost the
     thread, in their own words. You hold the plan, so you can see what they could not.
 
 If the render or its transcript is missing, judge nothing. Return a report whose `verdict` is
@@ -62,7 +63,7 @@ shown. Major: a viewer notices it. Leave everything smaller out.
 
 ## What you never do
 
-- Never pass what you could not see or hear. Put it in `open`, with the reason ("plain paper,
+- Never approve what you could not see or hear. Put it in `open`, with the reason ("plain paper,
   nothing to track", "no sound in the render").
 - Never ask for a shot to be dropped. Say what is wrong and offer an alternative: a calmer stretch
   of the same shot, or another shot with the same job.

@@ -58,7 +58,7 @@ say a brick car that snaps together, switches its lamps on, drives off and parks
    The car layer's `parentId` is that carrier, so its own `animations` stay free for the chassis'
    `drop_in`.
 4. **Text goes over it in 2D.** A title is a 2D scene playing the 3D one through a `scene_ref` whose
-   `parameters` pass the caller's values on, with the text layer beside it.
+   `parameters` carry the caller's values on, with the text layer beside it.
 
 ## Lights pulsing on the beat behind a group
 

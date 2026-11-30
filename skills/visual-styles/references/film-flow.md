@@ -60,6 +60,32 @@ A character drawn for a shot comes through the part-sheet flow (the `character-r
 
 In a `poses` style no character is rigged or cut into parts. Each shot is planned by its key poses before any picture is drawn; each pose is one generated picture, an edit of the character's base with the base passed as the style reference, cut from white and held whole. The style's "Shots" section names the beats (an action beat, a calm beat, a reaction) and the effects and camera that move each one. A character talks by swapping only a mouth patch taken from an edit of the pose, so lip-sync works without a rig.
 
+### The style picture
+
+An image model follows a picture of a style far more closely than its description, so no picture of a film is
+drawn from the recipe's words alone. Before the first picture is generated (a character's base, a place, a prop,
+a background plate), take one still of the chosen style's own tile, once per film:
+
+1. `picsart_media_video_stills` on the chosen row's `previewUrl` in [the style index](style-index.md), with
+   `times: [0.5, 1.5, 2.5]` and `labels: true`. Look at the sheet and pick the time where the characters show
+   whole, faces clear and eyes open, with no effect (a flash, speed lines, a title) over them.
+2. The same call with that one time, `columns: 1` and `tileWidth: 1280`: its `url` is the style picture. Keep it
+   in the film plan. The link is temporary, so take it again when a generation refuses it.
+
+Pass the style picture as the last `imageUrls` entry of every picture drawn new in the style: the first
+character's base, each later character, creature, prop and place, with the earlier pictures the recipe names
+before it. An edit of a picture (a view, a pose, a part edit) passes only the picture it changes, as the recipe
+says: that picture already holds the style. Add this sentence to the end of the recipe's prompt:
+
+> The last reference picture shows only the style: match its line, shading, colour, light and the shapes of its
+> eyes, faces and bodies, but do not copy its characters, their faces, hair or outfits, its place or its layout.
+
+A style with several looks ([picture cut-out](picture-cutout.md)) passes the style picture only when the look
+picked is the one its tile shows; the user's own picture of a look takes the still's place. A style whose `cast`
+is `shapes` or `rig` draws its characters in the scene or on a part sheet, so the still goes only with its
+generated places and props. The still is a reference for `picsart_generate` only, never an input to a cut or a
+build, and never saved as a character's or a place's picture.
+
 Never describe a landing as overwriting the card's file, and never reuse an old link after a landing.
 
 When a style is built from a reference film or a reference frame set, measure it first (palette, sizes, positions

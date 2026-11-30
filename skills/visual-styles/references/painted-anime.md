@@ -66,7 +66,8 @@ runs: `picsart_scene_cut_parts` `bands`, then `picsart_scene_build_place` with `
    Scale `cast`, not the walkers. Set `cast`'s y so the feet land on the floor line: the
    `data-floor` y when the layout has it. The model often drops the attribute. Without it, read the top edge of
    the `ground` band where the path runs from the layout, and scale it to the plate.
-   Each walker carries a soft contact shadow as a child layer at its anchor.
+   For a painted, measured rig, use `stride` 190, `lift` 70, `armSwing` 0.6 and `elbow` 0.25.
+   Omit `bob`. Each walker carries a soft contact shadow as a child layer at its anchor.
 7. **Passing behind a front piece.** List the `front` band layer after the walkers. A walker then disappears
    behind the lamp post or the pillar and comes out the other side. On stage today the plate cannot be cut, so the
    near piece must not be painted into it. Paint the plate from a layout with an empty `front` band, then

@@ -153,7 +153,7 @@ against them, and the planted foot does not slide. `lift` is the foot's clearanc
 
 Place the rig with `on_floor`, passing the seat's pelvis x and feet row as `at` and the character's `size` (such as 0.6 for a child). `sit_on` keeps this size. For a character already seated at the first frame, apply `acting` with `travel: "in_place"`. Apply `sit_on` with the seat id in `seat` and omit `start`. It holds the `seated` pose. To show the sit-down, give `sit_on` a positive `start` on a seat with standing room.
 
-For planted feet, use a side rig facing the way the seat faces. For this `on_floor` placement, pass the seat's `feet` point as `at` and the character's `size`. Apply `acting` with `travel: "in_place"` and `sitFeet: "planted"`. Then apply `sit_on`. The hips move back while the feet stay put. Key a standing action to rise again.
+For planted feet, use a side rig facing the way the seat faces. For this `on_floor` placement, give the seat's `feet` point as `at` and the character's `size`. Apply `acting` with `travel: "in_place"` and `sitFeet: "planted"`. Then apply `sit_on`. The hips move back while the feet stay put. Key a standing action to rise again.
 
 **Ink lines.** A hand-drawn line thins at its ends and swells in the middle: a stroke with a `taper`.
 

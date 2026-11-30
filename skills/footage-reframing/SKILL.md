@@ -26,7 +26,7 @@ that reframes loads it and keeps no reframing method of its own.
    A local file or a Drive file is used by its Picsart-hosted URL, as picsart-video-rules says
    for asset URLs; every check below reads that same URL.
 3. **Keep the result verbatim**, the whole reply: as `reframe-<source id>.json` where you run
-   commands, else in the project record. Never pass
+   commands, else in the project record. Never give
    `scene` and `layer_id` for this: that mode refuses a trim, and every call measures again.
 
 **One reframe per source and shape, for the whole session.** The result covers the source's whole
@@ -43,7 +43,7 @@ position from a description of the video, and never frame a talking person `full
 
 The tool follows a face, or else the most salient region, frame by frame. It does not know who is
 speaking, what the story needs kept, or where the platform's buttons sit. **Check every reframe
-before cutting from it, and correct what fails.** Never pass a reframe on unseen, and never measure
+before cutting from it, and correct what fails.** Never approve a reframe on unseen, and never measure
 again hoping for a better one: the same footage gives the same path.
 
 | Failure | What it looks like | Finding |
@@ -116,7 +116,7 @@ and 12% at the bottom. Check the moments the sheet shows, and each change of spe
 
 Cut from the corrected reframe from then on, and keep both in the project record (their file names,
 where you run commands). Run
-the check again: what `after` still lists is either fixed in another pass or said to the user.
+the check again: what `after` still lists is either fixed in another round or said to the user.
 
 ### Show the change
 
@@ -170,7 +170,7 @@ stays in the record for the build there:
   height, duration}`, as the file was given: it closes the reel muted, its length snapped to the
   frame grid. Never rebuild it or rewrite its words.
 
-It prints one JSON line, `{scene, duration, clips, notes}`. Pass `scene` on as it is: it validates
+It prints one JSON line, `{scene, duration, clips, notes}`. Give `scene` on as it is: it validates
 as it stands, and every clip is a plain media clip the scene editor opens. If it exits 1, its one
 line on stderr says what to change.
 

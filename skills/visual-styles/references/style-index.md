@@ -20,6 +20,9 @@ planned; an empty cell takes the defaults in [the film flow](film-flow.md), and 
   next, with no puppet and no in-between.
 - `score`: `first` plans the sound before the picture, `last` after it.
 
+A recipe's character is the one its proof drew: it shows how a figure is built in that style, never who or how many
+may appear. Draw every character the story asks for the same way.
+
 | id | label | category | use | words | rows | cast | score | notes | previewUrl |
 |---|---|---|---|---|---|---|---|---|---|
 | `classic-cartoon` (default) | Classic cartoon | Cartoon & TV | film |  |  |  |  | thick outlines, flat bright colour, bouncy friendly motion | https://pcdn.picsart.com/templates-cdn/d511fc64-1742-40e5-80e3-fbdca676fbdb.mp4 |
@@ -56,7 +59,7 @@ planned; an empty cell takes the defaults in [the film flow](film-flow.md), and 
 | `woodcut` | Woodcut | Ink & Sketch | film |  |  | shapes |  | black ink block with tapered white gouge marks, carved in by steps | https://pcdn.picsart.com/templates-cdn/79f7d04e-c029-4b14-9178-49d22b5775c1.mp4 |
 | `line-boil-sketch` | Line-boil sketch | Ink & Sketch | film |  |  |  |  | pencil outlines that wobble each frame, drawn stroke by stroke | https://pcdn.picsart.com/templates-cdn/36297a22-6eb7-488a-86a3-262a45ad905f.mp4 |
 | `brick-toy` | Brick stop-motion | Toy, 3D & Technical | film |  | shots | shapes |  | glossy studded bricks on a wooden desk, macro focus, figures on twos (3D) | https://pcdn.picsart.com/templates-cdn/65c9c269-e431-484a-bc40-f19768dc24aa.mp4 |
-| `blocky-world` | Blocky world | Toy, 3D & Technical | film |  | shots | shapes |  | a world of 1 m blocks with crisp 8×8 texels: teal turf, orange soil, hard sun shadows, a slow camera over stepped terrain, with two walking characters (3D) | https://pcdn.picsart.com/templates-cdn/ea563ba0-83e8-4f4d-a2c9-1c1ced1dc2cb.mp4 |
+| `blocky-world` | Blocky world | Toy, 3D & Technical | film |  | shots | shapes |  | a world of 1 m blocks with crisp 8×8 texels: teal turf, orange soil, hard sun shadows, a slow camera over stepped terrain, with walking blocky figures (3D) | https://pcdn.picsart.com/templates-cdn/ea563ba0-83e8-4f4d-a2c9-1c1ced1dc2cb.mp4 |
 | `picture-cutout` | Picture cut-out | Paper, Clay & Craft | film |  |  | pictures |  | generated pictures cut along their own edges, puppets on joints, a set that drifts and sways | https://pcdn.picsart.com/templates-cdn/82345a09-639b-4600-8519-b673beb1b390.mp4 |
 | `flat-ink-cast` | Flat ink cast | Cartoon & TV | film |  |  |  |  | one thick even black line, flat muted fills, calm held acting on twos, a loud red accent | https://pcdn.picsart.com/templates-cdn/12398a5d-327d-48ae-a80a-885aef40ddde.mp4 |
 | `swiss-grid` | Swiss grid | Pop & Print | graphic |  |  |  |  | hairline grid, one red circle, snapping moves, huge flush-left type | https://pcdn.picsart.com/templates-cdn/0d601d9f-1303-48a2-a463-854b387c0e17.mp4 |

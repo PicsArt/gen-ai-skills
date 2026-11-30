@@ -5,13 +5,13 @@ N copies of art in one layer: `repeater`; N layers that each move on their own: 
 `$each` over a `number` parameter makes that many copies; each copy's item is its index, 0 to
 N − 1. The count is read only from a `number` parameter named bare (`"$each": "tiles"`). A count
 that is not a whole number from 0 up is refused (`invalid_each`). A field reads the copy through
-`$eval` (`"crate"`, `"crate.@index"`); an `expression` reads it through `{...}`: a group that reads a
+a `{"$eval": …}` expression (`"crate"`, `"crate.@index"`); an `expression` reads it through `{...}`: a group that reads a
 loop name (`{crate.@index}`, `{crate}`) is filled for each copy, nested loops included
 (`{row.@index * cols + col.@index}`). The loop's length is the count parameter itself (`{crates}`),
 or `{cards.@count}` for a list.
 
 **Grid mosaic.** One count, laid out in rows and columns, each tile arriving a beat after the one
-before it. `$eval` has no `%`, so the column is `i - cols * floor(i / cols)` and the
+before it. Eval expressions have no `%`, so the column is `i - cols * floor(i / cols)` and the
 row is `floor(i / cols)`:
 
 ```json
@@ -46,9 +46,9 @@ keyframes, write it once and let each copy splice its own index:
       "local i = {crate.@index}\nreturn Vec.v2(140 + 800 * i / math.max(1, {crates} - 1), 900 - 40 * math.abs(math.sin(time * 3 + i)))" } } } }
 ```
 
-In an expression, as in `$eval`, the column of a grid is `{i - cols * floor(i / cols)}` and the row
+In an expression, as in `{"$eval": …}` expressions, the column of a grid is `{i - cols * floor(i / cols)}` and the row
 `{floor(i / cols)}`. A group naming nothing in scope (`{crat}`) is refused (`invalid_expression`).
 A nested composition inside a copy is part of it: its fields and expressions read the copy the same
 way, as the shipped `cell-cycle-grid` and `framed-window-slideshow` read `<as>.@index` there. A
-`scene_ref` is its own document: pass it the index as a parameter,
+`scene_ref` is its own document: give it the index as a parameter,
 `"parameters": { "slot": { "$eval": "crate.@index" } }`.

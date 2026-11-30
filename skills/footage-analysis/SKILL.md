@@ -40,7 +40,7 @@ When people speak, the two reads have different jobs:
 
 - **The transcript is the only source of where a thought starts and stops.** Transcribe every
   spoken source, with `speakers: "auto"` when more than one person may speak. Save the result
-  verbatim as `transcript-<source id>.json` and pass that file to the scripts that need it; keep
+  verbatim as `transcript-<source id>.json` and give that file to the scripts that need it; keep
   only the segment list in mind, never every word.
 - **The watch says what is worth keeping**: the strong moments, the dead stretches, who is on
   screen. Its sense of the audio is the gist, never a boundary. What makes a moment is the

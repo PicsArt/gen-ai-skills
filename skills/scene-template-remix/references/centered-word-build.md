@@ -66,7 +66,7 @@ The following illustrative pixel record specifies painted hold stability. Pixel 
 
 Negative control: move `phrase` from[400,200] to[420,200], rerun the same contracts,
 then restore it and rerun unchanged. The displaced version must fail. This checks
-alignment detection; a uniformly displaced phrase can still pass motion/stability.
+alignment detection; a uniformly displaced phrase can still succeed on motion/stability.
 
 ## Validate the actual customized host
 

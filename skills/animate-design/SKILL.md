@@ -3,8 +3,8 @@ name: animate-design
 description: Turn static material into a real motion-designed video — a Figma design's LAYERS, or the user's own uploaded assets (photos, logos, screenshots, clips), become a composed, animated ad/reel where elements slide, scroll, type on, parallax, and smart-animate, tuned by eye, then rendered — or add designed motion to a video that already exists. The user can describe the motion they want, or let the skill analyze the assets and propose a concept. Use when the user wants to animate a design or assets, "make an ad/reel/video from these images/frames/screens", add motion to a Figma flow, bring static material to life, or add an animated intro, title card, transition, morph, callout or logo reveal to a tutorial, walkthrough, promo or reel. Not for cutting the user's footage into an edit, and not for generating footage from a pure text idea; the motion inside such a video still comes here.
 metadata:
   owner: motion-designer
-  uses: design-layer-import, motion-design-craft, resting-frame-rules, character-rigging, figma-storyboard-animation, motion-intent, motion-pattern-library, scene-animation-reference, scene-3d-authoring, custom-transitions, app-ui-animation, photo-slideshow, asset-audit, motion-review, quick-merge-and-export, scene-template-remix, large-scene-assembly, linked-element-motion, motion-scene-continuity
-  optional: character-rigging, scene-3d-authoring, asset-audit, motion-review
+  uses: design-layer-import, motion-design-craft, resting-frame-rules, character-rigging, figma-storyboard-animation, motion-intent, motion-pattern-library, scene-animation-reference, scene-3d-authoring, custom-transitions, app-ui-animation, photo-slideshow, asset-audit, motion-review, quick-merge-and-export, scene-template-remix, large-scene-assembly, linked-element-motion, motion-scene-continuity, music-scoring
+  optional: character-rigging, scene-3d-authoring, asset-audit, motion-review, music-scoring
   title: Animate a design
   short-description: Turn a design or your assets into a motion video
   argument-hint: '[Figma link, design or assets]'
@@ -14,7 +14,7 @@ argument-hint: '[Figma link, design or assets]'
 
 # Motion — a static design becomes a motion-designed ad
 
-When you read `picsart_scene_capabilities` or the recipe index (`picsart_scene_recipe` without `name`), pass `useCase: "animate-design"`: the answer leads with what this job reads and names the rest in one line.
+When you read `picsart_scene_capabilities` or the recipe index (`picsart_scene_recipe` without `name`), give `useCase: "animate-design"`: the answer leads with what this job reads and names the rest in one line.
 
 The frames are not the video. They are a **design**, and a design is made of **layers**:
 panels, headlines, buttons, images, lists. Motion design animates those *elements* — a
@@ -77,6 +77,7 @@ step**, not "if you happen to need it":
 | author Stage 3 motion | `references/motion-vocabulary.md` — this skill's; the per-element vocabulary and craft rules |
 | generate footage (the one paid capability) | `references/video-generation.md` — this skill's; the eight-step credit gate, in order |
 | write or read `motion.json` | `references/motion-state.md` — this skill's; its shape and the `motion[].kind` → preset/keyframe map |
+| add a soundtrack the motion lands on (music, a drop on the reveal, sound-effect hits) | the `music-scoring` skill — the feel first, one track at a time, measured and fitted to the cut |
 
 ## Context discipline — never load the whole design at once
 
@@ -172,7 +173,7 @@ Two families on this plugin's `picsart` connector, and they are wired differentl
 - **Panel tools — new, each named in full below.** The tools that open a panel
   show it inside the chat and take the designer's reply from it, unlike the scene tools above. This plugin's review panel is **`picsart_scene_editor`** (the
   scene editor — the pair-review surface: it **plays** the scene document in the browser, free,
-  and returns the designer's verdict + edit-request comments; **pass it the document as `sceneUrl`
+  and returns the designer's verdict + edit-request comments; **give it the document as `sceneUrl`
   whenever you have one, otherwise as `scene`, never video/media**). It is a *review* surface — motion is authored by you through
   `picsart_scene_patch`, not picked per-layer inside the panel. `picsart_scene_editor`
   **replaces the old scene inspector** and its motion-suggestion drafts, which no longer exist. There is
@@ -233,7 +234,7 @@ activities, three different rules:
   `picsart_scene_apply_preset`, `picsart_scene_apply_template`. **Never hand-write scene
   JSON, or type a coordinate/value you didn't get from a tool** — mint every edit through the tool.
 - **Show / preview**: `picsart_scene_editor` (view the motion moving) or `picsart_scene_export` (a rendered video). Never describe motion in prose.
-- **Validate / render**: `picsart_scene_validate`, `picsart_scene_export`. Run `picsart_scene_lint_layout` too whenever it's in your tool list — a cheap automatic overlap/z-order pass over the whole timeline, done **before** the `contact_sheet` eye check (it's opacity-blind, so the eye check follows it, never replaces it).
+- **Validate / render**: `picsart_scene_validate`, `picsart_scene_export`. Run `picsart_scene_lint_layout` too whenever it's in your tool list — a cheap automatic overlap/z-order round over the whole timeline, done **before** the `contact_sheet` eye check (it's opacity-blind, so the eye check follows it, never replaces it).
 
 The failure to avoid isn't *thinking* — it's **fabricating a fact you could have looked up, or
 hand-building an artifact a tool should mint.** Think all you want about *what* the motion should
@@ -329,7 +330,7 @@ You may write your own message in the same style if it fits better, e.g. naming 
 
 ## The pipeline — 5 stages, gates between them
 
-| Stage | Does | Skill | Gate to pass |
+| Stage | Does | Skill | Gate to clear |
 |---|---|---|---|
 | 1 · Import | Figma design → each frame's **layer tree** (elements + transforms + assets); matched elements tagged; format set | `design-layer-import` | every animatable layer has an asset/content + transform; matched elements tagged; format set |
 | 2 · Compose | rebuild each frame as a **layered scene** (elements placed by transform), verified to match the design | this skill | each composed frame `validate`s clean **and** renders matching its design closely (list any differences) |
@@ -345,7 +346,7 @@ The same stages as a flow, with the interaction each one opens and every skill i
 | 1. Import | — | design-layer-import, figma-storyboard-animation |
 | 2. Compose | — | figma-storyboard-animation, scene-template-remix, large-scene-assembly |
 | 3. Motion | REVIEW | motion-design-craft, resting-frame-rules, motion-intent, motion-pattern-library, scene-animation-reference, custom-transitions, linked-element-motion, motion-scene-continuity |
-| 4. Preview | REVIEW | — |
+| 4. Preview | REVIEW | music-scoring |
 | 5. Deliver | DELIVER | quick-merge-and-export |
 
 **Gates are the product.** The expensive mistake is exporting motion the designer never
@@ -427,7 +428,7 @@ the whole motion at once — see *Working mode for uploaded assets*), never by A
 **The preview is mandatory and self-standing — never skip it and never wait to be asked.**
 "Present" means you **actually call the preview** (`picsart_scene_editor` / `picsart_scene_export`)
 and show the result; it does **not** mean describing the motion in prose, citing a `validate_scene`
-pass, or saying it "should" look right. Advancing without a shown preview — or only previewing
+OK, or saying it "should" look right. Advancing without a shown preview — or only previewing
 because the designer *reminded* you to — is itself the violation, even if the motion turns out fine.
 Every pair ends the same way: **shown preview → explicit designer yes → next.** No shown preview,
 no advance; no explicit yes, no advance.

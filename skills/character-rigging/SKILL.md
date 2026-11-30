@@ -31,7 +31,7 @@ skeleton and painted weights once, with static rest transforms; place the rig on
 `content.blending: "pass_through"` so limbs can reach beyond the rig's frame without canvas padding:
 under pass_through the frame sizes and places, it does not clip. A layer treatment that needs a
 composited result (mask, effect, non-normal blend, opacity below 1, motion blur, mesh, stroke or shadow,
-adjustment or look) isolates and clips it. Action bodies have time keys, no `$eval` or expressions;
+adjustment or look) isolates and clips it. Action bodies have time keys, no `{"$eval": …}` or expressions;
 layer expressions and constraints run after the mix. Step channels switch immediately. Delayed first
 keys need the `beforeFirst: "rest"` action policy. `animations` is a layer field and the action stack is
 `content.animation`; root `actions` are distinct from a track content's sequential `clips`. `rig-humanoid` and
@@ -57,7 +57,7 @@ A 2D cartoon character starts from a catalog rig (`scene://rig-humanoid`, `scene
 A cut-out puppet or side rig cut from ONE finished picture, with drawn poses, is `references/cut-from-one-picture.md`
 (`picsart_scene_cut_parts`). The pictures it is cut from (the base, only the sheets this picture needs, a drawn pose per
 plot beat the cut cannot bend into) are `references/picture-sheets.md`, read before anything is generated.
-For a side-view photo, read `references/photo-walk.md` before generating edits. It covers color keys, part sheets, joint moves and the walk.
+For a side-view photo, read `references/photo-walk.md` before generating edits. It covers the one-call photo cut, joint markers, far-arm repair and the measured walk.
 For drawn outlines use `labels.regions.edge`: `"light"` for a pale rim or `{ color: [r,g,b] }` for a sampled line.
 Read `references/cut-any-edge.md` for other boundaries.
 

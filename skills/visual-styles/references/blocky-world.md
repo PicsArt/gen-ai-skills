@@ -6,8 +6,8 @@ glides over stepped terrain; most of the time it holds. Crisp texels and clean b
 This is a 3D scene (`composition.space: "3d"`): read the 3D authoring recipe (`picsart_scene_recipe scene-3d-authoring`)
 first; this page adds only what makes the look.
 
-**Characters:** two blocky figures, Tilo and Boro, walk through it on one shared `walk` action (see *Characters*).
-Only that walk is proven; no other action exists yet.
+**Characters:** blocky figures walk through it on one shared `walk` action (see *Characters*): the ready-made pair,
+Tilo and Boro, or a new figure built from four part models. Only that walk is proven; no other action exists yet.
 
 ## Palette
 
@@ -67,8 +67,8 @@ Named values; every block face is one of them with a few small texels in a secon
 
 ## Characters
 
-Both are built of 1/16 m voxels, face +z with feet on y = 0, and their palette is one 32×1 px strip texture
-(named colours, nearest sampling), so every face is a flat swatch.
+Tilo and Boro, the ready-made pair, are built of 1/16 m voxels, face +z with feet on y = 0, and their palette is
+one 32×1 px strip texture (named colours, nearest sampling), so every face is a flat swatch.
 
 - **Tilo**, 24 voxels (1.5 m) tall: a rounded-block head wider than tall, about a third of the height, hair
   `#4a3326`; plum hoodie `#7a3b6e`, ochre trousers `#d2a23c`, brown boots `#6b4326`, cream mitts of 2×2 voxels.
@@ -76,7 +76,7 @@ Both are built of 1/16 m voxels, face +z with feet on y = 0, and their palette i
   `#e6c660`, grey trousers and boots, a beard stub; legs of 4 voxels, so his walk reads mostly in the arms and the
   smock.
 - **The model** is one `.gltf` per character with six part meshes (`head`, `torso`, `armL`, `armR`, `legL`, `legR`),
-  each at the character origin, built from cubes by a script of calls. Each part has a boolean
+  each at the character origin, built from voxels in Blender, not by a model-build script. Each part has a boolean
   parameter `showHead` … `showLegR` bound to `node:<part>.visible`. Tilo
   `https://pcdn.picsart.com/templates-cdn/88274af8-466b-48aa-a50e-db582c2e4b76.gltf`, Boro
   `https://pcdn.picsart.com/templates-cdn/09ca1851-ed1e-4e74-811e-b79691f4066f.gltf`.
@@ -101,6 +101,28 @@ Both are built of 1/16 m voxels, face +z with feet on y = 0, and their palette i
   faces show three-quarter: `eye` = midpoint + `[4.0, 1.8, 4.7]` easing to `[3.7, 1.7, 4.4]`, `target` midpoint
   `[x, 0.62, 0.9]`, `fov` 38, one key per frame, the midpoint moving at Tilo's ground speed (about 0.92 m/s).
   Placed behind the walkers the camera sees their backs; straight beside them, one in front of the other.
+- **A new figure** is four `picsart_scene_build_model` `script` builds: a head, a torso, one arm and one leg (the
+  arm and the leg each serve both sides). Each part is a few cubes on the 1/16 m grid, one object and one
+  `material` per colour, each with a `name=`. The head and the torso sit on the character origin (feet on z = 0,
+  Blender's -Y the front); an arm or a leg hangs from its joint at the origin, its top at z = 0. The colour in a
+  script is a placeholder of three numbers from 0 to 1: the real colours go on each layer as `content.materials`,
+  by material name, and a layer names only materials its own model has. Save each part once with
+  `picsart_scene_library_save` and reuse it in every shot. A leg, trousers over a boot:
+
+  ```
+  trouser = cube(size=1, location=(0, 0, -0.1875), scale=(0.1875, 0.25, 0.375), name="trouser")
+  boot = cube(size=1, location=(0, -0.03125, -0.46875), scale=(0.1875, 0.3125, 0.1875), name="boot")
+  cloth = material(name="trouser", base_color=(0.8, 0.8, 0.8), roughness=0.9)
+  leather = material(name="boot", base_color=(0.8, 0.8, 0.8), roughness=0.9)
+  assign(obj=trouser, mat=cloth)
+  assign(obj=boot, mat=leather)
+  ```
+
+- **Its scene** is Tilo's with four changes: one `model` asset per part instead of the one model with `showX`
+  parameters (a script build declares none), each limb layer on its pivot with no offset (its origin is the
+  joint), the pivots at the new joints, and `hipHeight` set to the new leg length, with `pace` and the walk's
+  `speed` picked as for Tilo and Boro. The shared `walk` then plays unchanged. A script-built figure is flat
+  colour: the pair's specks need their strip texture, which a script cannot map onto the faces.
 
 ## Type
 
@@ -116,8 +138,8 @@ Usually none; a title is a 2D scene around the 3D one, heavy and square-set.
 6. Nothing in the frame is a character, a logo, a font or a texture from an existing game.
 7. No jitter on root travel: track a point on a walker per frame. Root travel held on twos under a smooth camera
    gave a 5.7 px acceleration rms and a direction flip on every frame; continuous travel gave 1.1 px and 28 %.
-8. Both faces show; both walkers are whole in the frame with ground under their feet; limbs grow out of the torso
-   with no gap at the shoulder or hip; the feet land on the turf.
+8. Each walker's face shows; each walker is whole in the frame with ground under its feet; limbs grow out of the
+   torso with no gap at the shoulder or hip; the feet land on the turf.
 
 ## Do / don't
 
@@ -125,7 +147,7 @@ Usually none; a title is a 2D scene around the 3D one, heavy and square-set.
 - **Do** keep the camera slow; the style is calm.
 - **Don't** use a texture, character, logo, font or sound from any existing game, or draw a block that is a copy of one.
 - **Don't** add a pale or lit edge on a block face; if an edge shows, make it a darker shade.
-- **Don't** promise an action other than the `walk`: no run, wave or reach exists for these figures yet.
+- **Don't** promise an action other than the `walk`: no run, wave or reach exists for a blocky figure yet.
 
 ## Prompts that name another game
 
@@ -147,3 +169,8 @@ Tilo and Boro walking side by side, a 5 s shot at 24 fps on the stage export ser
 contact sheet: shoulders and hips attached, feet on the turf, faces visible. The character models were written
 and exported with Blender locally and uploaded as `.gltf`; the hosted model build was not run for them. Known,
 small: a 1 to 2 px speck at Tilo's hip seam in a few frames; Boro's stride is short because his legs are.
+
+A new figure (ginger hair, a teal jacket) from the four part scripts, walking beside Tilo on the shared `walk`,
+5 s at 24 fps: the scripts passed the model build's script check and were built in Blender locally, and the clip
+was rendered locally. Its limbs swing with no gap at the shoulder or hip and its feet land on the turf.
+**Not proven:** a part built by the hosted model build, and a new figure on the stage export service.

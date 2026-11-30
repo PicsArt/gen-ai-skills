@@ -65,7 +65,7 @@ This motion record specifies direction in a short window, not the whole orbit; r
 {"version":1,"timeSpace":"root","fps":30,"window":{"start":1.1,"end":1.4},"checks":[{"id":"travels-left","kind":"velocity_range","target":{"id":"card_0"},"channel":"centerX","min":-200,"max":-40}]}
 ```
 
-This illustrative pixel record expects red paint at one second, with background margins around the complete card. Pixel records have no automated checker; inspect a full-resolution frame and retain numerical thresholds as unverified. Unknown colors or clipped measurement boundaries must not be assumed to pass.
+This illustrative pixel record expects red paint at one second, with background margins around the complete card. Pixel records have no automated checker; inspect a full-resolution frame and retain numerical thresholds as unverified. Unknown colors or clipped measurement boundaries must not be assumed to succeed.
 
 ```json
 {"version":1,"times":[1],"checks":[{"id":"right-card-red","kind":"ink_presence","region":[540,260,120,80],"foreground":[238,102,68],"background":[237,237,239],"colorTolerance":16,"minPixels":5800,"maxFillFraction":0.7}]}

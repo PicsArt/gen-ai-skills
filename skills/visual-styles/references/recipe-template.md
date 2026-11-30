@@ -94,7 +94,8 @@ follows the rule.
    before writing it. New features reach agents through capability descriptions, not by being written into recipes.
 10. **Frame checklist** (on top of [FRAME.md](FRAME.md)), ending with a QC line: which of the QC pass's steps
     this style leans on most.
-11. **Build with the tools** (a hint, optional): where to look, never the only way.
+11. **Build with the tools** (a hint, optional): where to look, never the only way. It names no save tool:
+    every style saves its characters as the skill's "Rules every style shares" says.
 12. **Do / don't.**
 13. **Originality guard.**
 14. **Proven on.** What was rendered, at what size. Beside it, **Not proven**: what the recipe describes but no

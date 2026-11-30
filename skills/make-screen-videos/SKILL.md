@@ -14,7 +14,7 @@ argument-hint: '[screen recording and the video you want]'
 
 # Screen video
 
-When you read `picsart_scene_capabilities` or the recipe index (`picsart_scene_recipe` without `name`), pass `useCase: "make-screen-videos"`: the answer leads with what this job reads and names the rest in one line.
+When you read `picsart_scene_capabilities` or the recipe index (`picsart_scene_recipe` without `name`), give `useCase: "make-screen-videos"`: the answer leads with what this job reads and names the rest in one line.
 
 A screen recording is mostly waiting, and what it shows is a few pixels of dense UI. The same
 recording can become very different videos: a set of 20-second shorts that each show how easy one
@@ -165,7 +165,7 @@ styles, video 1 finished, or the written plan of every video. Then say the agree
 as picsart-video-rules's Asking says, with what costs: "Then: you pick a style on three stills, I build
 short 1, you review it (free, as many rounds as you like), then I build the other four in the same
 style and you review them together. Only the voice costs, quoted first." Store it in the record
-and repeat its line at each pass.
+and repeat its line at each round.
 
 ## 6. The style
 
@@ -291,7 +291,7 @@ after.
 Validate the build with `picsart_scene_validate`, then check it with quality-review, at most 8
 moments to a contact sheet: the hook, the end of each beat where its push has landed, the ending,
 and the moment of each warning left in. Ask the questions `references/routes.md` gives for the
-kind. Then the polish pass, which quality-review runs:
+kind. Then the polish round, which quality-review runs:
 
 - the build's colours and entrances keep to its style (visual-style's `adherence.py`);
 - nothing on the visual-style skill's list of defaults that look machine-made, unless it is
@@ -312,7 +312,7 @@ kind. Then the polish pass, which quality-review runs:
 Then grade the brief with quality-review's `checklist.py`: the message, the destinations, the length,
 the hook and the ending from the record, and the plan's step lines. Fix only what it says no to.
 
-**Private data, before anything is shown.** Run the screen-recording-analysis skill's privacy pass on every
+**Private data, before anything is shown.** Run the screen-recording-analysis skill's privacy round on every
 text you read for this video, on its stills and in its transcript. With real data, cover each
 hit it keeps, and each name or address you saw, with the screen-recording-layouts skill's `cover.py`, in the
 style's surface colour, and patch the cards in; with a demo account, the keys, tokens and card

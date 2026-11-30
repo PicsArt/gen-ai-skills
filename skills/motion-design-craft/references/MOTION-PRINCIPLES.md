@@ -39,7 +39,7 @@ The industry-standard way from static → motion is: **diff two states, animate 
 changed.** (Figma Smart Animate: *"if a layer's properties stay the same between two frames,
 Figma won't animate that layer at all."*) Do it from tool-read facts:
 
-1. **Diff the two frames with `picsart_scene_diff_layouts`.** Pass frame **A** and frame **B**
+1. **Diff the two frames with `picsart_scene_diff_layouts`.** Give it frame **A** and frame **B**
    plus the import `matchKey`s as `matchHints`. It resolves both frames through one
    `query_layout`, pairs the layers (hints → content `id`+`kind` → geometry, **never** by raw
    layer id), and returns each layer's **class** with root-space, centre-based deltas (`dPos`,
@@ -348,7 +348,7 @@ at once · over ~20 animated elements in a frame · missing reduced-motion varia
 Also: motion should read at full speed without needing slow-motion; every motion has a purpose;
 it still holds up on the 100th viewing. **`validate_scene` proves structure, not that it works** —
 a `data:`/`figma.com` asset (CSP-blocked → blank in the preview) or a semi-transparent cover (leaks)
-can all *pass validation* and still be wrong.
+can all *clear validation* and still be wrong.
 Confirm on a rendered frame — but note **server-side `contact_sheet`/`export` are lenient about
 asset hosting/CSP, so asset-transport failures show only in the browser editor preview**; for
 assets, verify there (and default to Picsart-hosted URLs). When a pair "feels off," route the

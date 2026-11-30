@@ -25,12 +25,13 @@ still passes [character-rules.md](character-rules.md).
 - [Who covers whom](#who-covers-whom)
 - [After the cut](#after-the-cut)
 - [Gate](#gate)
+- [Fall back to the photo cut](#fall-back-to-the-photo-cut)
 - [Deliver](#deliver)
 
 ## Input
 
 Every picture is a Picsart-hosted https URL: an upload from `picsart_drive_upload_ask` (`accept: 'image'`), or a generated
-image's `url`. A local path or a `data:` URI is refused. For a photo, painted art or a drawing, start with [color keys](photo-walk.md). For a seeded cut, the figure needs a
+image's `url`. A local path or a `data:` URI is refused. For a side photo of a character in trousers, pass the edits, color keys and joint marks together in `photo` with `rig: "humanoid-side"`. Use the returned `photo.farPose` for a hidden-arm repair. See the [one-call photo cut and walk](photo-walk.md) for the inputs and refusals. For painted art or a drawing, start with color keys in the same guide. For a seeded cut, the figure needs a
 continuous dark outline and a drawn line at each joint. Use these drawing prompts for that route:
 
 - A continuous dark outline, 3 px or more at 576 px wide, any dark hue, solid.
@@ -52,7 +53,8 @@ an arm drawn raised above about 30° opens the flank behind it.
 
 **An accessory as its own layer.** A masked edit of the picture adds a hat or a scarf. Pass it as
 `accessory` (`image`, `mask` in picture px, the part it sits `under`): the tool keeps only what changed
-inside the mask and cuts what the edit turned into background from that part.
+inside the mask and cuts what the edit turned into background from that part. Both `accessory.mask`
+and `poses[].cut.within` use `[x, y, width, height]` in picture pixels, measured from the top left.
 
 ## Cut strategy
 
@@ -477,6 +479,48 @@ elbows, wrists, hips, crotch, knees, ankles) with a crop scene. Crop one elbow b
 
 None may be wider than a hair (about 0.1% of the figure's height). Then follow
 [character-rules.md](character-rules.md)'s Check.
+
+## Fall back to the photo cut
+
+The first cut follows the picture's rims: seeds on an outline, or aligned sheets for a side rig. When
+that cut does not hold, a side view in trousers has one more route, the
+[one-call photo cut](photo-walk.md#a-side-view-photo-step-by-step). It needs no outline: flat colour
+edits of the picture mark each part, and the cut prepares the sheets and fits the side rig itself.
+When the user asks for the photo cut by name, it is the first route, under the same conditions.
+
+**Switch once, after reading the first route's answer,** when one of these holds:
+
+- Every seed map gives the figure as one or two areas, whatever the `edge` (a photo, soft painted art,
+  an outline with gaps).
+- A refusal comes back after its named fix (`rig_refused`, `pivot_outside_part`, `sheet_misaligned`,
+  `doubled`), or a second round on the same part fails.
+- The Gate shows a hole, a stray piece or a joint out of place that moving seeds, seams or pivots does
+  not remove.
+- The user turned the character down in the in-action review for a cut fault (a gap, a missing part, a
+  limb bending in the wrong place), not for its look.
+
+**Stay on the first route** for a front or three-quarter view, a skirt or a dress, a figure cut off by
+the frame or on a busy background, an animal or a prop. Stay there too for a character that needs drawn
+`poses`, blink and mouth `swaps` or `features`: the photo cut takes none of them, so a character who
+talks or sits in the plan cannot be cast this way.
+
+**Say it and quote it.** Tell the user in one sentence what failed and that a photo cut comes next. It
+takes about 10 edits of the picture, and 2 or 3 more when the far arm is hidden, with Nano Banana 2
+(`gemini-3.1-flash-image`) at 4 credits each. Quote them with `picsart_preflight`, then SPEND (quote it in one line, then get the yes with `picsart_ask`, found as picsart-video-rules says, "Yes, go ahead" / "Yes, up to N credits for this task" / "No", else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says).
+
+**Size.** The photo cut refuses a picture larger than about 768 × 1376 px and names the size that
+fits. Draw every edit at 1K, 9:16. A larger picture (a 2K base, a big upload) is first redrawn at 1K as
+an edit of itself that changes nothing ("Keep this picture exactly as it is"). Check that copy beside the
+original, then make every key and marker from it and pass it as `image`.
+
+**Cut.** Follow the photo guide's calls 2 to 4 and its one call. Pass the existing `noarms` sheet as
+`edits.noarms` only when it is the same size as the copy; otherwise make it again. On
+`photo_gate_failed`, make again only the pictures it names. A hidden far arm is repaired from
+`photo.farPose`, as the guide says. Then run the Gate above on the new `sceneUrl`. When the photo cut
+fails too, stop and tell the user what failed in each route. Never try a third route.
+
+**Save** the photo cut as any other cut, and put the picture and every edit, key and marker in
+`referenceImages`, so a repair runs the same cut again without new edits.
 
 ## Deliver
 

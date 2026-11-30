@@ -156,7 +156,7 @@ crest, the opposite crest and the layer end. Inspect the actual pixels for
 pin accuracy, fill/stroke contact and independent parts. `picsart_scene_query_layout`
 gives layer bounds; it does not replace a rendered check.
 
-Also preview the motion between the two crests, especially where controls pass
+Also preview the motion between the two crests, especially where controls move
 through the center. The same time must give the same pose when playing forward,
 backward or seeking directly. A firm head should move continuously through that
 crossing; checking only the extreme poses will miss a snap between them.

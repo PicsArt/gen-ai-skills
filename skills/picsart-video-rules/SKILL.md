@@ -53,18 +53,16 @@ the user's computer. A missing local tool means the Picsart tools, never a stop.
 question: installing software, uploading their footage and every charge still need their yes,
 as each skill and SPEND say.
 
-**A skill's script** (`python3 scripts/<name>.py`) checks what the skill's text already says.
-Where you cannot run commands, do that step by hand as the text describes it; a measurement only
-the script makes is `open`, never a pass. A script that builds the scene is the exception: never
-work a scene out by hand. Where a Picsart tool does that step, use it. Where only the script does,
-say the step needs the scene builder, which runs where commands do, on the desktop or in the
-Picsart app; offer to carry on there from the project record, and stop that
-step. Never leave the user at "cannot".
+**A skill's script** (`python3 scripts/<name>.py`) checks what the skill's text already says. Where you cannot run commands,
+do that step by hand as the text describes it; a measurement only the script makes is `open`, never an OK. A script that
+builds the scene is the exception: never work a scene out by hand. Where a Picsart tool does that step, use it. Where only
+the script does, say the step needs the scene builder, which runs where commands do, on the desktop or in the Picsart app;
+offer to carry on there from the project record, and stop that step. Never leave the user at "cannot".
 
 Before your first scene tool call, read `references/scene-tools.md`: `picsart_scene_capabilities`
 takes exact section names only, and a scene can travel between tools by URL.
 
-**A tool that replies with a job receipt** has not finished. Pass the receipt's `job` verbatim to
+**A tool that replies with a job receipt** has not finished. Give the receipt's `job` verbatim to
 the tool its `tools.jobStatus` names (`picsart_job_status`) with the longest `waitSeconds` it takes, and check again
 until it reports the result. Each check answers as soon as the job finishes, so never sleep or wait
 between checks. That result is what the tool returns with `async: false`.
@@ -136,10 +134,10 @@ The questions themselves are in each use case. This is how every one of them is 
    because everyone says yes. Ask the decision that is actually open (which hook, which style,
    which topics), or show the work and go on. Approving a played draft is REVIEW's.
 9. **Agree how you will iterate before the first build**: what the first draft is (a written plan,
-   stills, or a finished first video), what the user judges at each pass, and what is free and
-   what costs. Say it back in one line at each pass.
+   stills, or a finished first video), what the user judges at each round, and what is free and
+   what costs. Say it back in one line at each round.
 10. **Revise only what was named.** A comment changes what it points at. After the third round on
-    the same pass, ask what is causing the misses (the look, the pace, the words) instead of
+    the same point, ask what is causing the misses (the look, the pace, the words) instead of
     patching again.
 11. **A note that holds everywhere becomes a standing decision.** When a correction is general ("never zoom on the sidebar"), keep it in the project record with its reason and apply it to everything after, so the user never gives the same note twice.
 12. **A closed choice goes through `picsart_ask`.** Before you decide it is absent, look it up in your tool list or by tool search: a host can defer a tool or namespace it under the connector's name ("Picsart Staging", say). Plain chat is the fallback only after that lookup finds nothing or a `picsart_ask` call errors; never a first choice, never on assumption.
@@ -188,7 +186,7 @@ Call `picsart_scene_editor` with `sceneUrl` when you hold the scene as a URL, ot
 - open the scene in the editor as it is. A scene_ref stays a reference. Change a placed scene through its parameters at the call site. Expand a reference (picsart_scene_expand_ref) only when the user asks to edit inside it; if the tool refuses (detach_reads_parameters, detach_plays_actions), keep the reference and say why;
 - make sure every media URL in the scene is Picsart-hosted (see Asset URLs);
 - run the use case's check (see Evaluation).
-- pass the tools that fit what the scene is, every time: `references/open-the-editor.md` gives the call.
+- give the tools that fit what the scene is, every time: `references/open-the-editor.md` gives the call.
 
 **A draft opens cold.** When the use case wrote a viewer track (quality-review's cold watch), the
 line that opens the draft's REVIEW gives its length and the track's after-watch questions, and
@@ -205,10 +203,10 @@ Then end the turn. The editor is free and renders nothing. The user answers in o
 - **Submit** in the editor, after editing or commenting: the reply's `verdict` is `needs_changes`,
   with `edited`, `documentUrl`, `comments`, `timelineComments` and `duration`.
 
-The reply names their scene by `documentUrl`, a hosted copy of it as they left it. Pass that URL
+The reply names their scene by `documentUrl`, a hosted copy of it as they left it. Give that URL
 on, never the document: as `scene` to `picsart_scene_patch` and `picsart_scene_export`, and
 as `sceneUrl` to the editor. Only when that copy could not be stored does the reply carry the scene
-itself, as `document`; pass that as `scene` instead.
+itself, as `document`; give that as `scene` instead.
 
 On `needs_changes`:
 
@@ -402,7 +400,7 @@ that reads the record later. Nothing in it removes a safeguard; it changes where
 
 ## Asset URLs
 
-- Asset URLs are opaque handles. Show them to the user as links and pass them back into tools
+- Asset URLs are opaque handles. Show them to the user as links and give them back into tools
   exactly as returned. Never read a hostname, a path or a query string as meaning anything.
 - Never open, download or fetch a video or audio URL yourself: the tools read it. An image is the
   one exception. To look at one yourself (a still sheet, a contact-sheet frame, a generated
@@ -455,7 +453,7 @@ The live scene is the preview. Export only:
 - to DELIVER;
 - when the host cannot show the scene, as `references/HOST.md` says;
 - when neither a still from `picsart_scene_contact_sheet` nor the scene data can answer a question
-  you have.
+  you have, such as the levels of the mixed audio.
 
 ## Evaluation
 

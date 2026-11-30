@@ -1,6 +1,6 @@
 # UI alignment: make the intended relationship executable
 
-A contract is a separate JSON record of which relationship must hold, for which targets, during which root-time samples, and within what tolerance. It describes intent; it does not reposition layers or infer good design. Run the example below with `picsart_scene_check_contracts` and read pass, fail or inconclusive per contract.
+A contract is a separate JSON record of which relationship must hold, for which targets, during which root-time samples, and within what tolerance. It describes intent; it does not reposition layers or infer good design. Run the example below with `picsart_scene_check_contracts` and read `pass`, `fail` or `inconclusive` per contract.
 
 First construct persistent relationships with a shared owner and parameter-derived local geometry
 as described in the main recipe. The stationary fixture below deliberately isolates assertions;
@@ -10,7 +10,7 @@ for phase-specific relationships, not to replace a common motion owner or shared
 
 ## Choose the assertion that proves the claim
 
-| Design claim | Check | What a pass does not prove |
+| Design claim | Check | What a `pass` does not prove |
 |---|---|---|
 | Label fits inside a button | `contains`, with intended padding | Centering, legibility or opacity |
 | Label is centered on a stationary control | Separate `motion_range` bounds on `centerX` and/or `centerY` | Painted glyph balance or moving relative alignment |
@@ -67,7 +67,7 @@ Sidecar:
 }
 ```
 
-Validate the example with `picsart_scene_validate` and query its actual ids and geometry using `picsart_scene_query_layout`. Check supported centering/containment relationships with `picsart_scene_lint_layout`; explicitly compare any unsupported relation and retain the observations. Negative control: on a disposable copy, change label y from 52 to 64 while keeping the original expected center. Containment may still hold, but the intended centering comparison must fail. Restore y=52 and rerun; removing the label must not count as a pass. Inspect full-resolution `picsart_scene_contact_sheet` with `resolution` set to the composition dimensions, images separately for glyphs, contrast and clipping. The sidecar itself is not executed here.
+Validate the example with `picsart_scene_validate` and query its actual ids and geometry using `picsart_scene_query_layout`. Check supported centering/containment relationships with `picsart_scene_lint_layout`; explicitly compare any unsupported relation and retain the observations. Negative control: on a disposable copy, change label y from 52 to 64 while keeping the original expected center. Containment may still hold, but the intended centering comparison must fail. Restore y=52 and rerun; removing the label must not count as an OK. Inspect full-resolution `picsart_scene_contact_sheet` with `resolution` set to the composition dimensions, images separately for glyphs, contrast and clipping. The sidecar itself is not executed here.
 
 ## Adapt the check, not its verdict
 

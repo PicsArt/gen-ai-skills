@@ -63,7 +63,7 @@ so the film feels like one system. Small entrances use `ease_out`; presets keep 
 - Mask layers are addressed through their owner: `layer: <owner_id>, path: "mask/layer/..."`.
 - Validate/render with a trimmed scene (only the layers alive in the window) to keep payloads small.
 - **Payload grows with the reel** — the whole scene document gets heavy as frames accumulate. The
-  available mitigation today: **pass the `scene` as an http(s) URL, not an inline object** —
+  available mitigation today: **give the `scene` as an http(s) URL, not an inline object** —
   `patch_scene`'s `scene` arg accepts either, and a URL (from a saved scene / upload) avoids
   re-sending the document on every edit. Keep the working scene trimmed too. (A true *delta* /
   persisted-reference model — send only the changed ops against a stored doc — is **not implemented**;

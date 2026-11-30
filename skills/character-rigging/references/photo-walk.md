@@ -54,7 +54,7 @@ sheets route cuts the torso from) is what fills it.
 
 ## A side-view photo, step by step
 
-For side photos in shirts, jackets, hoodies, cardigans and dresses, each Gemini 3.1
+For side photos of a character in trousers, each Gemini 3.1
 Flash Image call asks one small thing as an edit of a picture already made, so every key lines up with the photo; a
 character takes about 10 calls. `{who}` gives build, hair, top, trousers and shoes: clothes away from magenta, cyan and
 pure red, green or blue, trousers with the shoes showing, hair off the shoulder.
@@ -111,10 +111,9 @@ pure red, green or blue, trousers with the shoes showing, hair off the shoulder.
 
    The torso needs no key: it is the armless edit's figure minus the head, legs and shoes. Key or dot an arm only on the
    photo, never on a removal edit: after one, Gemini takes the emptied near shoulder for the far arm's.
-4. Joints: read the shoulder, elbow, wrist, hip, knee and ankle off the photo by eye, on a crop with a pixel grid.
-   Gemini's dots ("draw exactly three small solid round dots, one of each colour: pure red on the centre of its shoulder
-   joint, pure green on its elbow, pure blue on its wrist. Draw no dot anywhere else") put the wrist on the cuff or the
-   shoulder 32 px low; use them only for a picture you cannot read.
+4. Make three marker pictures on the original photo. Mark the near arm, near leg and far arm separately.
+   Ask for exactly three small, solid dots on each limb. Use red for the shoulder or hip, green for
+   the elbow or knee and blue for the wrist or ankle. Leave the rest of the photo alone.
 
 **Why each wording.** Change a wording only when a run shows a defect, and add a row with the defect it answers.
 
@@ -131,19 +130,55 @@ pure red, green or blue, trousers with the shoes showing, hair off the shoulder.
 | Head | "Leave the hood behind his neck unpainted." | the hood lies inside the head's outline; with this sentence man11's head kept it out |
 | Shoes | "bright flat magenta" | man5's shoes came back dark magenta, which read as no key |
 
-**Gate, then cut.** Check each key beside the photo. The near arm includes the wrist and hand, and each joint is inside
-its limb. Redraw a wrong part on the plain backdrop. A side rig takes `sheets` and refuses `labels.masks` with them.
-Prepare each part's sheet from the photo or edit pixels inside its key on one shared blank picture (a flat color absent
-from the figure, with a little grain). Prepare the torso by subtraction, the ankle between cuff and shoe, round hip and
-shoulder caps, the near arm hung straight and the far arm drawn whole before calling the cutter.
+**Cut the side photo in one call.** Use a base photo about 768 × 1376 px. Keep every edit, key
+and marker picture at the same aspect ratio. With raw paint or marks the cutter resizes aligned
+pictures to a working height of at most 1376 px. Use the sheets workflow for dresses.
 
-Give the blank and the part sheets as hosted picture URLs. Set `rig: "humanoid-side"`, `labels.regions.edge: "fill"`,
-`labels.regions.seeds.<part>: { sheet: "<part>" }` with no points, and `minus: "blank"` on every part. This prepared
-cut retries up to six joint moves. Write each returned `moved` entry's `to` back into the part. If a refusal still
-names a pivot, take the joint there and check both drawings cover it.
+Call `picsart_scene_cut_parts` with the photo URL as `image`, `rig: "humanoid-side"` and the
+following fields under `photo`. Use Picsart-hosted HTTPS URLs for all pictures.
 
-**Walk it.** Apply `motionPreset:walk_cycle` with `picsart_scene_apply_preset`. Set `stride` 240 (about 0.75 of a
-photo cut-out's 320 rig-px leg), `lift` 20, `bob` 0.3, `elbow` 0.12, `from: "rest"` and `distance` to the mark.
-The swing eases on the floor and a measured rig's stride is capped at its own leg. At `stepDuration` 0.5, 1450 px
-takes six steps and stops at 3.6 s in a 4 s clip. Leave about 0.4 s after the last step. At stride 300 the hips bob
-70% more to keep the feet planted.
+- Give the armless edit in `edits.noarms`. Each raw key takes `{ paint, color, on }`.
+  Use the arms picture twice, in magenta `[255,0,255]` for `keys.near` and cyan `[0,255,255]`
+  for `keys.farvis`, both on `"photo"`. Key `head`, `shoe` and optional `legsvis` in magenta
+  on `"photo"`, and `legs` in magenta on `"noarms"`.
+- The cut finds the torso by subtracting the head, legs and shoes from the armless figure. For a
+  top the colour of the backdrop, supply a `torso` key on `"noarms"`. The visible far arm supplies
+  the far side by default. To key the hidden sleeve, give `edits.nonear` and a `far` key on `"nonear"`.
+- Give the three marker pictures in `marks: { arm, leg, far }`. For measured inputs, give `dots`
+  with working-canvas coordinates for `shoulder`, `elbow`, `wrist`, `hip`, `knee`, `ankle`,
+  `farShoulder`, `farElbow` and `farWrist`. Use `{ mask, color: [255,255,255], on }`
+  for a prepared white-on-black key.
+
+On `photo_gate_failed`, read all measured misses and regenerate the named pictures. A raw key
+needs over 500 painted pixels, over 98% in one connected shape and under 1.5% changed outside the
+keyed area. The hand must reach over 40 px beyond the wrist. The gate checks the dots for a single
+blob per colour, a centre within 25 px of the limb and increasing joint rows. It can place an obscured far elbow using
+the near arm's proportions.
+
+The cut makes the torso, bare ankle, rounded joints and hanging arms, prepares the sheets and
+fits the rig. It returns the six transparent originals in `photo.pictures`, the composite in
+`photo.image`, the nine centres in `photo.dots`, measured rows in `photo.joints` and the raw
+keys' cleaned masks in `photo.masks`. Read the fitted pivots and bends in `photo.spec.parts`
+and the adjustments in `moved`. Poll a long cut's job with `picsart_job_status`.
+
+**Repair the hidden far arm.**
+
+1. Start from the returned `photo.farPose`. It shows the original far arm swung back 32°
+   about its fitted pivot. Ask for two redraws of the missing sleeve, from the shoulder to the
+   visible forearm, with a relaxed hand in the same place. Keep the head, body, near arm, legs
+   and backdrop fixed. Choose the redraw that changes only the far arm.
+2. Edit that redraw to paint its whole visible far sleeve and hand flat magenta, including
+   every finger. Keep the near arm and body unpainted.
+3. Repeat the same cut with `skin: true` and `photo.farFix: { picture: <redraw URL>, mask: <painted redraw URL> }`.
+   A cleaned key of 500 px or less gives `far_fix_key_small`. A change to at least 1.5% of the
+   canvas outside the arms gives `far_fix_changed_outside`. If turning the arm back leaves no visible
+   sleeve, the cut returns `far_fix_key_empty`. Regenerate the named edit on the pose.
+   The repaired hanging arm is in `photo.pictures["far-arm"]`. The fitted joints and sheets carry
+   over, and `skinned` lists the four whole-limb meshes.
+
+**Walk it.** Place the saved `sceneUrl` and apply `motionPreset:walk_cycle` to its scene reference
+with `picsart_scene_apply_preset`. Set `stride` 240 for a 320 rig-px leg, `lift` 20, `elbow` 0.12,
+`from: "rest"` and `distance` to the mark. A measured rig's hips dip to three quarters of the
+contact drop and rise to the leg's rest height at passing. Omit `bob` on a measured cut.
+It applies to the humanoid template and unmeasured rigs. At `stepDuration` 0.5, a 1450 px walk
+takes six steps and stops at 3.6 s. Leave about 0.4 s after the last step.

@@ -51,20 +51,23 @@ only what the next section gives.
 ## What they see
 
 From this skill's folder, run `python3 scripts/critics.py <file>` on `{ scene }`. It reads a
-builder's whole output too. It prints `frames`:
+builder's whole output too. It prints `frames`, the two lists below; give as `per_sheet` the most
+times one `picsart_scene_contact_sheet` call renders, from its description.
+
+The two lists:
 
 - `sheets`: the times every 0.5 s from the first frame to the last, split into lists of at most
-  `per_sheet` times. Pass as `per_sheet` the most times one `picsart_scene_contact_sheet` call
-  renders, from its description. Take one contact sheet per list; they are free.
+  as many times as one `picsart_scene_contact_sheet` call renders. Take one contact sheet per
+  list; they are free.
 - `words`: every block of words on screen, with when it starts and ends. Add each spoken line, if
   there is one, with its time from the transcript.
 
-Each critic gets the same seven things and nothing else:
+Each critic gets the following and nothing else:
 
 - every sheet of the draft;
 - **the source stills**, which are required: the real UI or footage the video depicts, at its key
-  moments. For a screen recording, the recording's own stills at each step, as the screen-recording-analysis
-  skill takes them; for the user's footage, a still of each clip in its source; for a film, the
+  moments. For a screen recording, the recording's own stills at each step, as the screen-recording-analysis skill, when it is among your skills,
+  takes them; for the user's footage, a still of each clip in its source; for a film, the
   locked cast sheets, and the scene pictures when it has them. Without them no critic can see that the draft drifted
   from what it shows, so take them before the panel runs. When the record holds a reference's
   `format`, its reference stills (the format's `evidence`) and the format itself go with them:
@@ -101,8 +104,8 @@ no problems; it never invents one to fill the note.
 at once: `critic-roots`, `critic-radical`, `critic-interface`, `critic-story`, `critic-growth`
 and `critic-art`. Each agent holds its own lens, temper and note shape. Give each only what the
 section above gives: the sheets, the source stills, the words, the goal, the destination, and the
-brief, the look board and the gap list when they exist, as files or links. Each returns its note as JSON, ready
-for `notes`.
+brief, the look board and the gap list when they exist, as files or links. Each returns its note
+as JSON.
 
 **Otherwise**, run them apart: give each critic to its own fresh reviewer, all six at once. Each
 reviewer's prompt is the whole text of its `references/agent-critic-<id>.md`, then the
@@ -116,7 +119,9 @@ Never give a critic the plan, this skill's other files or another critic's note.
 ## Merge the notes
 
 Put the six notes in as `notes`, with the fields above, and run `critics.py` again with the
-scene. It checks each note's shape and prints:
+scene. It checks each note's shape and prints the parts below.
+
+The parts of the merge:
 
 - `core`: the first-principles critic's sentence. It is the yardstick: weigh every other fix
   against it. A fix that serves it is in; a fix that pulls the video away from it is out, and is
@@ -145,12 +150,14 @@ line with the side you took.
    the rest of this skill's checks again on the new build.
 2. Hand the `choices` to the use case's gate, as above. A choice that changes the concept goes
    back to the use case's plan.
-3. In an edit run as the edit-pipeline skill's stages, write the core sentence, the must-fixes
-   and the `choices` as the `critics` stage's `verdict` when it is marked done
-   (`record.py done <record> critics --verdict '...'`, or by hand on the stage entry): the record
-   goes on to delivery only with it, or with the user's skip.
-4. The review line opens with the `summary`, then the core sentence, the must-fixes made, the
-   conflicts and how each was decided, and what was dropped.
+3. In an edit run as the edit-pipeline skill's stages (when it is among your skills), write the
+   core sentence, the must-fixes and the `choices` as the `critics` stage's `verdict` on the stage
+   entry when it is marked done: the record goes on to delivery only with it, or with the user's
+   skip.
+   Where you run commands, mark it with `record.py done <record> critics --verdict '...'`.
+4. The review line opens with the core sentence, then the must-fixes made, the conflicts and how
+   each was decided, and what was dropped.
+   Where `critics.py` ran, its `summary` comes first.
 
 The rounds are picsart-video-rules's (Evaluation). Run the critics again only on a new concept, not on
 each fix round, and say which must-fix is still open when the rounds run out.

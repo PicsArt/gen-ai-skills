@@ -168,8 +168,8 @@ did not get changes before the user approves it. Once the user approves the map,
 - Before every review, check the scene's colours against the brand's by reading them: every colour it sets is in
   the record's `brand.palette` (or the own-brand format's colours), and text only in a colour the
   guide allows on text. Away from text, pure black and white and any see-through colour (a fade, a
-  scrim) pass, unless the guide forbids them (`brand.neutrals: false`). Where commands run,
-  `python3 scripts/record.py palette-check edit-footage.json scene.json` does it; with no palette in the record it is `open`, never a pass.
+  scrim) are fine, unless the guide forbids them (`brand.neutrals: false`). Where commands run,
+  `python3 scripts/record.py palette-check edit-footage.json scene.json` does it; with no palette in the record it is `open`, never an OK.
 - Before every review of a reel built to a sheet, check its end: the reel ends at its length (half
   a second over at most, a tenth short at most), and the clip on screen at the end (the last one
   in, when cards stack) holds at most 1.5 s longer than the sheet's last beat, stretched to that
@@ -222,7 +222,7 @@ Every check in the pipeline, measured or by eye, follows these:
 2. **Measure steadiness on a fixed detail with texture, with captions and overlays left out.** A
    tracker on a caption or on plain paper reads still when the camera moves.
 3. **Every verdict says its method and its confidence.** What could not be measured, seen or
-   heard is `open`, never a pass. An open finding goes to the user as an A/B, or for a look.
+   heard is `open`, never an OK. An open finding goes to the user as an A/B, or for a look.
 4. **A check flags and offers an alternative.** It never drops a shot the user approved.
 5. **A fix never changes a locked row.** It reports the clash instead.
 6. **Fix rounds are capped** as `picsart-video-rules` says. Then show what is left, as an A/B.

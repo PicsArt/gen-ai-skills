@@ -2,7 +2,7 @@
 
 Read before every `picsart_scene_editor` call.
 
-What the scene is decides the tools the user gets in the editor. Pass them every time, and never
+What the scene is decides the tools the user gets in the editor. Give them every time, and never
 leave the editor to guess from the scene:
 
 | The scene | Call with | The user gets |

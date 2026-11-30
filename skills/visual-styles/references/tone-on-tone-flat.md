@@ -34,8 +34,8 @@ Preview frames are tagged Display P3 and some encoders ignore the tag, so check 
 
 Drawn from the style's own shapes, not a generated sheet (the mechanism, saving and talking are in
 [shapes-character](shapes-character.md)); build once, save once to the library, place it by its `uri` in every shot.
-Two are saved, a person and a bear, each a 900x1000 scene (hip at x 450, soles at y 1000) so a raised arm stays
-inside the asset.
+The proof saved two, a person and a bear; draw any other person or animal the same way. Each is a 900x1000 scene
+(hip at x 450, soles at y 1000) so a raised arm stays inside the asset.
 
 - **Proportions:** a disc head about a third of the height on a small rounded-box body: very big head, small body.
 - **Limbs:** thin noodle limbs, each made of two pieces of the same width and the same colour with round ends

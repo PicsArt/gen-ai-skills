@@ -243,6 +243,7 @@ Skills the use cases load:
 | [`motion-review`](./skills/motion-review) | Review an existing scene for motion that is confusing, mistimed, distracting, broken at a seam, or unnecessarily expensive. |
 | [`motion-scene-continuity`](./skills/motion-scene-continuity) | Plan and diagnose continuity across scene beats and scene boundaries—semantic handoffs, dominant direction, shared visual carriers, causal action/reaction, intentional resets, and seam verification. |
 | [`motion-tracking-from-video`](./skills/motion-tracking-from-video) | Measure what objects visibly do in a video. |
+| [`music-scoring`](./skills/music-scoring) | Score a video whose music leads it. |
 | [`open-picsart-app`](./skills/open-picsart-app) | Open Picsart beside the conversation. |
 | [`photo-slideshow`](./skills/photo-slideshow) | Build a photo promo or slideshow in a scene. |
 | [`picsart-video-rules`](./skills/picsart-video-rules) | The rules every Picsart Video use case follows. |

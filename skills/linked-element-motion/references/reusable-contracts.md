@@ -1,6 +1,6 @@
 # Reuse intent without copying root coordinates and timelines
 
-The same intended relationship can apply to several parameter variants or nested instances. Keep ownership and shared-parameter construction first. Pass the request below with the scene to `picsart_scene_check_contracts`: it resolves the `template` against `targets`, `numbers` and optional `clock`, checks the result, and returns the `resolved` document beside the verdicts. Derive expected values from design, not from observations.
+The same intended relationship can apply to several parameter variants or nested instances. Keep ownership and shared-parameter construction first. Give the request below with the scene to `picsart_scene_check_contracts`: it resolves the `template` against `targets`, `numbers` and optional `clock`, checks the result, and returns the `resolved` document beside the verdicts. Derive expected values from design, not from observations.
 
 The template has `version:1,timeSpace:"local"` and the same assertion grammar as the checker.
 Replace a whole target with `{"$target":"role"}` and a numeric schedule/assertion value with
@@ -41,7 +41,7 @@ For example, a 400 px design surface under a uniform 0.5 host scale expects 200 
 take the measured width as the expected width: that would encode a resizing bug as success.
 For a tolerance, bind distinct lower/upper limits instead of expecting exact equality.
 
-Keep the resolver request and the returned `resolved` record together so target, value and clock mappings are reproducible. Resolving a template is not evidence that a target exists or passes a check. Read pass, fail or inconclusive per contract against the actual assembled scene, and preserve unexecuted assertions as unchecked.
+Keep the resolver request and the returned `resolved` record together so target, value and clock mappings are reproducible. Resolving a template is not evidence that a target exists or passes a check. Read `pass`, `fail` or `inconclusive` per contract against the actual assembled scene, and preserve unexecuted assertions as unchecked.
 
 ## Clock and geometry boundaries
 
@@ -60,7 +60,7 @@ Keep the resolver request and the returned `resolved` record together so target,
   regenerate the relevant assertions, keeping stable semantic IDs; there are still at most
   64 contracts and 1000 unique sample times. Unknown or unused inputs are errors, not ignored knobs.
 
-## Read the coverage, not just pass
+## Read the coverage, not just the verdict
 
 For each relationship, inventory the explicit target, assertion and requested samples. A uniquely resolved target is not proof of correctness. Inspect observed values against independent expectations; a presence check does not establish centering, padding or opacity. This surface supplies no contract-sidecar coverage report.
 

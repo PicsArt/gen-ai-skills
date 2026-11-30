@@ -36,7 +36,7 @@ An importer may add a literal `bindOffset: [x,y]` to an influence (default [0,0]
 rest-space bind displacement from the drawn point in the vertex's own units (mesh.points
 units or shape control-vertex units). Never author it by hand; Live2D does not use it. The
 normalized weighted mean of every row must be zero within 0.001 units or `skin_offset_mean`
-refuses it: rescale the row's offsets or drop them. No tracks or `$eval` are supported.
+refuses it: rescale the row's offsets or drop them. No tracks or `{"$eval": …}` are supported.
 Handles follow the blended linear transform only; `mix` scales the displacement with the
 rest of the skin.
 

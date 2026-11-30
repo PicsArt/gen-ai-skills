@@ -22,7 +22,7 @@ colour is coral `#ef6f5e`**, kept for the one bar or mark the story is about. Fo
 
 ## Characters
 
-One flat person, made through the SVG part-sheet flow (`character-rigging`). Fill only the description slot of the
+Each flat person is made through the SVG part-sheet flow (`character-rigging`). Fill only the description slot of the
 frozen part-sheet template with:
 
 > {subject} drawn in a flat vector business-explainer style: about 6 heads tall, simple geometric proportions,
@@ -83,3 +83,4 @@ logo, and never name one in a prompt. Flat shapes, one blob, popping UI and a ca
 
 A desk explainer (8 s): a flat character walks in, stops beside a UI card and points at its chart as it builds
 itself; a chat bubble and a pin pop in, a check confirms the hero bar, and the caption lands.
+**Not proven:** two people in one frame.

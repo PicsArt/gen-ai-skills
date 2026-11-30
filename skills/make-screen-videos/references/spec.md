@@ -235,10 +235,10 @@ The font must draw every character of the words, accents included (scene-buildin
   `licenseType`, `page` and `pageSize`, all optional. It returns one page of its catalog (`total`,
   `page`, `pageSize`, `hasNext`), each face with its `key`, `displayName`, `style` and, for most,
   `licenseType`, and nothing about which scripts a face covers. Narrow it with `query`, `family`
-  and `licenseType` rather than paging through the whole catalog, and pass only what the schema
+  and `licenseType` rather than paging through the whole catalog, and give only what the schema
   documents.
 - The same `query` also searches the live catalog by name and returns each face in `live.fonts`,
-  with its `style` and a ready-made `asset`. The build declares no font assets, so pass that
+  with its `style` and a ready-made `asset`. The build declares no font assets, so give that
   asset's `uri`, the face's `https` `.ttf`/`.otf` file on a picsart.com host, as `font` itself.
 - Pick a face whose `style` is `Bold`, since the weight is in the face (scene-building-basics), and prefer
   `licenseType: "commercial"`, since a promo is published.

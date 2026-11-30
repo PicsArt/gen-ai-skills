@@ -19,7 +19,7 @@ which forfeits every per-element move Stage 3 exists for. The full kind-triage l
   *for that element alone*); do **not** rasterize the card, component, or whole screen it sits in to
   make the error go away. Flattening to dodge CSP destroys the layering and is a wrong ad.
 - **Audit every node's kind BEFORE composing** — shape / vector / text / photo / video — and author
-  each as its native kind (above). This layer-type pass is a required step, not optional; skipping it
+  each as its native kind (above). This layer-type round is a required step, not optional; skipping it
   is how shapes and text get wrongly baked.
 - **If Figma metadata shows no text but the reference visibly has text, STOP and verify the node/
   frame before authoring — do not proceed on the exported assets.** A `get_metadata` call can land on

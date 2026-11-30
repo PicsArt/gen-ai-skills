@@ -104,7 +104,8 @@ same from the first picture to the last.
   proportions ("about two and a half heads tall"). Change only the slots.
 - **No numbers and no colour codes in a prompt:** name colours in words ("mint green", "coral").
 - An edit takes the base as its only `imageUrls` entry and starts with "Same picture"; a new character, creature,
-  prop or place takes one or two earlier bases.
+  prop or place takes one or two earlier bases, then [the style picture](film-flow.md#the-style-picture) last. The first base takes the style
+  picture alone.
 
 ## Characters
 
@@ -297,7 +298,8 @@ sweat drop a slide whistle, a sparkle a chime, a shock a sting. Voices are short
    [Pictures](#pictures) says: one base and one edit per face for each character, every new picture with an
    earlier one of the same cartoon in `imageUrls`.
 2. **Characters:** cut the head, the body and the face patches by hand along the bold line, each saved as a
-   transparent picture; save each character with `picsart_asset_save`, every picture in `referenceImages`.
+   transparent picture; save each character once, rig and pictures together, as
+   [Rules every style shares](../SKILL.md#rules-every-style-shares) says.
 3. **Card and marks:** shape layers in the scene, the marks parented to the character's head so they follow it.
 4. **Motion:** keys with step or sharp ease-out easing; swap faces and cards on the same frame.
 5. **Check:**

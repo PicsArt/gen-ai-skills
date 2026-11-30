@@ -48,7 +48,7 @@ applies; only the inputs differ:
 ## Read the design before animating it
 
 **First, read what changed** — from tool facts, not by eye. Diff the pair with
-`picsart_scene_diff_layouts` (pass frame A, frame B, and the import `matchKey`s as `matchHints`);
+`picsart_scene_diff_layouts` (give it frame A, frame B, and the import `matchKey`s as `matchHints`);
 it classifies each layer as moved / resized / restyled / content-changed / entered / exited /
 unchanged with root-space deltas. If the tool is unavailable, fall back to `picsart_scene_query_layout`
 on A *and* B and diff by hand. Either way, **check fades yourself** — the diff sees only `visible`,
@@ -198,8 +198,9 @@ a visible bug. They hold for any motion, in any scene.
 
 - **Frame a region, not a guess.** The zoom that frames a button, message or result comes from the
   region's size against the recording's fitted scale, and the position from the region's centre:
-  the screen-recording-layouts skill's framing formula, which holds for any frame size. On a panel in a vertical
-  promo, the screen-recording-zoom skill's house zoom sets the numbers.
+  the screen-recording-layouts skill's framing formula (when it is among your skills), which holds for any frame
+  size. On a panel in a vertical promo,
+  the screen-recording-zoom skill's house zoom, when it is among your skills, sets the numbers.
 - **Push in on the payoff.** Start wide, hold a beat (~0.15 s), then push to the detail (~0.6 s on
   the house curve) so it lands just before the narrator names it.
 - **Keep what must not be seen off screen.** Cut ~0.3 s before a warning banner or error toast
@@ -223,7 +224,7 @@ a visible bug. They hold for any motion, in any scene.
 **Checking**
 
 - **Check the middle, not just the ends.** Most motion bugs live mid-move: doubles, gaps, square
-  corners, pops. For every move, look at frames at 25%, 50% and 75% of it — pass those times to
+  corners, pops. For every move, look at frames at 25%, 50% and 75% of it — give those times to
   `picsart_scene_contact_sheet` — and at a larger `resolution`, zoom into the edges and corners of
   those rendered frames, not only the editor's preview.
 

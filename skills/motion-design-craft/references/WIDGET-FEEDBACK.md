@@ -34,12 +34,12 @@ the pair-review surface; **we always open it on a scene document — by `sceneUr
 ```
 
 - **`verdict`** — `"approved"`: flip that seam `approved: true` in `motion.json` and open the
-  editor on the next pair. `"needs_changes"`: another pass — the comments say what and where.
+  editor on the next pair. `"needs_changes"`: another round — the comments say what and where.
 - **`documentUrl` supersedes your copy when `edited: true`** — it is the scene as the designer
-  left it. Pass the URL on, never the document: as `scene` to `patch_scene` and
+  left it. Give the URL on, never the document: as `scene` to `patch_scene` and
   `picsart_scene_export`, as `sceneUrl` to reopen. Apply further changes with `patch_scene` **to
   it**, then reopen on the result; when `edited` is false it is unchanged from what you opened.
-  Only when it could not be stored does the reply carry the scene inline as `document` — pass that
+  Only when it could not be stored does the reply carry the scene inline as `document` — give that
   as `scene` instead.
 - **`comments` (pins on the frame) / `timelineComments` (marked stretches)** are the edit-request
   channels: a pin carries its own **`instruction`** and its moment, a stretch its own **`text`** and

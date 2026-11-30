@@ -26,7 +26,7 @@ layer by half.
 
 **Build the place once, shoot copies of it.** `picsart_scene_build_place` (`svg` or `picture`, and `travel`) does the band math above for
 you. From a picture instead of an SVG, cut it with `picsart_scene_cut_parts` `bands` and build with `picture` (see
-cut-from-one-picture in character-rigging). Draw the place as one SVG of top-level `<g id>` bands: `far` (depth -1), `mid` (-0.5), `ground` (0)
+cut-from-one-picture in character-rigging, when it is among your skills). Draw the place as one SVG of top-level `<g id>` bands: `far` (depth -1), `mid` (-0.5), `ground` (0)
 and `front` (0.25), in multiples of `D`; any band may state its own `data-depth` below 1, and `sky` stays
 fixed to the frame. A nested `<g id>` with `data-hinge="x,y"` is a part that turns on that hinge (a shelf,
 a door, a jar on the shelf), and the ground band states `data-floor="y"`, the line characters stand on.
@@ -40,7 +40,7 @@ for the push. A part's knock settles with `settle` `{amplitude: 0.15, decay: 3, 
 its `rotation`: the catalog default barely moves a part (0.5° after a 3.5° knock).
 
 **A character in a picture place.** Stand it on the place's floor with `motionPreset:on_floor` and check it with `picsart_scene_lint_layout`
-`on_floor`: see cut-from-one-picture in character-rigging.
+`on_floor`: see cut-from-one-picture in character-rigging, when it is among your skills.
 
 Draw a mid-band object to end below the floor's top edge: the ground band paints over the mid band,
 so an object ending on the floor line shows its base sliding against the floor as the camera pans.
@@ -49,6 +49,6 @@ Check each shot in `picsart_scene_lint_layout`: `{"kind": "bleed", "members": [{
 plate past the frame edges it bleeds at the first sample (four edges: it covers the frame) at every
 sample, so no band shows a cut edge; and `{"kind": "order", "axis": "paint", "members": [front piece,
 character, ground]}` holds the paint stack front to back (on `axis: "depth"` a character and the ground
-tie at `z = 0` and pass whatever paints first). Scenery drawn past the frame is listed neither as
+tie at `z = 0` and the check succeeds whichever paints first). Scenery drawn past the frame is listed neither as
 mostly off canvas nor in `edgeCut`; the front piece's overlap with the ground stays a collision marked
 `depthStacked`, intended.

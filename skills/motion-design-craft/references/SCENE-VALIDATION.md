@@ -15,7 +15,7 @@ structural mistakes fast and for free. **It is necessary, never sufficient** —
 `validate_scene` as "worth rendering," not "correct."
 
 ## Rung 2 — Boots & renders (the "validates but won't boot" traps)
-A scene can pass rung 1 and still fail to *render* or to *boot the browser editor*. The known traps
+A scene can clear rung 1 and still fail to *render* or to *boot the browser editor*. The known traps
 (full detail in [`ENGINE-GOTCHAS.md`](ENGINE-GOTCHAS.md) / [`AUTHORING-FLOW.md`](AUTHORING-FLOW.md) §5):
 - **Font as a catalog key, the entry's resolved `.ttf`/`.otf` file URL, or an `assets[]` `{type:"font"}` entry
   carrying that URL**, never a family name (`unknown_font_family`). Keys and URLs both open in the scene
@@ -40,12 +40,12 @@ Render a still (`contact_sheet` at the beat, or an `export` frame) and **view it
   layer (sRGB→linear opacity).
 - **Matches the ground truth** — the elements/motion that *should* be there are actually there.
 
-**Run `layout_lint` as the cheap machine pass that feeds this rung — it is not optional.** It scans
+**Run `layout_lint` as the cheap machine round that feeds this rung — it is not optional.** It scans
 box collisions across the **whole timeline** automatically, catching overlaps at beats your single
 eye-check still would miss; run it (and `query_layout` for `onCanvas`/positions) on every scene, then
 look. Its opacity-blindness is a reason to **also** use your eye, never a reason to skip the lint: it
 cannot see a semi-transparent leak, a failed asset, or a cropped photo — all of which are obvious to
-an eye. Machine pass **and** eye, in that order; neither replaces the other.
+an eye. Machine check **and** eye, in that order; neither replaces the other.
 
 | What it catches | Tool | Blind spot |
 |---|---|---|
@@ -81,5 +81,5 @@ both ends: look at what came in to plan, look at what rendered to validate.
 ## The rule
 **Never present a scene you have not rendered and looked at.** Schema-clean is permission to render,
 not permission to ship. Render → view it yourself (rung 3) → confirm it matches the ground truth
-(rung 4) → show the user. A scene shown on a `validate_scene` pass alone, un-looked-at, is the
+(rung 4) → show the user. A scene shown on a `validate_scene` check alone, un-looked-at, is the
 failure this reference exists to prevent.

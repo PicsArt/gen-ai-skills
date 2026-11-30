@@ -81,8 +81,8 @@ look holds from the first shot to the last.
   bound and never black, soft cel shading with one shadow tone, big friendly eyes with a round pupil, a round
   button nose, round soft shapes, bright clear colours, soft even light, no cast shadows.
 - **Every new picture passes an earlier one of the same cartoon in `imageUrls`:** the first character's base for
-  every later character, creature, prop and background; the picture being edited for every part edit. Only the
-  very first base is made from words alone.
+  every later character, creature, prop and background; the picture being edited for every part edit. The
+  very first base has no earlier picture: it passes [the style picture](film-flow.md#the-style-picture) instead, and every new picture passes it last.
 - Fill the `<slots>` from the story in plain words. A prompt never carries a hex code, a number or a name.
 
 ## Characters
@@ -236,7 +236,7 @@ pop) on a big reaction, clear warm voices.
 1. **Pictures:** fill the prompts above, quote every batch with `picsart_preflight`, then generate with
    `picsart_generate`, every later picture with the earlier ones in `imageUrls`.
 2. **Characters:** cut by hand along the coloured line, each piece saved as a transparent picture; save each
-   character with `picsart_asset_save`, every picture in `referenceImages`.
+   character once, rig and pictures together, as [Rules every style shares](../SKILL.md#rules-every-style-shares) says.
 3. **Motion:** walks from the rig's walk action; face edits swap on the line's beats.
 4. **Check:**
    - Look at every piece alone on a flat colour, then at the widest pose of every joint, zoomed in.

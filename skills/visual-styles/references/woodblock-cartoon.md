@@ -105,7 +105,7 @@ the same from the first picture to the last.
   film, 21:9 for a pan).
 - **References:** a later character passes the earlier bases; a pose or a part edit passes only the picture it
   changes; a creature, a prop or a place passes a character base; a second place passes the first place too.
-  Only the first base has no reference.
+  The first base passes [the style picture](film-flow.md#the-style-picture), and every new picture passes it last.
 - **Keep the same in every prompt:** the medium's sentence ("in the style of a Japanese colour woodblock print:
   flat colour areas with a bold even dark outline, printed patterns on cloth, no shading, no gradients on the
   figure, the colours of aged paper, deep blue, indigo and one red, the paper grain showing in the colour"), soft
@@ -348,7 +348,8 @@ wood, a blade drawn. Silence is allowed, and a strike lands on one sharp sound a
 2. **Pictures:** `picsart_generate`, Nano Banana 2 (`gemini-3.1-flash-image`) at 2K, every later picture with the
    earlier one as reference.
 3. **Poses:** cut as [Cutting a pose](#cutting-a-pose) says, each saved as a transparent picture; save each
-   character with `picsart_asset_save`, every pose picture in `referenceImages`.
+   character once, its scene and every pose picture together, as
+   [Rules every style shares](../SKILL.md#rules-every-style-shares) says.
 4. **Page:** place, poses and effects in one `scene` asset, the paper on its `scene_ref`, the poses and the rain in
    a 12 fps composition.
 5. **Check:**

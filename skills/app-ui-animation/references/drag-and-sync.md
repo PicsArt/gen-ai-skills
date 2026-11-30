@@ -36,7 +36,7 @@ ghost merely because another implementation used one.
 **Validation:** run `picsart_scene_validate`; resolve painted targets with `picsart_scene_query_layout`.
 During fixed-size/rotation carry, `translation` can check constant relative offset, but establish
 the correct initial grip separately: the assertion learns its initial relationship. Check intended
-absolute travel too; two stationary subjects can pass translation. At release and neighboring
+absolute travel too; two stationary subjects can meet the translation check. At release and neighboring
 frames, inspect alignment and paint. After release, constrain the payload's intended center/size/
 rotation with `motion_range` and check that the pointer actually departs. Do not extend the carried
 translation contract through the independent departure. Inspect both families, not only a rig.

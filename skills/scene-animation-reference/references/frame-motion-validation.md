@@ -1,10 +1,10 @@
 # Frame-complete motion validation
 
-Use output-frame evidence when endpoints are insufficient: a card must keep moving right, a reveal must not reverse, a resize must stay within limits, or a spring must settle. `picsart_scene_check_motion` checks every root output-frame timestamp `n / fps` in `[start,end)`; pass the actual export FPS. Manual `picsart_scene_query_layout` observations establish only the sampled channels and times. Sub-frame oscillations, shutter samples and overall painted quality remain unchecked.
+Use output-frame evidence when endpoints are insufficient: a card must keep moving right, a reveal must not reverse, a resize must stay within limits, or a spring must settle. `picsart_scene_check_motion` checks every root output-frame timestamp `n / fps` in `[start,end)`; give the actual export FPS. Manual `picsart_scene_query_layout` observations establish only the sampled channels and times. Sub-frame oscillations, shutter samples and overall painted quality remain unchecked.
 
 ## A runnable request
 
-Validate its `scene` with `picsart_scene_validate`, then pass the whole object to `picsart_scene_check_motion`. The linear example should move right at 40 pixels/second with zero acceleration. Choose tolerances independently and verify a deliberately broken variant fails the check. Do not copy extrema from a broken result into the limits.
+Validate its `scene` with `picsart_scene_validate`, then give the whole object to `picsart_scene_check_motion`. The linear example should move right at 40 pixels/second with zero acceleration. Choose tolerances independently and verify a deliberately broken variant fails the check. Do not copy extrema from a broken result into the limits.
 
 ```json
 {
@@ -56,7 +56,7 @@ opacity/s or the corresponding per-second-squared unit. These are finite differe
 instantaneous derivatives. Value checks need one frame, velocity two, acceleration three.
 
 Rate checks use only consecutive frames inside the window, and a window that overruns the
-scene is inconclusive, never clipped to pass.
+scene is inconclusive, never clipped to succeed.
 
 Query geometry is rounded. Use a reasoned measurement allowance, especially at high FPS where
 rounding is amplified by FPS or FPS²; do not demand exact zero derivatives from fractional-pixel
@@ -76,7 +76,7 @@ inconclusive. More than 180°/frame or extra revolutions can alias; do not use t
   Issues identify frames, times, input values and derived rates. At most 16 issues are retained
   per check, with `omittedIssues`. Repair the scene or a mistaken scope; rerun the same intent.
 - Missing/ambiguous targets, unavailable geometry, insufficient frames and windows beyond the
-  scene are **inconclusive**, never a clean pass. Missing frames are not bridged into long intervals.
+  scene are **inconclusive**, never a clean `pass`. Missing frames are not bridged into long intervals.
   Measured failures take priority over unknown evidence, so a failing report can also have gaps.
 - `coverage.frameGridComplete` means all requested timestamps were queried within the scene,
   not that every channel was measurable. `betweenFramesProven` is always false. Scene/motion

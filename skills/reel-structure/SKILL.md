@@ -178,7 +178,7 @@ impossible. For a reference video, an element that moves (a text animation, a ca
 that turns) says "measured" with its moves in its answer, never a look alone. Anything not reproduced: ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) with a rendered mock (one free frame of their
 footage in the format) beside the reference still, and keep the answer in the block.
 `ref_format.py feasibility format.json` refuses while an element is open (where the `make-clips`
-skill answers feasibility itself, pass the whole record, or `--use-case` with the record's use case). The reference stage is
+skill answers feasibility itself, give the whole record, or `--use-case` with the record's use case). The reference stage is
 done only with a sheet that passes `sheet.py validate` (with `--measured` for a reference video)
 and no open feasibility row.
 
@@ -233,7 +233,7 @@ cells are `?` and no `--transcript` covers the speech.
 **A failed rule is fixed, not waived.** Rewrite the line, or change the input. A format label
 nobody owns ("get ready with me", "GRWM", "POV", "storytime") passes on screen, and the report
 names it "genre phrase, allowed"; show that line to the user. Any other phrase shared with the
-reference stays only when the user chooses it: ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) whether to keep it, and pass it as
+reference stays only when the user chooses it: ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) whether to keep it, and give it as
 `--allow "<phrase>"`. To check a whole script file
 on its own, `python3 scripts/reuse_guard.py transcript.json script.md` lists every shared run
 with its line.

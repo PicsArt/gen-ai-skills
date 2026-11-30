@@ -2,8 +2,8 @@
 name: recreate-video
 description: Rebuild a reference video as an editable animated scene that moves and looks like it - the same layout, the same timing, the same motion - measured from the video rather than eyeballed, with the user's own photos and text in place of the original's. Use when the user brings a video and wants one like it ("make a video like this one", "recreate this ad", "reuse my own ad", "copy this animation", "rebuild this promo with my product"), or carries on a recreation already under way. Not for editing or trimming the user's own footage, and not for a new video from a description alone.
 metadata:
-  uses: reference-fragment-matching, motion-tracking-from-video, asset-audit, motion-review, scene-building-basics, quality-review, background-music
-  optional: asset-audit, motion-review, background-music
+  uses: reference-fragment-matching, motion-tracking-from-video, asset-audit, motion-review, scene-building-basics, quality-review, background-music, music-scoring
+  optional: asset-audit, motion-review, background-music, music-scoring
   title: Recreate a video
   short-description: Rebuild a reference video with your own photos and text
   argument-hint: '[reference video, your photos and text]'
@@ -13,7 +13,7 @@ argument-hint: '[reference video, your photos and text]'
 
 # Recreate a video
 
-When you read `picsart_scene_capabilities` or the recipe index (`picsart_scene_recipe` without `name`), pass `useCase: "recreate-video"`: the answer leads with what this job reads and names the rest in one line.
+When you read `picsart_scene_capabilities` or the recipe index (`picsart_scene_recipe` without `name`), give `useCase: "recreate-video"`: the answer leads with what this job reads and names the rest in one line.
 
 A reference video is flat pixels: nothing in it says how it was made. This use case measures it,
 fragment by fragment, and rebuilds it as a scene the user can edit, with their own content. The
@@ -35,7 +35,7 @@ Before acting on a stage, load the skills in its row that apply to this job, als
 | 4. Measure each fragment | — | reference-fragment-matching, motion-tracking-from-video |
 | 5. Build each fragment | — | reference-fragment-matching, asset-audit, scene-building-basics |
 | 6. Check each fragment | — | reference-fragment-matching, motion-tracking-from-video, motion-review, quality-review |
-| 7. Join the fragments and lay the sound | — | reference-fragment-matching, scene-building-basics, background-music |
+| 7. Join the fragments and lay the sound | — | reference-fragment-matching, scene-building-basics, background-music, music-scoring |
 | 8. The user reviews | REVIEW | — |
 | 9. Deliver | DELIVER | — |
 
@@ -60,7 +60,8 @@ says (Asset URLs):
 **The sound.** When the reference is theirs, its soundtrack is the default: it is laid under the
 recreation from the hosted reference in stage 7. When it is not, the reference's music is someone
 else's: offer no sound,
-a music bed made as the `background-music` skill says (a SPEND),
+music made as the `music-scoring` skill says when the video has no speech, or a bed under speech as
+the `background-music` skill says (a SPEND),
 or the user's own music, received with `picsart_drive_upload_ask` (`accept: 'audio'`).
 
 ## 1b. Map the content to the reference's slots
@@ -131,7 +132,8 @@ Then lay the sound decided in stage 1. The reference's soundtrack goes on an aud
 scene-building-basics says, starting where the chosen part of the reference starts, so its cuts land
 where the reference's did, and check the cuts against its beats as the `reference-fragment-matching`
 skill says (`references/seams.md` there).
-A music bed is laid as the `background-music` skill says.
+Music for a video with no speech is fitted to the cuts and laid as the `music-scoring` skill says; a
+bed under speech as the `background-music` skill says.
 The user's own music goes on an audio layer too, as scene-building-basics says.
 
 ## 8. The user reviews

@@ -48,7 +48,7 @@ The following motion record expects a steady panel heading and full evaluated op
 }
 ```
 
-The following illustrative pixel record expects white ink and hold stability on a controlled background. Pixel records have no automated checker; inspect the rendered heading at full resolution and leave numerical paint thresholds unverified. This does not prove all glyph containment, OCR, readability or aesthetics, and cannot turn inconclusive geometry into a pass:
+The following illustrative pixel record expects white ink and hold stability on a controlled background. Pixel records have no automated checker; inspect the rendered heading at full resolution and leave numerical paint thresholds unverified. This does not prove all glyph containment, OCR, readability or aesthetics, and cannot turn inconclusive geometry into a `pass`:
 
 ```json
 {

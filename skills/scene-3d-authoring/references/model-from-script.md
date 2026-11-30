@@ -138,7 +138,7 @@ outside its range, or a count over a limit.
 - **Round parts** (legs, domes, handles) come from `cylinder`, `cone`, `uv_sphere`, `torus`, or a
   `curve` with a `bevel_depth`. Use `mesh` for a shape none of them make.
 - **Booleans** cut windows, holes and recesses. `boolean` returns the cut object, and the cutter
-  is removed unless you pass `keep_cutter=True`:
+  is removed unless you give `keep_cutter=True`:
 
   ```
   body = cube(size=1, location=(0, 0, 0.5), scale=(1.0, 0.6, 0.5), name="body")

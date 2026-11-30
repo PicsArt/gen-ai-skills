@@ -19,7 +19,7 @@ reserved for the sound word's star in the last panel.**
 - **Knockout:** a layer between the dot tone and the characters holds each character's silhouette in the ground
   colour with a 44 px stroke of it (ours, 22 px each side of the edge, about 0.8 of a dot pitch, so the cut leaves a clean ring rather than a ragged line of half-dots), so dots stop short of the characters and the ink outline stays clean.
 - Characters are flat shapes with 6 px outlines: a hatted animal in a coat (head, nose, hat, coat), a small
-  second animal, a magnifier (a thick ring and a handle), a plate. Original animals only.
+  second animal, a magnifier (a thick ring and a handle), a plate. Any original person or animal is drawn the same way.
 - **Speech:** a white balloon with a 5 px outline and a tail, or a caption box; lines are upper case in a
   condensed face with a typewriter text animation.
 - A **sound word** ("GOTCHA!") inside a 14-point star burst in the last panel, with a few ink speed lines.
@@ -62,7 +62,7 @@ its start. Build the dot tone with nested repeaters. Use `picsart_scene_contact_
 
 ## Originality guard
 
-Invent your own animals, plot and sound word. They must not resemble a known comic's cast, a famous
+Invent your own characters, plot and sound word. They must not resemble a known comic's cast, a famous
 panel's composition, or a publisher's logo or lettering. The dotted panels, thick ink and lettered balloons are
 the style.
 
@@ -70,3 +70,4 @@ the style.
 
 The comic-mole-dossier film (three panels in turn: a hatted animal at night, a magnifier on crumbs, a small
 culprit and a GOTCHA burst). The overprinting dot tone and the knockout halo were also rendered on a one-panel test (1080 by 1080).
+**Not proven:** a person drawn in this style.

@@ -24,9 +24,9 @@ Choose the construction from how long the relationship must hold:
   ownership when appropriate; it does not inherit opacity or lifetime. A shared fade belongs on
   the enclosing composition owner. Do not copy the same travel/press/exit tracks onto every child.
 - **Always one layout rule:** declare shared width, height, padding and offsets, then derive the
-  backing size and child placement from them. In a parameterized scene, use `$eval` expressions
+  backing size and child placement from them. In a parameterized scene, use `{"$eval": …}` expressions
   such as `height / 2` for the label center as well as the backing center. Resizing an instance
-  then changes one binding instead of several unrelated coordinates. `$eval` resolves parameters;
+  then changes one binding instead of several unrelated coordinates. `{"$eval": …}` resolves parameters;
   it is not a per-frame read of another layer's animated geometry.
 - **A property follows another each frame:** use the supported Lua property-read API when the
   dependency is needed and a common owner is insufficient. Fetch `scene-animation-reference` for syntax,
@@ -110,7 +110,7 @@ Through MCP, fetch `picsart_scene_recipe` with `name:"linked-element-motion"` an
 `reference:"references/ui-alignment.md"`. It contains a runnable example and a deliberately
 misaligned negative control, plus guidance for moving, resized and nested controls. Use one
 representative negative control when introducing a new relationship check; do not change the
-expected values to make the broken variant pass.
+expected values to make the broken variant succeed.
 
 ### Relationships that change over time
 
@@ -119,7 +119,7 @@ stay in one card, travel freely, then belong visually to another card without dy
 Write the intended phases and exceptions before keyframes. Map those semantic roles to actual query
 ids/scopes after assembly. Do not derive the expected result from the tracks being tested.
 
-For repeatable validation, keep a separate JSON sidecar as a record of independent design intent, not an extra scene field. The following record for `source`, `destination` and `badge` runs with `picsart_scene_check_contracts`; read pass, fail or inconclusive per contract and report any unexecuted assertions as unchecked.
+For repeatable validation, keep a separate JSON sidecar as a record of independent design intent, not an extra scene field. The following record for `source`, `destination` and `badge` runs with `picsart_scene_check_contracts`; read `pass`, `fail` or `inconclusive` per contract and report any unexecuted assertions as unchecked.
 
 ```json
 {
@@ -156,7 +156,7 @@ path is safe. Add a presence contract if disappearance must be caught during tha
 
 Read each named verdict, requested `sampleTimes`, `issues` and failure `evidence` (expected assertion
 plus observed member/anchor geometry). The top-level `sampleTimes` lists actually queried times.
-Outside-scene requested samples produce `inconclusive`, not a clipped pass; a measured violation
+Outside-scene requested samples produce `inconclusive`, not a clipped `pass`; a measured violation
 still produces `fail`. `maxErrorPx:0` does not mean a presence assertion passed. Missing/ambiguous
 geometry is not evidence of correctness. Hashes identify supplied JSON, not remote media contents.
 
@@ -168,7 +168,7 @@ relationships; decorative layers need not all acquire contracts. Missing/ambiguo
 counts, omission counts and unchecked intervals belong in the handoff. There is no whole-scene
 coverage percentage, and no proof between sampled times.
 
-Keep all intended relationships in the handoff, split by meaningful beats. A successful tool call is not proof that its checks passed: read each available result and distinguish pass, fail and inconclusive evidence. Do not invent a contract report; report the verdicts `picsart_scene_check_contracts` returned.
+Keep all intended relationships in the handoff, split by meaningful beats. A successful tool call is not proof that its checks passed: read each available result and distinguish `pass`, `fail` and `inconclusive` evidence. Do not invent a contract report; report the verdicts `picsart_scene_check_contracts` returned.
 
 ### Reading a `picsart_scene_query_layout` report
 
@@ -224,7 +224,7 @@ exclude deliberate local entrances. At least one jointly present sample is requi
 Neither check measures opacity: a fully faded layer may still have geometry and `visible:true`.
 For a shared fade, put opacity on the common composition owner and inspect child-local exceptions.
 Transform-only `parentId` links do not propagate opacity. Add `composition` for ambiguous ids.
-Missing geometry is inconclusive; a never-measured member cannot pass.
+Missing geometry is inconclusive; a never-measured member cannot succeed.
 
 ### Matching fades, separately from presence
 
@@ -250,7 +250,7 @@ Masks, source alpha, effects, occlusion and missing decoded media can still chan
 
 ### Fixed edges and attached content during resize
 
-Containment alone can pass while a panel's fixed edge drifts or an internal gap grows incorrectly.
+Containment alone can succeed while a panel's fixed edge drifts or an internal gap grows incorrectly.
 Do not use `translation` on a growing panel: it requires unchanged sizes. Instead declare expected
 edges/gaps from the design, not from the first measured frame. This complete sidecar assumes a
 panel whose top must stay at root y=40 and a footer whose top follows 12 px below its bottom:

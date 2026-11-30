@@ -30,9 +30,10 @@ as `references/agent-qc-inspector.md`. Give it only:
   project record, and reuse it while the range is unchanged;
 - from the project record, word for word: `standing`, `locked`, `keepers` and `cutPace`;
 - when the record holds a reference's `format`: the format, its reference stills beside the
-  render's frames at the same moments, and `scripts/reference_match.py <scene> <record>`'s output
-  where you run commands (it reads the layout, the caption position and size, the hook and the
-  end card from the scene). Without commands, the inspector reads the same from the stills;
+  render's frames at the same moments, and the layout, the caption position and size, the hook and
+  the end card, which the inspector reads from the stills;
+- where you run commands, `scripts/reference_match.py <scene> <record>`'s output for the same
+  format (it reads them from the scene);
 - the meaning diff's lines against the last version the user saw, as the edit-pipeline skill's
   `scripts/meaning_diff.py` gives them;
 - in a later round, the earlier rounds' findings, without your answers to them;
@@ -45,10 +46,11 @@ start one, run it yourself with its report written out in full before you go on.
 
 ## What it returns, and what you do with it
 
-Keep its JSON with the version in the project record (as `qc-<version>-r<round>.json` where you run commands). Where you run commands, run
+Keep its JSON with the version in the project record.
+Where you run commands, name it `qc-<version>-r<round>.json` and run
 `python3 scripts/inspection.py qc-<version>-r<round>.json --record <record>` from this skill's
-folder; elsewhere, read the report by the same rules. It checks the report's shape, drops anything
-below major, and gives:
+folder. It checks the report's shape and applies the rules below.
+Read the report by these rules: anything below major is dropped, and it gives:
 
 - `verdict`: `pass`, `fix` or `open`, recomputed from the findings;
 - `blocking`: the critical findings;
@@ -64,6 +66,8 @@ Then:
 3. **`open`** goes to the user with the version: what could not be checked and why, with an A/B
    where a choice is involved. Never call it checked.
 4. Write the verdict into the version's `gates` in the record. In an edit run as the
-   edit-pipeline skill's stages, it is also the `qc` stage's `verdict`, given when the stage is
-   marked done (`record.py done <record> qc --verdict '<verdict, blocking, open>'`, or written on
-   the stage entry by hand): the record goes on to delivery only with it, or with the user's skip.
+   edit-pipeline skill's stages (when it is among your skills), it is also the `qc` stage's
+   `verdict`, given when the stage is marked done.
+   Use `record.py done <record> qc --verdict '<verdict, blocking, open>'`, or write it on the stage
+   entry by hand.
+   The record goes on to delivery only with it, or with the user's skip.

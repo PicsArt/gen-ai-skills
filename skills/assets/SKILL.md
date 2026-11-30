@@ -33,7 +33,7 @@ Call `picsart_asset_show`, read-only and free:
   When two films fit the name, ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) which one, with their names as the options. When no page
   has it, say in one line that no film has that name, and stop.
 
-Pass a `projectUid` only as a `type: "project"` reply gave it: the panel refuses any other folder.
+Give a `projectUid` only as a `type: "project"` reply gave it: the panel refuses any other folder.
 When the tool says the user is not signed in, or that Drive is unavailable, say so in one line.
 
 This panel is for looking. Browsing Drive folders is `picsart_drive_list`, reading a film's
