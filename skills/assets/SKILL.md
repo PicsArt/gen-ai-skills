@@ -1,6 +1,6 @@
 ---
 name: assets
-description: Open the Picsart Assets panel on what the user made with Picsart - their videos, images, audio, film characters, film props and film projects - newest first, with previews, or on one kind or one film when they name it. Use when the user wants to see what they made ("show my assets", "my film characters", "open the two-sisters film") or asks for the assets panel. Not for browsing Drive folders, and not for choosing a film's references for a generation.
+description: Open the Picsart Assets panel on what the user made with Picsart - their videos, images, audio, characters and places from films and cartoons, film props and film projects - newest first, with previews, or on one kind or one film when they name it. Use when the user wants to see what they made ("show my assets", "my film characters", "my cartoon characters", "open the two-sisters film") or asks for the assets panel. Not for browsing Drive folders, and not for choosing a film's references for a generation.
 metadata:
   title: Browse assets
   short-description: See your videos, images, audio, characters and films
@@ -25,7 +25,9 @@ Call `picsart_asset_show`, read-only and free:
 
 - **Nothing named:** call it with `{}`. Every kind opens, one tab per kind.
 - **One kind named:** call it with `type`: `video`, `image`, `audio`, `character`, `prop`, or
-  `project` for their films or projects.
+  `project` for their films or projects. Characters are the film's and the cartoon's together.
+  For places, a film's or a cartoon's, call it with `type: "location"`: they are not in the
+  panel that opens with `{}`.
 - **A film named:** call it with `{ "type": "project", "pageSize": 128 }` first. Find the film by
   its name among the projects it returns; while none fits and the reply says `hasNext`, call it
   again with the next `page`. Then call it with that project's `uid` as `projectUid`, and with
@@ -36,9 +38,10 @@ Call `picsart_asset_show`, read-only and free:
 Give a `projectUid` only as a `type: "project"` reply gave it: the panel refuses any other folder.
 When the tool says the user is not signed in, or that Drive is unavailable, say so in one line.
 
-This panel is for looking. Browsing Drive folders is `picsart_drive_list`, reading a film's
-assets for a generation is `picsart_asset_list`, and showing or picking the user's saved scene
-documents (characters, locations, templates, looks…) is `picsart_scene_library_list`: it opens the
+This panel is for looking. A saved cartoon character or place the user picks here comes back
+with its `library:<id>`, to place it in a scene. Browsing Drive folders is `picsart_drive_list`, reading a film's
+assets for a generation is `picsart_asset_list`, and showing or picking the user's other saved scene
+documents (templates, looks…) is `picsart_scene_library_list`: it opens the
 picker, and a picked card comes back as `libraryId`, `sceneUrl` and `kind`, to open with the scene tools
 or use with `picsart_scene_apply_preset` (`library:<id>`) or `picsart_scene_apply_template`.
 
