@@ -74,9 +74,9 @@ board and never shown as text.
 
 - [ ] The project folder exists and its uids are in the record.
 - [ ] Every generated picture was compiled, verified, quoted and bought on a yes.
-- [ ] Every picture was looked at before it went on a board.
-- [ ] Every generated person and prop is approved on `picsart_asset_approve` (a photographed person
-      is not put up for approval), and its `picsart_asset_save` result reads `locked: true`.
+- [ ] Every picture was looked at before anything used it.
+- [ ] Every generated person and prop passed your check, with no approval board, and its
+      `picsart_asset_save` result reads `locked: true`.
 - [ ] Every card's tag resolves to a single-view file (identity, wardrobe, each state, each prop),
       cut and checked.
 - [ ] A photo the user brought is saved as it came, matched on probe, and never put up for approval.
@@ -95,7 +95,7 @@ board and never shown as text.
       without them the cast is checked on the first draft takes. No separate still test was bought.
       Per-shot panels exist only for a storyboard or animatic in `requestedPreview`.
 
-Common mistakes: putting a picture on a board before looking at it; the rest are film-cast-design's
+Common mistakes: locking a picture before looking at it; the rest are film-cast-design's
 Traps.
 
 ## 6. Shooting

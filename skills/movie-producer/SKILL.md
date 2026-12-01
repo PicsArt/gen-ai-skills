@@ -94,7 +94,7 @@ other rule holds as this use case and picsart-video-rules say.
 - **Cast as stage 5 says.** Every person, mascot and product the story handles gets its locked
   pictures, faces included, exactly as stage 5 and film-cast-design say; a background figure nobody
   handles gets none, as film-cast-design says. A place in 2 or more runs, or whose scene cuts between
-  walls, gets its wide and room map. Each is quoted under its own SPEND (quote it in one line, then get the yes with `picsart_ask`, found as picsart-video-rules says, "Yes, go ahead" / "Yes, up to N credits for this task" / "No", else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says) and approved before the
+  walls, gets its wide and room map. Each is quoted under its own SPEND (quote it in one line, then get the yes with `picsart_ask`, found as picsart-video-rules says, "Yes, go ahead" / "Yes, up to N credits for this task" / "No", else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says) and locked before the
   draft. No key frames, scene pictures, storyboard or
   animatic unless the user asks; the only animatic question is rule 8's, for an ad over 30 s where
   one pays off.
@@ -276,15 +276,14 @@ Then film-cast-design's conveyor, in one pass:
    quote.
 3. Dispatch on the yes as one batch (picsart-video-rules, SPEND), with `folderUid` set to Assets, and
    let the batch's card follow the jobs as picsart-video-rules says.
-4. Look at each picture (picsart-video-rules, Asset URLs) before anything uses it, then put them all on
-   `picsart_asset_approve` in one call (at most 12 tiles; more go on a second board), with the one thing to judge them by as the board's `judge`, and one line per tile as its `assets[].why`.
-5. Act on the reply as `references/board-replies.md` says. Each approved asset is cut into views and
-   locked with `picsart_asset_save`, as film-cast-design says. Before regenerating a rejected
-   picture, save that version as `rejected` and record it as below. The replacement is regenerated
-   under its own SPEND and shown alone on a fresh board, with `assets[].version`; omit `assets[].previousUrl` when the previous picture
-   was rejected. A discarded tile is recorded as rejected and never used.
+4. Look at each picture (picsart-video-rules, Asset URLs) before anything uses it. A picture that
+   passes your check is approved: there is no approval board and no question about it.
+5. Each approved asset is cut into views and locked with `picsart_asset_save`, as film-cast-design
+   says. A picture that fails your check, or that the user rejects in a message, is a rejected
+   picture: save that version as `rejected` and record it as below. The replacement is regenerated
+   under its own SPEND, with a new `sheetVersion`.
 
-A person the user photographed is saved as it came and is not put up for approval: it is theirs.
+A person the user photographed is saved as it came: it is theirs.
 film-cast-design flags what it cannot settle on its own, about a photo the user brought or about the
 film's era. Raise each flag once, as one short ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) with the options film-cast-design names. Anything
 generated is its own SPEND.
@@ -303,7 +302,7 @@ view's position; preserve unknown provenance on older records.
 Record its tag, version, file uid, URL and all extracted view/panel URLs in the project's
 `rejectedAssets[]`, and mark that version's asset row `rejected`. Confirm the save succeeded before
 a replacement is generated; on failure keep the local rejected entry and retry the save, never reuse it.
-A replacement gets a new version and stays in review until the user approves it.
+A replacement gets a new version and is locked once it passes your check.
 
 Never show a rejected picture again, including in a comparison, `previousUrl`, an old plan card or
 an asset recap. Never pass any part of it as a reference: no full-body front, profile, crop, view
@@ -327,9 +326,9 @@ also gets its opening scene picture cut from its wide. Reuse one map per place a
 geography. Record the URLs in `scenes[].pictures` and the geography line in `scenes[].geography`.
 
 Compile and verify the required pictures, quote them together with SPEND (quote it in one line, then get the yes with `picsart_ask`, found as picsart-video-rules says, "Yes, go ahead" / "Yes, up to N credits for this task" / "No", else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says), then generate the
-independent pictures in a batch. Check each before its board review, including the cast's faces,
-opening positions and room geometry where they show. Use `picsart_asset_approve` for the location references
-and apply `references/board-replies.md`. Reuse approved pictures already in the record. A real app's
+independent pictures in a batch. Check each before it is used, including the cast's faces,
+opening positions and room geometry where they show. A location reference that passes your check is approved, with no board;
+one that fails is regenerated under its own SPEND. Reuse approved pictures already in the record. A real app's
 screen is built as a scene layer from the user's screenshots or recording, never generated.
 
 **No still test.** The cast is checked where it first appears, on the scene pictures or, without
@@ -349,8 +348,8 @@ Record it in `requestedPreview` (`kind: "storyboard"` or `"animatic"`, `status: 
 `by: "user"` or `"recommended"`) and load film-animatic for that work. Record the answer to rule 8's
 question in `animaticChoice` (`"animatic"` or `"straight"`); a resume reads it and never asks again.
 A recommended animatic the user took is bought under its own SPEND (quote it in one line, then get the yes with `picsart_ask`, found as picsart-video-rules says, "Yes, go ahead" / "Yes, up to N credits for this task" / "No", else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says). A request for a **storyboard** uses
-its panel method only: quote and make the requested panels, check them, and review them on
-`picsart_asset_approve`. It does not buy voices, music or a timed animatic. A request for an
+its panel method only: quote and make the requested panels, check them, and SHOW them as
+picsart-video-rules says. It does not buy voices, music or a timed animatic. A request for an
 **animatic** uses its timed-preview method and voice-over-generation for its sound; quote the
 needed pictures and sound with SPEND (quote it in one line, then get the yes with `picsart_ask`, found as picsart-video-rules says, "Yes, go ahead" / "Yes, up to N credits for this task" / "No", else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says), then validate, check and REVIEW the preview as that
 skill says. Reuse the approved cast and location references in either case.

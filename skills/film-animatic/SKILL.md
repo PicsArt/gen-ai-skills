@@ -46,10 +46,10 @@ One panel per shot, at the film's frame:
   checked as the compiler's `check` says, and sent verbatim to `picsart_generate`.
 - **One quote for every panel of the film or episode**, and one batch on the yes (at most 10 a
   call), filed in the project's Assets folder before you look at them.
-- **Continuity against the master.** Look at each panel beside its scene picture before it goes on
-  a board: the same faces and wardrobe as the locked views, the same light and set, the eyeline and
-  screen direction the card says. Put them on `picsart_asset_approve`, 12 tiles a board, with
-  "continuity with the scene picture" as its `judge`. A changed panel is its own SPEND.
+- **Continuity against the master.** Look at each panel beside its scene picture before it is
+  used: the same faces and wardrobe as the locked views, the same light and set, the eyeline and
+  screen direction the card says. A panel that passes is used, with no approval board:
+  the user sees the panels in the storyboard or the animatic. A changed panel is its own SPEND.
 - **A real app's screen is built, never generated.** A phone or a computer screen in a shot is a
   scene layer built from the user's own screenshots or recording (stills with
   `picsart_media_video_stills`), laid into the panel's screen area, one state per beat. A

@@ -82,7 +82,6 @@ A board's opening result is not a decision. Wait for its feedback. Use these rep
 | `film_setup_feedback` | Require `verdict: "locked"`; retain `selections` and `stylePrefix` verbatim |
 | `model_choice_feedback` | Store `chosen.id` and `chosen.name`; a story comment needs a rewritten scene and fresh board |
 | `shotlist_board_feedback` | Replace the approved scenes and runs, never merge; retain non-board fields by shot id |
-| `asset_review_feedback` | Approved tiles go to view extraction and locked save; regenerate only `changes`; never use `discarded` |
 | `render_monitor_feedback` | Match `done` and `failed` rows by `jobId`; use label only when absent; save finished results before review; `unchecked` rows follow SPEND rule 4 of the `picsart-video-rules` skill |
 | Scene editor reply | `approved` or `needs_changes`; preserve `edited`, `documentUrl`, `comments` and `timelineComments`, including user trims |
 
@@ -162,12 +161,12 @@ proper `folderUid` on every generation and job-status call, and `projectFolderUi
 Save finished pictures and takes before showing them. A filed file is not promised permanent.
 
 Use film-cast-design to design and lock the WHOLE series inventory once: people, sets and props.
-Quote its compiled and verified reference batch under one SPEND, then review the landed pictures
-on `picsart_asset_approve` (at most 12 tiles per board). On approval, cut views and save with
+Quote its compiled and verified reference batch under one SPEND, then look at each landed picture
+(picsart-video-rules, Asset URLs); there is no approval board. Cut views from each picture that passes your check and save with
 `picsart_asset_save`, `status: "locked"`, `projectFolderUid` and `sheetVersion`. This files the
 asset in the project's Library. Read `locked` in the result; `saved` alone does not establish a lock.
-A changed tile gets its own SPEND and a fresh board with `assets[].version` and `assets[].previousUrl`. Approved
-tiles never reappear on a board. A supplied person's photo is theirs, not a redesign invitation.
+A picture that fails your check, or that the user rejects in a message, gets its own SPEND and a new
+`sheetVersion`. A supplied person's photo is theirs, not a redesign invitation.
 Raise film-cast-design's photo or era flags in one short ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) with its named options.
 
 Later episodes call `picsart_asset_list` with `projectFolderUid` and reuse locked rows.
@@ -217,7 +216,7 @@ episode's runs, already in the series Library from an earlier episode, or whose 
 walls gets its wide and room map, as film-shot-generation's scene-pictures reference says; any other
 place gets neither, and its descriptor is enough. Without an animatic they are generated from the
 place's descriptor. Reuse suitable locked plates rather than recreating sets. SPEND (quote it in one line, then get the yes with `picsart_ask`, found as picsart-video-rules says, "Yes, go ahead" / "Yes, up to N credits for this task" / "No", else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says) on the new
-ones as one batch, then ASK through asset review.
+ones as one batch, then check each before it is used.
 
 **The animatic.** An episode of 30 s or less gets no scene pictures, panels or animatic unless the
 user asks for it; 5d opens its runs from the locked cast's views and each place's wide and map (or
@@ -233,10 +232,10 @@ ask anything about it.
 With an animatic, use film-shot-generation for each scene picture, cut from its wide, and
 film-animatic for one panel per shot, checked against its scene picture. A real app's screen is a
 scene layer built from the user's own screenshots or recording, never generated. SPEND (quote it in one line, then get the yes with `picsart_ask`, found as picsart-video-rules says, "Yes, go ahead" / "Yes, up to N credits for this task" / "No", else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says) on the
-episode's scene pictures and panels as one batch, then ASK through asset review. Batch generation
-follows picsart-video-rules; review boards hold at most 12 tiles. Check the cast's faces on these
+episode's scene pictures and panels as one batch, then check each before it is used; there is no
+approval board. Batch generation follows picsart-video-rules. Check the cast's faces on these
 pictures as film-cast-design says; there is no separate still test. Only a change the user asks for
-returns an asset through stage 4, under its own SPEND, with a new version and fresh review.
+returns an asset through stage 4, under its own SPEND, with a new version.
 
 Then the sound, as film-animatic says: every line in the cast's locked voice, a bed per scene and
 the cards' effects, on one SPEND (quote it in one line, then get the yes with `picsart_ask`, found as picsart-video-rules says, "Yes, go ahead" / "Yes, up to N credits for this task" / "No", else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says), each line's real length probed. Build, validate and

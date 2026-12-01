@@ -3,7 +3,7 @@
 A vertical 9:16 sing-along for small children: one cute round animal per sung line, standing in a soft storybook
 place, with the line itself in big rounded white letters at the lower third and its key word lit on a yellow
 pill. Every animal, prop and place is generated as SVG and imported as editable shape paths, split by part so the
-parts move, then painted over in the scene with oil-pastel strokes: swirls that follow each round body, oval dabs
+parts move, then painted with the scene's pastel fill brush: swirls that follow each round body, oval dabs
 across the sky, water and grass, a thin warm outline, big glossy eyes and blush. Unlike
 [simple shapes](simple-shapes.md) it has shading and texture and no human rig; unlike
 [watercolour storybook](watercolour-storybook.md) it has a cast and its words are a sing-along caption, not a
@@ -43,19 +43,17 @@ always reads as the word being sung.
   lighter and darker shapes of the same hue, one thin warm-dark outline, round joins. No gradients, filters,
   masks, clip paths, text or transforms, so every shape imports.
 - **The brushwork makes the style, and it is added in the scene.** The generated SVG is clean vector; painted over
-  it, it reads as oil pastel. Two layers of strokes, both `blendMode` `soft_light`, about two thirds warm white
-  `#ffffff` and one third warm dark `#2a1c18`:
-  - *Over the place:* one shape layer of horizontal overlapping oval dabs (22-40 x 9-15 px, a few degrees of tilt,
-    fill opacity 0.3-0.65, about 4200 per 608x1080 of frame; scale them and their count with the frame) under the
-    animal and over the sky, water and ground, so every big fill turns into brick-like pastel dabs.
-  - *Inside each animal part and each set piece* (barn, peaks, floe, moon, lily pad, flowers): short curved
-    strokes (10-22 px long, 4-7 px wide, opacity 0.4-0.75, about one per 32 px² of the part's box) that run round
-    the part's centre, so a round body shows swirls that follow its form. A big flat piece (a hill, a sand bank)
-    takes them laid along the ground instead; a swirl that size reads as a vortex. Clip them to the part: turn the
-    part's layer into a `composition` content of two layers, the part's shapes and the strokes, with the strokes'
-    `mask.clip` a copy of the part's shapes (`mode` `alpha`). Transform, animations and `parentId` stay on the outer
-    layer, so the strokes move with the part. Give the outer layer `anchor` `[0, 0]` when it has none: a
-    composition anchors at its centre. Leave the eyes unpainted so they stay glossy.
+  it, it reads as oil pastel. Give every imported `fill` a `brush` with `tip` `pastel`: the engine paints the
+  fill as pastel and lays crisp marks over it, about two thirds light and one third warm dark, in soft light and
+  clipped to the fill. Values for a 1080-wide frame (scale `size` with the frame):
+  - *The place* (sky, water, ground, peaks): `{"tip": "pastel", "size": 64, "coverage": 1, "streaks": 0.75,
+    "angle": 0}`, horizontal oval dabs that turn every big fill into brick-like pastel.
+  - *Each animal part and round set piece* (a body, a flipper, a floe, the moon, a lily pad): the same with
+    `"flow": "around"` and `"size": 28`, short curved strokes that run round the fill so a round body shows
+    swirls that follow its form. A big flat piece (a hill, a sand bank) keeps the place's straight flow; a swirl
+    that size reads as a vortex.
+  - Give each layer its own `seed`, so no two parts share a pattern. Leave the eyes without a brush so they stay
+    glossy. `pastel` and `flow` are for fills only; a stroke or a text refuses them.
   Add `film_grain` at about 0.05 on the whole frame for the paper.
 - **Places are a few big parts:** sky, a back band (hills, snowy peaks, a barn), the ground or water with short
   grass or wave strokes, and one sky object. Import each as its own layer so the sun can pulse, the cloud drift,
@@ -130,17 +128,16 @@ it sings, so it stays the same animal.
 
 ## Scene features used
 
-`picsart_scene_import_svg_path` (`svg` or `svgUrl`, one shape layer per part), `stroke` with `lineCap` round, text `stroke`
-with `order` `fill-over-stroke`, `drop_shadow`, `blendMode` `soft_light` on the brush layers, a `composition`
-content with `mask.clip` (strokes clipped to a part), `film_grain`, layer `parentId` (a flipper on its body, a sheep riding the moon) and Lua `expression` tracks for the sway, breath,
+`picsart_scene_import_svg_path` (`svg` or `svgUrl`, one shape layer per part), a fill `brush` with `tip` `pastel` (`flow`
+`around` on round parts), text `stroke` with `order` `fill-over-stroke`, `drop_shadow`, `film_grain`, layer `parentId` (a flipper on its body, a sheep riding the moon) and Lua `expression` tracks for the sway, breath,
 bob and twinkle.
 
 ## Frame checklist (on top of [FRAME.md](FRAME.md))
 
 1. The frame is vertical 9:16, one animal in the middle band, the caption in the lower third and clear of its face.
 2. Every animal is the imported SVG with its soft shade, thin warm line, big glossy eyes and blush.
-3. Oval dabs cover the place and curved strokes cover every animal part and set piece; the eyes and the caption
-   stay crisp.
+3. Every fill of the place shows oval pastel dabs and every animal part and round set piece shows curved strokes;
+   the eyes and the caption stay crisp.
 4. Yellow appears only as the pill behind the sung key word.
 5. Something gentle moves in every frame; nothing jitters, and no two things move in step.
 
@@ -150,7 +147,7 @@ QC leans on the contact sheet across each line (the pill on its beat, the blink 
 
 Generate the places and animals (one `picsart_generate` call with `items`, about 2 credits each), import each
 place's parts as layers of a 1080x1920 scene, import each animal's parts as layers of its own saved scene, then
-add the brush layers and the caption layers. Key the pill and the dark key word to the sung beat, the sway, breath
+give every fill its pastel `brush` and add the caption layers. Key the pill and the dark key word to the sung beat, the sway, breath
 and twinkle as expressions. Validate, check a still at the pill beat, then a contact sheet across the line.
 
 **The song.** One sung line per animal from `elevenlabs-music-v2` (`duration` 10, `isInstrumental` false, about
@@ -164,8 +161,10 @@ softly." Trim to the clip with a 1 s fade out. Find when the key word is sung wi
 
 - **Do** generate the animals and places as SVG and import them as paths, one layer per moving part.
 - **Do** light only the one key word of each line.
-- **Do** paint every animal part and set piece and the whole place with the soft-light strokes; flat vector reads
-  as a different style.
+- **Do** give every fill of the animals, set pieces and place a pastel `brush`; flat vector reads as a different
+  style.
+- **Don't** draw the pastel marks as thousands of separate shapes; the fill brush paints them at a fraction of
+  the cost.
 - **Don't** use generated raster pictures, a thick black ink line, gradients or filters in the SVG, a detailed
   hard-edged background, or one big swirl across a hill.
 
