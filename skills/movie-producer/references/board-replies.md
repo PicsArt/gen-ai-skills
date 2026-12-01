@@ -44,24 +44,24 @@ against them.
 - `overCeiling` means the run cannot be generated as one video. Say so, and propose the split.
 - An `action` or `line` that changed what happens is a story note: rewrite the paragraph first.
 
-## Pictures: `asset_review_feedback`
+## Pictures: no board
 
-| Field | Use |
+Cast, prop and place pictures have no approval board and no reply to read. You look at each one, and
+what happens next depends on your check and on what the user says in a message.
+
+| What happened | Use |
 |---|---|
-| `approved[]` | Each is locked: cut its views and save it with `picsart_asset_save`, `status: "locked"`. A `note` on an approved tile is kept on the asset's row |
-| `changes[]` | Each carries a `note`, and `models` when the user asked to try other models. First save that version with `picsart_asset_save`, `status: "rejected"`, and add its tag and file to `rejectedAssets[]`. Then regenerate THAT asset with the note folded into its own prompt, and change nothing else |
-| `discarded[]` | The unchosen siblings of a same-tag, several-model comparison. Save them as `rejected` and record their tags and files in `rejectedAssets[]`; never show, use or regenerate them |
-| `total` | `approved` + `changes` + `discarded` always equals it |
-| a general note | Applies to the whole board; fold it into each change it concerns |
+| a picture passed your check | It is approved: cut its views and save it with `picsart_asset_save`, `status: "locked"` |
+| a picture failed your check, or the user said no to it | First save that version with `picsart_asset_save`, `status: "rejected"`, and add its tag and file to `rejectedAssets[]`. Then regenerate THAT asset with the note folded into its own prompt, and change nothing else |
+| a general note from the user | Applies to every picture it concerns; fold it into each change |
 
 Every new save above includes `identityReferences`: the user's original photo URLs, or `[]` for
 all-generated views. An update or rejection carries that version's saved provenance unchanged.
 
-After changes, open a FRESH board with only the changed assets, each with `assets[].version` (`"v2"`) and
-no `assets[].previousUrl` pointing at a rejected picture. Never show a rejected sheet or use any view
+A replacement is a new `sheetVersion` (`"v2"`). Never show a rejected sheet or use any view
 or panel from it as a reference. One rejected view rejects the whole sheet unless the user explicitly
-said otherwise. Keep the user's original photos as the identity references for replacements. Approved assets never reappear. Repeat
-until `changes` is empty. A change is a new generation: its own SPEND.
+said otherwise. Keep the user's original photos as the identity references for replacements.
+A change is a new generation: its own SPEND.
 
 ## Renders: `render_monitor_feedback`
 
@@ -71,7 +71,7 @@ Only a row without a `jobId` is matched by the `label` you gave it.
 
 | Field | Use |
 |---|---|
-| `done[]` | `{ label, model, url, jobId }` per finished job, with `urls` too when it made several. With `filedIn` set the card already saved them into the call's folder: use each `driveUrl` (`driveUrls` for several outputs) and make no `picsart_drive_upload` for them; save only an output it did not file (a take with neither field, or a URL under `unsavedUrls`), with one `picsart_drive_upload` (picsart-video-rules's SPEND rule 4). Log each, look at it, and put it up for the user's verdict in this turn |
+| `done[]` | `{ label, model, url, jobId }` per finished job, with `urls` too when it made several. With `filedIn` set the card already saved them into the call's folder: use each `driveUrl` (`driveUrls` for several outputs) and make no `picsart_drive_upload` for them; save only an output it did not file (a take with neither field, or a URL under `unsavedUrls`), with one `picsart_drive_upload` (picsart-video-rules's SPEND rule 4). Log each and look at it in this turn. A take waits for the user's verdict on the cut; a cast, prop or place picture that passes your check needs none |
 | `failed[]` | `{ label, model, error, jobId }`. Regenerate only these, each under a SPEND of its own, after reading the error |
 | `unchecked[]` | `{ label, model, job, jobId }`: jobs the card couldn't check, which may have finished. Follow SPEND rule 4 of the `picsart-video-rules` skill for them, never regenerate them |
 

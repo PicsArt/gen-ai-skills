@@ -264,7 +264,7 @@ Skills the use cases load:
 | [`screen-ui-redesign`](./skills/screen-ui-redesign) | Recreate the screens of a recording as designed motion UI. |
 | [`sd2-pe`](./skills/sd2-pe) | Use only for a Seedance 2.0 model (model ids seedance-2.0*): optimizes user prompts for Seedance 2.0 multi-modal video generation. |
 | [`sd25-pe`](./skills/sd25-pe) | Use only for a Seedance 2.5 model (model ids seedance-2.5*): optimizes text, stories, or optional multimodal references for Seedance 2.5 text-to-video, multi-reference generation, keyframes, storyboards, blockouts, video editing, audio editing, or extension. |
-| [`social-posting`](./skills/social-posting) | Offer once to post a final video the user approved to their own TikTok, Instagram, YouTube or other connected accounts, and on a yes post it through the app's post preview. |
+| [`social-posting`](./skills/social-posting) | Offer once to post a final video or image the user approved to their own TikTok, Instagram, YouTube or other connected accounts, and on a yes post it through the app's post preview. |
 | [`speech-aware-cutting`](./skills/speech-aware-cutting) | Choose the moments of talking footage worth keeping and cut them so no one is clipped mid-sentence. |
 | [`spoken-captions`](./skills/spoken-captions) | Put spoken words on screen from the transcript. |
 | [`visual-style`](./skills/visual-style) | A video's style, chosen by eye and kept. |

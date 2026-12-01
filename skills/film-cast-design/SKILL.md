@@ -1,6 +1,6 @@
 ---
 name: film-cast-design
-description: Make a film's people, props and places consistent on pictures - line-keyed descriptors, one sheet per person and one plate per prop compiled by Picsart, reading an asset review, cutting each panel into its own view, locking the approved asset, and the user's own photos kept as they came. Use when a film needs its cast, props or places designed, pictured, locked or repaired.
+description: Make a film's people, props and places consistent on pictures - line-keyed descriptors, one sheet per person and one plate per prop compiled by Picsart, reading the user's notes on a picture, cutting each panel into its own view, locking the approved asset, and the user's own photos kept as they came. Use when a film needs its cast, props or places designed, pictured, locked or repaired.
 user-invocable: false
 ---
 
@@ -116,9 +116,10 @@ instead, as film-shot-generation says.
 4. Sheets are generated at the model's highest resolution, so every panel has pixels to spare.
 5. Every independent picture goes in the same batch. A failed one blocks only what depends on it.
 
-## Reading the review
+## After your check
 
-Every tile comes back approved, changed or discarded.
+There is no approval board. A picture that passes your own check is approved; a note from the user,
+on a take's card or typed in the chat, changes or rejects it.
 
 - **A change is surgical**: the named line or panel, nothing else. A point defect on an otherwise
   sound sheet is a masked edit with an image edit model, not a re-roll.
@@ -135,7 +136,7 @@ Every tile comes back approved, changed or discarded.
   `picsart_asset_list`. A draft or review save returns `locked: false` with a `remaining`
   list. `stressTest` is recorded only, never a lock condition: pass it when the user asked for a
   spot-check and it ran; a battery with failures blocks the lock until fixed or noted in `waived`.
-- **Discarded** siblings are never used.
+- **A rejected** version is never shown or used again.
 
 ## Check the cast where it first appears
 
@@ -187,7 +188,7 @@ room, not its clean pictures.
 
 - A sheet or a user's composite sent whole to a video model, with the panel named in words. No
   pointer works: cut the panel.
-- Cutting before approval, or from a preview instead of the full picture.
+- Cutting before the picture passed your check, or from a preview instead of the full picture.
 - Guessing the grid instead of reading the boxes from the pixels.
 - A sheet on a scenic background; two people on one sheet; faces too small to cut.
 - Saying an asset is locked because the save came back `saved`.
