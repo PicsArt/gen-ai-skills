@@ -9,6 +9,8 @@
   "homepage": "https://picsart.com",
   "repository": "https://github.com/PicsArt/gen-ai-skills",
   "license": "MIT",
+  "icon": "./assets/icon.png",
+  "privacyPolicyUrl": "https://picsart.com/privacy-policy/",
   "keywords": [
     "picsart",
     "gen-ai",
