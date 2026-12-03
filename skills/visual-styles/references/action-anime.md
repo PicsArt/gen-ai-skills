@@ -97,7 +97,7 @@ kick, a wind-up), 9:16 for an upright one (standing, landed), 16:9 for a set. Qu
 
 ## Characters
 
-The first character's base names the style in words. Draw it twice and keep the cleaner:
+The first character's base names the style in words. Draw it once, never two to pick from; draw it again only when it fails a check, and quote that redraw first:
 
 > Action anime character for 2D cut-out animation, <view and pose, below>. <who they are: age, build, hair,
 > eyes, expression>, <outfit and its colours>. Bold black outlines of varying weight, thicker on the outer edge,

@@ -42,8 +42,8 @@ would clarify. Reject it when it only repeats another layer's gesture or compete
 2. Use `picsart_scene_query_layout` at the start, interior, landing, and hold of each suspect
    motion. Query both sides of a seam. Map nested or layer-local clocks to root time before
    comparing values. If there is an explicit geometric expectation, use
-   `picsart_scene_check_contracts` over its intended window, and `picsart_scene_check_motion` for
-   frame-complete motion expectations.
+   `picsart_scene_lint_layout` `relationships` over its intended window (one call per window), and
+   `picsart_scene_check_motion` for frame-complete motion expectations.
 3. Use `picsart_scene_contact_sheet` with explicit `times` for decisive frames, including an
    interior frame rather than endpoints alone. Inspect pixels for visibility, crop, blur, text
    readability, and overlapping attention.

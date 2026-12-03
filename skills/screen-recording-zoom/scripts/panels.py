@@ -43,7 +43,7 @@ USAGE = 'usage: panels.py [input.json]; with no file, the input is read from std
 def panel_mask(id_: str, panel: Box, roundness: float = 36) -> Dict[str, Any]:
     """A media layer's `mask`: a white rounded rect the panel's size, centred on it."""
     return {
-        'layer': {
+        'clip': {
             'id': id_,
             'transform': {'position': center(panel)},
             'content': {'kind': 'shape', 'items': [{'type': 'rect', 'size': [panel['w'], panel['h']], 'roundness': roundness}, {'type': 'fill', 'color': '#ffffff'}]},
@@ -92,8 +92,10 @@ def nest_panel(layer: Layer, src: Size, rec: Dict[str, Any], assets: Dict[str, A
     positions shift by the panel's origin, and the scale changes with the fit base of the smaller box.
     The nested scene goes into `assets`.
     """
-    mx, my = layer['mask']['layer']['transform']['position']
-    mw, mh = layer['mask']['layer']['content']['items'][0]['size']
+    # Saved panels from before the rename keep the mask's shape under `layer`.
+    shape = layer['mask'].get('clip') or layer['mask']['layer']
+    mx, my = shape['transform']['position']
+    mw, mh = shape['content']['items'][0]['size']
     ox = mx - mw / 2
     oy = my - mh / 2
     content = layer['content']

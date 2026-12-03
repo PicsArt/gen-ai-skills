@@ -211,10 +211,13 @@ A chibi has four joints. That is the whole rig.
 | each arm | stays part of the body picture, bent over a mesh | the shoulder: swings up to about 35 degrees, no elbow |
 | eyes and mouth | patches from the face edits, on the head | swapped, never faded |
 
-- The bold line is a line of one colour, so the pieces are cut by hand along it as character-rigging's
-  `references/cut-any-edge.md` says.
-- The head hides the top of the body. Fill the body a few pixels up under the chin with its own colour so a
-  tilt shows no gap.
+- The bold dark-brown line reads as ink, so the pieces are cut by `picsart_scene_cut_parts` with
+  `labels.regions.edge: "auto"` (its `summary.edge` comes back `dark`). Run `seedMap: "base"` first: the hair,
+  the face and the mouth are areas of the head, every other area is the body's (`rest: "body"`). A face that
+  comes back in one area with the clothes (`seeds_share_region`: an open collar or a hood) needs a seam across
+  the neck just under the chin, from background to background.
+- The head is `front: true` on the body, pivoting at the chin. The cut runs the body on under the chin, so a
+  tilt shows no gap. A warning that moves the head's pivot onto the hair is wrong: keep the chin.
 - An arm is too short to hinge. It bends over a mesh from the shoulder, its root following the body. Weight only
   what lies past the shoulder sideways, blended over the first half of the arm, and the whole hand fully: a hem
   or a hand that is half on the arm tears. Past about 35 degrees the drawn sleeve smears; for a bigger move order
@@ -297,8 +300,8 @@ sweat drop a slide whistle, a sparkle a chime, a shock a sting. Voices are short
 1. **Pictures:** quote every batch with `picsart_preflight`, then generate with `picsart_generate` as
    [Pictures](#pictures) says: one base and one edit per face for each character, every new picture with an
    earlier one of the same cartoon in `imageUrls`.
-2. **Characters:** cut the head, the body and the face patches by hand along the bold line, each saved as a
-   transparent picture; save each character once, rig and pictures together, as
+2. **Characters:** cut the head and the body with `picsart_scene_cut_parts` as
+   [The cut and the joints](#the-cut-and-the-joints) says; save each character once, rig and pictures together, as
    [Rules every style shares](../SKILL.md#rules-every-style-shares) says.
 3. **Card and marks:** shape layers in the scene, the marks parented to the character's head so they follow it.
 4. **Motion:** keys with step or sharp ease-out easing; swap faces and cards on the same frame.

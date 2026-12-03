@@ -37,7 +37,7 @@ Report cost exactly as the tool or the UI reports it. If a tool result or the UI
 credit amount you did not expect, tell the designer plainly.
 The **sole exception** is **generating video** (`picsart_generate` and the generative tools), which spends
 credits — and it **never runs without the designer's explicit, informed consent**: show the balance,
-quote the exact cost and SPEND (quote it in one line, then get the yes with `picsart_ask`, found as picsart-video-rules says, "Yes, go ahead" / "Yes, up to N credits for this task" / "No", else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says) (full gate in *Video generation* below). No other part of this
+quote the exact cost and SPEND (the question itself carries the quote, whatever form asks it: the amount in the unit the quote and the balance give (credits, or US dollars for an API balance) and what is left after ("About 40 credits, 120 left after this. Go ahead?"), or, where no amount is known in advance, that it charges and that the amount is not known ("This charges; the amount is not known in advance. Go ahead?"), since a quote only in the text before a question may be folded away or covered; the options, the same on every question surface: for a quote in credits, "Yes, go ahead" / "Yes, up to N credits for this task" / "No"; for a quote in US dollars, or none, "Yes, go ahead" / "No" alone, never the credit-limit option, and no credit spend limit covers that call, since no credit limit can be checked against it; get the yes with `picsart_ask`, found as picsart-video-rules says, with those options, else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says) (full gate in *Video generation* below). No other part of this
 pipeline currently charges.
 
 **About the "writes" / "charged" badge on `export` / `contact_sheet`.** Both dispatch a real GPU
@@ -221,8 +221,8 @@ activities, three different rules:
   scene validates or rendered — these are *ground truth*. **Do not eyeball, describe, or infer
   the composition from the image and act on that guess** — your visual read is not a substitute
   and will be wrong about coordinates, layer boundaries, and fonts. Read each through the tool
-  that owns it: `picsart_scene_query_layout`, `picsart_scene_diff_layouts` (what changed between
-  two frames — opacity-blind, so check fades yourself), `picsart_scene_capabilities`,
+  that owns it: `picsart_scene_query_layout` (read on each of two frames for what changed between
+  them — and check fades yourself), `picsart_scene_capabilities`,
   `picsart_media_probe`, `picsart_scene_fonts`, `picsart_scene_validate`.
 - **Judgment is yours — apply it on the facts, with the designer.** What moves, which preset,
   what timing, which element is focal, essential vs decorative, when to override a default — this
@@ -233,6 +233,9 @@ activities, three different rules:
 - **Author through tools — never hand-write the artifact.** `picsart_scene_patch`,
   `picsart_scene_apply_preset`, `picsart_scene_apply_template`. **Never hand-write scene
   JSON, or type a coordinate/value you didn't get from a tool** — mint every edit through the tool.
+  The one exception is a layout no template or recipe fits (motion-design-craft's ASSET-COMPOSITION):
+  measure the supplied assets with tools, choose the layer values deliberately, and enter them
+  through `picsart_scene_patch`.
 - **Show / preview**: `picsart_scene_editor` (view the motion moving) or `picsart_scene_export` (a rendered video). Never describe motion in prose.
 - **Validate / render**: `picsart_scene_validate`, `picsart_scene_export`. Run `picsart_scene_lint_layout` too whenever it's in your tool list — a cheap automatic overlap/z-order round over the whole timeline, done **before** the `contact_sheet` eye check (it's opacity-blind, so the eye check follows it, never replaces it).
 
@@ -354,14 +357,13 @@ watched — a still hides everything. A gate passes only on evidence (a tool res
 recorded waiver, a user's yes) or a conscious override. Before naming the next stage,
 print the gate check with ✓/✗ and the evidence.
 
-**Export and Drive-save are user-initiated — never automatic.** Do **not** call
+**Export only to deliver; Drive-save only on request.** Do **not** call
 `picsart_scene_export` on your own to "show" a result (the editor already plays it on
-free frames), and do **not** upload or save the output to Picsart Drive (`picsart_drive_upload`,
-`driveSave`) as an automatic step. Both the final render *and* saving to Drive
-happen only when the designer explicitly asks for them (or clicks the panel's own
-control) — offer them, don't perform them. Producing a deliverable and stashing it in the
-user's Drive without being asked is exactly the silent, unwanted side effect this gate
-exists to prevent.
+free frames). The final render happens once — when the designer approves the last review,
+or asks for it (picsart-video-rules, DELIVER). Saving to Picsart Drive (`picsart_drive_upload`,
+`driveSave`) happens only when the designer asks for it (or clicks the result card's own
+save control) — offer it, don't perform it. Stashing a deliverable in the user's Drive
+without being asked is exactly the silent, unwanted side effect this gate exists to prevent.
 
 ## Stage 2 — compose the layers into live frames
 
@@ -458,7 +460,7 @@ jumps into the first transition is a slideshow tell (full craft in the `motion-d
 *The opening beat*).
 
 **First, analyze the whole frame sequence — a "pair" isn't always two frames.** Before you start
-pairing, read the run with the diff tools (`picsart_scene_diff_layouts` / `query_layout`, never by
+pairing, read the run with `picsart_scene_query_layout` on each frame (never by
 eye) and find the stretches that are really **one motion across several frames**: a **scroll** (frame
 k, k+1, k+2… are the same page translated along one axis), a **zoom/pan** (B is A scaled/cropped), or
 a **highlight-in-place** (B is A with emphasis). Those runs collapse into a **single continuous beat

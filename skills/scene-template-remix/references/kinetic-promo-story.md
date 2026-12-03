@@ -25,14 +25,28 @@ default holds at 1.5, 4, 8, 10.8, 12.8 and 14.4 seconds. Read `active` as well a
 `visible`: inactive authored layers can retain their visibility flag. Get actual
 IDs from the query after nesting/inline edits; do not guess generated prefixes.
 
-The following contract records two intended checks and a rotated-containment limitation. Run it with `picsart_scene_check_contracts` and read each verdict. Retain unsupported rotated containment as inconclusive; do not silently count it as success:
+The following three lint inputs, one window each, record two intended relationships (panel-copy-fits, then panel-exits-together) and a rotated-containment limitation (tilted-heading-containment). Run each with `picsart_scene_lint_layout` and read each relationship's verdict. Retain unsupported rotated containment as inconclusive; do not silently count it as success:
 
 ```json
 {
-  "version":1,"timeSpace":"root","contracts":[
-    {"id":"panel-copy-fits","window":{"start":3.4,"end":4.7,"step":0.25},"assert":{"kind":"contains","anchor":{"id":"beat_1__beat-owner__panel-paper"},"members":[{"id":"beat_1__beat-owner__heading"},{"id":"beat_1__beat-owner__subheading"}],"paddingPx":40}},
-    {"id":"panel-exits-together","window":{"start":4.835,"end":5.3,"step":0.03333333333333333},"assert":{"kind":"translation","anchor":{"id":"beat_1__beat-owner__panel-paper"},"members":[{"id":"beat_1__beat-owner__heading"},{"id":"beat_1__beat-owner__subheading"}],"tolerancePx":0.1}},
-    {"id":"tilted-heading-containment","window":{"start":10.5,"end":11.2,"step":0.25},"assert":{"kind":"contains","anchor":{"id":"beat_3"},"members":[{"id":"beat_3__beat-owner__heading"}],"paddingPx":40}}
+  "t0":3.4,"t1":4.7,"step":0.25,"relationships":[
+    {"kind":"contains","anchor":{"id":"beat_1__beat-owner__panel-paper"},"members":[{"id":"beat_1__beat-owner__heading"},{"id":"beat_1__beat-owner__subheading"}],"paddingPx":40}
+  ]
+}
+```
+
+```json
+{
+  "t0":4.835,"t1":5.3,"step":0.03333333333333333,"relationships":[
+    {"kind":"translation","anchor":{"id":"beat_1__beat-owner__panel-paper"},"members":[{"id":"beat_1__beat-owner__heading"},{"id":"beat_1__beat-owner__subheading"}],"tolerancePx":0.1}
+  ]
+}
+```
+
+```json
+{
+  "t0":10.5,"t1":11.2,"step":0.25,"relationships":[
+    {"kind":"contains","anchor":{"id":"beat_3"},"members":[{"id":"beat_3__beat-owner__heading"}],"paddingPx":40}
   ]
 }
 ```

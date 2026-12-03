@@ -59,10 +59,14 @@ path placement and endpoint opacity; `unit_0__card__surface_0` owns entry paint.
 Query actual IDs after nesting, inline insertion or detaching; preserve composition
 scopes that expression lookups depend on.
 
-The following contract specifies midpoint position and a transparent seam. Run it with `picsart_scene_check_contracts`, and also check effective opacity near the initial entry. Geometric visibility alone does not prove painted visibility:
+The following two motion records specify midpoint position and a transparent seam, each a one-frame window at 30fps (the end is excluded, so `2` to `2.01` holds only the frame at 2 seconds). Run each with `picsart_scene_check_motion`, and also check effective opacity near the initial entry. Geometric visibility alone does not prove painted visibility:
 
 ```json
-{"version":1,"timeSpace":"root","contracts":[{"id":"arch-midpoint","window":{"start":2,"end":2.001,"step":0.01},"assert":{"kind":"motion_range","target":{"id":"unit_0__card"},"channel":"centerY","min":149.9,"max":150.1}},{"id":"hidden-wrap","window":{"start":4,"end":4.001,"step":0.01},"assert":{"kind":"motion_range","target":{"id":"unit_0__card"},"channel":"effectiveOpacity","min":0,"max":0.001}}]}
+{"version":1,"timeSpace":"root","fps":30,"window":{"start":2,"end":2.01},"checks":[{"id":"arch-midpoint","kind":"value_range","target":{"id":"unit_0__card"},"channel":"centerY","min":149.9,"max":150.1}]}
+```
+
+```json
+{"version":1,"timeSpace":"root","fps":30,"window":{"start":4,"end":4.01},"checks":[{"id":"hidden-wrap","kind":"value_range","target":{"id":"unit_0__card"},"channel":"effectiveOpacity","min":0,"max":0.001}]}
 ```
 
 The following motion record requires rightward travel only within a continuous interval, excluding its invisible reset. Run it with `picsart_scene_check_motion`; it establishes only the frames in its window:

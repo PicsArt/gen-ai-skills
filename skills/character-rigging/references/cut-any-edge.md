@@ -6,13 +6,15 @@ Every look bounds its pieces with something:
 - a line of another colour (a brown or coloured outline);
 - no line at all, only a change of colour (painted, flat vector).
 
-`picsart_scene_cut_parts` separates pieces along dark lines and, with `labels.regions.edge: "light"`, along light
-rims. This page is the procedure for cutting any other edge by hand (a short image script), and a light rim the tool
+`picsart_scene_cut_parts` separates pieces along dark lines, with `labels.regions.edge: "light"` along light
+rims, and with `"soft"` a painted figure that fades into its paper. Whatever the edge, it prepares the pictures
+first ([Prepared pictures](#prepared-pictures)). This page is the procedure for cutting any other edge by hand (a short image script), and a light rim the tool
 leaves as one area, worked out on a paper-craft look, and the mistakes made on the way. Pictures come first ([picture-sheets.md](picture-sheets.md)).
 
 ## Contents
 
 - [Read the edge first](#read-the-edge-first)
+- [Prepared pictures](#prepared-pictures)
 - [Pictures](#pictures)
 - [Cut, step by step](#cut-step-by-step)
 - [Hidden ends and round ends](#hidden-ends-and-round-ends)
@@ -31,6 +33,8 @@ deeper inside:
 - **`dark`** when the rim is dark (lightness under about 90);
 - **`light`** when it is light and grey (lightness over 200, saturation under 45);
 - **`change`** when it is no different from the inside;
+- **`soft`** when the paint fades into the paper with no rim at all and a pencil line breaks on purpose
+  (watercolour, pastel washes);
 - **its own colour** otherwise.
 
 Look at a zoomed crop where two pieces meet and agree with the reading before cutting. One look keeps one edge
@@ -42,6 +46,52 @@ for the whole film, so every later character or prop in it is cut the same way.
 | light | pixels brighter than their 8 px surroundings (by about 9) and unsaturated (under 60), or near-white | white parts of the art (a sole, a collar) read as walls: add them back by position |
 | a colour | pixels within about 45 (summed channels) of that colour | a part of that same colour reads as a wall |
 | change | the strongest 8 % of the smoothed colour gradient | shading steps read as walls; two touching parts of one colour have no wall: split them by a line along the drawn edge |
+| soft | the fill colours, plus the pencil line with its gaps closed | the tool does it: [Prepared pictures](#prepared-pictures) |
+
+## Prepared pictures
+
+Before every cut except depth bands, the tool prepares the picture and its sheets, whatever the edge:
+
+1. **Each sheet is settled on the picture.** The two are compared blurred by about 3 px. Where they do not
+   differ, the sheet takes the picture's pixels, so an edit that repainted everything a little still changes
+   only what it was asked to. A blink or a mouth swap is then exactly the eye or the mouth.
+2. **A covered piece** (an arm, the legs, a tail) is one sheet `minus` another. The tool cuts it as the settled
+   difference, so an arm the same tone as the dress behind it still comes out whole. A colour an edit only
+   painted lighter or darker round the arm is left out.
+3. **A picture on plain paper** (opaque, its border one even colour: white, cream, a flat tint) is keyed on it.
+   The paper is the border's median colour; the figure is everything away from it, closed, holes filled, the
+   largest area. The figure shrunk by about 10 px is fully opaque, however pale its paint: a pale skin keyed only
+   by its distance from paper turns see-through, and the set shows in the face. The edge band fades with the
+   paint's strength, and the paper is taken back out of each faded colour, so the piece carries no paper rim. A
+   picture that fills its frame (a painted scene) is cut as given.
+4. **The line** is read where it crosses light paint: thin, long, darker than round it. Gaps of up to about 20 px
+   are closed. A stroke that still ends loose (a hair strand, a fold) is dropped. The lines left (loops, and lines
+   from edge to edge such as the one between two legs) go to the cut as seams of the picture they are read on.
+
+The edge is then cut as given. `"soft"` is for a watercolour or pastel figure whose wash fades into its paper
+and whose pencil line breaks on purpose: every opaque picture is keyed even on uneven paper, only a warm pencil
+line is read, and the pieces are parted by their fill colours and those lines.
+
+If the preparation fails or runs out of time, a `"soft"` cut is refused by name; any other edge is cut as given,
+and the answer's warnings say so.
+
+The answer's `prepared` names each picture's paper it keyed, the seams found on it, and the pixels each sheet kept of its
+own. Read the seed map as usual (`seedMap`, with the same `edge`): it shows the areas after this preparation.
+
+What the tool does not do, for a soft edge above all, and how to do it:
+
+- **A sleeve over a dress of the same colour** barely differs from the dress in the edit without the arm, so the
+  difference misses it. Seed the sleeve too. If it still joins the dress, draw a seam along the sleeve's back
+  edge on the picture (`{sheet: "base", points}`) and seed the sleeve as its own area.
+- **Two legs in profile** are one piece unless the pencil line between them parts them. Check the seed map: two
+  areas, one seed each, and the near leg drawn in front. Where the line is too faint, draw a seam along it.
+- **A raised arm uncovers the armhole.** On the body piece, the edit without the arm shows bare skin where the
+  sleeve was. Paint it over with the dress's colour (`fill`, or an edit of the body sheet) before the arm swings.
+- **A piece seeded on a sheet keeps only its seeded areas.** A fluffy outline (fur) breaks into slivers no seed
+  reaches, and the engine warns how many px are drawn by no part. Cut such a piece in its own call from its one
+  picture, without `sheets`: every area of one picture goes to a part. The tail still comes from the pair.
+
+Check every piece alone on a strong flat colour: a white rim or a see-through patch shows there and nowhere else.
 
 ## Pictures
 
@@ -180,6 +230,10 @@ from the plot". The head turns on the neck pivot inside the collar.
    and the wing up. Zoom in at the joints.
 4. Only then the video.
 
+A hand cut that still fails this check after its fix falls back once to the photo cut, under the conditions of
+[cut-from-one-picture.md](cut-from-one-picture.md#fall-back-to-the-photo-cut) (a side view in trousers, no drawn
+poses or swaps), its edits quoted first; else stop and say what failed.
+
 ## Mistakes made (do not repeat)
 
 | What showed | Why | Fix |
@@ -193,5 +247,7 @@ from the plot". The head turns on the neck pivot inside the collar.
 | a rude mouth | the smile line grown in height | the mouth only widens |
 | steps twice as long as the approved walk | a walk keyed from made-up angles | the legs solved to the approved walk's feet |
 | one big area from the cut tool | the look's edge is a light rim | `labels.regions.edge: "light"`; by hand if it still finds one area |
+| a white rim round a watercolour piece, a see-through face | the figure was keyed by its distance from paper alone | `labels.regions.edge: "soft"` |
+| an arm that takes patches of the dress | the edit repainted the dress round the arm | the tool's settling leaves a wash only painted lighter or darker out of the difference |
 | two pieces in one area of the seed map | the light rim breaks where they meet: a gap in the magenta wall | a seam across the gap, on the sheet that shows it (`{sheet, points}`) |
 | a thigh's top shows behind the top when the leg swings back | a thigh as wide as the hip, and no seat cut | thighs at most two thirds of the hip's depth; cut the seat from the sheet without the top |

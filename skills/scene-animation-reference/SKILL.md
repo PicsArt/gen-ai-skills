@@ -210,8 +210,9 @@ art direction deliberately differs from travel (banking, gaze, a stationary expr
 
 A track can carry a Lua `expression` instead of, or on top of, keyframes. It must `return`, sees
 `value` (the keyframed base) and `time` in **layer-local seconds**, zero at that layer's start,
-and returns `Vec.v2(x, y)` for vec2 properties. Moving the layer's start moves the expression's
-onset too; do not subtract that start again. For a nested scene, map root time into the containing
+and returns `Vec.v2(x, y)` for vec2 properties on layer or shape-group tracks, never a Lua table.
+Shape-group scale uses factors: `Vec.v2(1, 1)` is unchanged size. Check nested group expressions
+explicitly; validation alone may miss an invalid return. Moving the layer's start moves the expression's onset too; do not subtract that start again. For a nested scene, map root time into the containing
 composition first, including reference trim/speed, then subtract the child's start. Keyframe
 `timeMode` does not turn an expression's clock into root time. Check delayed/nested instances with
 `picsart_scene_query_layout` at their mapped start and later moments.
@@ -483,7 +484,7 @@ For painted results (a label centered in its box, padding around ink, a region t
 
 Read `picsart_scene_recipe motion-pattern-library` and fetch its **Validation by pattern** reference before accepting a motion. Use its **mechanics** rows for pivots/transform order, easing, local clocks, expressions, text selectors, and motion blur;
 use its pattern rows for the intended beat. `picsart_scene_validate` accepts structure, not choreography.
-Query evaluated geometry at the decisive events and extrema; run supported relationship contracts;
+Query evaluated geometry at the decisive events and extrema; run supported lint relationships;
 inspect rendered frames and playback for paint-only effects and perceived timing. Never substitute
 authored keyframe values or a successful export for evidence that the evaluated result is correct.
 

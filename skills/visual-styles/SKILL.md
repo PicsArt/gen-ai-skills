@@ -115,7 +115,7 @@ Structure adapted from cth9191/animate (MIT); the content is our own.
 | `documentary-collage` | a history on a cream desk: tilted sepia prints, sticker cut-outs, a red disc with a year, a dashed route and a stamp, under film grain | [documentary-collage](references/documentary-collage.md) |
 | `dark-tech-explainer` | a near-black explainer: dot field, one glowing hero, a rail of step capsules with an amber focus, captions in their own band | [dark-tech-explainer](references/dark-tech-explainer.md) |
 | `studio-reel` | a motion-type reel: type is the hero on a ground that changes every shot, magenta kept for the closing slam, a fixed frame of corner marks, a counter and a progress bar | [studio-reel](references/studio-reel.md) |
-| `picture-cutout` | a look shapes cannot draw (storybook, paper craft, painted, textured), or the user's own character picture: puppets cut from pictures acting in profile on picture sets | [picture-cutout](references/picture-cutout.md) |
+| `picture-cutout` | paper craft, the look its tile shows (storybook, painted or textured only when the user names it), or the user's own character picture: puppets cut from pictures acting in profile on picture sets | [picture-cutout](references/picture-cutout.md) |
 | `action-anime` | a loud, fast anime: bold dark outlines, hard two-tone shading and saturated colour, drawn key poses cut from pictures and held, with speed lines, impact frames, bursts and a shaking camera | [action-anime](references/action-anime.md) |
 | `kid-show` | a cartoon made for young children: thin coloured lines, soft cel shading with one shadow tone, big friendly eyes, rounded shapes, bright clear colours; characters cut from pictures, front and side | [kid-show](references/kid-show.md) |
 | `pastel-anime` | a bright anime in soft pastel colours with thin tinted lines and soft cel shading: characters cut from pictures, front and side, with star and sparkle effects | [pastel-anime](references/pastel-anime.md) |
@@ -153,7 +153,9 @@ Other graphic styles (Swiss, pictogram and others) are not offered until they ar
   cut into a puppet, the style's shapes, poses drawn as pictures, a rig the user brought), save the accepted
   character with `picsart_scene_library_save`: `kind: "character"`, `scene` its `sceneUrl`, every picture it was
   made from in `referenceImages` (the base, its sheets, its drawn poses), and the tag `style:<id>` in `tags`. Place
-  it in every shot by its `library:` uri. Never save a cartoon character with `picsart_asset_save`: that keeps the
+  it in every shot by its `library:` uri. A character drawn in two views is still one character: save each view under
+  the same `name` with `view` (`front` or `side`), and place each shot's view by its `uri` from the item's `views`
+  (`library:<libraryId>#side`); `library:<libraryId>` alone places the front. Never save a cartoon character with `picsart_asset_save`: that keeps the
   pictures and loses the rig. If the library refuses a figure with no standard control and no shape layer, place
   it by its `sceneUrl`. One character is one library folder: its scene, every file the scene names and its
   actions are kept there. Only what the user approved is saved, never a draft, and a character, place or scene the

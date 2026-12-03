@@ -1,6 +1,6 @@
 ---
 name: quality-review
-description: Check work before the user sees it - a scene validated, linted and looked at in contact-sheet frames, then fixed and checked again; a draft reviewed by critics, after a cold watch against its viewer track when one runs; the brief graded; an export checked against its scene. Use after a script is written and before it is built or paid for, after building or changing a scene, before REVIEW or an export, before handing over an export, and at each decision a use case names.
+description: Check work before the user sees it - a scene validated, linted and looked at in contact-sheet frames, then fixed and checked again; a draft reviewed by critics, after a cold watch against its viewer track when one runs; the brief graded; an export checked against its scene. Use after a script is written and before it is built or paid for, after building or changing a scene, before REVIEW or an export, before handing over an export, and at each decision a use case names. Also scores a short video the user brings (score my video, will it go viral) as a hook and retention read from the growth critic alone - a judgement, never a view count.
 metadata:
   imports: screen-recording-layouts
 user-invocable: false
@@ -48,7 +48,8 @@ user-invocable: false
      Run the screen-recording-layouts skill's `safe_zone.py` with its profile, and fix each finding.
 
    Fix each finding, or keep it and say why in the review line ("the app itself is navy, so the
-   canvas follows it").
+   canvas follows it"). The review line is said with the draft, or, when the draft opened cold
+   (picsart-video-rules, "A draft opens cold"), after the user answers its questions.
 7. Fix the layers and check again. Building is free.
 
 **The brief, item by item.** When the use case has a brief (the message, the destinations, the
@@ -72,7 +73,7 @@ comparer that never saw the plan marks their words against the track.
 every must-know hit in time by two of the three, and no wrong ending. It is the one check of
 whether a stranger follows the video: nobody who knows the plan, you included, can judge that.
 Its viewer calls cost credits unless their quote shows 0 for every one: quote them as
-`references/cold-watch.md` says and SPEND (quote it in one line, then get the yes with `picsart_ask`, found as picsart-video-rules says, "Yes, go ahead" / "Yes, up to N credits for this task" / "No", else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says) before the first round; a credit or storage error
+`references/cold-watch.md` says and SPEND (the question itself carries the quote, whatever form asks it: the amount in the unit the quote and the balance give (credits, or US dollars for an API balance) and what is left after ("About 40 credits, 120 left after this. Go ahead?"), or, where no amount is known in advance, that it charges and that the amount is not known ("This charges; the amount is not known in advance. Go ahead?"), since a quote only in the text before a question may be folded away or covered; the options, the same on every question surface: for a quote in credits, "Yes, go ahead" / "Yes, up to N credits for this task" / "No"; for a quote in US dollars, or none, "Yes, go ahead" / "No" alone, never the credit-limit option, and no credit spend limit covers that call, since no credit limit can be checked against it; get the yes with `picsart_ask`, found as picsart-video-rules says, with those options, else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says) before the first round; a credit or storage error
 stops it, never retried. It is not a measure of retention, and it says so.
 
 **The critic panel.** The panel meets
@@ -98,6 +99,34 @@ Its `rethink` of a shot the user saw and kept is a proposal too: an A/B, never a
 Each check here is a gate the use case's flow names (CHALLENGE, CRITICS, QC), never a step to
 drop: where no agent can be started, run it yourself from its brief in this skill's references,
 and write its verdict into the project record, as the edit-pipeline skill says when it is among your skills.
+
+**Scoring a video the user brings.** When the user brings a finished short and asks how it will
+do in a feed ("score my video", "will it go viral"), give a hook and retention read from the growth
+critic alone, never the whole panel, and change nothing in the video:
+
+1. Get the video: a link they gave, or `picsart_drive_upload_ask` for a file. Then
+   `picsart_media_probe` it (free) for its length, size and sound.
+2. Take its frames every 0.5 s with `picsart_media_video_stills` (free): a window `t0` to `t1` at
+   `fps: 2` with `labels: true`, one call per window of at most 29.5 s (0-29.5 s, then 29.5-59 s),
+   since both ends count and 60 stills is the limit. They are both the sheets and the source stills,
+   since the video is its own source. When it has speech, `picsart_media_transcribe` (free) gives
+   the words timeline; add the text on screen from the frames.
+3. Take the goal and the destination from what the user said; when they gave neither, ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says)
+   once, with a 9:16 short for a feed as the default. Their own analytics, when they share them,
+   go to the critic too.
+4. Run the growth critic alone (the `critic-growth` agent, or its brief) as
+   `references/critic-panel.md` says for each critic, with only those inputs.
+5. Report, in plain words: the first-second stop, each predicted drop with its time, what would
+   make a viewer save or send it, its length against the destination, and two or three concrete
+   fixes with their times. Say plainly that it is a judgement from the frames and words, not a
+   prediction from data: no score, percentage, view count or chance of going viral. The posted
+   video's own numbers are the real test.
+
+The free reads above are enough. `picsart_media_describe_video` charges credits on every call and
+gives no quote in advance: offer it only when the picture carries what the words do not, say it
+charges credits and the amount is not known before it runs, and SPEND (the question itself carries the quote, whatever form asks it: the amount in the unit the quote and the balance give (credits, or US dollars for an API balance) and what is left after ("About 40 credits, 120 left after this. Go ahead?"), or, where no amount is known in advance, that it charges and that the amount is not known ("This charges; the amount is not known in advance. Go ahead?"), since a quote only in the text before a question may be folded away or covered; the options, the same on every question surface: for a quote in credits, "Yes, go ahead" / "Yes, up to N credits for this task" / "No"; for a quote in US dollars, or none, "Yes, go ahead" / "No" alone, never the credit-limit option, and no credit spend limit covers that call, since no credit limit can be checked against it; get the yes with `picsart_ask`, found as picsart-video-rules says, with those options, else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says) before it runs. An edit
+that applies the fixes is a new job (the edit-footage use case, when it is among your skills), only
+when the user asks for it.
 
 **The set.** When one delivery holds several shorts cut from the same footage, judge them together
 once each has passed alone, with the retention-hooks skill's `what-a-cut-is` question 8 (when it is among your skills): is each a

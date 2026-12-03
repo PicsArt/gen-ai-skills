@@ -29,7 +29,7 @@ the plot, camera and cuts); 5 Time inside a scene; 6 One document per scene, joi
   waves to whom, which way they walk, what the room holds).
 - **Animate before generating.** Build a face, an expression, a pose or a small prop in the scene first:
   rig controls, shapes parented to a bone, a transform. Propose a generation, with its prompt and cost,
-  only after that attempt visibly fails, and show the failed frame; then SPEND (quote it in one line, then get the yes with `picsart_ask`, found as picsart-video-rules says, "Yes, go ahead" / "Yes, up to N credits for this task" / "No", else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says).
+  only after that attempt visibly fails, and show the failed frame; then SPEND (the question itself carries the quote, whatever form asks it: the amount in the unit the quote and the balance give (credits, or US dollars for an API balance) and what is left after ("About 40 credits, 120 left after this. Go ahead?"), or, where no amount is known in advance, that it charges and that the amount is not known ("This charges; the amount is not known in advance. Go ahead?"), since a quote only in the text before a question may be folded away or covered; the options, the same on every question surface: for a quote in credits, "Yes, go ahead" / "Yes, up to N credits for this task" / "No"; for a quote in US dollars, or none, "Yes, go ahead" / "No" alone, never the credit-limit option, and no credit spend limit covers that call, since no credit limit can be checked against it; get the yes with `picsart_ask`, found as picsart-video-rules says, with those options, else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says).
 - **Rig for motion, a generated picture for a pose.** The rig carries the motion: bob, squash, lean, head
   tilt, limb swings, hair. A pose or face it cannot reach by bending (a shock face, a dazed face, a dash
   with the arm thrown out) is a picture of the same character, swapped in on a beat: a cut, a squash or a
@@ -50,8 +50,8 @@ the plot, camera and cuts); 5 Time inside a scene; 6 One document per scene, joi
 
 - **A set is one picture.** Do not build a room in layers.
   One generated plate, or one 2D place built with `picsart_scene_build_place`.
-  Cutting the front pieces a character stands behind (bars, a table edge, a bed foot) out of that one
-  picture along their drawn outlines is not served here. Draw such a front piece as its own prop over the set instead (below), never as a
+  No tool cuts the front pieces a character stands behind (bars, a table edge, a bed foot) out of that one
+  picture along their drawn outlines yet. Draw such a front piece as its own prop over the set instead (below), never as a
   rectangle cut from the picture, or stage the character clear of it.
 - **A new angle on the same place shows the same place.** A cut to a front view, a reverse shot or a
   closer angle uses a set picture generated with the first one as its reference: the same landmarks
@@ -89,11 +89,19 @@ the plot, camera and cuts); 5 Time inside a scene; 6 One document per scene, joi
   stays where it was and leaves the hand: do not key it by hand.
 - Check every prop's size against the characters before placing it, and scale it down when it was drawn
   too big. Small things on a table lie flat inside the table top.
-- **The set lives.** Nature in the place moves a little the whole time, chosen from what the place shows: tree crowns,
-  bushes, flowers and grass sway and water ripples (`picsart_scene_apply_preset` `mesh:auto` with `motion` `sway` or
-  `water` and a `region` on each; a shape tree or flower takes `motionPreset:sway` with a small `angle`), clouds drift a
-  few px a second, and a sun turns or glows slowly. Keep it slight, felt rather than watched; a still night or an indoor set has less of it. Nothing under the
-  characters' feet moves.
+- **The set lives.** Nature in the place moves a little the whole time, chosen from what the place shows. Keep it
+  slight, felt rather than watched; a still night or an indoor set has less of it. Nothing under the characters' feet
+  moves. What works today:
+  - A shape tree or flower sways with `motionPreset:sway` and a small `angle`.
+  - A picture layer sways (tree crowns, bushes, grass) or ripples (water) in **one** region:
+    `picsart_scene_apply_preset` `mesh:auto` with `motion` `sway` or `water` and its `region`. A layer takes one
+    `motion`, and a mesh that already has morphs is refused, so a second region on the same picture does not work.
+    Pick the one thing in the set that moves most.
+  - Several moving things in one set picture need each cut out by hand into its own layer over a filled plate (the
+    `picture-cutout` reference in visual-styles, "Moving the set"); each piece then takes its own region. No tool cuts
+    a set picture into pieces yet. In a cloud session, which cannot upload a picture made on disk, draw each moving
+    thing as its own prop on a transparent background instead (below).
+  - Clouds drift a few px a second and a sun turns or glows slowly, each as its own layer.
 
 ## 4. Staging
 
@@ -166,28 +174,6 @@ Each camera choice comes from a beat. A move or a transition that no beat asks f
   `scene-animation-reference` (`picsart_scene_recipe` `{name: "scene-animation-reference"}`, reference
   `references/film-camera.md`).
 
-### Acting from the plot
-
-These hold for every character: built from shapes, rigged from a sheet, cut from one picture or imported
-from Spine.
-- Work out each character's reaction from the plot; do not wait for the user to spell it out. For each
-  beat pick the mood (happy, sad, angry, worried, surprised…) and show it on the face and body: the mood
-  dials, brows, mouth and head (`references/rig-controls.md`).
-  A mood comes in over about 0.3 s on the beat that causes it and stays until a later beat changes it.
-  The body agrees: happy lifts the chest (`breath`), sad lowers the head (`headNod`).
-- A character who speaks to or notices someone turns the head a little toward them (`headTurn` and the
-  `look*` controls) a few frames before the line or gesture, and holds it.
-- A gesture uses the free hand. A hand that holds something keeps holding it: never raise both arms when
-  one is busy. Both arms move only when the beat needs both and neither holds anything.
-- Something that arrives "in front of" a character (a bird landing, a ball rolling up) ends on that
-  character's floor line, not nearer the viewer.
-- **What hides what.** Layer order is depth: a later layer draws over earlier ones. Order the layers from
-  the story: a character behind a tree or fence comes before it; a prop at the near-side feet comes after
-  the character; a thing met on the character's floor line stands beside it, clear of its body. What the
-  story shows (a face, a held prop) is never covered. A layer that moves in depth during a shot is two
-  layers, one on each side, the first ending on the frame the second starts.
-- Make expressions and small poses by animating first, as §1 "Animate before generating" says.
-
 ## 5. Time inside a scene
 
 - Give every layer that starts after 0 `timeMode: "layer"`. Its keyframes then count from the layer's own
@@ -234,8 +220,8 @@ talking. A scene that passes `picsart_scene_validate` has not been reviewed.
   - at a bow the seat turns with the trunk;
   - a part that is still in the action stays in its place;
   - no extra or doubled shape, and the silhouette reads as one body;
-  - planted feet stay put (`picsart_scene_check_motion` `foot_slip`, and `foot_support` for a foot that must rest
-    on something);
+  - planted feet stay put (`picsart_scene_check_motion` `foot_slip`, read and passed as
+    [rig-act.md](rig-act.md) says, and `foot_support` for a foot that must rest on something);
   - the hand touches its target (`picsart_scene_query_layout` at the contact);
   - a prop does not jump as it attaches to or leaves the hand (`picsart_scene_check_motion` `velocity_range` on
     the prop's layer across the swap).

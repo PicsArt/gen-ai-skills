@@ -101,7 +101,7 @@ last.
 
 ## Characters
 
-The first character's base names the style in words. Draw it twice and keep the cleaner:
+The first character's base names the style in words. Draw it once, never two to pick from; draw it again only when it fails a check, and quote that redraw first:
 
 > Anime character painted by hand in transparent watercolour on white cold-pressed paper, <view and pose, from
 > Views below>. <who they are: age, hair and where it ends, eyes, expression>, <outfit and its colours, in pale
@@ -216,32 +216,22 @@ Each generated picture has its own paper grain, and two grains side by side read
 
 ## Cutting a soft edge
 
-The cut tool looks for a line that closes each piece. A wash has none: read as character-rigging's
-`references/cut-any-edge.md` reads an edge, the rim is `change`, and the pencil line breaks. The pieces are cut
-by hand as that page says, with these differences for the soft edge:
+A wash has no line that closes a piece, and the pencil line breaks on purpose. Cut with
+`picsart_scene_cut_parts` and `labels.regions.edge: "soft"`: it keys each picture on its paper (an opaque inside,
+an edge that fades with the paint and carries no white rim), settles each edit on the base, and closes the
+pencil line's gaps before the fill. Character-rigging's `references/cut-any-edge.md` ("Prepared pictures") has the steps
+and what to do by hand. For this style:
 
-1. **Paper** is the median colour of the picture's border. A pixel's distance from paper is its largest channel
-   difference.
-2. **Figure:** every pixel further than about 10 from paper, closed, holes filled, the largest area.
-3. **Core:** the figure shrunk by about 10 px is fully opaque, however pale its wash. A pale skin wash keyed by
-   its distance from paper turns see-through and the set shows in the face.
-4. **Edge band:** between the core and the figure grown by about 14 px, opacity rises with the distance from
-   paper (from 4 to 28), and the paper is taken back out of the colour (`colour = (pixel - (1 - a) * paper) / a`).
-   The piece then ends in its own wash fading out, with no white rim over a painted set.
-5. **A piece in front** (the near arm) is the difference of the base and an edit without it, as in
-   [pastel anime](pastel-anime.md#sheets-and-the-cut). Compare them blurred by about 3 px and keep a difference
-   over about 22: an edit repaints the wash, and its grain differs everywhere.
-6. **The difference misses what is the same colour.** A blue sleeve over a blue dress barely differs, and loose
-   bits of the repainted dress do. So the arm is built in two parts: the sleeve is the convex hull of the bare
-   armhole in the edit and the arm's upper part, and below the sleeve hem only the skin and the pencil line
-   round it are kept (red over blue by more than 25, closed by about 14 px so the hand stays whole).
-7. **A joint is an overlap, not a line.** The sleeve covers the armhole, so the arm turns about the armhole's
-   middle with nothing showing behind it. Inside the body the arm's opacity is feathered about 3 px; along the
-   figure's outside it takes the edge band's opacity. A hard cut through a wash shows as a line the painter
-   never drew.
-8. **A blink** is the closed-eye edit cropped round the difference, with about 30 px around it and a soft
-   10 px feather, swapped in for about a sixth of a second.
-9. **A filled hole** takes the wash round it plus its unevenness, never a flat colour.
+1. **Body** from the edit without the near arm, seeded on that sheet; **near arm** as the base `minus` that edit,
+   seeded on the forearm and on the sleeve.
+2. **The sleeve is the dress's blue.** Where it lies over the dress the difference misses it: a seam along the
+   sleeve's back edge on the base, and a seed in it.
+3. **A joint is an overlap, not a line.** The sleeve covers the armhole, and the arm turns about the armhole's
+   middle. Paint the armhole over with the dress's wash on the body, so a raised arm uncovers no skin.
+4. **Legs** in profile part along the pencil line between them; check the seed map shows two areas.
+5. **A blink** is a `swaps` entry on the closed-eye edit. The settled edit differs from the base only at the eye.
+6. **Fur** (a kitten): cut the body in its own call from the picture without the tail, so its fluffy outline is
+   kept whole, and the tail as the base `minus` that picture.
 
 Check every piece alone on a strong flat colour: a white rim or a see-through patch shows there and nowhere else.
 
@@ -310,8 +300,8 @@ is allowed.
 1. **Pictures:** quote every batch with `picsart_preflight`, then generate with `picsart_generate`:
    Nano Banana 2 (`gemini-3.1-flash-image`), 2K, 9:16 for a character, every later picture with the earlier
    bases as references.
-2. **Characters:** cut by hand as [Cutting a soft edge](#cutting-a-soft-edge) says, each piece saved as a
-   transparent picture; save each character once, rig and pictures together, as
+2. **Characters:** cut with `picsart_scene_cut_parts` and `labels.regions.edge: "soft"`, as
+   [Cutting a soft edge](#cutting-a-soft-edge) says; save each character once, rig and pictures together, as
    [Rules every style shares](../SKILL.md#rules-every-style-shares) says.
 3. **Page:** set, characters and effects in one `scene` asset, the paper on its `scene_ref`.
 4. **Check:**
@@ -339,9 +329,9 @@ shared way of drawing; one studio's girl, house or hillside is not.
 ## Proven on
 
 A 3 second 960x540 loop: one side-view character and one riverside set, four pictures in all (base, an edit
-without the near arm, a closed-eye edit and the set), Nano Banana 2 at 2K. The character was cut
-as above into a body, an arm with its sleeve and a blink patch. Seen alone on a dark colour, no piece had a white
-rim or a see-through patch. She breathes, her arm swings, she blinks once, petals drift in two chains and the
+without the near arm, a closed-eye edit and the set), Nano Banana 2 at 2K. The character was cut with the
+soft-edge steps (then by a script) into a body, an arm with its sleeve and a blink patch. Seen alone on a dark
+colour, no piece had a white rim or a see-through patch. She breathes, her arm swings, she blinks once, petals drift in two chains and the
 paper lies over everything. The first base, asked without the anime face words, came back as a picture-book
 child; with them (the base prompt above) it came back clearly anime, and the edits and the set came back right
 on the first try. A front view, a walk and a talking mouth are not proven in this look.

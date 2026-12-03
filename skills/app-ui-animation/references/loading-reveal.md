@@ -28,30 +28,29 @@ not imported markup or a promise of matching another design's pixels.
 
 1. Validate structure and parameter resolution with `picsart_scene_validate`.
 2. Query all actual row ids and boxes, including `card__surface`, `card__loading__bar_0`, `card__content__label_0`, rebased to host scope/root time.
-3. Compare independent phase expectations: zero text opacity before L, full text and zero placeholders while reading, label containment/separation, shared exit opacity and transparent tail. Run them as a contract record with `picsart_scene_check_contracts`, or use supported lint relationships and explicit observations.
+3. Compare independent phase expectations: zero text opacity before L, full text and zero placeholders while reading, label containment/separation, shared exit opacity and transparent tail. Run the opacity bands as `value_range` checks with `picsart_scene_check_motion`, and use supported lint relationships and explicit observations for the rest.
 4. Examine output-frame opacity through reveal and fixed reading geometry as required. Use `picsart_scene_check_motion` at the export FPS; record the exact window checked. Pulsing is intentional only during loading.
 5. Lint event windows. Allow only the named intentional state-owner overlap, rebased when nested. Geometry remains present through transparency, so overlap allowances do not waive opacity requirements.
 6. Inspect full-resolution loading, reveal, reading and tail frames plus continuous playback. Pixel stability is not checked automatically; visual stability alone does not prove legibility.
 
-For default parameters (592×200, 3.3s), a readable-row contract can start with:
+For default parameters (592×200, 3.3s), a readable-row `motion` record for `picsart_scene_check_motion` can start with (`fps` is the actual export FPS; 30 is an example value):
 
 ```json
 {
   "version": 1,
   "timeSpace": "root",
-  "contracts": [{
+  "fps": 30,
+  "window": { "start": 1.4, "end": 2.9 },
+  "checks": [{
     "id": "first-row-readable",
-    "window": { "start": 1.4, "end": 2.9, "step": 0.1 },
-    "assert": {
-      "kind": "motion_range",
-      "target": { "id": "card__content__label_0" },
-      "channel": "effectiveOpacity", "min": 0.9999, "max": 1
-    }
+    "target": { "id": "card__content__label_0" },
+    "kind": "value_range",
+    "channel": "effectiveOpacity", "min": 0.9999, "max": 1
   }]
 }
 ```
 
-This one contract is not the complete check set. Generate per-row fit, separation and phase
+This one check is not the complete check set. Generate per-row fit, separation and phase
 checks from the intended request. Rebase windows and expected geometry after parameter changes.
 Use negative controls without weakening intent: overflowing copy must fail fit, late reveal
 must fail the agreed reading window, and independently drifting text must fail pixel stability.

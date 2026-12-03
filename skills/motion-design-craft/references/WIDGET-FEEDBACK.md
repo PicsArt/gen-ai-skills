@@ -55,7 +55,8 @@ the pair-review surface; **we always open it on a scene document — by `sceneUr
   it: build on `documentUrl`, never restore your own positions, and treat a layer you did not make
   as theirs (full rule: `docs/widget-specs/scene-editor.md`, *Model protocol*).
 - **It renders NOTHING — there is no `videoUrl`.** Do not look for a file, claim a save, or save to
-  Drive from this reply. Export with `picsart_scene_export` only when the designer wants a file.
+  Drive from this reply. Export with `picsart_scene_export` once, to deliver: when the designer
+  approves the last review, or asks for a file. Save to Drive only when they ask.
   (`generalComment` is legacy and typically absent — read the comment arrays.)
 
 **When any panel's attached context conflicts with the designer's typed message, the MESSAGE wins.**

@@ -29,6 +29,7 @@ as `references/agent-qc-inspector.md`. Give it only:
   `picsart_media_track_motion` on a fixed patch with texture, captions left out, keep it in the
   project record, and reuse it while the range is unchanged;
 - from the project record, word for word: `standing`, `locked`, `keepers` and `cutPace`;
+- any label, watermark or credit the user asked for in the picture, in their words, or "none";
 - when the record holds a reference's `format`: the format, its reference stills beside the
   render's frames at the same moments, and the layout, the caption position and size, the hook and
   the end card, which the inspector reads from the stills;

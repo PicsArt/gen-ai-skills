@@ -115,7 +115,7 @@ the same from the first picture to the last.
 
 ## Characters
 
-The first character's base names the style in words. Draw it twice and keep the cleaner:
+The first character's base names the style in words. Draw it once, never two to pick from; draw it again only when it fails a check, and quote that redraw first:
 
 > Character for 2D cut-out animation, in the style of a Japanese colour woodblock print: flat colour areas with a
 > bold even dark outline, printed patterns on cloth, no shading, no gradients on the figure, the colours of aged

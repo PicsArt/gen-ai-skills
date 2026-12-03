@@ -175,10 +175,9 @@ frame gives the diff three different strings and no persisting layer, and the as
 collapses to a cut. (This is the import half of `MOTION-PATTERNS.md` *"Progressive text build."*)
 
 The A→B **delta** itself (how far a matched layer moved, what actually changed) is not judged
-by eye at motion time — it is **read with `picsart_scene_diff_layouts`** (which resolves both
-frames through `query_layout` and returns the classified delta; `query_layout`-on-both is the
-fallback when the tool is unavailable). The `matchKey` you set here is exactly what that diff
-takes as its `matchHints` to pair the layers up — a dropped key becomes a missed match there.
+by eye at motion time — it is **read with `picsart_scene_query_layout`** on both frames, one call
+per frame. The `matchKey` you set here is exactly what pairs the layers up between the two reads —
+a dropped key becomes a missed match there.
 The full frame-diff procedure is in
 `references/MOTION-PRINCIPLES.md` in the motion-design-craft skill §1.
 

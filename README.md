@@ -197,12 +197,14 @@ Use cases, the entry points a user asks for:
 | [`animated-explainer`](./skills/animated-explainer) | Make an animated explainer you can edit afterwards: one idea made clear by narration and drawn or built 2D or 3D animation (a diagram, objects, numbers, a host character) that grows as each part is named, not generated video. |
 | [`animated-story`](./skills/animated-story) | Make an animated story you can edit afterwards: drawn or built 2D or 3D animation, with characters, objects or just shapes, played as a scene, not generated video. |
 | [`assets`](./skills/assets) | Open the Picsart Assets panel on what the user made with Picsart. |
+| [`dub-video`](./skills/dub-video) | Dub the user's own video into one or more other languages. |
 | [`edit-footage`](./skills/edit-footage) | Make videos from the user's own footage, or copy a reel's structure onto their script. |
-| [`generate-media`](./skills/generate-media) | Make an image, a video, a voice line, a sound or a song from a prompt, or edit a picture or product photo. |
+| [`generate-media`](./skills/generate-media) | Make an image, video, voice line, sound or song from a prompt; edit a picture or product photo. |
 | [`get-started`](./skills/get-started) | Get started with Picsart Video. |
 | [`make-character`](./skills/make-character) | Make one AI character with no film. |
 | [`make-clips`](./skills/make-clips) | Cut one long video into several standalone clips. |
 | [`make-comics`](./skills/make-comics) | Turn a photo into a ComicMe creation. |
+| [`make-creature`](./skills/make-creature) | Design an original creature or monster and show it being made. |
 | [`make-screen-videos`](./skills/make-screen-videos) | Turn a screen recording of an app or site into videos. |
 | [`make-short-drama`](./skills/make-short-drama) | Make a vertical drama series, pilot or episode with a recurring cast. |
 | [`movie-producer`](./skills/movie-producer) | Make a short narrative film from a story, with recurring characters, one look and approved cast/location references, then draft video and a reviewed cut. |
@@ -214,6 +216,7 @@ Skills the use cases load:
 | Skill | Description |
 |---|---|
 | [`ai-presenter`](./skills/ai-presenter) | Put a generated presenter on screen and keep them honest. |
+| [`anime-prompting`](./skills/anime-prompting) | Prompt image and video models for an anime look. |
 | [`app-ui-animation`](./skills/app-ui-animation) | Build a phone or web UI in a scene with scrolling, carousels, button feedback, cursor paths and clicks, context menus, drag-and-drop, synchronized controls, bottom sheets, frosted-glass panels and boxes that fit their text (chat bubbles, tags, badges). |
 | [`asset-audit`](./skills/asset-audit) | Audit media assets BEFORE they enter scene cards, boxes or looks. |
 | [`background-music`](./skills/background-music) | Draft, generate and lay an instrumental music bed under a finished video's speech. |

@@ -30,7 +30,7 @@ Validate its `scene` with `picsart_scene_validate`, then give the whole object t
 }
 ```
 
-A successful call is not a passing motion verdict; read `status`. The `motion` record is distinct from a relationship `contracts` record, which `picsart_scene_check_contracts` runs.
+A successful call is not a passing motion verdict; read `status`. The `motion` record is distinct from the `relationships` that `picsart_scene_lint_layout` checks over one window.
 
 ## Choose assertions from intent
 
@@ -45,7 +45,7 @@ A successful call is not a passing motion verdict; read `status`. The `motion` r
 | A foot that floats (a character raised to a seat's height but not on the seat, a hop that landed beside the prop) | `kind: "foot_support"` on a `{rig, parts: ["FootTarget"]}` target (the ik contact points); no `channel`, `min`, `max`, `within` or `window`; optional `floorTolerance` (px, default 3) and `floorY` (the floor's y in root px; default the lowest the foot gets in the window, so give it when the character is above the floor for the whole window). A foot still for 3 or more frames (under 0.5 px a frame) that is neither on the floor nor on the top edge of another upright, visible layer under it (not part of the rig) raises one `unsupported_foot` issue per run: its first and last frame, `actual` the px to the nearest support below. A foot in flight is not judged. |
 | A character's parts | Target `{ "rig": "kid", "parts": ["foot", "hand"] }` instead of layer ids: each layer `kid__<name>` whose name is or ends in a part (`foot` reads `leftFoot` and `rightFoot`, not `leftFootArt`) is its own result. Works with every kind. |
 | Resize / fade | Width/height or `effectiveOpacity` value and rate ranges. Opacity is evaluated layer opacity, not painted alpha. |
-| Shared widget / phase attachment | Construct shared motion with parenting/composition ownership or a supported binding first. Check cross-layer relations with `picsart_scene_check_contracts`, supported layout lint or explicit query comparisons; scalar rates alone do not establish ownership handoffs. |
+| Shared widget / phase attachment | Construct shared motion with parenting/composition ownership or a supported binding first. Check cross-layer relations with supported `picsart_scene_lint_layout` relationships or explicit query comparisons; scalar rates alone do not establish ownership handoffs. |
 
 Channels: `centerX`, `centerY`, `width`, `height` in root pixels, `rotationDeg` in degrees,
 `effectiveOpacity` in [0,1]. `depth` is the eye distance a perspective camera draws the target at, in px
@@ -85,4 +85,4 @@ inconclusive. More than 180°/frame or extra revolutions can alias; do not use t
 
 `picsart_scene_lint_layout` pairs root layers (a rig is one layer; `parts: true` adds its limbs). In a Picsart scene no layer is drawn alone, so overlaps are judged by bounds: a pair whose bounds overlap over drawings that never touch is still reported as a collision, and `edgeCut` stays empty. Read such a finding against a contact sheet before acting on it, and look there for a tail or limb the frame cuts.
 
-Keep `picsart_scene_validate` for structure and `picsart_scene_lint_layout` or `picsart_scene_check_contracts` for sampled relationships. Explicitly compare remaining design requirements with `picsart_scene_query_layout` and record unexecuted checks as unchecked. Render full-resolution frames and watch playback for typography, clipping, occlusion, masks, effects, blur and perceived timing; numerical success is not a pixel-quality guarantee.
+Keep `picsart_scene_validate` for structure and `picsart_scene_lint_layout` for sampled relationships. Explicitly compare remaining design requirements with `picsart_scene_query_layout` and record unexecuted checks as unchecked. Render full-resolution frames and watch playback for typography, clipping, occlusion, masks, effects, blur and perceived timing; numerical success is not a pixel-quality guarantee.

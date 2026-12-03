@@ -9,8 +9,9 @@ final take, fixed as a text layer or a sound fix, or accepted by the user in wri
   screens.
 - **Joins:** dropped or black frames, sound out of sync at a seam.
 - **Digital:** banding in gradients, over-compression.
-- **Titles:** spelling, rights, required credits, and any AI-use notice a platform or festival asks
-  for. Titles are text layers, never generated.
+- **Titles:** spelling, rights, required credits, and any AI-use notice the user asked for. When a
+  platform or festival requires one the user has not asked for, say so, and add it only if they
+  want it. Titles are text layers, never generated.
 - **Sound:** level steps between scenes, clipping, a bed swallowing a line.
 
 ## Masters
@@ -57,7 +58,7 @@ an incomplete answer. Write it mechanically from the record, not from memory:
 
 - every model used, per stage: pictures, video, edits and extends, upscaling, music;
 - a statement of what people contributed (the story, the choices, the edit);
-- an AI credits block for the titles.
+- an AI credits block, put in the titles only when the user asks for it.
 
 Give it to the user as text, and keep it in the record. It costs nothing, and the film cannot be
 submitted without it.

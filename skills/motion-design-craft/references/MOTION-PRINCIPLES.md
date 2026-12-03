@@ -4,9 +4,8 @@ These are the **judgment defaults** you apply when turning two static frames int
 sit on top of **facts you read from tools** — never from the picture. The split, per the
 `animate-design` skill's core rule:
 
-- **What changed between frame A and frame B is a FACT** → read it with
-  `picsart_scene_diff_layouts` (which resolves both frames through `picsart_scene_query_layout`),
-  never eyeball it (§1 below).
+- **What changed between frame A and frame B is a FACT** → read it from
+  `picsart_scene_query_layout` on both frames, never eyeball it (§1 below).
 - **Which motion fits that change is JUDGMENT** → this sheet (§2–§14), applied with the designer. Start from §13 (decide by *purpose*) and §14 (primitive vs semantic presets) — they frame everything below.
 
 This reference adds the *decision procedure* and the pieces `motion-design-craft` doesn't already
@@ -23,13 +22,11 @@ maps onto it**; [`MOTION-PATTERNS.md`](./MOTION-PATTERNS.md) (scenario → recip
 [`ELEMENT-MOTION.md`](./ELEMENT-MOTION.md) (per-element: classify by type/role/importance → how it
 moves), [`STUDYING-MOTION.md`](./STUDYING-MOTION.md) (where to study real ad motion + what to look for).
 
-> **How the frame diff is done.** §1 routes through `picsart_scene_diff_layouts` — the dedicated
-> tool that resolves both frames through one `query_layout` and returns the classified delta (a
-> 7-class taxonomy + a whole-pair `relationship`) deterministically. Feed it the import `matchKey`s
-> as `matchHints`. It hardens the hand-diff (match layers, subtract boxes, reconcile
-> frame-relative→composition and centre-vs-top-left coordinates), which stays the **fallback** when
-> the tool is unavailable. Either way the geometry is a **tool-read fact** — never substitute an
-> eyeballed guess. One thing the tool does *not* see is numeric opacity (§1) — check fades yourself.
+> **How the frame diff is done.** §1 reads both frames with `picsart_scene_query_layout` (one call
+> per frame) and does the diff by hand: match the layers by the import `matchKey`s, subtract the
+> boxes, and classify each layer with the 7-class taxonomy below. The geometry is a **tool-read
+> fact** — never substitute an eyeballed guess. A box that did not move can still have faded, so
+> check numeric opacity yourself (§1).
 
 ---
 
@@ -39,23 +36,20 @@ The industry-standard way from static → motion is: **diff two states, animate 
 changed.** (Figma Smart Animate: *"if a layer's properties stay the same between two frames,
 Figma won't animate that layer at all."*) Do it from tool-read facts:
 
-1. **Diff the two frames with `picsart_scene_diff_layouts`.** Give it frame **A** and frame **B**
-   plus the import `matchKey`s as `matchHints`. It resolves both frames through one
-   `query_layout`, pairs the layers (hints → content `id`+`kind` → geometry, **never** by raw
-   layer id), and returns each layer's **class** with root-space, centre-based deltas (`dPos`,
-   `travelPx`, `dScale`, `dScaleXY`, `dRotation`, `dZ`) plus a whole-pair `relationship`
-   (`shared-layers` / `zoom-detail` / `in-place-emphasis` / `unrelated`) that routes
-   smart-animate vs camera vs cut. This is the fact source; take the geometry from here, never
-   from looking at the render.
+1. **Read the two frames with `picsart_scene_query_layout`.** One call on frame **A** and one on
+   frame **B**, each at a `time` inside that frame (`ids` keeps a call to the layers you are
+   matching). Match the layers by `matchKey`, then name/role, then geometry — **never** by raw
+   layer id — and compute each layer's **class** and its root-space delta as arithmetic on the
+   tool-read coordinates (B.box − A.box, centre to centre; B.size / A.size for scale). Then judge
+   the whole pair: the same layers kept (smart-animate), one zoom into a detail (a camera move,
+   step 4), the same layers with an emphasis change in place, or no layers in common (a cut).
+   This is the fact source; take the geometry from here, never from looking at the render.
 
-   **Fallback (tool unavailable).** Read both frames yourself — `picsart_scene_query_layout`
-   on A and on B, each at a `time` inside that frame — match by `matchKey`, then name/role, then geometry, and
-   compute the delta as arithmetic on the tool-read coordinates (B.box − A.box). An untagged
-   element that clearly recurs is an *import gap* — fix the tagging, don't treat it as unmatched
-   (see `design-layer-import`). Eyeballing "the header moved up a bit" is not a substitute — it will be
-   wrong about distance and boundaries.
+   An untagged element that clearly recurs is an *import gap* — fix the tagging, don't treat it as
+   unmatched (see `design-layer-import`). Eyeballing "the header moved up a bit" is not a
+   substitute — it will be wrong about distance and boundaries.
 
-2. **The classes** the diff assigns — matched pairs plus enter/exit:
+2. **The classes** you assign — matched pairs plus enter/exit:
 
    | Class | Condition |
    |---|---|
@@ -67,11 +61,11 @@ Figma won't animate that layer at all."*) Do it from tool-read facts:
    | `entered` | present in B only |
    | `exited` | present in A only |
 
-   **Opacity is a blind spot — check it yourself.** The diff reads only `visible` (a boolean),
-   not numeric opacity, so a **fade** (a CTA fading in, a backdrop dimming to 40%, an overlay
-   appearing) reads as `unchanged` and slips through. Fades are the most common ad motion — read
-   authored opacity at A and B from the scene and treat a change as a `restyled` layer the tool
-   didn't flag.
+   **Opacity is easy to miss — check it yourself.** A layer's box and `visible` flag do not change
+   when it **fades** (a CTA fading in, a backdrop dimming to 40%, an overlay appearing), so a
+   box-only comparison reads it as `unchanged` and it slips through. Fades are the most common ad
+   motion — read each layer's `opacity` / `effectiveOpacity` at A and at B (where the query leaves
+   it out, the authored opacity from the scene) and treat a change as a `restyled` layer.
 
    **A transformed element is matched — never an exit+entrance.** If the same thing is present in
    both frames but moved, resized, restyled, or reworded — a title `AI` that becomes `AI Effects`,
@@ -79,8 +73,8 @@ Figma won't animate that layer at all."*) Do it from tool-read facts:
    evidence it persists**. Classify it `moved` / `resized` / `content-changed` and **smart-animate
    it A→B**; do **not** let a present-in-both element disappear and reappear, and do **not** cover
    the seam with a frame transition when a layer is shared — that is the slideshow anti-pattern
-   ([`TRANSITIONS.md`](./TRANSITIONS.md)). If the diff returns `exited` + `entered` for what is
-   plainly the same element, the `matchKey`/hint is missing — **fix the tagging** (see
+   ([`TRANSITIONS.md`](./TRANSITIONS.md)). If your match comes out `exited` + `entered` for what is
+   plainly the same element, the `matchKey` is missing — **fix the tagging** (see
    `design-layer-import`), don't animate the wrong story.
 
 3. **The rule:** animate only the changed classes; **leave `unchanged` layers still.** Not
@@ -89,9 +83,9 @@ Figma won't animate that layer at all."*) Do it from tool-read facts:
 4. **First check whether the whole pair is ONE camera move — the uniform-transform test.** Before you
    author shared layers as N independent smart-animates, check whether a **single uniform
    (scale + translate) about one pivot** explains *all* their deltas. It often does, and then the
-   pair is a **viewport/camera change**, not per-element motion. `diff_layouts`' `relationship`
-   hints this (`zoom-detail`), but `shared-layers` does **not** rule it out — a pair can share every
-   layer *and* be one camera move. Test it from the tool-read deltas:
+   pair is a **viewport/camera change**, not per-element motion. Sharing every layer does **not**
+   rule it out — a pair can share every layer *and* be one camera move. Test it from the tool-read
+   deltas:
    - Take `s = B.size / A.size` of any one matched layer. If **all** matched layers share ~the same
      `s` and `s ≠ 1`, that is the first signal.
    - Solve the pivot once: `C = (B.center − s·A.center) / (1 − s)`, then **verify `C` against a
@@ -309,7 +303,8 @@ at Stage 5. The recipe (Apple's degrade-gracefully rule):
 
 Classify each §1 change as essential-vs-decorative to build this: matched chrome & real state
 changes = essential; pure entrances-for-flair, parallax, pulses = decorative. Keep the variant
-**designer-initiated** (offer it; don't auto-produce it), like export and Drive-save.
+**designer-initiated** (offer it; don't auto-produce it), like Drive-save. (Export is not one of
+these: it runs once, when the designer approves the last review, or when they ask.)
 
 The concrete transform for the reduced-motion cut: **remove spatial movement, keep opacity, drop
 spring/overshoot, cut durations by 50%+, and never auto-play loops.** Two hard rules regardless

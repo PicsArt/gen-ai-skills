@@ -29,7 +29,7 @@ The card plate and label share `dragged` as their owner. The cursor's position e
 that owner's evaluated position; only its approach/departure offset changes independently.
 During carry the offset is `[cardWidth/2 - 28, 0]`. Edit the card path and the pointer follows.
 Do not replace that relationship with copied position keyframes. For independent animations
-that align only for part of a timeline, use a windowed contract for that phase.
+that align only for part of a timeline, give the relationship a lint window for that phase alone.
 After bootstrap, preserve or coherently rewire this dependency if renaming layers. Reference mode
 keeps the template parameterized; use bootstrap for structural/path edits.
 
@@ -51,7 +51,7 @@ and `cardWidth*1.5 + 144`. Use those formulas when constructing checks for edite
 
 1. Strictly validate and query actual nested ids/root windows. Defaults include `dragged__label_1`, `row_2__label` and `row_2__surface`; host instances add scopes or prefixes.
 2. Compare intended card/pointer offset during carry, arrival, selected-label presence, landing, gap closure, confirmation opacity and label containment using supported `picsart_scene_lint_layout` relationships and explicit queries. Constant relative translation can preserve a wrong initial offset.
-3. Compare rest after drop and motion through carry/drop/departure against independent expectations. Run relationship records with `picsart_scene_check_contracts` and motion records with `picsart_scene_check_motion` at the export FPS; state the windows checked.
+3. Compare rest after drop and motion through carry/drop/departure against independent expectations. Run relationships with `picsart_scene_lint_layout`, one call per window, and motion records with `picsart_scene_check_motion` at the export FPS; state the windows checked.
 4. Lint event intervals and allow only named intentional overlaps with panels, slot and rows. Do not hide heading collisions with blanket allowances.
 5. Inspect full-resolution stills and continuous video for legibility, grip, clipping, ordering and confirmation. Pixel stability is not checked automatically.
 

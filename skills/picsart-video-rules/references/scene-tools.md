@@ -1,7 +1,5 @@
 # Scene tools
 
-Read before the first `picsart_scene_*` call.
-
 **`picsart_scene_capabilities` answers by section, and only to exact section names.** Called
 with no arguments, it returns just the index: every section name, and the size of the large ones.
 Give `sections` with names from that index, or the ones a skill gives: `easing`, `motionPresets`,

@@ -2,8 +2,8 @@
 name: make-screen-videos
 description: Turn a screen recording of an app or site into videos - standalone how-to shorts for Reels, TikTok or Shorts each teaching one easy thing, a feature explainer, a promo with each request typed over its result, a long session's timelapse, or a step-by-step 16:9 tutorial with chapters - in a style picked by eye, with a voice-over and captions if wanted. Use when the user has a screen recording and wants a tutorial video (for a help center too), a how-to, a reel, a short, a promo, a walkthrough or a demo video from it, or carries on with videos already planned from one. Not for camera footage or a text-only article.
 metadata:
-  uses: screen-recording-analysis, footage-analysis, speech-aware-cutting, screen-recording-layouts, screen-recording-zoom, visual-style, screen-ui-redesign, retention-hooks, scene-building-basics, quality-review, ai-presenter, voice-over-generation, spoken-captions, background-music, motion-design-craft, film-shot-generation
-  optional: ai-presenter, voice-over-generation, speech-aware-cutting, spoken-captions, background-music, motion-design-craft, film-shot-generation
+  uses: screen-recording-analysis, footage-analysis, speech-aware-cutting, screen-recording-layouts, screen-recording-zoom, visual-style, screen-ui-redesign, retention-hooks, scene-building-basics, quality-review, ai-presenter, voice-over-generation, spoken-captions, background-music, music-scoring, motion-design-craft, film-shot-generation
+  optional: ai-presenter, voice-over-generation, speech-aware-cutting, spoken-captions, background-music, music-scoring, motion-design-craft, film-shot-generation
   imports: screen-recording-analysis, screen-recording-layouts, screen-recording-zoom, visual-style
   title: Make screen videos
   short-description: Turn a screen recording into how-to videos
@@ -52,7 +52,7 @@ for a vertical video's draft alone; a horizontal video goes straight on through 
 | 10. Check it | SPEND (vertical) | quality-review, visual-style, screen-recording-zoom, screen-recording-layouts |
 | 11. The user reviews | REVIEW | — |
 | 12. The rest of the set | SPEND, REVIEW | retention-hooks, quality-review, voice-over-generation, screen-recording-layouts, screen-recording-zoom, scene-building-basics, visual-style |
-| 13. Music, when wanted | ASK, SPEND, REVIEW | background-music |
+| 13. Music, when wanted | ASK, SPEND, REVIEW | background-music, music-scoring |
 | 14. Deliver | DELIVER | — |
 
 | Read this | Before you |
@@ -79,7 +79,8 @@ the cheaper alternative first, before anything is spent.
 - **No recording yet → open the upload in your first reply.** When the message carries no recording
   (no attachment, no link, no Drive file named), call
   `picsart_drive_upload_ask({ accept: 'video', purpose: 'your screen recording' })` in that same turn,
-  with one line on what happens once it is in, and ask the interview's first question beside it.
+  with one line on what happens once it is in. Ask nothing beside it: one panel per turn, so the
+  interview's first question waits for the turn after the upload reply.
   If the host cannot show the upload, follow picsart-video-rules's `references/HOST.md`.
 - A link the user pasted, or a file in their Picsart Drive: bring it in as picsart-video-rules's Asset URLs
   say. Every tool below reads the recording by the URL that comes back.
@@ -167,6 +168,10 @@ short 1, you review it (free, as many rounds as you like), then I build the othe
 style and you review them together. Only the voice costs, quoted first." Store it in the record
 and repeat its line at each round.
 
+On "Short 1, finished", skip stage 6's stills: build in the recommended style, say it in one line,
+and offer the other two at REVIEW. On "The written plan of every short", write stage 7's plan for
+every chosen video before stage 6.
+
 ## 6. The style
 
 Choose it as the visual-style skill says. Recommend one from the recording and the brief, with its
@@ -233,6 +238,10 @@ The sound was chosen in the interview. Make it as `references/routes.md` says:
   spoken-captions skills say. The line sets the beat's length; the picture holds.
 - **The user's own voice** (`input.hasAudio`, a transcript that is not thin): kept whole, never cut
   mid-sentence, captioned from its transcript as `picsart_media_transcribe` returned it.
+  That is what the tutorial build does (`narration: "own"`): a tutorial, and a feature explainer at
+  16:9. The promo build (a how-to short, a feature explainer at 9:16, a promo) has only
+  `sourceAudio: "keep"`: the recording's sound under clips at 1×, chopped at the jump cuts and never
+  captioned, and a timelapse keeps it under its reveal alone. `references/routes.md` says it per route.
 - **A presenter on camera**: the promo route only, never the default, as `references/routes.md`
   says.
 - **Captions and music, or text only**: nothing to generate here.
@@ -291,7 +300,18 @@ after.
 Validate the build with `picsart_scene_validate`, then check it with quality-review, at most 8
 moments to a contact sheet: the hook, the end of each beat where its push has landed, the ending,
 and the moment of each warning left in. Ask the questions `references/routes.md` gives for the
-kind. Then the polish round, which quality-review runs:
+kind.
+
+**Private data, before the cold watch, the critics and REVIEW**, so before the polish round (the
+earlier sheets show the user only their own recording). Run the screen-recording-analysis skill's
+privacy round on every text you read for this video, on its stills and in its transcript. With real data, cover each
+hit it keeps, and each name or address you saw, with the screen-recording-layouts skill's `cover.py`, in the
+style's surface colour, and patch the cards in; with a demo account, the keys, tokens and card
+numbers only. A box on screen for a whole step can be cut or framed out instead. Cover again after
+every build: a build drops the patched cards. Never open REVIEW with a hit uncovered; say in the
+review line what was covered.
+
+Then the polish round, which quality-review runs:
 
 - the build's colours and entrances keep to its style (visual-style's `adherence.py`);
 - nothing on the visual-style skill's list of defaults that look machine-made, unless it is
@@ -303,7 +323,7 @@ kind. Then the polish round, which quality-review runs:
 - the first frame is a real moment (the payoff, or the problem it solves), not a login screen or
   an empty app;
 - a vertical video's draft gets quality-review's cold watch against its viewer track, quoted first
-  as it says, with its SPEND (quote it in one line, then get the yes with `picsart_ask`, found as picsart-video-rules says, "Yes, go ahead" / "Yes, up to N credits for this task" / "No", else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says) before round 1 unless every call is quoted at 0 credits: its first
+  as it says, with its SPEND (the question itself carries the quote, whatever form asks it: the amount in the unit the quote and the balance give (credits, or US dollars for an API balance) and what is left after ("About 40 credits, 120 left after this. Go ahead?"), or, where no amount is known in advance, that it charges and that the amount is not known ("This charges; the amount is not known in advance. Go ahead?"), since a quote only in the text before a question may be folded away or covered; the options, the same on every question surface: for a quote in credits, "Yes, go ahead" / "Yes, up to N credits for this task" / "No"; for a quote in US dollars, or none, "Yes, go ahead" / "No" alone, never the credit-limit option, and no credit spend limit covers that call, since no credit limit can be checked against it; get the yes with `picsart_ask`, found as picsart-video-rules says, with those options, else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says) before round 1 unless every call is quoted at 0 credits: its first
   two pieces test the hook, and its floor line goes in the review line. When the user says no, the
   review line says "no cold watch yet";
 - then quality-review's critic panel runs on every draft (the six `critic-*` agents where the host has
@@ -312,17 +332,8 @@ kind. Then the polish round, which quality-review runs:
 Then grade the brief with quality-review's `checklist.py`: the message, the destinations, the length,
 the hook and the ending from the record, and the plan's step lines. Fix only what it says no to.
 
-**Private data, before anything is shown.** Run the screen-recording-analysis skill's privacy round on every
-text you read for this video, on its stills and in its transcript. With real data, cover each
-hit it keeps, and each name or address you saw, with the screen-recording-layouts skill's `cover.py`, in the
-style's surface colour, and patch the cards in; with a demo account, the keys, tokens and card
-numbers only. A box on screen for a whole step can be cut or framed out instead. Cover again after
-every build: a build drops the patched cards. Never open REVIEW with a hit uncovered; say in the
-review line what was covered.
-
-**Masks first.** The first contact sheet must include a panel. If it fails with `the authored mask
-carries no clip`, masks are not rendering here (the screen-recording-layouts skill has the dated fact): build the
-same spec again with `clip: "nest"` and check that build. REVIEW opens the mask build; the nest
+**Masks first.** The first contact sheet must include a panel. On `mask_clip_invalid` or an authored-mask render failure, rebuild the same spec with
+`clip: "nest"`, check that build and follow the existing review/render fallback. REVIEW opens the mask build; the nest
 build is the one that renders.
 
 **Judge legibility on a still, not on softness alone**: crop a `picsart_media_video_stills` sheet
@@ -354,8 +365,9 @@ Offer it once, after the drafts are approved, unless the sound chosen was the us
 the recording's own sound.
 ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) with two drafted briefs that differ in feel, as the background-music skill
 says, and "No music". On a pick, the bed (and a promo's push sounds, `references/routes.md`) is one
-SPEND (quote it in one line, then get the yes with `picsart_ask`, found as picsart-video-rules says, "Yes, go ahead" / "Yes, up to N credits for this task" / "No", else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says) for the set. Lay it under each video as the background-music skill says, validate and look as stage
-10 does, and REVIEW, titled "<Product> <kind> — music", with one line on what to listen for. If it
+SPEND (the question itself carries the quote, whatever form asks it: the amount in the unit the quote and the balance give (credits, or US dollars for an API balance) and what is left after ("About 40 credits, 120 left after this. Go ahead?"), or, where no amount is known in advance, that it charges and that the amount is not known ("This charges; the amount is not known in advance. Go ahead?"), since a quote only in the text before a question may be folded away or covered; the options, the same on every question surface: for a quote in credits, "Yes, go ahead" / "Yes, up to N credits for this task" / "No"; for a quote in US dollars, or none, "Yes, go ahead" / "No" alone, never the credit-limit option, and no credit spend limit covers that call, since no credit limit can be checked against it; get the yes with `picsart_ask`, found as picsart-video-rules says, with those options, else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says) for the set. For a video with speech, lay the bed with background-music; for a captions-only or music-led
+video, generate, fit and lay the track with music-scoring, including its audible ending check.
+Validate and look as stage 10 does, and REVIEW, titled "<Product> <kind> — music", with one line on what to listen for. If it
 fails or is declined, say so in one line and go on with the approved drafts.
 With a track of the user's own, received with `picsart_drive_upload_ask` (`accept: 'audio'`), lay it under each video as
 an audio layer, validate and look as stage 10 does, and REVIEW, titled "<Product> <kind> — music";

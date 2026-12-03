@@ -87,7 +87,7 @@ look holds from the first shot to the last.
 
 ## Characters
 
-**The first base** names the style in words. Draw it twice and keep the cleaner:
+**The first base** names the style in words. Draw it once, never two to pick from; draw it again only when it fails a check, and quote that redraw first:
 
 > Children's TV cartoon character for 2D cut-out animation, full body, <view and pose, from Views>. <who they
 > are: a child, a grown-up or an animal person, age in words, hair, a friendly expression>. <outfit: each piece
@@ -134,8 +134,8 @@ Without "the whole body faces right" the head can come back facing one way and t
 
 Each edit passes the picture it changes in `imageUrls` and keeps everything else. The pose list, the sheets a
 plot needs and the edits that fail are character-rigging's `references/picture-sheets.md`. The edge is a
-coloured line, as in pastel anime, so the pieces are cut by hand as character-rigging's
-`references/cut-any-edge.md` says, and a covered piece is the difference of two aligned pictures.
+coloured line, so the pieces are cut by `picsart_scene_cut_parts` with `labels.regions.edge: "fill"` (passed by name:
+`"auto"` reads the line as dark), each part seeded on the sheet that draws it whole.
 
 | Piece | Edit |
 |---|---|
@@ -235,7 +235,7 @@ pop) on a big reaction, clear warm voices.
 
 1. **Pictures:** fill the prompts above, quote every batch with `picsart_preflight`, then generate with
    `picsart_generate`, every later picture with the earlier ones in `imageUrls`.
-2. **Characters:** cut by hand along the coloured line, each piece saved as a transparent picture; save each
+2. **Characters:** cut with `picsart_scene_cut_parts`, `labels.regions.edge: "fill"`; save each
    character once, rig and pictures together, as [Rules every style shares](../SKILL.md#rules-every-style-shares) says.
 3. **Motion:** walks from the rig's walk action; face edits swap on the line's beats.
 4. **Check:**

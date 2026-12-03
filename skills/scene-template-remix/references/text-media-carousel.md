@@ -73,10 +73,14 @@ Inline placement, reference nesting and detaching can add prefixes. Query the fi
 host rather than guessing. For start S and speed V, map local t to root `S+t/V`
 (also account for any authored trim). Rebase dimensions for host scaling.
 
-The following contract records the diagnostic scene's intended geometry. Run it with `picsart_scene_check_contracts` and read each verdict:
+The following two motion records give the diagnostic scene's intended geometry at 30fps, one window per call: the two word windows are read at one frame (the end is excluded, so `1.2` to `1.21` holds only the frame at 1.2 seconds), the outro over its held window. Run each with `picsart_scene_check_motion` and read each check's status:
 
 ```json
-{"version":1,"timeSpace":"root","contracts":[{"id":"left-window-center","window":{"start":1.2,"end":1.201,"step":0.01},"assert":{"kind":"motion_range","target":{"id":"title-below__window__drift__word_0"},"channel":"centerX","min":319.99,"max":320.01}},{"id":"right-window-center","window":{"start":1.2,"end":1.201,"step":0.01},"assert":{"kind":"motion_range","target":{"id":"title-below__window__drift__word_1"},"channel":"centerX","min":479.99,"max":480.01}},{"id":"outro-center","window":{"start":2.6,"end":4.6,"step":0.1},"assert":{"kind":"motion_range","target":{"id":"outro"},"channel":"centerX","min":399.99,"max":400.01}}]}
+{"version":1,"timeSpace":"root","fps":30,"window":{"start":1.2,"end":1.21},"checks":[{"id":"left-window-center","kind":"value_range","target":{"id":"title-below__window__drift__word_0"},"channel":"centerX","min":319.99,"max":320.01},{"id":"right-window-center","kind":"value_range","target":{"id":"title-below__window__drift__word_1"},"channel":"centerX","min":479.99,"max":480.01}]}
+```
+
+```json
+{"version":1,"timeSpace":"root","fps":30,"window":{"start":2.6,"end":4.6},"checks":[{"id":"outro-center","kind":"value_range","target":{"id":"outro"},"channel":"centerX","min":399.99,"max":400.01}]}
 ```
 
 This motion record requires monotonic headline shrink in the continuous window, excluding the hard cut. Run it with `picsart_scene_check_motion` and report the checked window, without claiming continuous-time or pixel smoothness:
@@ -95,7 +99,7 @@ The following two illustrative pixel records specify left ink over the red card 
 {"version":1,"times":[0,1.2],"checks":[{"id":"right-stays-covered","kind":"region_stability","region":[410,250,180,100],"pixelTolerance":0,"maxChangedFraction":0}]}
 ```
 
-Negative controls: move the outro 100px horizontally to fail its center contract;
+Negative controls: move the outro 100px horizontally to fail its center check;
 or set `foreground:false` on the `title-above` reference's parameters to remove
 the half-mask and fail right-region stability. Restore the scene and rerun the
 **same** checks; do not widen tolerances. Pixel analysis requires host rendering

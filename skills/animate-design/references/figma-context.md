@@ -15,8 +15,8 @@ narrowly, hold little, and keep facts in `motion.json`:
   composition needs and which you could never afford across the whole storyboard at once. Narrow
   breadth buys full depth where it matters.
 - **Scan the sequence with COMPACT tools, not full metadata.** Scroll-run / matched-element / zoom
-  detection rides on `picsart_scene_diff_layouts` / `query_layout`, which return small geometry
-  deltas — peek ahead only as far as a run actually extends, never full-read the whole storyboard.
+  detection rides on `picsart_scene_query_layout` read on each frame, which returns small geometry
+  records — peek ahead only as far as a run actually extends, never full-read the whole storyboard.
 - **Write resolved facts to `motion.json` / the scene doc, not the conversation.** Once a frame's
   coords, matchKeys, or the frame index are resolved, they live there — so the next pair doesn't
   re-hold them in context, and the next step reads the file instead of re-fetching Figma.

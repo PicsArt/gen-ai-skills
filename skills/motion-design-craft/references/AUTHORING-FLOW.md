@@ -85,9 +85,9 @@ Compute Δ = B − A. **Animate only what changed; leave `unchanged` still.** (F
   confirm on the played result. Authoring detail: [`TRANSITIONS.md`](./TRANSITIONS.md).
 
 - **Text that grows across frames is one assembling sentence, not a swap — and both the name+hierarchy
-  rule and `diff_layouts` will mislabel it.** When A's text is a **prefix/superset** of B's (`AI` →
+  rule and a same-text match will mislabel it.** When A's text is a **prefix/superset** of B's (`AI` →
   `AI Effects` → `AI Effects made easy.`), the nodes have *different names/strings*, so name-match
-  says "no match" and `diff_layouts` (which pairs on same text/content) reports `exited`+`entered` —
+  says "no match" and a match on same text/content reports `exited`+`entered` —
   i.e. "cut." **Override that:** the shared words **persist** (matched → they re-position/reflow A→B),
   and only the **new** words are `entered`. This only works if the persisting substring is its **own
   layer** — split it at import (see `design-layer-import`); recipe in [`MOTION-PATTERNS.md`](./MOTION-PATTERNS.md)

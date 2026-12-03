@@ -10,7 +10,7 @@ user-invocable: false
 
 # Layout relationships through motion
 
-Served checks: `picsart_scene_check_contracts` runs contract records and reusable templates, `picsart_scene_check_motion` runs frame-complete motion records, and `picsart_scene_inspect` pages large sources; the one remaining limit is that pixel records have no automated checker, so inspect full-resolution rendered frames for them.
+Served checks: `picsart_scene_lint_layout` runs declared relationships over one window, `picsart_scene_check_motion` runs frame-complete motion records, and `picsart_scene_inspect` pages large sources; the one remaining limit is that pixel records have no automated checker, so inspect full-resolution rendered frames for them.
 
 Editable layers are not necessarily independent motion units. Before animating, state which things
 belong together, which may change internally, and what must make room when new content appears.
@@ -33,10 +33,10 @@ Choose the construction from how long the relationship must hold:
   scope, coordinate and clock limits. Keep the dependency one-way; do not invent reactive fields
   or use another layer's local placement as if it were a root-space painted center.
 - **Related only during a phase:** keep intentional independent motion, derive the attached phase
-  from one path/progress source, and declare when it releases. Use time-windowed contracts for
-  those phases and inspect the handoff. Static parenting is not an animated reparenting switch.
+  from one path/progress source, and declare when it releases. Check those phases with relationships
+  over their own windows and inspect the handoff. Static parenting is not an animated reparenting switch.
 
-Contracts verify the construction; they do not create the relationship. For a simple rigid widget,
+Relationship checks verify the construction; they do not create the relationship. For a simple rigid widget,
 prefer one owner and a shared sizing formula over independent tracks plus many corrective checks.
 Still verify initial layout, realistic parameter edits and the final painted result: parenting can
 preserve an incorrect offset, and a shared formula can encode the wrong design.
@@ -101,11 +101,11 @@ post-arrival ownership and same-time versus cross-time checks.
 
 For each intended relationship, record **targets, expected relation, phase/root times, tolerance,
 assertion and uncovered visual evidence**. Choose these from the design before using the measured
-result as evidence. An unasserted relationship remains unchecked even when every existing contract
+result as evidence. An unasserted relationship remains unchecked even when every declared relationship
 passes. A centered label needs alignment checks as well as containment; constant relative motion
 can preserve an initially wrong offset.
 
-For buttons, chips, labels and icons, read [UI alignment contracts](references/ui-alignment.md).
+For buttons, chips, labels and icons, read [UI alignment checks](references/ui-alignment.md).
 Through MCP, fetch `picsart_scene_recipe` with `name:"linked-element-motion"` and
 `reference:"references/ui-alignment.md"`. It contains a runnable example and a deliberately
 misaligned negative control, plus guidance for moving, resized and nested controls. Use one
@@ -114,61 +114,69 @@ expected values to make the broken variant succeed.
 
 ### Relationships that change over time
 
-Hierarchy expresses ownership; a contract expresses intent during a chosen interval. A badge can
+Hierarchy expresses ownership; a relationship over a window expresses intent during a chosen interval. A badge can
 stay in one card, travel freely, then belong visually to another card without dynamic reparenting.
 Write the intended phases and exceptions before keyframes. Map those semantic roles to actual query
 ids/scopes after assembly. Do not derive the expected result from the tracks being tested.
 
-For repeatable validation, keep a separate JSON sidecar as a record of independent design intent, not an extra scene field. The following record for `source`, `destination` and `badge` runs with `picsart_scene_check_contracts`; read `pass`, `fail` or `inconclusive` per contract and report any unexecuted assertions as unchecked.
+One `picsart_scene_lint_layout` call covers one window, shared by every relationship in it, so a relationship that changes over time becomes one call per phase. Keep the intent (which relationships hold over which windows, and which gaps are deliberate) in the handoff notes as a record of independent design intent, not as an extra scene field; no file the tools read holds it. The following calls for `source`, `destination` and `badge` check the badge's phases: inside `source` from 0 to 2 s, inside `destination` from 3 to 5 s, and present on the arrival frame at 3 s. The 2–3 s stretch is independent travel and is deliberately unchecked. Read `pass`, `fail` or `inconclusive` per relationship and report any unexecuted relationships as unchecked.
 
 ```json
 {
-  "version": 1,
-  "timeSpace": "root",
-  "contracts": [
-    {
-      "id": "before-transfer",
-      "description": "Badge stays in source until departure; 2–3s is independent travel.",
-      "window": { "start": 0, "end": 2, "step": 0.1 },
-      "assert": { "kind": "contains", "anchor": { "id": "source" }, "members": [{ "id": "badge" }], "paddingPx": 12 }
-    },
-    {
-      "id": "after-transfer",
-      "window": { "start": 3, "end": 5, "step": 0.1 },
-      "assert": { "kind": "contains", "anchor": { "id": "destination" }, "members": [{ "id": "badge" }], "paddingPx": 12 }
-    },
-    {
-      "id": "arrival-carrier",
-      "boundary": { "at": 3, "delta": 0.03333333333333333 },
-      "assert": { "kind": "present", "members": [{ "id": "badge" }] }
-    }
+  "t0": 0,
+  "t1": 2,
+  "step": 0.1,
+  "relationships": [
+    { "kind": "contains", "anchor": { "id": "source" }, "members": [{ "id": "badge" }], "paddingPx": 12 }
   ]
 }
 ```
 
-Each contract has a stable id, one assertion and an explicit root-time schedule. Window ends are exclusive; boundary observations include before, exactly at, and after the event. A cross-time handoff compares separately chosen moments; see `motion-scene-continuity` for the intended geometry and limits. Retiming requires rebasing all relevant windows. For reusable expected values and affine clock mapping, read [reusable contracts](references/reusable-contracts.md). `picsart_scene_check_contracts` runs these documents directly, or resolves a reusable `template` with `targets`, `numbers` and optional `clock` and returns the `resolved` document beside the verdicts. Query comparisons outside its vocabulary explicitly without presenting them as checker verdicts.
+```json
+{
+  "t0": 3,
+  "t1": 5,
+  "step": 0.1,
+  "relationships": [
+    { "kind": "contains", "anchor": { "id": "destination" }, "members": [{ "id": "badge" }], "paddingPx": 12 }
+  ]
+}
+```
+
+```json
+{
+  "t0": 2.9666666666666668,
+  "t1": 3.05,
+  "step": 0.03333333333333333,
+  "relationships": [
+    { "kind": "present", "members": [{ "id": "badge" }] }
+  ]
+}
+```
+
+The third window puts the arrival on the sample grid with one frame either side (30 fps here), so it samples 2.966667, 3 and 3.033333.
+
+Each call has one explicit root-time window: `t0` is sampled and `t1` is not. To observe an event, place it on the sample grid with a frame either side, as the third call does, or read `picsart_scene_query_layout` at the three times. A cross-time handoff compares separately chosen moments: read `picsart_scene_query_layout` once per moment and compare the edges by hand against the design; see `motion-scene-continuity` for the intended geometry and limits. Retiming requires rebasing every window recorded in the handoff. For binding ids, numbers and windows by hand across variants or nested instances, and for affine clock mapping, read [reusing relationships](references/reusable-contracts.md). Report a comparison made from queries as your own comparison, not as a lint verdict.
 
 Use `present` if a member must exist, not only `contains`: containment can legitimately skip a member
 outside its lifetime. `co_presence` checks intended joint geometric lifetime, not visual opacity.
 `translation` requires fixed sizes/rotations; `contains` can check explicitly resizing unrotated boxes.
-During a free-travel phase, omitting containment is deliberate **unchecked coverage**, not proof the
-path is safe. Add a presence contract if disappearance must be caught during that travel.
+During a free-travel phase, omitting containment is a deliberately **unchecked** phase, not proof the
+path is safe. Add a `present` relationship over that window if disappearance must be caught during that travel.
 
-Read each named verdict, requested `sampleTimes`, `issues` and failure `evidence` (expected assertion
-plus observed member/anchor geometry). The top-level `sampleTimes` lists actually queried times.
-Outside-scene requested samples produce `inconclusive`, not a clipped `pass`; a measured violation
-still produces `fail`. `maxErrorPx:0` does not mean a presence assertion passed. Missing/ambiguous
-geometry is not evidence of correctness. Hashes identify supplied JSON, not remote media contents.
+Read each relationship's verdict and its `issues`; the report's `window`, `step` and `samples` say
+what was actually sampled. Missing or ambiguous measurements report `inconclusive`, never a clipped
+`pass` (a `present` member that is absent, off canvas or not found fails instead); a measured
+violation still reports `fail`. `maxErrorPx:0` does not mean a `present` relationship passed.
+Missing/ambiguous geometry is not evidence of correctness.
 
-Read `coverage` as a scope inventory. Its target `checks` say which assertion kinds/channels were
-requested; `resolvedSamples` only means a unique target was found, not that it passed all geometry
-or motion checks. `observedUntargetedLayers` names returned non-internal layers never explicitly
-targeted, including children whose owner alone was checked. Review these against the intended
-relationships; decorative layers need not all acquire contracts. Missing/ambiguous/unavailable
-counts, omission counts and unchecked intervals belong in the handoff. There is no whole-scene
-coverage percentage, and no proof between sampled times.
-
-Keep all intended relationships in the handoff, split by meaningful beats. A successful tool call is not proof that its checks passed: read each available result and distinguish `pass`, `fail` and `inconclusive` evidence. Do not invent a contract report; report the verdicts `picsart_scene_check_contracts` returned.
+Keep all intended relationships and their windows in the handoff, split by meaningful beats, and name
+what is unchecked: a free-travel phase, a layer no relationship names, an interval between samples.
+Decorative layers need not all acquire relationships. Missing or ambiguous measurements, omitted
+issues and unchecked intervals belong in the handoff. There is no whole-scene percentage of what was
+checked, and no proof between sampled times. A successful tool call is not proof that its checks
+passed: read each available result and distinguish `pass`, `fail` and `inconclusive` evidence. Do not
+invent a report; report the verdicts `picsart_scene_lint_layout` returned.
 
 ### Reading a `picsart_scene_query_layout` report
 
@@ -229,7 +237,7 @@ Missing geometry is inconclusive; a never-measured member cannot succeed.
 ### Matching fades, separately from presence
 
 When companions should have the **same evaluated layer opacity** during a shared event, add this
-assertion to a named contract's window (or to a one-off lint call):
+relationship to the lint call whose window is that event:
 
 ```json
 { "kind": "opacity_match", "anchor": { "id": "card__background" }, "members": [{ "id": "card__label" }], "toleranceOpacity": 0.01 }
@@ -241,7 +249,7 @@ to an owner or a child-local fade. Use equal-opacity companions; a deliberately 
 or independent reveal should not be constrained to match its opaque background. Scope the check to
 the shared event rather than suppressing an intentional earlier difference with a large tolerance.
 
-Read `maxErrorOpacity` and timestamped evidence, not `maxErrorPx`. Tolerance is an absolute opacity
+Read `maxErrorOpacity` and the timestamped `issues`, not `maxErrorPx`. Tolerance is an absolute opacity
 difference (default 0.01), not pixels or a timing tolerance. Missing evaluated opacity—older query
 builds or an unavailable layer state—makes the check inconclusive, never implicitly opaque or zero.
 Two zeros match: this check alone does not require visible content or prove a desired fade happened.
@@ -252,29 +260,22 @@ Masks, source alpha, effects, occlusion and missing decoded media can still chan
 
 Containment alone can succeed while a panel's fixed edge drifts or an internal gap grows incorrectly.
 Do not use `translation` on a growing panel: it requires unchanged sizes. Instead declare expected
-edges/gaps from the design, not from the first measured frame. This complete sidecar assumes a
+edges/gaps from the design, not from the first measured frame. This complete lint input assumes a
 panel whose top must stay at root y=40 and a footer whose top follows 12 px below its bottom:
 
 ```json
 {
-  "version": 1,
-  "timeSpace": "root",
-  "contracts": [
-    {
-      "id": "panel-fixed-top",
-      "window": { "start": 0, "end": 2.1, "step": 0.1 },
-      "assert": { "kind": "fixed_edge", "members": [{ "id": "panel" }], "edge": "top", "valuePx": 40, "tolerancePx": 1 }
-    },
-    {
-      "id": "footer-follows-growth",
-      "window": { "start": 0, "end": 2.1, "step": 0.1 },
-      "assert": { "kind": "edge_attachment", "anchor": { "id": "panel" }, "members": [{ "id": "footer" }], "edge": "top", "anchorEdge": "bottom", "gapPx": 12, "tolerancePx": 1 }
-    }
+  "t0": 0,
+  "t1": 2.1,
+  "step": 0.1,
+  "relationships": [
+    { "kind": "fixed_edge", "members": [{ "id": "panel" }], "edge": "top", "valuePx": 40, "tolerancePx": 1 },
+    { "kind": "edge_attachment", "anchor": { "id": "panel" }, "members": [{ "id": "footer" }], "edge": "top", "anchorEdge": "bottom", "gapPx": 12, "tolerancePx": 1 }
   ]
 }
 ```
 
-Both assertions also work in `picsart_scene_lint_layout.relationships`. Edges are `left`, `right`, `top`,
+Both relationships share the one window. Edges are `left`, `right`, `top`,
 `bottom` of **unclipped, unrotated root-space boxes**, not a local parent frame. Attachment edges
 must share an axis. Its signed gap is **member edge minus anchor edge**: a row bottom 20 px above
 the panel bottom uses `edge:"bottom", anchorEdge:"bottom", gapPx:-20`. An inset header top 20 px
@@ -285,9 +286,9 @@ Sizes may change. Each sampled member (and attachment anchor) must have measured
 known absence fails, while missing/ambiguous/unmeasured/rotated geometry is inconclusive. A held
 frame with `active:false` can still have usable geometry. Any measured violation keeps the verdict
 `fail` even when another observation is unavailable. Scope checks to the phase where the relationship
-is intended; a later independent departure needs a separate window, not a relaxed tolerance.
+is intended; a later independent departure needs a separate window (its own lint call), not a relaxed tolerance.
 
-Read timestamped `issues`/`evidence` and `measurement:{actualPx,expectedPx}` for a mismatch. For fixed
+Read the timestamped `issues` and their `measurement:{actualPx,expectedPx}` for a mismatch. For fixed
 edges these are root coordinates; for attachments they are signed gaps. `maxErrorPx` is their absolute
 difference and `tolerancePx` defaults to 1. Matching endpoints can hide intermediate easing errors:
 sample through the growth/reveal, not only before and after it.

@@ -23,6 +23,11 @@ Nothing here charges credits.
 
 Call `picsart_asset_show`, read-only and free:
 
+- **While a film or a series is being made here:** call it with that film's project folder uid
+  (its `projectFolderUid`) as `projectUid`, with no `type`, unless they name another film or ask
+  for all their assets. The panel
+  opens on the film: a tab named after it, with the film's characters, videos, locations, props
+  and audio under it, and every other kind one press away.
 - **Nothing named:** call it with `{}`. Every kind opens, one tab per kind.
 - **One kind named:** call it with `type`: `video`, `image`, `audio`, `character`, `prop`, or
   `project` for their films or projects. Characters are the film's and the cartoon's together.
@@ -35,7 +40,8 @@ Call `picsart_asset_show`, read-only and free:
   When two films fit the name, ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) which one, with their names as the options. When no page
   has it, say in one line that no film has that name, and stop.
 
-Give a `projectUid` only as a `type: "project"` reply gave it: the panel refuses any other folder.
+Give a `projectUid` only as a `type: "project"` reply gave it, or as the project folder of the
+film being made: the panel refuses any other folder.
 When the tool says the user is not signed in, or that Drive is unavailable, say so in one line.
 
 This panel is for looking. A saved cartoon character or place the user picks here comes back

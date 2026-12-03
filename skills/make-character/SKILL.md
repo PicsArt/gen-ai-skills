@@ -1,6 +1,6 @@
 ---
 name: make-character
-description: Make one AI character with no film - a person or an animal drawn as one photoreal reference sheet, the canvas's strip (full-body front, side and back, and a large face close-up, in one row), its look picked from Picsart's ready-made characters, built from a person with a face, hair, an outfit, accessories and a body, or the user's own words, approved, then saved to their Picsart Assets where Picsart's canvas finds it too; for an AI influencer, a first post with them follows, offered to post on their social accounts once approved. A character maker for an AI influencer, a mascot or a recurring face. Use when the user wants an AI character, a character sheet or a consistent face of their own, with no story around it. Not for a film's cast (movie-producer), nor for a single picture of someone (generate-media).
+description: Make one AI character with no film - a person or an animal drawn as one photoreal reference sheet, the canvas's strip (full-body front, side and back, and a large face close-up, in one row), its look picked from Picsart's ready-made characters, built from a person with a face, hair, an outfit, accessories and a body, or the user's own words, approved, then saved to their Picsart Assets where Picsart's canvas finds it too; for an AI influencer, a profile picture and channel description and a first post with them follow, the post offered to their social accounts once approved. A character maker for an AI influencer, a mascot or a recurring face. Use when the user wants an AI character, a character sheet or a consistent face of their own, with no story around it. Not for a film's cast (movie-producer), nor for a single picture of someone (generate-media).
 metadata:
   uses: film-cast-design, social-posting
   optional: social-posting
@@ -27,8 +27,9 @@ Before acting on a stage, load the skills in its row that apply to this job, als
 | 3. The quote | SPEND | film-cast-design |
 | 4. The sheet | ASK | film-cast-design |
 | 5. Save it | DELIVER | film-cast-design |
-| 6. Their first post (influencer) | ASK, SPEND | — |
-| 7. Post it (influencer) | ASK | social-posting |
+| 6. Their channel (new influencer) | ASK, SPEND | — |
+| 7. Their first post (influencer) | ASK, SPEND | — |
+| 8. Post it (influencer) | ASK | social-posting |
 
 ## 1. Who they are
 
@@ -67,7 +68,7 @@ the preset’s own name so the next pick reuses it. An unsaved `preset` and `per
    Never leave `look` out: a sheet with no style line is refused. Send the prompt and supported
    `aspectRatio` as returned, at the model's highest resolution. Send `negativePrompt` only
    when the model supports it.
-3. `picsart_preflight` the call and quote it, then SPEND (quote it in one line, then get the yes with `picsart_ask`, found as picsart-video-rules says, "Yes, go ahead" / "Yes, up to N credits for this task" / "No", else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says).
+3. `picsart_preflight` the call and quote it, then SPEND (the question itself carries the quote, whatever form asks it: the amount in the unit the quote and the balance give (credits, or US dollars for an API balance) and what is left after ("About 40 credits, 120 left after this. Go ahead?"), or, where no amount is known in advance, that it charges and that the amount is not known ("This charges; the amount is not known in advance. Go ahead?"), since a quote only in the text before a question may be folded away or covered; the options, the same on every question surface: for a quote in credits, "Yes, go ahead" / "Yes, up to N credits for this task" / "No"; for a quote in US dollars, or none, "Yes, go ahead" / "No" alone, never the credit-limit option, and no credit spend limit covers that call, since no credit limit can be checked against it; get the yes with `picsart_ask`, found as picsart-video-rules says, with those options, else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says).
 
 ## 4. The sheet
 
@@ -89,26 +90,50 @@ entirely generated identity). It lands in their Assets under
 `Assets/Library/Characters`, where Picsart's canvas finds it too. Read `locked`, never `saved`.
 
 DELIVER the sheet's `downloadUrl` and say in one line where the character is kept. For an AI
-influencer (the user said influencer, creator or posting, or named a platform), offer their first
-post as the next step and go on to stage 6 on a yes. For any other character, offer one next step in
-a sentence (a film with them, another outfit as a new version), and do it only on a yes.
+influencer (the user said influencer, creator or posting, or named a platform), go on to stage 6 when
+they were made from scratch, or offer their first post (stage 7) when they already have a channel.
+For any other character, offer one next step in a sentence (a film with them, another outfit as a
+new version), and do it only on a yes.
 
-## 6. Their first post (influencer)
+## 6. Their channel (new influencer)
+
+An influencer made from scratch (from no photo of a real person, and with no channel the user named)
+needs a face and a voice for their channel before the first post. Offer both in one line, and make
+each only on a yes:
+
+- **A profile picture.** A 1:1 head-and-shoulders portrait of the saved character, centred, on a
+  plain background in their colours, with room around the head for the platforms' round crop. Make
+  it as stage 7's steps 1 to 4 say (model, references, quote and SPEND (the question itself carries the quote, whatever form asks it: the amount in the unit the quote and the balance give (credits, or US dollars for an API balance) and what is left after ("About 40 credits, 120 left after this. Go ahead?"), or, where no amount is known in advance, that it charges and that the amount is not known ("This charges; the amount is not known in advance. Go ahead?"), since a quote only in the text before a question may be folded away or covered; the options, the same on every question surface: for a quote in credits, "Yes, go ahead" / "Yes, up to N credits for this task" / "No"; for a quote in US dollars, or none, "Yes, go ahead" / "No" alone, never the credit-limit option, and no credit spend limit covers that call, since no credit limit can be checked against it; get the yes with `picsart_ask`, found as picsart-video-rules says, with those options, else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says), review), at 1:1.
+- **A channel description.** Their display name, an @handle from their @tag, and a bio in the
+  character's voice: who they are, what they post and one reason to follow. Write one bio for each
+  platform the user named for them, within its limit: TikTok 80 characters, Instagram 150, Threads
+  150, X 160, Bluesky 256, and YouTube's channel description up to 1,000. When they named none,
+  ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) which in the same line as the offer. Writing it spends nothing. ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) in one line whether
+  to keep it, and change it on a note.
+
+Picsart does not set a profile picture or a bio on their accounts: give the picture's `downloadUrl`
+and the texts ready to paste, and say in one line where each goes (the profile or channel settings
+of each platform). A platform where they have no account yet: they create it first on its website,
+in their usual browser, or in its app; the connect panel signs in, never signs up. Then offer their
+first post (stage 7).
+
+## 7. Their first post (influencer)
 
 A post is one image or one short video of the character, in their world. Read what the user already
 said; ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) only for what is open: what they are doing and where, a photo or a video, and the
-platform, which sets the frame (9:16 for TikTok, Reels and Shorts, 4:5 for an Instagram feed photo).
+platform, which sets the frame: 9:16 for TikTok, Reels and Shorts, 4:5 for an Instagram feed or
+Threads photo, 16:9 or 1:1 for X, and the frame of their main platform for Bluesky.
 A photo cannot go to YouTube, which takes one video; say so when they name YouTube for a photo.
 
 1. Pick the model as picsart-video-rules says (its image default for a photo), and read
    `picsart_model_params` for its ratios and how many reference images it takes. For a video, pick
    one that takes a reference image.
-2. Write the prompt in one paragraph: the character by their descriptor's face, hair and outfit
-   lines, then the action, the place, the light and the camera, as a real creator's post looks,
-   never a reference sheet. Attach the saved character in `imageUrls`: the `identityReferences`
+2. Compile the post with `picsart_film_compile_prompt` as `kind: "still"` for a photo or a run for
+   a video, with the saved character's descriptor and references; check it with
+   `picsart_film_verify_prompt` and send the prompt verbatim. Attach the saved character in `imageUrls`: the `identityReferences`
    first, then the close-up and the full-body front view. A video starts from an approved photo of
    them as its first frame, made the same way.
-3. `picsart_preflight` the call and quote it, then SPEND (quote it in one line, then get the yes with `picsart_ask`, found as picsart-video-rules says, "Yes, go ahead" / "Yes, up to N credits for this task" / "No", else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says). Generate with `picsart_generate` and
+3. `picsart_preflight` the call and quote it, then SPEND (the question itself carries the quote, whatever form asks it: the amount in the unit the quote and the balance give (credits, or US dollars for an API balance) and what is left after ("About 40 credits, 120 left after this. Go ahead?"), or, where no amount is known in advance, that it charges and that the amount is not known ("This charges; the amount is not known in advance. Go ahead?"), since a quote only in the text before a question may be folded away or covered; the options, the same on every question surface: for a quote in credits, "Yes, go ahead" / "Yes, up to N credits for this task" / "No"; for a quote in US dollars, or none, "Yes, go ahead" / "No" alone, never the credit-limit option, and no credit spend limit covers that call, since no credit limit can be checked against it; get the yes with `picsart_ask`, found as picsart-video-rules says, with those options, else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says). Generate with `picsart_generate` and
    follow the job.
 4. The take's card is the review. ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) in one line whether to keep it. A note is a change to
    this take, quoted on its own; a face that drifted from the sheet is regenerated with the same
@@ -117,9 +142,9 @@ A photo cannot go to YouTube, which takes one video; say so when they name YouTu
    character's voice: a hook line, one or two lines, a question for the comments, and 3 to 5
    hashtags, with a YouTube title for a video. Show it with the post.
 
-## 7. Post it (influencer)
+## 8. Post it (influencer)
 
 Once the user approved the post, offer posting once, in one line beside it, as the social-posting
 skill says: the platforms it can go to and that nothing goes out until they press the preview's
-button. On a yes, run that skill with the post's URL and the caption from stage 6. A no ends it;
+button. On a yes, run that skill with the post's URL and the caption from stage 7. A no ends it;
 offer the next post instead (another look, another place), and make it only on a yes.

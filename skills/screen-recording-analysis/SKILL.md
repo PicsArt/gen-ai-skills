@@ -130,7 +130,10 @@ A key or a card number is private even in a demo account.
 | `recut` | `input.edited`: hard cuts between shots, many a minute, and no waits; often a person on camera, captions burned in, sound | one tile on each side of a few cuts: different shots, not one screen changing |
 
 Take the suggested tier and its `tierReason`, and check it on the first sheet. When the sheet
-disagrees, believe the sheet, and say which tier you took instead. A recording with steps but no
+disagrees, believe the sheet, and say which tier you took instead. When overriding `timelapse`
+to `prompt_over_result` and `steps` is empty, construct each step from the returned event indices:
+the lead-in events preceding a reveal, and that reveal as `result`; verify every pair on the
+sheet before building. This is a construction workaround for missing steps. A recording with steps but no
 typed requests, such as clicking through an app, is still `prompt_over_result`: its steps have no
 request to re-type, so what each shows is named in a line of its own.
 

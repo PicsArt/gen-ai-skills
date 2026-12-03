@@ -3,7 +3,7 @@
 Painted-pixel measurement of a render: ink presence, alignment, padding and region stability.
 
 
-Use `picsart_scene_check_pixels` after schema validation and the geometry and motion checks (`picsart_scene_check_contracts`, `picsart_scene_check_motion`). It renders the scene and tests declared pixel intent. Build shared movement with one owner or supported bindings first; a pixel check does not replace ownership or looking at the frames.
+Use `picsart_scene_check_pixels` after schema validation and the geometry and motion checks (`picsart_scene_lint_layout`, `picsart_scene_check_motion`). It renders the scene and tests declared pixel intent. Build shared movement with one owner or supported bindings first; a pixel check does not replace ownership or looking at the frames.
 
 The tool replies with a media job receipt by default: pass its `job` to the status tool named in `tools.jobStatus`, or call it with `async:false` to wait. Tool success means a report was produced, not that the assertions passed: read `status` and `coverage`. An unavailable renderer is not a pass.
 

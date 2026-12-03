@@ -9,7 +9,10 @@ user-invocable: false
 In an ad, a montage or a motion piece the music is the soundtrack, not a bed under a voice: its
 drop lands on the logo, its beats carry the cuts, its last hit lands on the end card. No music
 model puts a drop exactly where the prompt asks, so the track is measured and fitted to the cut,
-never trusted. Listening and fitting are free; every generation charges credits.
+never trusted. A cue requested at exactly the video's length can fade itself out before the end:
+request a longer supported cue and trim it, or check its audible tail before laying it. File
+length alone does not prove sound through the last frame. Listening and fitting are free; every
+generation charges credits.
 
 When the video has speech, the bed under it is the background-music skill's; this skill's
 references still say how each model holds a length and how to write its prompt.
@@ -70,7 +73,7 @@ placed at L + 1 s. Keep it under about 120 words.
 
 ## 5. One track, then a steer
 
-Validate the payload with `picsart_preflight`, quote it, then SPEND (quote it in one line, then get the yes with `picsart_ask`, found as picsart-video-rules says, "Yes, go ahead" / "Yes, up to N credits for this task" / "No", else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says) as picsart-video-rules's
+Validate the payload with `picsart_preflight`, quote it, then SPEND (the question itself carries the quote, whatever form asks it: the amount in the unit the quote and the balance give (credits, or US dollars for an API balance) and what is left after ("About 40 credits, 120 left after this. Go ahead?"), or, where no amount is known in advance, that it charges and that the amount is not known ("This charges; the amount is not known in advance. Go ahead?"), since a quote only in the text before a question may be folded away or covered; the options, the same on every question surface: for a quote in credits, "Yes, go ahead" / "Yes, up to N credits for this task" / "No"; for a quote in US dollars, or none, "Yes, go ahead" / "No" alone, never the credit-limit option, and no credit spend limit covers that call, since no credit limit can be checked against it; get the yes with `picsart_ask`, found as picsart-video-rules says, with those options, else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says) as picsart-video-rules's
 SPEND says, and call `picsart_generate` once. Show the track as its `downloadUrl` with one line
 on what to listen for ("the drop at 7 s, the ending under the end card").
 

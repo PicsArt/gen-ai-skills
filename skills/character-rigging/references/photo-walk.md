@@ -71,7 +71,8 @@ pure red, green or blue, trousers with the shoes showing, hair off the shoulder.
 **The calls.** These prompts use a navy blue hoodie and grey jogger trousers. Put your character's clothes in their place.
 1. The picture: "Full-body photo of {who}, seen exactly from the side (profile facing right), standing on a plain light
    grey studio backdrop. Both legs straight, both feet side by side, the far foot hidden behind the near one except its
-   toe. The arm nearest the camera hangs straight down by the side. The far arm reaches well forward and a little down,
+   toe. The arm nearest the camera hangs straight down over the middle of the body, the body showing both in front of it
+   and behind it. The far arm reaches well forward and a little down,
    clear of the body, its open hand showing the palm. Whole figure in frame with space around it, even soft light."
    Ask again on doubled or staggered legs, a floor line, or anything touching the frame.
 2. Arms: one two-colour key of both arms on the photo, then the figure without arms as an edit of that key.

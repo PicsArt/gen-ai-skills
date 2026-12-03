@@ -42,10 +42,18 @@ and validate the returned scene with `picsart_scene_validate`.
 {"uri":"scene://centered-word-build","mode":"bootstrap","parameters":{"width":800,"height":400,"fontSize":40,"gapEm":0.25,"firstDuration":0.5,"pushDuration":0.5,"holdDuration":1,"words":[{"text":"A","widthEm":1},{"text":"B","widthEm":2},{"text":"C","widthEm":1}]}}
 ```
 
-Query actual ids/scopes before comparing. Standalone ink ids are `word_0__ink`, `word_1__ink`, `word_2__ink`. Independent expected centers: at local .5 seconds, x400; at1 second, x355/425; at1.5 seconds, x330/400/470; y200 throughout. The following contract record runs with `picsart_scene_check_contracts`; preserve expected values and read each contract's verdict:
+Query actual ids/scopes before comparing. Standalone ink ids are `word_0__ink`, `word_1__ink`, `word_2__ink`. Independent expected centers: at local .5 seconds, x400; at1 second, x355/425; at1.5 seconds, x330/400/470; y200 throughout. The following three motion records run with `picsart_scene_check_motion` at 30fps, one window per call: the first two are one-frame windows (the end is excluded, so `0.5` to `0.51` holds only the frame at 0.5), the third is the final hold. Preserve expected values and read each check's status:
 
 ```json
-{"version":1,"timeSpace":"root","contracts":[{"id":"first-centered","window":{"start":0.5,"end":0.5001,"step":0.01},"assert":{"kind":"motion_range","target":{"id":"word_0__ink"},"channel":"centerX","min":399.99,"max":400.01}},{"id":"second-prefix-left","window":{"start":1,"end":1.0001,"step":0.01},"assert":{"kind":"motion_range","target":{"id":"word_0__ink"},"channel":"centerX","min":354.99,"max":355.01}},{"id":"second-prefix-right","window":{"start":1,"end":1.0001,"step":0.01},"assert":{"kind":"motion_range","target":{"id":"word_1__ink"},"channel":"centerX","min":424.99,"max":425.01}},{"id":"final-left","window":{"start":1.5,"end":2.4,"step":0.1},"assert":{"kind":"motion_range","target":{"id":"word_0__ink"},"channel":"centerX","min":329.99,"max":330.01}},{"id":"final-middle","window":{"start":1.5,"end":2.4,"step":0.1},"assert":{"kind":"motion_range","target":{"id":"word_1__ink"},"channel":"centerX","min":399.99,"max":400.01}},{"id":"final-right","window":{"start":1.5,"end":2.4,"step":0.1},"assert":{"kind":"motion_range","target":{"id":"word_2__ink"},"channel":"centerX","min":469.99,"max":470.01}}]}
+{"version":1,"timeSpace":"root","fps":30,"window":{"start":0.5,"end":0.51},"checks":[{"id":"first-centered","kind":"value_range","target":{"id":"word_0__ink"},"channel":"centerX","min":399.99,"max":400.01}]}
+```
+
+```json
+{"version":1,"timeSpace":"root","fps":30,"window":{"start":1,"end":1.01},"checks":[{"id":"second-prefix-left","kind":"value_range","target":{"id":"word_0__ink"},"channel":"centerX","min":354.99,"max":355.01},{"id":"second-prefix-right","kind":"value_range","target":{"id":"word_1__ink"},"channel":"centerX","min":424.99,"max":425.01}]}
+```
+
+```json
+{"version":1,"timeSpace":"root","fps":30,"window":{"start":1.5,"end":2.4},"checks":[{"id":"final-left","kind":"value_range","target":{"id":"word_0__ink"},"channel":"centerX","min":329.99,"max":330.01},{"id":"final-middle","kind":"value_range","target":{"id":"word_1__ink"},"channel":"centerX","min":399.99,"max":400.01},{"id":"final-right","kind":"value_range","target":{"id":"word_2__ink"},"channel":"centerX","min":469.99,"max":470.01}]}
 ```
 
 The next two motion records require leftward travel during pushes and a settled hold at 30fps. Run each with `picsart_scene_check_motion`, report actual coverage, and add prior-word targets for longer copy; neither sampled geometry nor endpoints prove continuous-time or optical quality.
@@ -64,7 +72,7 @@ The following illustrative pixel record specifies painted hold stability. Pixel 
 {"version":1,"times":[1.6,2,2.4],"checks":[{"id":"painted-hold","kind":"region_stability","region":[0,0,800,400],"pixelTolerance":0,"maxChangedFraction":0}]}
 ```
 
-Negative control: move `phrase` from[400,200] to[420,200], rerun the same contracts,
+Negative control: move `phrase` from[400,200] to[420,200], rerun the same records,
 then restore it and rerun unchanged. The displaced version must fail. This checks
 alignment detection; a uniformly displaced phrase can still succeed on motion/stability.
 

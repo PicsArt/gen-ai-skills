@@ -78,7 +78,8 @@ The prop's `anchor` is the grip: a point inside the prop where the hand holds it
 
 Set `held` and `heldBy` by merging them into the rig layer's `content.parameters` (patch `content.parameters.held` and `content.parameters.heldBy` on their own); never replace the whole `parameters` object: it carries the bindings a motion preset wrote (`acting`, `walk_cycle`), and the rig stops moving.
 
-- **One hand carries it** (a cup, a sword, a bat): `heldBy: "right"` or `"left"`. The prop rides that hand's grip and turns with it, so
+- **One hand carries it** (a cup, a sword, a bat): set `heldBy` to that hand and its `<side>HandToHeld` to 0; only the other hand uses
+  `HandToHeld` to reach the carried prop. This avoids conflicting carrying-hand controls. The prop rides that hand's grip and turns with it, so
   swinging the arm by its controls swings the prop. Give the clip's transform the offset from the grip.
 - **Two hands on a ball held out:** `heldBy: "none"`. The prop stays where its own placement puts it, in the rig's px, keyed or still;
   each hand comes onto it by `<side>HandToHeld` at its `<side>HandHeldAt`, a point in the prop's own px (the wrist lands there: for a
@@ -94,6 +95,10 @@ Set `held` and `heldBy` by merging them into the rig layer's `content.parameters
   slides it. A raised near hand still draws over it in a turned view. The catalog rigs have no crown: they do not declare `head`.
   Minimal call: `{ "heldBy": "head", "held": { "duration": 3, "transform": { "anchor": [70, 60] }, "content": { …the hat… } } }`.
 - **A hug:** `heldBy: "chest"`; the prop rides the chest and both arms wrap it with `HandToHeld`.
+Keep `heldBy` a static carrier string; perform pickup and release by swapping the stage and held
+copies with step opacity at the contact frame, never by keyframing `heldBy`. Validation may not
+catch an animated carrier before rendering fails.
+
 - **A character picks a prop up** (round props): two copies swap on the touch frame `t`. The prop stands on the stage as its own
   layer whose `duration` ends at `t`; the picker's `held` is the same drawing (its scale divided by the picker's on-screen scale)
   with `heldBy` the picking hand and opacity keyed `step` 0, then 1 at `t`. The hand gets there by a reach on its grip toward the

@@ -40,7 +40,7 @@ Each can be made from the cue times, with no render:
 - An entrance still building when its phrase ends.
 - Every cue in the scene's first quarter: the diagram is all on screen early.
 - A part with no cue: it is not revealed on a word.
-- Each cued part is not drawn before its word less 0.3 s and is drawn by its word plus 0.3 s: `picsart_scene_check_contracts` on the built scene, with a `motion_range` contract on `effectiveOpacity` for each part (0 before, 1 after).
+- Each cued part is not drawn before its word less 0.3 s and is drawn by its word plus 0.3 s: `picsart_scene_check_motion` on the built scene at the export FPS, with a `value_range` check on `effectiveOpacity` for each part over an explicit window before its word (0) and one after it (1), one call per window.
 
 ## Reading the captions
 

@@ -6,7 +6,8 @@ second of it: they cut it or speed through it. So each step of the promo becomes
 pieces, source windows with a constant speed, that a scene plays back to back.
 
 A piece is `{srcIn, srcOut, speed, outIn, outOut, role}`, its role `event`, `pause`, `speedup` or
-`hold`, and its out times step-relative output seconds. A step's edit is `{id, pieces, duration,
+`hold`, and its out times step-relative output seconds (timeline construction converts boundaries to integer frame
+counts at the composition fps; adjacent clips share a boundary and source trims preserve speed). A step's edit is `{id, pieces, duration,
 resultAt, eventAt, jumped, settleAt, settle, bounds}`:
 - `resultAt`: where the result appears, step-relative output seconds;
 - `eventAt`: the output time of each shown event's start;

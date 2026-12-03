@@ -1,9 +1,7 @@
 # Open the editor
 
-Read before every `picsart_scene_editor` call.
-
-What the scene is decides the tools the user gets in the editor. Give them every time, and never
-leave the editor to guess from the scene:
+What the scene is decides the tools the user gets in `picsart_scene_editor`. Give them on every
+call:
 
 | The scene | Call with | The user gets |
 |---|---|---|

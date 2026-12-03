@@ -10,7 +10,7 @@ user-invocable: false
 
 # Motion across beats and seams
 
-Served checks: `picsart_scene_check_contracts` runs contract records and reusable templates, `picsart_scene_check_motion` runs frame-complete motion records, and `picsart_scene_inspect` pages large sources; the one remaining limit is that pixel records have no automated checker, so inspect full-resolution rendered frames for them.
+Served checks: `picsart_scene_lint_layout` runs declared relationships over one window, `picsart_scene_check_motion` runs frame-complete motion records, and `picsart_scene_inspect` pages large sources; the one remaining limit is that pixel records have no automated checker, so inspect full-resolution rendered frames for them.
 
 This skill owns the relationship between consecutive beats or scenes. Use
 `motion-intent` for the purpose and hierarchy inside one beat,
@@ -131,59 +131,51 @@ semantic relationship, and a more elaborate transition cannot repair duplicated 
 
 ### Check an explicit geometry handoff
 
-When two authored roles should occupy the same box on opposite sides of a seam, save a named
-`handoff` assertion in the contract sidecar. Unlike same-frame companion checks, it compares each
-role at its own root-time moment. This complete example needs query targets `out` and `in`:
+When two authored roles should occupy the same box on opposite sides of a seam, read each role at
+its own root-time moment with `picsart_scene_query_layout`, two calls, one per moment, and compare
+each box edge with the independent design requirement. Unlike same-frame companion checks
+(`picsart_scene_lint_layout` relationships, run over a window), a handoff compares two moments.
+This complete example needs query targets `out` and `in`; the requirement, set from the design
+before reading, is that the incoming card occupies the outgoing card's last intended box, each
+edge within 1 px:
 
 ```json
-{
-  "version": 1,
-  "timeSpace": "root",
-  "contracts": [{
-    "id": "card-seam",
-    "description": "Incoming card occupies the outgoing card's last intended box.",
-    "moments": { "outgoing": 1.99, "incoming": 2 },
-    "assert": { "kind": "handoff", "outgoing": { "id": "out" }, "incoming": { "id": "in" }, "tolerancePx": 1 }
-  }]
-}
+{ "time": 1.99, "ids": ["out"] }
 ```
 
-Check it as a `handoff` contract with `picsart_scene_check_contracts`, with explicit outgoing and incoming `moments`, or use `picsart_scene_query_layout` separately at those moments and compare each box edge with the independent design requirement. An outgoing layer ending at 2 seconds is not alive at exactly 2: choose its intended last visible frame, not an arbitrary epsilon. A moving last frame differs from an extrapolated endpoint. Use actual query composition scopes to disambiguate repeated ids; a handoff verdict covers only those two moments.
+```json
+{ "time": 2, "ids": ["in"] }
+```
 
-Read the named status and `handoff.outgoing` / `handoff.incoming`: both timestamped observations
-are returned even on a `pass`. `maxErrorPx` is the largest absolute left/top/right/bottom edge
-difference in root pixels. Thus same-center size jumps fail too. Both boxes must be usable,
-on-canvas and unrotated; missing/ambiguous/rotated/unavailable geometry is inconclusive, while a
-known absent role fails. One `checkedSamples` means one compared pair, not an inspected interval.
+An outgoing layer ending at 2 seconds is not alive at exactly 2: choose its intended last visible frame, not an arbitrary epsilon. A moving last frame differs from an extrapolated endpoint. Use actual query composition scopes to disambiguate repeated ids; a handoff comparison covers only those two moments.
+
+The error is the largest absolute left/top/right/bottom edge difference between the two boxes, in
+root pixels. Thus same-center size jumps fail too. Both boxes must be usable, on-canvas and
+unrotated; a role with no box (`active:false`), an id that comes back in `idsNotFound`, an ambiguous
+id or a rotated box leaves the comparison unchecked, not passed. One compared pair is not an
+inspected interval.
 
 Use this only when geometry equality is the intended design. Intentional morphing, directional
 travel or a chapter reset need not match boxes. Matching geometry does not establish semantic
 identity, paint visibility, velocity or absence of a gap between the moments. For interval
-coverage, add appropriate presence checks and inspect the rendered seam. A persistent layer can
-be compared at distinct moments; comparing the same resolved target to itself at one moment is
-not a meaningful handoff. `picsart_scene_diff_layouts` remains useful for exploratory deltas, but its
-classification (for example `restyled`) is not a named design-contract verdict.
-
-How it pairs layers, each pair's `matchedBy`: explicit `matchHints` first (`hint`); then the same
-content id and kind, the same asset or text (`content`); then the same layer id and kind however far
-it moved, a child by its own id under parents already paired, unless its content id differs (`id`);
-then geometry, best IoU or nearest centre (`geometry`). An `internal` layer pairs only with an
-`internal` one. Deltas are centre-based. It does not compare numeric opacity: `restyled` is a change
-of visibility, rotation or paint order. Text boxes are font-metric envelopes, not glyph bounds, so
-text deltas are approximate; boards whose comparable layers do not pair report `unrelated`.
+coverage, add appropriate presence relationships (`picsart_scene_lint_layout`) and inspect the
+rendered seam. A persistent layer can be compared at distinct moments; comparing the same resolved
+target to itself at one moment is not a meaningful handoff. The deltas between the two reads are
+exploratory: a classification you make from them (for example "restyled") is not a verdict on the
+design requirement. Text boxes are font-metric envelopes, not glyph bounds, so text deltas are
+approximate.
 
 The tolerance is for **edges**, not independent center/width/height tolerances: a centered width
-change of 2 px moves each edge by 1 px and can satisfy `tolerancePx:1`. If the design specifies separate
-dimension tolerances, report that unsupported intent rather than claiming this check is equivalent.
-In each role observation, `available` means the query sample exists; use `matches` and the named
-status to establish whether the target resolved. `available:true` with `matches:0` is not a match.
+change of 2 px moves each edge by 1 px and can satisfy a 1 px edge tolerance. If the design
+specifies separate dimension tolerances, compare each dimension against its own tolerance rather
+than claiming the edge comparison is equivalent.
 
 ### Choose evidence for the claim
 
 Use evidence appropriate to the claim:
 
 1. Validate structure with `picsart_scene_validate`.
-2. Query before, exactly at and after the seam. Use `picsart_scene_lint_layout` for supported presence, companion translation, containment and equal-opacity relationships in declared windows. Inspect every relationship result, even if collision findings are empty. Geometric presence does not prove paint visibility; equal evaluated opacity does not prove identity or absence of occlusion. Intentional crossfades need not match opacity. Run the same relationships as a contract record with `picsart_scene_check_contracts` when they must be replayed; retain unsupported comparisons as unchecked.
+2. Query before, exactly at and after the seam. Use `picsart_scene_lint_layout` for supported presence, companion translation, containment and equal-opacity relationships in declared windows. Inspect every relationship result, even if collision findings are empty. Geometric presence does not prove paint visibility; equal evaluated opacity does not prove identity or absence of occlusion. Intentional crossfades need not match opacity. When the relationships must be replayed, keep their list and window in the handoff notes and run the same lint call again; retain unsupported comparisons as unchecked.
 3. Inspect full-resolution `picsart_scene_contact_sheet` images of approach, seam and settled tail; set `resolution` to the scene dimensions and use at most 8 times per call.
 4. Watch continuous exported video for perceived direction, velocity, causality and continuity. See `linked-element-motion` for shared ownership, resize and containment.
 
