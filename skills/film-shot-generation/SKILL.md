@@ -153,15 +153,15 @@ generated opening: it goes through these steps like a run.
    as `aperture` instead; pass it as it came. A light writes a line only when the user changed it, and then every
    shot of its scene carries the scene's colour temperature and dark side in its `extra`, as
    film-story-writing sets them; a palette other than `auto` always does.
-2. **Verify: compile with `verifyWith`, then read the result's `check`.** `check` is
+2. **Verify: compile with `verifyWith`, then read the check in the result's `check` field or, if the result has none, in its `check:` lines in `notes`.** The check is
    `picsart_film_verify_prompt` already run on that prompt and its `blocks`, against what you pass
    in `verifyWith`: `approved` from the approved board (its lines, never the ones you typed into
    `speech`), `request` with the other arguments you will send to picsart_generate (`generateAudio`,
    `imageUrls`), `film` with the saved assets, their `identityReferences` and views, and `limits` from
-   `picsart_model_params`. Never retype the prompt into verify. A failed check is fixed in the
-   inputs and compiled again; a check whose `skipped` names the board, the lines or the reference
+   `picsart_model_params`. Never retype the prompt into verify. On FAILED, follow its errors (the `check error:` lines in `notes`) or call
+   `picsart_film_verify_prompt`, then fix the inputs and compile again; a check whose `skipped` names the board, the lines or the reference
    budget has not checked them, so compile again with them before anything is paid. Call
-   `picsart_film_verify_prompt` yourself only for a prompt changed after compiling. The
+   `picsart_film_verify_prompt` yourself also for a prompt changed after compiling. The
    checks cover what is string matching and arithmetic. It does not judge the writing: read every character's
    action, emotion and gaze, the entrances and exits, the props, the cut motivation and the joins
    yourself.
@@ -214,7 +214,9 @@ prompt.
   finish uses them. A repair made while the draft cut is reviewed (an edit, an extend, a re-roll)
   is shot as a draft too, and finished with the rest. A model with neither a draft setting nor a
   lower resolution shoots at its finish settings, and its takes need no finish.
-- **The quote is the draft batch, with the finish beside it as an estimate.** One yes buys the
+- **The quote is the draft batch, with the finish beside it as an estimate.** Once a draft returns
+  `finalizeDraft`, preflight that handle's actual arguments before the finish quote; before the
+  handle exists, label its finish price as an estimate and state any unsupported resolution. One yes buys the
   drafts. **The finish is a second spend with its own yes, after the user approves the draft cut**,
   as film-finishing says: a draft that returned `finalizeDraft` is finished from it (the same take
   at the finish settings, not a new roll; an edit or extend draft finishes on its base model, as

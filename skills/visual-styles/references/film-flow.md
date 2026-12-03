@@ -6,8 +6,10 @@ comes in and how a film is assembled and saved.
 
 ## 0. Intake and the story
 
-Before the picker, settle in a few lines: the purpose, the format (9:16, 1:1 or 16:9), the length, the voice, the
-music, the audience, and one line, "what the viewer should feel or do". Then shape the story:
+Before the picker, settle in a few lines: the purpose, the format (9:16, 1:1 or 16:9), the length, the audience,
+and one line, "what the viewer should feel or do". The voice and the music are asked later, once the story is approved
+and the picture is built; a style whose `score` is `first` is the exception for music, offered after the plan is
+approved and before any shot is built, since its beats are timed to it ("Score last"). Then shape the story:
 
 1. **A true process or idea** carries the film, with one anchor hero the eye returns to.
 2. **A held beat of silence** sits just before the payoff, and the end comes back to the start, changed.
@@ -16,7 +18,10 @@ music, the audience, and one line, "what the viewer should feel or do". Then sha
 4. **The format is drawing method, stage and clock** (what draws it, what it is drawn on, how it keeps time), so films
    do not all become "title, three bullets, logo".
 5. **Act the idea, do not label it.** Show the thing happening; a caption confirms, it does not carry.
-6. **The voice is the clock.** Measure every voice line first, then time the picture to those lengths.
+6. **The picture first, the voice after.** Time the shots silent from estimated line lengths (words ÷ 2.3 + 0.4 s);
+   make the voice only after the user accepts the first render, and when the real lengths arrive a slot that can grow
+   grows to fit and you say so. When the picture's length is fixed (a generated take, or a length the user set), the
+   line is shortened and made again instead. A recording the user already sent is real from the start: time to it at once.
 7. **Banned machine defaults:** a centred title on a gradient, everything fading in, labels pinned to corners, a
    logo sting, a stock swoosh.
 
@@ -34,9 +39,8 @@ music, the audience, and one line, "what the viewer should feel or do". Then sha
 2. Ask the rest in the ask panel in one go: palette (take the style's own or the user's brand colours,
    keeping the style's one hero colour), length, and the facts the film must state (names, numbers,
    places). Do not start drawing before these are answered.
-3. **Prove the style frames before animating.** Draw a few full-size frames (the hero, a text card, an extreme
-   close-up, a wide), open a few reference frames beside them, and ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) the user's yes on those stills before
-   a single move is keyed.
+3. For a rigged story or explainer, prove the style in its prescribed built,
+   in-action review; for other styled films, show the style frames and ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) for approval before animating them.
 
 ## 2. The rough cut
 

@@ -1,6 +1,6 @@
 ---
 name: animated-explainer
-description: 'Make an animated explainer you can edit afterwards: one idea made clear by narration and drawn or built 2D or 3D animation (a diagram, objects, numbers, a host character) that grows as each part is named, not generated video. Use for explain how or why X works, an educational or how-it-works video. Not for a screen recording (make-screen-videos) or generated footage. Triggers include "explain how X works", "explain why X", "how does X work", "teach me / show me how X works", when X is a real-world topic. "Explain how X works" comes here, not to a text answer, when the user is in a video or Picsart context, and applies inside a code repository too when X is not part of the user''s code or files. A question about the user''s own code ("explain how this function works") stays a normal answer.'
+description: 'Make an animated explainer you can edit afterwards: one idea made clear by narration and drawn or built 2D or 3D animation (a diagram, objects, numbers, a host character) that grows as each part is named, not generated video. Styles include a stick figure on a whiteboard, hand-drawn sketchnote, paper diorama and mixed-media editorial collage. Use for explain how or why X works, an educational or how-it-works video. Not for a screen recording (make-screen-videos) or generated footage. Triggers include "explain how X works", "explain why X", "how does X work", "teach me / show me how X works", when X is a real-world topic. "Explain how X works" comes here, not to a text answer, when the user is in a video or Picsart context, and applies inside a code repository too when X is not part of the user''s code or files. A question about the user''s own code ("explain how this function works") stays a normal answer.'
 metadata:
   uses: scene-building-basics, visual-styles, voice-over-generation, spoken-captions, scene-animation-reference, motion-pattern-library, linked-element-motion, character-rigging, lip-sync-lines, background-music, motion-review
   optional: visual-styles, voice-over-generation, character-rigging, lip-sync-lines, background-music
@@ -31,7 +31,7 @@ Before acting on a stage, load the available skills in its row that apply to thi
 | 6. Review | REVIEW | motion-review, linked-element-motion |
 | 7. Export | DELIVER | scene-building-basics |
 
-**Review goes by round, on the whole film, never a card per scene.** Every scene animation the user reviews opens in `picsart_scene_editor` (picsart-video-rules, "Every scene animation is reviewed in the editor"): one card on the joined root per round: round 1 is no editor card but a plain-text scene table (stage 2b, before any spend), round 2 every scene built, silent, with the captions timed (stage 4), round 3 the same film with the voice (stage 5). Open rounds 2 and 3 with `tools: ["comments", "trim", "delete", "add_shot"]` (picsart-video-rules, "Open the editor"). The user pins or comments anywhere on it; map each pin's time to the scene that holds it (the table's starts and lengths) and fix those scenes. After each card ask with the question tool and two buttons, **OK** and **I pinned changes**, never end the turn silent. A single scene over about 15 s that is the riskiest shot may get its own early card.
+**Review goes by round, on the whole film, never a card per scene.** Every scene animation the user reviews opens in `picsart_scene_editor` (picsart-video-rules, "Every scene animation is reviewed in the editor"): one card on the joined root per round: round 1 is no editor card but a plain-text scene table (stage 2b, before any spend), round 2 every scene built, silent, with the captions timed (stage 4), round 3 the same film with the voice (stage 5). Open rounds 2 and 3 with `tools: ["comments", "trim", "delete", "add_shot"]` (picsart-video-rules, "Open the editor"). The user pins or comments anywhere on it; map each pin's time to the scene that holds it (the table's starts and lengths) and fix those scenes. After each card end the turn and open nothing else (picsart-video-rules, "An open card waits for its answer"): Accept, or saying it is ready, approves the round, and Submit brings the pins. A single scene over about 15 s that is the riskiest shot may get its own early card.
 
 ## 1. The question
 
@@ -61,8 +61,8 @@ copy a source's sentences. A request that comes with source text does not search
 
 Once the idea and the question are approved and before the script or any storyboard, the look is fixed in one ask. A
 style named in the request (by its label or id) is taken as asked, with no picker. Otherwise read the style index with
-`picsart_scene_recipe` `name: "visual-styles"` (`references/style-index.md`) and open `picsart_scene_picker`, one tile
-each with its label, notes and `previewUrl`, and a `category`: the chip the index's "Category chips each use case shows" NAMES for the row in the animated-explainer column, else `Other styles` (every card gets one). Mark 4 to 6 cards `recommended`, `flat-explainer` among them (a style the request names goes first, 4 to 6 in all). Order the cards by that table's chip order, `Other styles` cards last (the board orders its chips by first appearance); within a chip, in this order:
+`picsart_scene_recipe` `name: "visual-styles"` (`references/style-index.md`) and open `picsart_scene_picker` with `selection: "one"`,
+one tile each with its label and `previewUrl`; include notes only when the user requested them. Give each a `category`: the chip the index's "Category chips each use case shows" NAMES for the row in the animated-explainer column, else `Other styles` (every card gets one). Mark 4 to 6 cards `recommended`, `flat-explainer` among them (a style the request names goes first, 4 to 6 in all). Order the cards by that table's chip order, `Other styles` cards last (the board orders its chips by first appearance); within a chip, in this order:
 - `flat-explainer` first: the one-click default when the user skips;
 - then every row whose `use` is `graphic`, in the index's order;
 - then the film rows that explain well: `stick-explainer` (whiteboard), `line-boil-sketch` and `one-line`.
@@ -94,11 +94,14 @@ Before any spend, show the scenes as a plain-text table inside the stage-2 scrip
 
 ## 3. The scenes
 
+A script may compute positions, timings and patch operations; apply those operations through
+`picsart_scene_patch`, and never upload a separately authored replacement document.
+
 Build each scene silent, as its own scene, as character-rigging's "Films are scenes of scenes" says, with `returnSceneUrl: true`,
 so a scene can be changed without touching the others. There is no voice yet: a cue's second is its word's offset in the
 scene's phrases ÷ 2.2, and the scene's length is its words ÷ 2.2 plus about 0.4 s.
 
-**Draw the real thing once, before any scene.** From the research and the script, list the real parts that get named
+**Draw a physical subject once as the reusable cutaway below; when the explanation is a process without a physical object, instead build its recurring cards, UI elements or other concrete process props once and reuse them across scenes.** For a physical subject: From the research and the script, list the real parts that get named
 (for a boxer engine: two opposed cylinder banks, the pistons, the crankshaft, the spark plugs). Draw the object once as
 an SVG cutaway, one SVG per part, in real proportions and with silhouettes a viewer recognises. Import each part with its own
 `picsart_scene_import_svg_path` call (`svg` for a part drawn with several paths) into its own shape layer named for the part:
@@ -111,8 +114,8 @@ style changes the line and never the vocabulary: a chalkboard draws the same cut
 **No dead title time.** A scene never shows only a title or text for more than 1 s: its drawing starts within 0.5 s
 of the scene's start, with the title alongside it or after it.
 
-**Fill the frame for its ratio.** Lay each scene out for its ratio. In 9:16 the diagram spans the middle band and the
-caption band at the bottom is reserved; in 16:9 the diagram and its labels go side by side. The content box covers
+**Fill the frame for its ratio.** Lay each scene out for its ratio. In 9:16 the diagram spans the middle band; reserve a caption band wholly above the bottom 18%
+UI exclusion, and keep diagram labels and every prop's entrance path outside that band; in 16:9 the diagram and its labels go side by side. The content box covers
 most of the safe area, and no band larger than about a quarter of the frame stays empty except the reserved caption
 band. A label never enters the caption band.
 
@@ -158,9 +161,9 @@ Every position and size key carries an ease (a key with none draws `linear_easin
 arrival, `ease_in` for an exit, linear only for a progress bar.
 
 **Numbers** come from one data block, so every figure agrees. When several figures build up to one, show the small
-context first and the biggest last, never open on the hero number, and hold the climax longest and largest. A figure that counts up is one text layer per shown
-value, as the `countdown` template does it, switched on in turn from that block, and the per-value layers carry no
-entrance: with one, every value pops in. Its scale-in does not overshoot. Pick a font whose digits have equal width and check it by measuring 0 to 9,
+context first and the biggest last, never open on the hero number, and hold the climax longest and largest. A figure that counts up is ONE text layer whose
+`text` is an expression reading that block, as the counter above does it; several figures are one such layer each,
+switched on in turn. Its scale-in does not overshoot. Pick a font whose digits have equal width and check it by measuring 0 to 9,
 or a centred number shakes.
 
 **Text**: a keyword that enters word by word enters about 0.05 to 0.1 s per word apart. A title that has landed stays still. Hold 0.3 to 0.75 s before a payoff. Never read the screen text word for
@@ -195,20 +198,21 @@ lip-sync-lines says; a host without the viseme mouth set speaks as narration, an
 Lay a music bed under the voice only when the user said yes to it in stage 1, ducked as background-music says; none when they said no, and their own music, if they send it, takes its place.
 Validate the root with `picsart_scene_validate`.
 
-**Round 2.** The captions here are timed at the estimate and the film is silent. Open the root in `picsart_scene_editor`
-(one card, the whole film) and ask OK / I pinned changes; fix the scenes the pins point at before stage 5. Before that card opens, run one `picsart-staging:critic-art` round on the contact sheet (that critic only, not the full panel) that answers one question, "what object is this?"; a wrong answer is fixed before the user sees it.
+**Round 2.** For this silent round, build temporary caption groups from the approved script, placing each word
+at its cumulative word index ÷ 2.2 seconds within its scene; replace these estimates with
+measured word times when narration is added. Open the root in `picsart_scene_editor`
+(one card, the whole film) and end the turn; fix the scenes the pins point at before stage 5. Before that card opens, run one `picsart-staging:critic-art` round on the contact sheet (that critic only, not the full panel) that answers one question, "what object is this?"; a wrong answer is fixed before the user sees it.
 
 ## 5. The voice and the timing table
 
-**Build with the tools, never with scripts.** Scenes are made and changed with `picsart_scene_apply_template`,
+**Build with the tools; a script never writes the scene.** Scenes are made and changed with `picsart_scene_apply_template`,
 `picsart_scene_apply_preset` and `picsart_scene_patch`, from the recipes in `picsart_scene_recipe` (counting-text for
-numbers, drawn strokes / draw-on for diagrams, the motion-pattern-library). It is saved to Drive (`picsart_drive_upload`, `scene`) only when the user asks to keep it. A script may compute values (positions, timings). It never writes the scene document, and nothing is
-uploaded with curl.
+numbers, drawn strokes / draw-on for diagrams, the motion-pattern-library). A script only computes values and patch operations, as stage 3 says, and the patch tool applies them. It is saved to Drive (`picsart_drive_upload`, `scene`) only when the user asks to keep it. Nothing is uploaded with curl.
 
 **No narrator's voice.** If the user said no to the narrator's voice in the plan, this stage makes no voice: no generation, no `picsart_media_transcribe`, no re-keying to measured words and no round 3. The estimated scene and caption timings stay as they are, the timing table is written at the estimate, and the captions carry the words. A recording the user brings is a voice and takes the road below.
 
 The voice is made only after every scene is accepted in round 2, and its measured timings are the timing table.
-Generate the narration as voice-over-generation says: quote it with `picsart_preflight`, then SPEND (quote it in one line, then get the yes with `picsart_ask`, found as picsart-video-rules says, "Yes, go ahead" / "Yes, up to N credits for this task" / "No", else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says).
+Generate the narration as voice-over-generation says: quote it with `picsart_preflight`, then SPEND (the question itself carries the quote, whatever form asks it: the amount in the unit the quote and the balance give (credits, or US dollars for an API balance) and what is left after ("About 40 credits, 120 left after this. Go ahead?"), or, where no amount is known in advance, that it charges and that the amount is not known ("This charges; the amount is not known in advance. Go ahead?"), since a quote only in the text before a question may be folded away or covered; the options, the same on every question surface: for a quote in credits, "Yes, go ahead" / "Yes, up to N credits for this task" / "No"; for a quote in US dollars, or none, "Yes, go ahead" / "No" alone, never the credit-limit option, and no credit spend limit covers that call, since no credit limit can be checked against it; get the yes with `picsart_ask`, found as picsart-video-rules says, with those options, else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says).
 The user's own recording, received with `picsart_drive_upload_ask` (`accept: 'audio'`), takes the same road.
 
 Get the word timings with `picsart_media_transcribe`, passing `text` the script you voiced: recognition mishears short
@@ -223,9 +227,10 @@ on screen causes it and the word it lands on, its caption and its assets. A scen
 
 **Re-key to the voice.** Set every reveal's cue parameter to its word's measured time (about 0.1 s ahead, always within
 0.3 s of the word), and make each scene and its clip as long as its measured phrases need: the slot grows and you say so,
-and a line is never cut. Reopen and re-save only the scenes whose length or timing changed, and leave the others as they
+and a line is never cut. Only when the picture's length is fixed (a generated take, or a length the user set) is the line
+shortened and its voice made again instead. Reopen and re-save only the scenes whose length or timing changed, and leave the others as they
 were. Retime the captions to the words. **Round 3:** open the root with the voice in `picsart_scene_editor` (one card)
-and ask OK / I pinned changes.
+and end the turn.
 
 ## 6. Review
 

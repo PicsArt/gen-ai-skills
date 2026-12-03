@@ -1,0 +1,153 @@
+---
+name: anime-prompting
+description: Prompt image and video models for an anime look - a style key frame approved first and reused, the style named as a drawing treatment (never a studio or an artist), a fixed character line, the route for a person talking to camera (restyle the footage, or animate the key frame on its voice), and every generated frame kept free of text, captions, signs and logos. Use when the user asks for an anime image or video, or to turn their photo or footage into anime.
+metadata:
+  category: authoring
+  version: '1.0'
+user-invocable: false
+---
+
+# Anime prompting
+
+An anime look is a set of drawing choices held in every frame: how the lines are drawn, how the
+colour is filled and shaded, and how much the background is painted. Name those choices; never
+name a studio, a director, an artist or a show. A name copies someone's work and drifts with each
+model; a described treatment travels to every model the same way.
+
+## No text in a generated frame
+
+Never ask for text, captions, subtitles, signs, labels, logos, watermarks, speech bubbles or
+sound-effect lettering in a generated picture, and say in every prompt that there is none. Models
+draw letters badly, anime prompts invite stray lettering, and text in the picture cannot be taken
+out afterwards. When the user wants words in it (a shop name on a sign, a title), they go on
+afterwards as an edit layer over the finished picture or video, and only when the user asks for
+them: generate the sign or surface blank, then add the words as a text layer.
+
+- Write it as what the picture holds: "the picture holds no text, letters, logos or watermarks
+  anywhere; the walls and the microphone are plain and unlabeled". Name the blank surfaces where
+  lettering would go (walls, screens, mugs, shirts, signboards).
+- Where the model has a negative prompt (`negativePrompt` in `picsart_model_params`), add: text,
+  subtitles, captions, letters, words, kanji, katakana, logo, watermark, signature, speech bubble,
+  sound-effect lettering. A model without one gets the positive line only: a "no X" phrase on such
+  a model can draw X.
+- Never write "manga", "comic", "poster", "title card" or "cover" in a prompt for a picture
+  without text: those words bring lettering with them. Write "2D animation" or "anime frame".
+- A source with burned-in captions or a logo (most social videos) is cleaned in the key frame
+  first: its prompt says to remove every caption and all lettering. The restyle prompt then says
+  the captions are removed too. Check that they are gone; a model that keeps them redraws them as
+  garbled letters.
+- Check every result for lettering before the user judges it (Check before you show it).
+  Generate key frames and clips with `technical: true`, so the progress card does not show them
+  before that check, then SHOW the ones that pass.
+
+## The look is the user's choice
+
+"Anime" means different looks to different people. Unless the user named one, ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) which look
+before the first paid call: offer the looks in the table under The prompt, in four lines, each in
+one line of what it looks like, with modern TV anime marked recommended. In the same question,
+offer to see the look on a key frame before any video ("Key frame first (recommended)" or
+"Straight to video"): the key frame is a still the user asks for, so picsart-video-rules's
+SPEND rule 8 allows it. Their answer sets the style line for the whole job. When they cannot say
+which look, draft one key frame per look with `items` (one prompt each, its own style line) and
+let them pick by eye.
+
+## The key frame comes first
+
+When the user chose "Key frame first", the job starts from one approved still, the style key
+frame, and every later call takes it as a reference.
+
+1. Take the frame to restyle: a still of the user's footage where the face is frontal, the mouth
+   mid-word and the eyes open, or the user's photo. Upload it as picsart-video-rules says. With
+   no picture or footage (an anime image or clip from a prompt), the key frame is generated from
+   the brief on an image model: the subject and place, then the lines below.
+2. From a picture, restyle it on an image model that takes one: "Redraw this photo as one frame
+   of {the chosen look}, fully stylised, not a realistic redraw. Keep the same person, pose,
+   framing and expression", then the face design, the character line, the chosen look's style
+   line and the no-text line. Draft two (`count: 2`) and show them beside the source frame, then
+   ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) which one, or what to change. No video is generated while a key frame waits for the
+   user's approval: a frame costs a fraction of a video, and every video copies its look.
+3. Keep the picked frame's URL for every call that follows, in the input the chosen model
+   declares for it in `picsart_model_params`: `imageUrls` for a reference, or a start frame such
+   as `extra.startFrame` where the model takes one.
+
+A photo redrawn with only "anime" and a line-and-shading style keeps its real proportions and
+reads as a comic-book redraw, not anime. Name the anime face design every time: large eyes with
+layered highlights, the nose a small tick of shadow, a small simple mouth, a soft pointed chin,
+and hair drawn as clumps with sharp tips, one hard shadow shape and one shine band.
+
+A film with several characters or places gives each one its own approved frame the same way.
+
+## The prompt, in four lines
+
+1. **What stays.** The person, framing, head moves, blinks and mouth on every word, timing; "the
+   camera stays still" when it does.
+2. **The character line.** Hair, eyes, face marks, clothes with their colours, props: written once
+   and repeated word for word in every prompt for that character. A seed does not hold a face; the
+   line and the key frame do.
+3. **The style line.** One treatment from the table below, at most two anchors, then the
+   background ("a simple painted background, less detailed than the character").
+4. **The no-text line.**
+
+Leave out what pulls toward a 3D or photographic render: "cinematic lighting", "4K", "render",
+"volumetric light", "ray tracing", "skin pores", "photorealistic". On a model with a negative
+prompt, add: 3D render, CGI, photorealistic skin, glossy plastic, soft gradient shading.
+
+| Look | The style line |
+|---|---|
+| Modern TV anime (default) | clean thin dark lineart of even weight, flat cel colour with one hard-edged shadow tone, crisp highlight shapes on hair and eyes, bright clear colours |
+| 1990s cel anime | thick ink outlines, slightly muted warm palette, hard two-tone shadows, soft film grain, a held-pose limited-animation feel |
+| Early digital anime | cleaner thin lines, bright saturated digital colour, a soft glow on the highlights |
+| Painted anime film | cel-shaded characters over richly painted skies and backgrounds, soft natural light, warm air |
+| Pastel anime | thin tinted lines instead of black, soft cel shading in pastel colours, gentle light |
+
+## Choose the route
+
+Read each candidate's settings with `picsart_model_params` and its price with `picsart_preflight`;
+the catalog changes, so pick from what it lists today (`picsart_model_catalog`, `mode: "video"`,
+`acceptsVideo` or `acceptsImage`).
+
+| Route | What it keeps | What it loses | Fits |
+|---|---|---|---|
+| **Restyle the footage**: a video edit model with the source as `videoUrl` and the key frame in `imageUrls` | the real performance: head moves, gestures, the mouth on the real words, the cuts and zooms | style strength; identity and lines drift late in a clip; flicker at hair and hands | a person talking to camera; anything whose timing must match |
+| **Animate the key frame on its voice**: a talking-portrait model with the key frame and the speech audio | a steady drawn style and a clean face | the real body motion and gestures, rebuilt from one still; cuts and zooms | a short line where the style matters more than the gestures |
+| **Animate the key frame from a prompt**: an image-to-video model with the key frame as start frame | the style | the real motion; speech must be lip-synced afterwards | a shot with no one speaking |
+
+For talking footage, restyle first: only the restyle keeps the mouth that already matches the
+audio. A talking-portrait model re-animates the face from one still, so gestures and head moves
+are new; say so when you show it.
+
+## Restyle without flicker or drift
+
+- Restyle one stretch of at most about 5 to 6 seconds per call, cut at the source's own cuts and
+  zooms; stability falls in the second half of a longer stretch. Join the pieces in an edit.
+- Keep each piece's prompt and key frame the same, so the joins match.
+- Change one thing at a time between drafts: the strength preset, the reference, or one prompt line.
+- Faces and hands break first, then busy backgrounds. A plainer background holds better.
+- An edit model that keeps the source frame as it is can keep the source's burned-in captions
+  too; a preset that reimagines freely can swap the person for someone else and turn props into
+  other things. Draft each candidate model on the same short piece and compare before the
+  whole video.
+- Turn the model's own audio off (`generateAudio: false`, or keep the source's sound where the
+  model offers it). Lay the original voice back on in the edit whenever the model's audio drifts
+  or is missing: the voice is never regenerated.
+
+## Lip-sync on a drawn face
+
+A lip-sync pass over a drawn face can paint a photographic mouth and teeth onto it. Prefer a route
+that keeps the original mouth (the restyle). When a talking-portrait model is used, give it a
+frontal key frame with the mouth slightly open, and check the mouth stays drawn.
+
+## Check before you show it
+
+Look at a contact sheet across the whole clip (`picsart_scene_contact_sheet` on a scene of the
+clip, or stills at 1 s steps) and at the first, middle and last frames full size:
+
+- no letter, caption, sign, logo or watermark anywhere, the source's captions included;
+- the same face in the last second as in the first, and the outfit colours held;
+- the mouth stays drawn, with no photographic teeth; whether it opens on the words can only be
+  judged by playing the clip with the original audio: say it is unchecked and ask the user to
+  watch it with sound, unless someone did;
+- lines hold still where nothing moves (no boiling background);
+- the cuts and zooms land where the source's do.
+
+Name what failed when you show a draft; never present a draft with lettering in it as a pick.

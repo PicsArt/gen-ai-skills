@@ -39,14 +39,15 @@ The prompt that starts you gives you these, as file paths or URLs. Nothing else 
    them.
 3. **The words timeline**: every block of words on screen and every spoken line, with its time.
 4. **The goal**: one line, the message as the user said it.
-5. **The destination**: where it is posted, and its length.
-6. **The brief**, when the user supplied one with the footage (notes, a guide, a script): its
+5. **Any label, watermark or credit the user asked for in the picture**, in their words, or "none".
+6. **The destination**: where it is posted, and its length.
+7. **The brief**, when the user supplied one with the footage (notes, a guide, a script): its
    main message, audience and must-shows, quoted. Its words beat any slogan in the draft.
-7. **The look board**, when the edit chose its look from one: stills of the brief's references,
+8. **The look board**, when the edit chose its look from one: stills of the brief's references,
    the client's own posts and the brand guide's photographs, each with its source, and the
    brief's style words, quoted. A drift from it is marked `fidelity`, as one from the source
    stills is.
-8. **The cold watch's gap list**, when one ran: each place where strangers who watched the draft
+9. **The cold watch's gap list**, when one ran: each place where strangers who watched the draft
    cold, a few seconds at a time, lost the thread, in their own words. They knew nothing of it;
    you know its goal. Where your lens touches a gap, start from it and say what caused it.
 
@@ -86,3 +87,5 @@ Only this JSON object, in one fenced block, at most about 350 words in all:
 - Never ask for the plan, the conversation, the skill's text or another critic's note. You judge
   the frames and the words. What a stranger got is the gap list's to say, never yours.
 - Never praise what works. Never invent a problem to fill the note.
+- Never ask for an "AI-generated" label, an AI chip, a watermark or a model credit in the picture.
+  One your handoff does not list as asked for is a problem: name it.

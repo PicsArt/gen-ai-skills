@@ -20,6 +20,7 @@ cut into single views, passed to every video that shows that person. Read these 
 |---|---|---|
 | A person you generate | one sheet, the strip of Picsart's canvas: full-body front, side and back and a large face close-up in one row, in one generation | `picsart_film_compile_prompt`, `kind: "sheet"` |
 | A person the user photographed | the photo itself; a profile and a sheet only for views the photo lacks | `kind: "profile"`, then `kind: "sheet"`, from the photo |
+| A creature (an animal, a monster) | one sheet: the creature strip, four views of its body, no outfit; never a portrait, profile or plate | `kind: "sheet"`, `reference.subject: "creature"` |
 | A prop | one plate: the object alone on a neutral ground, and the object beside an everyday thing for scale; no people, no hands | `kind: "plate"` |
 | A place | a descriptor now; its wide and map, when it recurs or its scene cuts between walls, come from film-shot-generation | — |
 | A crowd | one plate with the dress code, the age spread and what they carry; each shot states the exact count | `kind: "plate"` |
@@ -96,7 +97,10 @@ instead, as film-shot-generation says.
    film's `look`, the same object the shots get, and the descriptor's lines in `reference`
    (`identity` or `faceAndOutfit`, `outfit`, a plate's `descriptor` and `anchor`, `assetPalette`).
    A sheet needs its outfit: `reference.outfit` by item, or `reference.useOutfitImage: true` for an
-   uploaded outfit image; without one the call is refused. Pass every person who ever appears in
+   uploaded outfit image; without one the call is refused. A creature sheet needs no outfit: its
+   look is `faceAndOutfit` in words, or its picture as an https URL in `verifyWith.request.imageUrls`
+   and again in `imageUrls` at generate (always so with `usePhoto`, which ignores the words). A
+   `creature-sheet-needs-picture` note means that picture is not attached yet. Pass every person who ever appears in
    the film as `cast` on the film's shots.
    Keep the selected `look.camera`: references retain its image texture, colour and detail;
    neutral identity views omit an action camera's fisheye and a drone's aerial viewpoint.
@@ -109,9 +113,10 @@ instead, as film-shot-generation says.
    Never type or retype a template. With a supplied photo, set `reference.usePhoto: true`
    and put its original URL in the actual `imageUrls`; the flag alone attaches nothing.
 3. Compile with `verifyWith` (`request` with the `imageUrls` you will send, `film` with the saved
-   assets, their `identityReferences` and views, `limits` from `picsart_model_params`) and read each result's `check`:
-   `picsart_film_verify_prompt` already run on that prompt. A failure is fixed in the inputs and
-   compiled again; a `skipped` reference budget or view check has not run. Never retype a compiled
+   assets, their `identityReferences` and views, `limits` from `picsart_model_params`) and read the check in each result's `check` field or,
+   if the result has none, in its `check:` lines in `notes`: `picsart_film_verify_prompt` already
+   run on that prompt. On FAILED, follow its errors (the `check error:` lines in `notes`) or call
+   `picsart_film_verify_prompt`, then fix the inputs and compile again; a `skipped` reference budget or view check has not run. Never retype a compiled
    prompt into verify.
 4. Sheets are generated at the model's highest resolution, so every panel has pixels to spare.
 5. Every independent picture goes in the same batch. A failed one blocks only what depends on it.

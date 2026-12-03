@@ -21,7 +21,8 @@ A sheet the user draws follows the same layout.
 
 ## Flow
 
-brief → turnaround sheet → picture check → review → the user approves → hand and mouth sets → review → rig build.
+brief → turnaround sheet → picture check → review → hand and mouth sets → review → rig build → the user approves the
+character in action (or the picture first, only when the use case asks for it).
 
 - The brief names the style in words and numbers (hand length, leg length, proportions). Proportions are the style's: chibi,
   animal, robot and stylised adult each differ.

@@ -65,10 +65,10 @@ Strictly validate the scene with `picsart_scene_validate`, then query 0, 2, 4 an
 seconds with `picsart_scene_query_layout`. Expect centers [200,300], [400,150], [600,300],
 [600,300]. Discover new IDs/root times after nesting or detaching.
 
-The following contract records expected midpoint geometry. Run it against the scene above with `picsart_scene_check_contracts` and read each contract's `pass`, `fail` or `inconclusive` verdict:
+The following `motion` record, two `value_range` checks over the one output frame at 2 s, expects the midpoint geometry. Give it as `motion` to `picsart_scene_check_motion` for the scene above and read each check's `pass`, `fail` or `inconclusive` status:
 
 ```json
-{"version":1,"timeSpace":"root","contracts":[{"id":"midpoint-x","window":{"start":2,"end":2.001,"step":0.01},"assert":{"kind":"motion_range","target":{"id":"card"},"channel":"centerX","min":399.9,"max":400.1}},{"id":"midpoint-y","window":{"start":2,"end":2.001,"step":0.01},"assert":{"kind":"motion_range","target":{"id":"card"},"channel":"centerY","min":149.9,"max":150.1}}]}
+{"version":1,"timeSpace":"root","fps":30,"window":{"start":2,"end":2.001},"checks":[{"id":"midpoint-x","kind":"value_range","target":{"id":"card"},"channel":"centerX","min":399.9,"max":400.1},{"id":"midpoint-y","kind":"value_range","target":{"id":"card"},"channel":"centerY","min":149.9,"max":150.1}]}
 ```
 
 The following motion record requires rightward travel on every output frame around the midpoint. Give it as `motion` to `picsart_scene_check_motion` and read its status, without claiming arbitrary-time proof:
@@ -85,7 +85,7 @@ The following illustrative pixel record describes expected orange paint at the m
 
 All three should succeed. Freeze the phase at zero: midpoint geometry and rightward
 motion must fail unchanged. Restore phase and remove both tangents: the Y
-contract and ink check must fail. Repair and rerun the original checks, not wider
+check and ink check must fail. Repair and rerun the original checks, not wider
 bounds. These acceptance cases concern this fixture, not arbitrary caller edits.
 
 Also hold phase at .5 while advancing playback: path placement must stay fixed
@@ -93,5 +93,5 @@ and other animation/media must continue. Change phase at one fixed timestamp:
 placement must change. Repeat with changed handles, offsets/counts, a delayed and
 retimed reference, and nonmonotonic seeks. Run `picsart_scene_lint_layout`, inspect rendered
 extrema/wraps and watch playback. Choose new intent bounds after intentional
-geometry edits; a motion-range check alone does not establish path membership,
+geometry edits; a `value_range` check alone does not establish path membership,
 phase attachment or acceptable pixels throughout the video.

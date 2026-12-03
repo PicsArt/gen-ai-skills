@@ -45,9 +45,11 @@ they will fight the dialogue.
    switch when it has one, and leave any `lyrics` field empty: lyrics are what a voice sings, and
    a brief put there is sung. The music-scoring skill's references say how each music model
    holds a length and reads a prompt.
-2. Ask for a bed **about a tenth longer than the video**, rounded up to the second, within the
-   model's own limit: music models tend to come back short. The mix trims a longer bed; a shorter
-   one leaves silence at the end.
+2. Prefer a model with a duration field; choose its next supported duration above 1.1 × the
+   video's length, within its limit, and measure the generated track's audible ending before
+   laying it. A cue requested at exactly the video's length may fade itself out early. Select
+   a continuous window covering the whole cut, asking for a longer cue and trimming it when
+   needed; file duration alone is insufficient.
 3. Validate the payload with `picsart_preflight`, whose estimate is the bed's price, then call
    `picsart_generate` once.
 
@@ -56,32 +58,62 @@ slots it touches, and a new generation. Never fire variants hoping one lands.
 
 ## Lay it under the speech
 
-Run `python3 scripts/music_bed.py bed.json` on the final scene:
+Run `python3 scripts/music_bed.py bed.json` on the final scene. Put mixer settings beside
+`music`, never inside it; the script rejects misplaced keys with a root-location error:
 
 ```json
 {
   "scene": "scene.json",
   "transcripts": {"talk": "transcript-talk.json"},
-  "music": {"url": "<the bed's hosted URL>", "duration": 32.0}
+  "music": {"url": "<the bed's hosted URL>", "duration": 32.0},
+  "level": 30,
+  "duck": 15,
+  "floorDb": 6,
+  "attack": 0.15,
+  "release": 0.6,
+  "fadeIn": 0,
+  "fadeOut": 0.2,
+  "offset": 0,
+  "gainDb": 0,
+  "ranges": [{"start": 27, "end": 30, "level": 12}]
 }
 ```
 
-`transcripts` names every spoken source's transcript (its file, where you run commands) by its asset id: a clip of the reel, a
-voice-over layer or a presenter's take alike, nested panels and bubbles included (the scene's
-own id for the source, not the nest's `rec`); footage-analysis says how a source gets one.
-`duration` is the bed's length, as the generation or `picsart_media_probe` reports it. The script adds the bed as one `audio` layer: faded in over 1 s and out over 2 s, at
-volume 30 between lines and 15 under speech, dipping just before each spoken stretch and coming
-back over 0.6 s after it. It prints the scene and the stretches it ducked under. Where you cannot
-run commands, add that same `audio` layer with `picsart_scene_patch`, at those levels, from the
-transcripts' spoken stretches. That one layer, with every level given here, is an edit to a built
-scene, not a scene worked out by hand, so picsart-video-rules's stop for a script that builds the
-scene does not apply to it.
+Give every spoken source a declared asset id, including a montage clip that initially carries
+an inline asset, and key `transcripts` by that id before running the mixer. Nested panels and
+bubbles use the parent's id for the same source URL; footage-analysis says how to transcribe it.
+An unmuted inline audio/video source without an id is rejected rather than silently left unducked.
+
+`duration` inside `music` is the source track's measured length in seconds. The script adds one
+audio layer ending exactly at the composition's duration, with no trim or volume key beyond that
+endpoint on the scene clock. A nonzero source `offset` moves the trim on the source clock.
+It prints the scene and the stretches it ducked under; apply the added asset and layer through
+`picsart_scene_patch`. Where commands cannot run, author that same layer through the patch tool.
+That one layer, with every level given here, is an edit to a built scene, not a scene worked out
+by hand, so picsart-video-rules's stop for a script that builds the scene does not apply to it.
+
+All mixer settings below are **root keys beside `music`**:
+
+- `level` and `duck`: volume percent, 0–100, between lines and requested under speech.
+- `floorDb`: maximum speech attenuation below the bed's own `level`, in dB (default 6).
+  The effective speech volume is the greater of `duck` and `level × 10^(-floorDb/20)`.
+  Fades and explicit range caps may go below this floor.
+- `attack` and `release`: positive seconds to duck before and recover after speech (0.15 and 0.6 by default).
+  Speech gaps shorter than 0.8 s stay merged to avoid pumping between words.
+- `fadeIn` / `fadeOut`: seconds (defaults 0 / 0.2), so frame 0 has sound and only the final 0.2 s fades.
+- `offset`: source seconds into the track, default 0; the remaining track must cover the scene.
+- `ranges`: optional `{start, end, level}` caps in scene seconds and volume percent, for an end card
+  or sound effect. Overlapping caps and speech take the quietest level, using the same attack/release.
+- `gainDb`: gain in dB after the envelope, default 0 (−60 to +60). Quiet source tracks can be
+  boosted: the scene supports volume above 100 as gain. This is gain, not automatic normalization;
+  measure first and check peaks after boosting to avoid clipping.
 
 - **The speech stays on top.** When the bed competes, lower `level` and `duck` together; never
   raise the speech.
-- No tool here reads a mix's loudness back, so nothing measures the bed against the voice; only
-  a listener can. **Move it by note:** each note on how it sits moves `level` and `duck` together
-  by about five points, and the script runs again on the same scene.
+- Analyze the finished mix with `picsart_media_analyze_audio`, compare speech spans with music-only
+  spans using its RMS curve, then listen and adjust root-level `level`, `duck` and `gainDb`.
+  Aim for gaps between lines at about −30 dBFS or louder while keeping speech clear. Percentages
+  are starting values, not a loudness target; dBFS is measured audio level, distinct from `gainDb`.
 - **Never drop the speech.** Leave every clip's and voice-over's own sound as it is; the bed goes
   under it.
 

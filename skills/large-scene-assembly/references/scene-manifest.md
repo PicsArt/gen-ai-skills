@@ -19,14 +19,14 @@ Per component:
   Entry / event / exit state: <geometry and time>
   Grouped members: <common transform owner; deliberate internal exceptions>
   Layout contract: <padding, reflow, clipping, resize timing>
-  Executable sidecar: <contract file/revision; stable contract ids and root-time windows>
+  Relationship checks: <lint calls to rerun: root-time window (t0, t1, step), stable ids and scopes, relationship list>
   Validation evidence: <revision, times, lint results, preview/video>
 
 Per seam:
   Intent: <continuation / reveal / replacement / reset>
   Carrier and lifetime: <id or deliberately none>
   Timing: <root event time, clip mapping, overlap, tail>
-  Boundary checks: <contract ids; before/at/after spacing; deliberate unchecked phases>
+  Boundary checks: <moments queried or lint window before/at/after the join, with spacing; deliberate unchecked phases>
   Evidence: <sample window, step, relationship targets, watched video>
 
 Consolidation:

@@ -26,7 +26,7 @@ from _diagnostics import diagnose
 from _geometry import Box, Size, pad, round
 from _js import INF, dumps, js_max, js_min, math_round, number, to_fixed
 from _moments import Moments, event, index, input_of
-from _scene import COMP, FULL_FRAME, PROMPT_LAYOUT, SQUARE_PANEL, TALL_PANEL, card_panel, compile_promo
+from _scene import COMP, FULL_FRAME, PROMPT_LAYOUT, SQUARE_PANEL, TALL_PANEL, card_panel, compile_promo, outro_length
 from _stages import chapter_stages, plan_timelapse
 from _steps import MIN_SHOT, shot_at
 from _timeedit import fit_steps, floor_speed, story_events
@@ -159,7 +159,7 @@ def build_promo(spec: Spec, m: Moments) -> Dict[str, Any]:
     and the built `steps`.
     """
     hook_length = _or(spec['hook'].get('duration'), 2.2)
-    outro_length = _or(spec['outro'].get('duration'), 2.5)
+    outro_reserved = outro_length(spec)
     shortened = spec.get('duration') is not None and spec['duration'] < m['source']['duration']
     m = uploaded(spec, m)
     info = input_of(m)
@@ -171,7 +171,7 @@ def build_promo(spec: Spec, m: Moments) -> Dict[str, Any]:
         partial = s['to'] is not None and r['kind'] == 'progressive' and r['start'] < s['to'] < r['settle'] and s['to'] <= m['source']['duration']
         if shortened and r['settle'] > m['source']['duration'] and not partial:
             raise ValueError(f"{s['field']}: its result settles at {number(r['settle'])} s, past the uploaded copy's end at {number(m['source']['duration'])} s")
-    fit = fit_steps(m, chosen, spec['target'] - hook_length - outro_length)
+    fit = fit_steps(m, chosen, spec['target'] - hook_length - outro_reserved)
     src: Size = {'w': m['source']['w'], 'h': m['source']['h']}
     promo_steps: List[Dict[str, Any]] = []
     for i, s in enumerate(chosen):
@@ -187,9 +187,9 @@ def build_promo(spec: Spec, m: Moments) -> Dict[str, Any]:
         at = sample_at(m, edit, settle)
         # The subject the moments found for the proposed step, when the spec step is one.
         subject = s.get('subject')
-        # Push when the result has finished arriving, onto its subject when there is one, and keep
-        # its card's header out of the window.
-        focus = {'at': _or(edit.get('settleAt'), edit['resultAt']), 'box': _or(subject, core), 'luma': r['luma'], 'card': core}
+        # Keep the complete result box, including its header and labels, inside the panel with
+        # margin. A tighter subject crop is used only when the user approved it.
+        focus = {'at': _or(edit.get('settleAt'), edit['resultAt']), 'box': pad(box, 0.04, src), 'luma': r['luma'], 'card': box, 'contain': True}
         zoom = zoom_track(src, COMP, panel, layout['content'], [focus], edit['duration'])
         result = {'box': box, 'settle': settle, **({'subject': subject} if subject is not None else {}), 'at': at}
         length = round(min(STILL, shot_at(m, settle)['end'] - at, js_max(p['srcOut'] for p in edit['pieces']) - at), 3)
@@ -313,7 +313,7 @@ def build_promo(spec: Spec, m: Moments) -> Dict[str, Any]:
         'font': spec['font'],
         'texts': texts,
         'words': words,
-    })
+    }) + compiled['warnings']
     rest_layout = layout_for(info['orientation'], True, m)
     first_panel = promo_steps[0].get('panel') if promo_steps else None
     rest = rest_framing(src, _or(first_panel, rest_layout['panel']), rest_layout['content'])
@@ -614,16 +614,18 @@ def build_timelapse(spec: Spec, m: Moments) -> Dict[str, Any]:
         'font': spec['font'],
         'texts': texts,
         'words': words,
-    })
+    }) + compiled['warnings']
     shown_source = 0
     for p in lapse['pieces']:
         shown_source = shown_source + p['srcOut'] - p['srcIn']
+    # The labels as the scene shows them, on the frame-snapped cuts, not the planned ones.
+    shown = compiled['labels']
     explain = {
         'about': about_of(spec, m),
         'stages': len(stages),
         'shownSource': round(shown_source, 1),
-        'labels': [{'step': s['id'], 'text': l['text'], 'at': l['at']} for s in process_steps for l in s['labels']],
-        'steps': steps,
+        'labels': [{'step': s['id'], 'text': l['text'], 'at': l['at']} for s in process_steps for l in shown.get(s['id'], [])],
+        'steps': [{**s, 'labels': shown.get(s['id'], [])} if s.get('labels') is not None else s for s in steps],
     }
     return {'scene': scene, 'duration': duration, 'timeline': timeline, 'diagnostics': diagnostics, 'explain': explain}
 

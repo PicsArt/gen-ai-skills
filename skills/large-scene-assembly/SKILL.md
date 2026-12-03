@@ -10,7 +10,7 @@ user-invocable: false
 
 # Large scenes, small editing units
 
-Served checks: `picsart_scene_check_contracts` runs contract records and reusable templates, `picsart_scene_check_motion` runs frame-complete motion records, and `picsart_scene_inspect` pages large sources; the one remaining limit is that pixel records have no automated checker, so inspect full-resolution rendered frames for them.
+Served checks: `picsart_scene_lint_layout` runs declared relationships over one window, `picsart_scene_check_motion` runs frame-complete motion records, and `picsart_scene_inspect` pages large sources; the one remaining limit is that pixel records have no automated checker, so inspect full-resolution rendered frames for them.
 
 Keep one editable source of truth and a thin assembly. Decompose by meaning and ownership, not an
 arbitrary layer count. A card that travels across three beats is one persistent object, not three
@@ -22,10 +22,11 @@ Record canvas/fps, ordered beats and durations, shared style tokens, component i
 states, and the carrier (if any) across each seam. Use the compact
 [scene manifest](references/scene-manifest.md) when the timeline needs a durable handoff.
 The manifest is authoring documentation, not an extra field injected into the scene schema.
-Record checkable intent in a separate versioned contract sidecar (`linked-element-motion`), with
-stable contract ids, query target scopes and root-time phase windows. The same element may have
-different relationships in different phases; document independent travel rather than forcing one
-parent relationship for its whole lifetime. Preserve these contracts alongside component revisions.
+Record checkable intent in the manifest (`linked-element-motion`): the relationships to rerun with
+`picsart_scene_lint_layout`, with stable layer ids, query target scopes and the root-time phase
+window of each call. The tools read no file, so the manifest is the record. The same element may
+have different relationships in different phases; document independent travel rather than forcing
+one parent relationship for its whole lifetime. Preserve these records alongside component revisions.
 
 Choose boundaries deliberately:
 
@@ -49,7 +50,7 @@ Hand-keyed motion goes in as `animate` pairs (`picsart_scene_patch`, see scene-b
 2. Inspect full-resolution stills with `picsart_scene_contact_sheet`, setting `resolution` to the scene dimensions; watch continuous video for motion claims.
 3. Preserve the accepted source revision and record its returned source or handle. A held handle only works in the session that returned it, not as a portable published URL.
 4. Assemble a thin root that owns order, clip windows, seams and persistent carriers. Children own their internal layout and motion.
-5. Check just before, at and after joins. Rerun supported `picsart_scene_lint_layout` relationships against independently recorded intent. Rerun contract records with `picsart_scene_check_contracts`; record uncovered assertions as unchecked.
+5. Check just before, at and after joins: read the three moments with `picsart_scene_query_layout`, or give `picsart_scene_lint_layout` a short window whose samples land before, at and after the join (`t0` one margin early, `step` one margin, `t1` just past the last sample). Rerun supported relationships against independently recorded intent, one call per window; record uncovered assertions as unchecked.
 6. Continue component by component; recheck affected joins and overall playback. Show meaningful milestones during authorized autonomous iteration.
 
 ## Keep edits bounded

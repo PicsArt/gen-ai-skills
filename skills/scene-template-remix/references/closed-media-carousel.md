@@ -53,13 +53,13 @@ Inline insertion retains an editable composition when expressions
 depend on `ctx`: this preserves sibling lookups and the shared clock. Do not
 flatten that scope or rename its children without repairing their relationships.
 
-At one second the first card should reach the rightmost point. The following contract records that independent expectation. Run it with `picsart_scene_check_contracts` and record the actual verdict:
+At one second the first card should reach the rightmost point. The following motion record specifies that independent expectation as a one-frame window at 30fps (the end is excluded, so `1` to `1.01` holds only the frame at 1 second). Run it with `picsart_scene_check_motion` and record the actual status:
 
 ```json
-{"version":1,"timeSpace":"root","contracts":[{"id":"rightmost-arrival","window":{"start":1,"end":1.001,"step":0.01},"assert":{"kind":"motion_range","target":{"id":"card_0"},"channel":"centerX","min":599.9,"max":600.1}}]}
+{"version":1,"timeSpace":"root","fps":30,"window":{"start":1,"end":1.01},"checks":[{"id":"rightmost-arrival","kind":"value_range","target":{"id":"card_0"},"channel":"centerX","min":599.9,"max":600.1}]}
 ```
 
-This motion record specifies direction in a short window, not the whole orbit; run it with `picsart_scene_check_motion`. For a continuity claim, check X/Y positions and rates across every output frame of the full revolution and seam, splitting windows over 1000 frames with the overlap the tool requires. Derive limits from radii, period and pulse; never widen them to hide a discontinuity. Report the windows checked, not continuous-time or pixel proof.
+This second motion record specifies direction in a short window, not the whole orbit; run it the same way. For a continuity claim, check X/Y positions and rates across every output frame of the full revolution and seam, splitting windows over 1000 frames with the overlap the tool requires. Derive limits from radii, period and pulse; never widen them to hide a discontinuity. Report the windows checked, not continuous-time or pixel proof.
 
 ```json
 {"version":1,"timeSpace":"root","fps":30,"window":{"start":1.1,"end":1.4},"checks":[{"id":"travels-left","kind":"velocity_range","target":{"id":"card_0"},"channel":"centerX","min":-200,"max":-40}]}

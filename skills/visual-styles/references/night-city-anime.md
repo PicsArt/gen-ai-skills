@@ -84,7 +84,7 @@ and that light can then neither flicker nor change colour as the character passe
 
 ## Characters
 
-The first character's base names the style in words. Draw it twice and keep the cleaner:
+The first character's base names the style in words. Draw it once, never two to pick from; draw it again only when it fails a check, and quote that redraw first:
 
 > Full-body anime character for 2D cut-out animation, <view and pose, from Views below>. <who they are: age,
 > build, hair, eyes, expression>, wearing <outfit and its colours>. Modern TV anime look: clean dark line art of

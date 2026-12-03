@@ -17,9 +17,13 @@ centre, the focus stays centred through the zoom and nothing drifts.
    `cameraExempt: true`, outside `world`.
 
 The pan is an empty parent moved against the subject (the After Effects null); the push-in is
-`camera.zoom` (the `push_in` preset does it). When the subject is a rig walking, key it with
-`walk_cycle` and `steps`, and never settle it by hand afterwards: a second writer on the same tracks
-is what pops at the stop.
+`camera.zoom` (the `push_in` preset does it). A rig under `world` cannot walk forward: a walk that
+travels needs a layer with no parent, and the walk presets refuse one under a parent. To follow a
+walker, take it out of `world` as a root layer, walk it in place (`travel: "in_place"`) and apply
+`ground_scroll` to `world` with the same walk numbers, so the set moves with the steps and the walker's
+planted foot stays put (character-rigging's `rig-act` reference, when it is among your skills). Never leave the walker under the
+parent that scrolls: it would ride with the ground and its feet would slide. Never settle a walk by
+hand afterwards: a second writer on the same tracks is what pops at the stop.
 
 Verify with `picsart_scene_query_layout` at two times: near layers move by the pan, the background
 layer by half.

@@ -24,6 +24,7 @@ The prompt that starts you gives you these, as file paths or URLs. Nothing else 
 - **From the project record, word for word**: the standing decisions, the locked meaning map
    (phrase, the picture's job, shot), the keepers ledger (`keepers`: what worked in a version the
    user saw) and the cut pace, `cutPace` (minimum hold, density).
+- **Any label, watermark or credit the user asked for in the picture**, in their words, or "none".
 - **The reference's format**, when there is one: the layout and who sits where, the caption
    position and size, the hook, the end card, its reference stills.
    The scene check's output too.
@@ -53,6 +54,7 @@ To see a moment the stills skip, pull frames from the render with
 | `captions` | a caption outside the safe zone, unreadable against its picture, or gone before it can be read |
 | `audio` | a line repeated, clipped at its start or end, or out of step with the plan, by the transcript; a click or a dropout |
 | `end-card` | a missing, cut-off or misspelled end card |
+| `unasked-label` | an AI label or chip, a watermark, or a model or tool credit in the picture that your handoff does not list as asked for. Major |
 | `meaning` | a locked phrase whose shot does not show its picture's job |
 | `gaps` | a gap in the cold watch's list that the render causes: a cut that drops a setup, a line clipped, a face or an answer not shown. Name what in the render does it |
 | `keepers` | a keeper from the ledger gone from the render, or a shot's meaning changed, with no line about it in the meaning diff the user will read |

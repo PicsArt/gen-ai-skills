@@ -6,7 +6,7 @@ user-invocable: false
 
 # Lip-sync a character's lines
 
-Lip-sync comes after the picture is proven: the shots are timed silent from estimated line lengths, and the voice and the lip-sync are made only once the user accepts the first render. When the real line lengths arrive, the slot grows and you say so; a line is never cut to fit.
+Lip-sync comes after the picture is proven: the shots are timed silent from estimated line lengths, and the voice and the lip-sync are made only once the user accepts the first render. When the real line lengths arrive, the slot grows and you say so; a line is never cut to fit. A rigged scene's slot can always grow; only when its length is fixed (a length the user set) is the line shortened and its voice made again instead.
 
 A speaking character has one voice.
 Cast it as voice-over-generation says.

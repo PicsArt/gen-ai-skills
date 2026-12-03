@@ -103,8 +103,8 @@ hand. Pose-dependent depth (the front arm swung back passes behind the torso) is
   (warning `z_order_mixed_with_depth`).
 - The cut-out front rig's arm and leg `z` follow their own swing dials, so reach with `HandIk` 1 and leave `UpperArmSwing` at 0 (a
   swing is ignored by the IK but still flips the order).
-- On a document, `picsart_scene_check_contracts` with the `order` axis `paint` checks the stack; pairs a pose row reverses are left
-  out, so front-view arms are checked by the build only.
+- On a document, `picsart_scene_query_layout` reads each layer's `zIndex` (its paint order at that moment) to check the stack; pairs a
+  pose row reverses are left out, so front-view arms are checked by the build only.
 
 ## After building or changing a rig
 
@@ -128,7 +128,7 @@ Run the pose set, then the checks; judge frames, never a mean pixel diff (it can
   frame): `picsart_scene_check_motion` (`velocity_range`, `value_range`) on `leftHandArt`, `rightHandArt`, `leftFootArt` and
   `rightFootArt`. Hand over the face: `picsart_scene_lint_layout` collision hands × `headArt`, sustained at least 0.4 s; the hosted lint is geometric, so look at the frames for a hand over a speaking mouth. A part cut by
   the canvas: `picsart_scene_query_layout` `onCanvas` is `full` at every dial extreme. For an elbow outward of its shoulder, compare
-  `picsart_scene_query_layout` pivots; `picsart_scene_check_contracts` `order` axis `x` compares layer centres.
+  `picsart_scene_query_layout` pivots; a `picsart_scene_lint_layout` `order` relationship on axis `x` compares layer centres.
 - **Builder notices** (read them; they are not refusals). A far-side root whose x-offset from the clothing's painted midpoint exceeds the
   clothing's half-width lies beside the clothing: review its placement against the drawing. A garment that paints above and below the
   resting hand names the source piece: split it at the hem. An explicit one-piece sleeve cannot interleave a torso `overArm` collar

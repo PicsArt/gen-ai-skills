@@ -71,7 +71,7 @@ How to tell, cheapest test first:
    is a viewport. Compare the element's aspect against plausible source aspects (3:2, 4:3, 1:1,
    9:16).
 4. **Corner geometry:** `picsart_media_inventory_diff` (reference as `a`, your candidate as `b`,
-   same frame size, `times` of interest; it spends credits) reports whether corners are rounded
+   same frame size, `times` of interest; it is free) reports whether corners are rounded
    against the local surround. A rounded photographic corner means a mask or a `rounded_corners`
    look, not a rounded photo. Leave `plate` at `auto` for cards over a uniform background; with it
    off, a pale-topped card can split into two invented elements.

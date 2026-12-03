@@ -29,6 +29,7 @@ shortens the still's source `length` from 0.15 s.
 """
 from __future__ import annotations
 
+import copy
 import math
 from typing import Any, Dict, List, Optional
 
@@ -56,6 +57,82 @@ TALL_PANEL: Box = {'x': 40, 'y': 480, 'w': 1000, 'h': 1400}
 FULL_FRAME: Box = {'x': 0, 'y': 0, 'w': COMP['w'], 'h': COMP['h']}
 # A square source's panel: the frame's width, under the text band.
 SQUARE_PANEL: Box = {'x': 0, 'y': 640, 'w': COMP['w'], 'h': COMP['w']}
+
+
+FPS = 30
+
+
+def frame(seconds: float) -> float:
+    return math_round(seconds * FPS) / FPS
+
+
+def snapped_time(planned: List[Any], pieces: List[Dict[str, Any]], t: float, on_frame: bool = True) -> float:
+    """
+    A step-relative time on the planned edit, on the frame-snapped one. Snapping keeps each piece's
+    srcIn and speed, so the same offset into the piece shows the same source frame: whatever is
+    timed to the footage stays on it (clamped to the piece, which may have lost a frame). `on_frame` rounds it to a frame (layer starts);
+    keyframes keep the millisecond, as the zoom track writes them, so two keys never share a frame.
+    """
+    snap = frame if on_frame else (lambda x: round(x, 3))
+    for (a, _), piece in zip(planned, pieces):
+        # A time on a planned cut is that clip's snapped start exactly, so a chapter that ends on
+        # the cut meets the next one with no gap or overlap from rounding.
+        if abs(t - a) <= 1e-6:
+            return snap(piece['outIn'])
+    if planned and pieces and abs(t - planned[-1][1]) <= 1e-6:
+        return snap(pieces[-1]['outOut'])
+    for (a, b), piece in zip(planned, pieces):
+        if t <= b + 1e-9:
+            if t <= a or b <= a:
+                return snap(piece['outIn'])
+            return snap(min(piece['outIn'] + (t - a), piece['outOut']))
+    return pieces[-1]['outOut'] if pieces else t
+
+
+def snap_layers(layers: List[Layer], source_end: float = math.inf) -> None:
+    """
+    Align output windows, including tracks later nested in panels, keeping each clip's speed where
+    it can. A trim never ends past the source bound it was planned with (beyond `media`'s
+    millisecond rounding) nor past the recording's end: a window that grows to the next frame keeps
+    its planned out and plays a little slower, floored as `media` floors it, so the layer never
+    outlasts its trim at its speed.
+    """
+    def source_window(content: Dict[str, Any], duration: float) -> None:
+        trim = content.get('trim')
+        if trim is None:
+            return
+        out = trim['in'] + duration * content.get('speed', 1)
+        if out <= trim['out'] + 1e-9:
+            trim['out'] = min(out, trim['out'])
+            return
+        if out <= min(trim['out'] + 5e-4, source_end) + 1e-9:
+            # `media` rounds a trim to the millisecond: that half millisecond is not a planned bound,
+            # but the recording's end is.
+            trim['out'] = out
+            return
+        speed = math.floor((trim['out'] - trim['in']) / duration * 1e4) / 1e4
+        content['speed'] = speed
+        content['muted'] = content.get('muted', True) or not audible_at(speed)
+
+    for layer in layers:
+        if layer['content'].get('kind') == 'audio':
+            continue
+        at = layer.get('start', 0)
+        end = frame(at + layer['duration'])
+        layer['start'] = frame(at)
+        layer['duration'] = (math_round(end * FPS) - math_round(layer['start'] * FPS)) / FPS
+        content = layer['content']
+        if content.get('kind') == 'track':
+            elapsed = 0.0
+            boundary = 0.0
+            for clip in content['clips']:
+                elapsed += clip['duration']
+                following = frame(elapsed)
+                clip['duration'] = (math_round(following * FPS) - math_round(boundary * FPS)) / FPS
+                source_window(clip['content'], clip['duration'])
+                boundary = following
+        else:
+            source_window(content, layer['duration'])
 
 
 def is_full_frame(b: Box) -> bool:
@@ -93,6 +170,33 @@ def compile_promo(spec: Dict[str, Any]) -> Dict[str, Any]:
     slowed clip stays muted, because its speech would be pitched. A step's `sourceAudio: mute`
     silences that step independently.
     """
+    spec = copy.deepcopy(spec)
+    # Output boundaries share integer frame indices; source trims retain playback speed.
+    for step in spec['steps']:
+        edit = step['edit']
+        boundary = 0
+        planned = [(piece['outIn'], piece['outOut']) for piece in edit['pieces']]
+        for piece in edit['pieces']:
+            # The planned source window [srcIn, srcOut] is a hard bound: a piece that would read past
+            # its srcOut at the nearest frame ends a frame earlier instead, and srcIn never moves.
+            bound = min(piece['srcOut'], spec['source']['duration'])
+            next_boundary = max(boundary + 1, math_round(piece['outOut'] * FPS))
+            fits = math.floor((bound - piece['srcIn']) / piece['speed'] * FPS + 1e-6)
+            if next_boundary - boundary > fits:
+                next_boundary = boundary + max(1, fits)
+            piece['outIn'], piece['outOut'] = boundary / FPS, next_boundary / FPS
+            piece['srcOut'] = min(piece['srcIn'] + (next_boundary - boundary) / FPS * piece['speed'], bound)
+            boundary = next_boundary
+        edit['duration'] = boundary / FPS
+        # A chapter label and the zoom (and the push sound cued on it) stay with their footage:
+        # their times move with the piece they fall in.
+        for label in step.get('labels') or []:
+            label['at'], label['until'] = (snapped_time(planned, edit['pieces'], label[k]) for k in ('at', 'until'))
+        for track in (step.get('zoom') or {}).values():
+            if isinstance(track, list):
+                for key in track:
+                    if isinstance(key, dict) and isinstance(key.get('time'), (int, float)):
+                        key['time'] = snapped_time(planned, edit['pieces'], key['time'], on_frame=False)
     # A style's tokens (the visual-style skill's style.py) colour the promo and pick its entrances.
     # Without one, the promo keeps the palette it was built with before styles.
     style = spec.get('style') or {}
@@ -102,7 +206,6 @@ def compile_promo(spec: Dict[str, Any]) -> Dict[str, Any]:
     ink = style.get('ink') or spec.get('text') or '#f4f5f7'
     accent = style.get('accent') or ink
     shade = scrim_color(ink, bg)
-    title_in = entrance.get('title', 'slide_up_lines')
     line_in = entrance.get('line', 'slide_up_lines')
     cta_in = entrance.get('cta', 'slide_up_lines')
     source = spec['source']
@@ -120,7 +223,7 @@ def compile_promo(spec: Dict[str, Any]) -> Dict[str, Any]:
     # Hook: the final result, held, with the title in the top band — on the same card as its step.
     hook = spec['hook']
     hook_step = _or(next((s for s in steps if s['id'] == hook.get('step')), None), steps[-1])
-    hook_duration = _or(hook.get('duration'), 2.2)
+    hook_duration = frame(_or(hook.get('duration'), 2.2))
     hook_panel = _or(hook_step.get('panel'), TALL_PANEL)
     hook_full = is_full_frame(hook_panel)
     hook_still = still_panel('hook', spec, src, hook_panel, hook_step['result'], t, hook_duration, 1.0)
@@ -134,8 +237,8 @@ def compile_promo(spec: Dict[str, Any]) -> Dict[str, Any]:
     if hook['title']:
         if hook_full:
             layers.append(scrim('hook_scrim', t, hook_duration, shade))
-        layers.append(text_layer('hook_title', hook['title'], spec['font'], 76, ink, [540, 300], t, hook_duration, title_in))
-    timeline.append({'id': 'hook', 'start': t, 'end': round(t + hook_duration, 3)})
+        layers.append(text_layer('hook_title', hook['title'], spec['font'], 76, ink, [540, 300], t, hook_duration, None))
+    timeline.append({'id': 'hook', 'start': t, 'end': frame(t + hook_duration)})
     t += hook_duration
 
     for step in steps:
@@ -158,12 +261,13 @@ def compile_promo(spec: Dict[str, Any]) -> Dict[str, Any]:
             bubble_box = PROMPT_LAYOUT['bubble']
             layers.append(bubble(f"{step['id']}_bubble", bubble_box, surface, t, d))
             layers.append(text_layer(f"{step['id']}_{'prompt' if typed else 'label'}", words, spec['font'], 42, ink, center(bubble_box), t + 0.1, d - 0.1, 'typewriter' if typed else line_in))
-        timeline.append({'id': step['id'], 'start': round(t, 3), 'end': round(t + d, 3)})
+        timeline.append({'id': step['id'], 'start': frame(t), 'end': frame(t + d)})
         t += d
 
     # Outro: every chosen result side by side, then the call to action.
     outro = spec['outro']
-    outro_duration = _or(outro.get('duration'), 2.5)
+    cta_delay = CTA_DELAY
+    outro_duration = outro_length(spec)
     if outro.get('stills') is not None:
         candidates = outro['stills']
     else:
@@ -200,11 +304,11 @@ def compile_promo(spec: Dict[str, Any]) -> Dict[str, Any]:
         layers.append(rim(f'grid_{i}_rim', cell, surface, t + i * 0.08, outro_duration - i * 0.08))
         layers.append(still_panel(f'grid_{i}', spec, src, cell, s, t + i * 0.08, outro_duration - i * 0.08, 1))
     cta_y = grid_top + block_h + 150
-    layers.append(text_layer('outro_cta', outro['cta'], spec['font'], 64, accent, [540, cta_y], t + 0.3, outro_duration - 0.3, cta_in))
-    timeline.append({'id': 'outro', 'start': round(t, 3), 'end': round(t + outro_duration, 3)})
+    layers.append(text_layer('outro_cta', outro['cta'], spec['font'], 64, accent, [540, cta_y], t + cta_delay, outro_duration - cta_delay, cta_in))
+    timeline.append({'id': 'outro', 'start': frame(t), 'end': frame(t + outro_duration)})
     t += outro_duration
 
-    duration = round(t, 3)
+    duration = frame(t)
     rec = {'type': 'video', 'uri': source['uri'], 'width': source['w'], 'height': source['h'], 'duration': source['duration']}
     assets: Dict[str, Any] = {'rec': rec}
     sounds = sound_effects(spec.get('sfx'), steps, timeline, duration)
@@ -212,6 +316,7 @@ def compile_promo(spec: Dict[str, Any]) -> Dict[str, Any]:
         if any(l['content']['assetId'] == f'sfx_{name}' for l in sounds):
             assets[f'sfx_{name}'] = {'type': 'audio', 'uri': spec['sfx'][name]['url'], 'duration': spec['sfx'][name]['duration']}
     layers += sounds
+    snap_layers(layers, source['duration'])
     placed = [nest_panel(l, src, rec, assets, COMP) if l.get('mask') else l for l in layers] if nest else layers
     return {
         'scene': {
@@ -222,6 +327,9 @@ def compile_promo(spec: Dict[str, Any]) -> Dict[str, Any]:
         },
         'duration': duration,
         'timeline': timeline,
+        'warnings': outro_warnings(spec),
+        # Each step's chapter labels on the snapped cuts, as the scene shows them, for `explain`.
+        'labels': {step['id']: step['labels'] for step in steps if step.get('labels')},
     }
 
 
@@ -269,11 +377,51 @@ def _sum(xs: List[float]) -> float:
     return s
 
 
+CTA_DELAY = 0.3
+CTA_HOLD = 3
+
+
+def outro_least(spec: Dict[str, Any]) -> float:
+    """The shortest outro that holds the call to action fully visible for three seconds."""
+    cta_in = ((spec.get('style') or {}).get('entrance') or {}).get('cta', 'slide_up_lines')
+    return CTA_DELAY + text_entrance_duration(cta_in) + CTA_HOLD
+
+
+def outro_length(spec: Dict[str, Any]) -> float:
+    """
+    The outro's length: its `duration`, or by default the CTA's delay, its style's entrance and a
+    three-second hold. A shorter `duration` (a presenter's short closing line) is extended to that
+    hold, and `outro_warnings` says so. The planner reserves this same length when it fits the steps.
+    """
+    least = outro_least(spec)
+    given = spec['outro'].get('duration')
+    return frame(max(given, least) if given is not None else least)
+
+
+def outro_warnings(spec: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """A warning when a custom outro is shorter than the CTA hold and was extended to it."""
+    least = outro_least(spec)
+    given = spec['outro'].get('duration')
+    if given is None or given >= least - 1e-9:
+        return []
+    return [{
+        'level': 'warning',
+        'code': 'outro_extended',
+        'layer': 'outro_cta',
+        'message': f'outro.duration: {given:g} s holds the call to action fully visible under {CTA_HOLD} s, so the outro was extended to {least:g} s; a presenter line that ends sooner leaves the call to action on screen alone',
+        'fix': f'set outro.duration to at least {least:g} s, or leave it out',
+    }]
+
+
 def text_height(lines: List[str], size: float) -> float:
     return max(1, len(wrapped(lines, size, COMP['w']))) * size * LINE_EM
 
 
-def text_layer(id_: str, lines: List[str], font: str, size: float, color: str, at: Vec2, start: float, duration: float, preset: str) -> Layer:
+def text_entrance_duration(preset: Optional[str]) -> float:
+    return (0.9 if preset == 'typewriter' else 0.5) if preset else 0
+
+
+def text_layer(id_: str, lines: List[str], font: str, size: float, color: str, at: Vec2, start: float, duration: float, preset: Optional[str]) -> Layer:
     lines = wrapped(lines, size, COMP['w'])
     chars = max(1, max((len(line) for line in lines), default=0))
     size = min(size, (SAFE['w'] - 2) / (chars * CHAR_EM), (SAFE['h'] - 2) / (max(1, len(lines)) * LINE_EM))
@@ -288,8 +436,8 @@ def text_layer(id_: str, lines: List[str], font: str, size: float, color: str, a
     at[0] = max(SAFE['x'] + width / 2 + 1, min(at[0], right - width / 2 - 1))
     return {
         'id': id_,
-        'start': round(start, 3),
-        'duration': round(duration, 3),
+        'start': start,
+        'duration': duration,
         'transform': {'position': at},
         'content': {
             'kind': 'text',
@@ -297,7 +445,7 @@ def text_layer(id_: str, lines: List[str], font: str, size: float, color: str, a
             'font': {'family': font, 'size': size},
             'color': color,
             'alignment': 'center',
-            'animations': [{'preset': preset, 'params': {'duration': 0.9 if preset == 'typewriter' else 0.5}}],
+            'animations': [{'preset': preset, 'params': {'duration': text_entrance_duration(preset)}}] if preset else [],
         },
     }
 
@@ -328,13 +476,13 @@ def media(src_in: float, src_out: float, speed: float, fit: str = RECORDING_FIT,
 def recording_panel(step: Dict[str, Any], panel: Box, start: float, audible: bool = False) -> Layer:
     sid = step['id']
     clips = [
-        {'id': f'{sid}_clip{i}', 'duration': round(p['outOut'] - p['outIn'], 3), 'content': media(p['srcIn'], p['srcOut'], p['speed'], RECORDING_FIT, audible)}
+        {'id': f'{sid}_clip{i}', 'duration': p['outOut'] - p['outIn'], 'content': media(p['srcIn'], p['srcOut'], p['speed'], RECORDING_FIT, audible)}
         for i, p in enumerate(step['edit']['pieces'])
     ]
     zoom = step['zoom']
     layer: Layer = {
         'id': f'{sid}_panel',
-        'start': round(start, 3),
+        'start': start,
         'duration': step['edit']['duration'],
         'timeMode': 'layer',
         'transform': {'position': zoom['position'][0]['value'], 'scale': zoom['scale'][0]['value']},
@@ -363,8 +511,8 @@ def scrim_color(ink: str, canvas: str) -> str:
 def scrim(id_: str, start: float, duration: float, color: str = BLACK, box: Box = SCRIM) -> Layer:
     return {
         'id': id_,
-        'start': round(start, 3),
-        'duration': round(duration, 3),
+        'start': start,
+        'duration': duration,
         'timeMode': 'layer',
         'transform': {'position': center(box)},
         'content': {'kind': 'shape', 'items': [{'type': 'rect', 'size': [box['w'], box['h']], 'roundness': 0}, {'type': 'fill', 'color': color}]},
@@ -376,12 +524,12 @@ def backdrop(step: Dict[str, Any], start: float) -> Layer:
     """The step's own clips, cover-fit over the whole frame, blurred and darkened behind the card."""
     sid = step['id']
     clips = [
-        {'id': f'{sid}_bg{i}', 'duration': round(p['outOut'] - p['outIn'], 3), 'content': media(p['srcIn'], p['srcOut'], p['speed'], 'cover')}
+        {'id': f'{sid}_bg{i}', 'duration': p['outOut'] - p['outIn'], 'content': media(p['srcIn'], p['srcOut'], p['speed'], 'cover')}
         for i, p in enumerate(step['edit']['pieces'])
     ]
     return {
         'id': f'{sid}_backdrop',
-        'start': round(start, 3),
+        'start': start,
         'duration': step['edit']['duration'],
         'content': clips[0]['content'] if len(clips) == 1 else {'kind': 'track', 'clips': clips},
         'effects': BACKDROP_EFFECTS,
@@ -425,8 +573,8 @@ def still_panel(id_: str, spec: Dict[str, Any], src: Size, panel: Box, result: D
     src_out = min(src_in + result.get('length', 0.15), spec['source']['duration'])
     layer: Layer = {
         'id': f'{id_}_panel',
-        'start': round(start, 3),
-        'duration': round(duration, 3),
+        'start': start,
+        'duration': duration,
         'transform': {'position': p['position'], 'scale': p['scale']},
         'content': media(src_in, src_out, (src_out - src_in) / duration),
     }

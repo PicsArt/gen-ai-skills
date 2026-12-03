@@ -85,7 +85,8 @@ from the 60% mark to the right edge, at `k` 1.
   `k = max(min(1, cap / max(w, h)), floor / min(w, h))`, then `scale: [k, k]` and the composition
   `[round(w × k), round(h × k)]`. The cap is the long side of the film's video model at its highest
   `supportedResolutions` entry in `picsart_model_catalog`: a reference sharper than the model
-  renders buys nothing. It never exceeds the largest side `picsart_preflight` accepts for a
+  renders buys nothing. With no film, as for a character on its own, the cap is the
+preflight limit below, 6000 px on the long side. It never exceeds the largest side `picsart_preflight` accepts for a
   reference image (6000 px on the long side), and the floor is a margin above the smallest (300 px
   on BOTH sides, so a narrow panel is refused for its width just as a thumbnail is for its
   height). `picsart_preflight` enforces both and names the fix in `errors`; trust its verdict

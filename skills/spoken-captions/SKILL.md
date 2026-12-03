@@ -6,7 +6,8 @@ user-invocable: false
 
 # Captions
 
-Every word on screen comes from a transcript, with its times as the transcript gives them. **Never
+Spoken captions preserve transcript word times; a silent review round or a route without narration
+instead uses explicitly estimated script timings from its approved script. **Never
 rewrite the word times.** A caption carries only what is said: never a speaker's name the viewer has
 not heard, a stage direction or a row label.
 
@@ -15,10 +16,18 @@ not heard, a stage direction or a row label.
 1. **Probe before you transcribe.** Check `hasAudio` from `picsart_media_probe` first, and
    skip only when it reports `hasAudio: false`, as the footage-analysis skill says.
 2. Transcribe with `picsart_media_transcribe`:
-   - a voice-over you generated: **each generated voice line**. It is our own clean audio, so the
-     word edges are exact.
+   - generated voice-over: **each generated voice line**; for a generated presenter take,
+     transcribe the take whose audio actually plays, so captions follow that take's timing.
    - the user's own footage: each source once, as the footage-analysis skill says. Reuse that
      transcript; never transcribe a cut.
+
+Supply the script as `text` to `picsart_media_transcribe` only when the speech follows it and
+it fits the limit: 800 JSON-encoded UTF-8 bytes, including quotes and escapes. For a longer
+script, supply only the bounded spoken line that matches the clip, or omit `text`.
+When the spoken words differ, omit `text`. Keep the recognized words and measured times, and
+correct only spelling, especially brands such as Picsart. Never add unspoken words.
+Script alignment can estimate word times by letter count when word counts differ or word times
+are missing. Those times are estimated, not measured.
 
 The tool's `notes` name any segment it returned without word times. Caption that segment as one
 block over its own start and end; it cannot carry a highlight.
@@ -29,12 +38,12 @@ Per-word timing offsets (a word's start shifted by a lead, a stagger between wor
 
 Place each line as a `captions` layer through `picsart_scene_patch`:
 `content: { kind: "captions", transcript, timeOffset }`, where `transcript` is the tool's
-`transcript` as returned (it is already shaped for a captions layer) and `timeOffset` is the
-line's start in the video.
+words and their times, regrouped into captions of 2–4 words, breaking earlier at a sentence or
+pause; `timeOffset` is the line's start in the video. Keep a segment without word times intact.
 
-2–4 words per caption. The caption style's `offset` is measured from the frame center
-(`[0, -670]` puts it at y ≈ 290 in a 1080×1920 frame, below the top 250 px the platforms cover); keep captions in a dark band of the
-layout, never over a panel or the focus point.
+The caption preset supplies its resting position; `offset` shifts that position, so verify the
+rendered caption bounds before placing it in the layout's reserved band. Keep captions in a dark
+band, never over a panel or the focus point.
 
 **Readable over any picture, and the spoken word lit.** A caption crosses moving footage, so give
 its style an outline and light the word being spoken:

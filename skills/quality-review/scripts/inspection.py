@@ -12,10 +12,12 @@ import argparse
 import json
 import sys
 
-CHECKS = ['steadiness', 'lips', 'cut-word', 'shot-length', 'jump-cut', 'legible-text', 'captions', 'audio', 'end-card', 'meaning', 'keepers']
+CHECKS = ['steadiness', 'lips', 'cut-word', 'shot-length', 'jump-cut', 'upright', 'legible-text', 'captions', 'audio', 'end-card', 'unasked-label', 'meaning', 'keepers']
 # Checks owed only when the record holds what they check: the reference's format.
 FORMAT_CHECKS = ['reference-match']
-KNOWN = CHECKS + FORMAT_CHECKS
+# In the inspector's table and accepted in a finding, but owed only when a cold watch ran.
+OPTIONAL_CHECKS = ['gaps']
+KNOWN = CHECKS + FORMAT_CHECKS + OPTIONAL_CHECKS
 SEVERITIES = ['critical', 'major']
 BELOW = ['minor', 'nit']  # left out of the report on purpose: dropped and counted
 CONFIDENCES = ['high', 'low']

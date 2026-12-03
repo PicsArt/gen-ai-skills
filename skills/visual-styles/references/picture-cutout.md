@@ -38,11 +38,13 @@ same in every look; the look is picked first and held for the whole film.
 
 ## Looks
 
-Any look the image model draws can be used; the table holds the ones proven so far. Pick one with the user, from
-the story's mood, or take the look of the user's own picture. Every picture after the first character's base passes that base as
-its reference and repeats the look's style line, so the whole film keeps one hand. When the look picked is the
-one this style's tile shows, the first base and every new picture also pass [the style picture](film-flow.md#the-style-picture)
-last; another look takes the user's own picture of it, when they brought one.
+Picking this style picks **Paper craft**, the look its tile shows: record it as the film's look before the first
+picture and use its style line. Use Storybook, or any other look the image model draws, only when the user names it,
+and take the look of the user's own picture when they bring one; record that look instead. Every picture after the
+first character's base passes that base as its reference and repeats the recorded look's style line, so the whole
+film keeps one hand. With Paper craft, the look this style's tile shows, the first base and every new picture also
+pass [the style picture](film-flow.md#the-style-picture) last; another look takes the user's own picture of it, when
+they brought one.
 
 | Look | Style line for every prompt | Where the cut goes | Shapes |
 |---|---|---|---|
@@ -100,7 +102,7 @@ base picture and its sheets, as character-rigging's `references/picture-sheets.m
 2. **Pose list.** One row per beat: the move, whether it stays in the picture plane, the picture it needs. A step,
    a point, a reach or a nod bends the cut pieces; a wave toward someone, sitting, a head turned to the viewer is
    a drawn pose. Agree the list, each prompt and its cost, with the plan.
-3. **Base picture**, twice, keep the cleaner:
+3. **Base picture**, once, never two to pick from (draw it again only when it fails a check, and quote that redraw first):
    > A character for a cut-out animation rig, <the look's style line>: <who: age, build, hair, clothes>. Full body, side view facing right, standing straight, legs straight, the near arm hanging with the hand beside the thigh, the top's hem a clear edge over the trousers, slim thighs and a rounded hip behind them, <plain
    > clothes>, no folds. Plain white background, no shadow. For a cut-out animation rig.
 4. **Look at the base before ordering any sheet.** For each part, write what lies over it in this picture and
@@ -207,7 +209,11 @@ head, each on a joint at its centre:
 
 A set picture is still. What moves in it (clouds, the sun, the grass) is cut out, its place filled, and what lies
 in front of it put back on top. The engine draws all of it: a picture bends over a `mesh` whose `points` take
-whole-list keyframes by time. No tool cuts a set picture into pieces yet, so do it by hand:
+whole-list keyframes by time. A picture layer sways or ripples in one region only (`mesh:auto` `motion`, one per
+layer), so things that move apart in one set picture (two trees, grass and a cloud) are cut apart. No tool cuts a set
+picture into pieces yet, so do it by hand; each cut piece can then take its own `mesh:auto` region. A cloud session
+cannot upload a picture it made on disk, so there draw each moving thing as its own prop on a transparent background
+instead (character-rigging's `cartoon-film` reference, section 3):
 
 1. **Name what moves** and what lies in front of each (tree crowns over a cloud).
 2. **Cut each piece** and check it alone on a flat colour:
@@ -275,7 +281,8 @@ steps), birdsong.
    in mid-move. The set's moving pieces follow [Moving the set](#moving-the-set).
 4. **Check:**
    - Look at every piece alone, then the widest pose of every joint, zoomed in, before any video.
-   - Run `picsart_scene_check_motion` on the walk.
+   - Run `picsart_scene_check_motion` `foot_slip` on the walk, read and passed as character-rigging's `rig-act`
+     reference says.
    - Make a `picsart_scene_contact_sheet` across the film.
 5. **Render:** `picsart_scene_export` at full quality.
 

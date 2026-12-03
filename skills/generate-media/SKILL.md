@@ -1,8 +1,8 @@
 ---
 name: generate-media
-description: Make an image, a video, a voice line, a sound or a song from a prompt, or edit a picture or product photo - remove or replace its background, enhance or upscale it, or turn it into a vector - or relight a video they already have, with a new light, time of day or weather - with a model that fits, its settings checked and its price quoted before anything is charged. Also answers questions about models, prices, credits and Drive. Use when the user asks to generate, make or create an image, a video or audio, to edit a picture, to browse the models, or about a price, their credits or their Drive files. Load it first, before any tool, when they say not to ask, to work unattended, or set a spend limit. Not for a video ad, promo or commercial (movie-producer). Load it before calling any Picsart model, generation or image tool.
+description: Make an image, video, voice line, sound or song from a prompt; edit a picture or product photo - remove or replace its background, enhance, upscale or vectorize it; relight a video with a new light, hour or weather; upscale a video; outpaint a picture or video to a new ratio; dub a recording into a new language or change the voice; copy a reference video's motion onto a photo; or turn a photo or prompt into a short shot with a camera move - with a model that fits, its settings checked and its price quoted before anything is charged. Also answers questions about models, prices, credits and Drive. Use when the user asks to generate, make or create an image, a video or audio, to edit a picture, to browse the models, or about a price, their credits or their Drive files. Load it first, before any tool, when they say not to ask, to work unattended, or set a spend limit. Not for a video ad or promo (movie-producer), or a video dub (dub-video). Load it before calling any Picsart model, generation or image tool.
 metadata:
-  uses: film-shot-generation, sd25-pe, sd2-pe, music-scoring
+  uses: film-shot-generation, sd25-pe, sd2-pe, music-scoring, anime-prompting
   title: Generate media
   short-description: Make or edit images, video, voice, sound and music
   argument-hint: '[what to make or edit]'
@@ -25,7 +25,7 @@ Before acting on a stage, load the skills in its row that apply to this job, als
 |---|---|---|
 | 1. What to make, and from what | ASK | — |
 | 2. The user's files, as URLs | — | — |
-| 3. The model and its settings | ASK | film-shot-generation, sd2-pe, sd25-pe, music-scoring |
+| 3. The model and its settings | ASK | film-shot-generation, sd2-pe, sd25-pe, music-scoring, anime-prompting |
 | 4. The quote | SPEND | — |
 | 5. Run it | — | film-shot-generation |
 | 6. Show it | SHOW | — |
@@ -63,9 +63,40 @@ goes in as `effect`, and `effect: "custom"` with a `lighting` URL goes in as `li
 relit video is a new copy at the same length, and the original stays as it was. A change no look
 covers is a video made with `picsart_generate` from that video and a prompt.
 
+**A change to a video or recording they have** is made with `picsart_generate` too, from their file
+(stage 2), with the model its row names. Pick it by that id, never by its place in a list: a
+catalog search sorts other models first. When the id is missing, run the row's
+`picsart_model_catalog` search and take the row whose description does that job:
+
+| The user wants | The model | Its search, if the id is missing | Its inputs |
+|---|---|---|---|
+| A video upscaled, sharper or bigger | `topaz-upscale-video`; `flux-video-upscale` for a clip of at most 20 s and 2K | `mode: "video"`, `purpose: "utility"`, `inputType: "v2v"`: an upscaler | `videoUrl` |
+| A video outpainted to a new aspect ratio | `ltx-v2.3-outpaint`; `ltx-v2.3-reframe` for a ratio it does not list (`4:5`, `5:4`) | `mode: "video"`, `purpose: "edit"`, `inputType: "v2v"`: an outpaint; for `4:5` or `5:4`, `purpose: "utility"`: `ltx-v2.3-reframe` | `videoUrl` and `aspectRatio` (all `ltx-v2.3-reframe` takes); on `ltx-v2.3-outpaint` also `duration` from `picsart_media_probe` and a `prompt` for what fills the new edges |
+| A picture outpainted to a new aspect ratio | the image model of stage 3 | — | the picture first in `imageUrls`, the new `aspectRatio`, and a prompt that keeps the picture as it is and extends it to the new edges |
+| A speech recording (audio only) dubbed into another language | `eleven-dubbing` | `mode: "audio"`, `purpose: "edit"`, `inputType: "sts"`: a dubber | `audioUrl` (an audio file of the speech) and `language` (an ISO 639 code), in `extra` |
+| The voice changed, the words and timing kept | `eleven-sts-v2` for English, `eleven-multilingual-sts-v2` otherwise | `mode: "audio"`, `purpose: "edit"`, `inputType: "sts"`: a voice changer | `audioUrl` (their voice recording) and a `voiceId` from `picsart_model_params`, in `extra` |
+| Their photo moving as a reference video moves | `kling-motion-control-v3`, or `kling-motion-control` | `mode: "video"`, `purpose: "utility"`, `inputType: "i2v"`: a motion transfer | the photo (a person, upper body in frame) in `imageUrls`, the reference as `videoUrl` |
+
+A video to dub is the dub-video use case when dub-video is among your skills: load it and go on
+there. Otherwise say that here you can dub only its sound: the result is a new audio track, not a
+video, and the user puts it under their video themselves. Ask for the speech as an audio file
+only once they want that. A recording dubbed here goes in as the audio; ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) the language only when they have not said it. A voice change takes an
+audio file: when the user has only a video, say that it needs the speech as an audio file, and go
+on when they give one.
+
+Before any paid call for a motion copy, a dub or a voice change, ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) once whether the person
+shown, or everyone who speaks in the recording, is the user or agreed to it.
+On a no, make nothing, and say in one line that it needs that person's agreement. This consent is
+never assumed: in unattended pace, write it to `openDecisions` as `blocking` and stop before the paid call.
+
+A file they bring stays as it was: the result is a new copy. After an outpaint, check that the
+original part of the frame came back unchanged, and say so if it did not. A dub or a voice change
+returns the new audio; give it as returned. Putting someone into a video of theirs, the place and
+camera kept, is the recast use case, not a motion copy.
+
 ## 2. The user's files, as URLs
 
-Every input is a URL: `image` on the edit tools, `imageUrls` and `videoUrl` on `picsart_generate`.
+Every input is a URL: `image` on the edit tools, `imageUrls` and `videoUrl` on `picsart_generate`, and a model's `audioUrl` in `extra`.
 A URL a Picsart tool returned in this conversation is passed as it is, except a HEIC photo's (picsart-video-rules's Asset URLs).
 Otherwise:
 
@@ -92,7 +123,9 @@ An edit skips this stage. For `picsart_generate`:
    ASK with `picsart_model_choose` where the host draws it, otherwise in text as picsart-video-rules's
    `references/HOST.md` says: three candidates from `picsart_model_catalog` (`concise: false`), each with what it is best
    for here, one marked recommended. When they want to look through all of them, open
-   `picsart_model_show` with the `mode` and `purpose: "generate"`. Otherwise choose it yourself:
+   `picsart_model_show` with the `mode` and `purpose: "generate"` (`"edit"` or `"utility"` for a
+   change to a file they bring, as its row in stage 1 says). Otherwise choose it yourself:
+   - a change to a video or recording they have: the model its row in stage 1 names, by its id;
    - an image: `gpt-image-2.6-sunburst`, as picsart-video-rules's Image generation and supplied
      photos says. Use a supported generation ratio and frame/crop to a wider canvas; never
      silently switch models. Its `quality` is `max`, `xhigh`, `high`, `medium` or `low`,
@@ -116,13 +149,19 @@ An edit skips this stage. For `picsart_generate`:
    the film-shot-generation skill's Seedance reference first: it says when a frame may use the
    model's own start frame field instead, and how its edit and extend prompts are written. Then
    write the prompt with the `sd25-pe` skill (Seedance 2.5) or `sd2-pe` (Seedance 2.0).
-3. **A video** is drafted and prompted as picsart-video-rules's SPEND says (rules 5, 8 and 9): first
+   An anime look (an anime image or video, or their photo or footage turned into anime) is
+   prompted as the anime-prompting skill says; a key frame the user asks for there comes before
+   the draft take of stage 3 below.
+
+   For an image depicting a person or prop, use the compiler's matching reference kind; for a
+   scene image use `kind: "still"`, and follow SPEND rule 9's verification.
+3. **A new video** (not a change to one they have) is drafted and prompted as picsart-video-rules's SPEND says (rules 5, 8 and 9): first
    as one draft take at the cheapest setting, with no stills before it, and every prompt compiled and
    verified, as the film-shot-generation skill says under Key frames and Compile and verify.
 
 ## 4. The quote
 
-Every generation and every edit charges credits. Quote it, then SPEND (quote it in one line, then get the yes with `picsart_ask`, found as picsart-video-rules says, "Yes, go ahead" / "Yes, up to N credits for this task" / "No", else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says), as picsart-video-rules's SPEND
+Every generation and every edit charges credits. Quote it, then SPEND (the question itself carries the quote, whatever form asks it: the amount in the unit the quote and the balance give (credits, or US dollars for an API balance) and what is left after ("About 40 credits, 120 left after this. Go ahead?"), or, where no amount is known in advance, that it charges and that the amount is not known ("This charges; the amount is not known in advance. Go ahead?"), since a quote only in the text before a question may be folded away or covered; the options, the same on every question surface: for a quote in credits, "Yes, go ahead" / "Yes, up to N credits for this task" / "No"; for a quote in US dollars, or none, "Yes, go ahead" / "No" alone, never the credit-limit option, and no credit spend limit covers that call, since no credit limit can be checked against it; get the yes with `picsart_ask`, found as picsart-video-rules says, with those options, else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says), as picsart-video-rules's SPEND
 says. `picsart_preflight` takes the model and the planned `picsart_generate` inputs as `params`,
 `prompt` included: it checks them against the model and estimates the price. Fix everything it
 reports before you quote. `credits: null` means the price is not known, never that it is free. The

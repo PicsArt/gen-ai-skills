@@ -216,7 +216,7 @@ def cover(id_: str, layer: Dict[str, Any], src: Dict[str, float], comp: Dict[str
     if mask is not None:
         _opaque_mask(mask)
         m = copy.deepcopy(mask)
-        m['layer']['id'] = f'{id_}_mask'
+        m['clip' if 'clip' in m else 'layer']['id'] = f'{id_}_mask'
         out['mask'] = m
     return out
 
@@ -227,9 +227,11 @@ def _opaque_mask(mask: Any) -> None:
     see-through mask would leave the private pixels showing through the card. Only a static shape
     filled with an opaque colour (panels.py's `mask`) is copied.
     """
-    if not isinstance(mask, dict) or set(mask) != {'layer'} or not isinstance(mask['layer'], dict):
-        raise InputError('layer.mask must be {"layer": {...}} only')
-    m = mask['layer']
+    if not isinstance(mask, dict) or set(mask) not in ({'clip'}, {'layer'}):
+        raise InputError('layer.mask must be {"clip": {...}} only (legacy layer is also accepted)')
+    m = mask.get('clip') or mask.get('layer')
+    if not isinstance(m, dict):
+        raise InputError('layer.mask.clip must be an inline clip')
     if set(m) - {'id', 'transform', 'content'}:
         raise InputError('a mask layer with animations, effects, timing or opacity is not supported')
     if set(m.get('transform') or {}) - {'position', 'scale', 'rotation'}:

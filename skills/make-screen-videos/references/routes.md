@@ -2,6 +2,12 @@
 
 What differs by kind. Everything not here is the use case's own stages.
 
+**The user's own voice, by build.** The tutorial build (a tutorial, and a feature explainer at 16:9)
+keeps it whole with `narration: "own"`: every span of speech at 1×, captioned from its transcript.
+The promo build (a how-to short, a feature explainer at 9:16, a promo) has no way to keep it whole:
+its only option is `sourceAudio: "keep"`, the recording's sound under clips at 1×, chopped at the
+jump cuts and never captioned; a timelapse keeps it under its reveal alone.
+
 ## Contents
 
 - How-to short
@@ -55,7 +61,8 @@ One feature: the problem it solves, the feature, then two or three uses, each en
 45-60 s on a vertical destination, 60-90 s at 16:9. Built as a how-to short is, its steps grouped by
 use, with the problem stated in the hook ("Ten clicks to resize every slide?") and the feature named
 in the task beat. On a 16:9 destination it is built as a tutorial (below) whose chapters are the
-uses.
+uses. So its sound follows its frame: at 9:16 it is the spec's `sourceAudio`, at 16:9 the
+tutorial's `narration`.
 
 **Review line:** "Is the problem clear before the feature appears? Does each use end on its
 result?"
@@ -103,6 +110,9 @@ result hold on the finished picture?
 **Review lines:** a promo, "Check each request reads before its result lands; trim anything that
 drags"; a timelapse, "Check the chapter words match the work; say where it drags"; a re-cut, "Check
 each shot opens on its own picture". With the recording's sound kept, add where it drops out.
+
+The final push keeps the complete result box, including its header and labels, inside the panel
+with margin; a tighter subject crop is used only when the user approved it.
 
 **Music.** A promo's music brief adds two short sounds, one under each push onto a result and one
 as the outro starts, each under 1 s from a sound-effects model in `picsart_model_catalog`, in the

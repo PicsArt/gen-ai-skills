@@ -46,7 +46,9 @@ The board's own What goes in step adds pictures from the user's images, characte
 from their device, and its Place step adds a place from their images, so never hold the board for a
 picture: open it with what you have. A picture
 that does not exist yet (a new character, a product shot) is a job of its own: offer make-character
-or generate-media in one sentence, and do it only on a yes.
+or generate-media in one sentence, and do it only on a yes. So is a video the user does not have
+yet: ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) in one sentence whether to make a short source clip with generate-media, and make it
+only on a yes.
 
 The board checks the video's length, size and frame rate against each model and says which ones
 take it, so read no limits here.
@@ -98,4 +100,5 @@ The board's answer is `recast_feedback`; read it before the sentence around it.
 
 Run nothing again unless the user asks: Change and run again and Try another model are on the
 board. Then offer one next step in a sentence (another version, another model, posting it), and do
-it only on a yes.
+it only on a yes. A call to action or an end card on the result is animate-design's: hand it the
+video.

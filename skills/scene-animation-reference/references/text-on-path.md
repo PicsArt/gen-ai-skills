@@ -112,7 +112,7 @@ combination remains readable.
 5. Inspect full-resolution `picsart_scene_contact_sheet` with `resolution` set to the composition dimensions, images and continuous video for glyph orientation, spacing, clipping and closed seams.
 6. Where a player is available, compare an early frame with a backward seek to that same time in the same loaded player, preserving font and viewport. Separate fresh renders or cached images do not prove state restoration. If only stills are available, leave stateful seeking unverified.
 
-Save the scene and its contract document with the exact sample times and
-validation report. If drawing a baseline guide, allow only that guide/text
-overlap intentionally; do not suppress arbitrary pairs. Passing one fixture
-does not guarantee arbitrary typography or edited copies.
+Save the scene with the exact sample times and validation report, and record the
+relationships and windows you checked in the handoff notes. If drawing a baseline
+guide, allow only that guide/text overlap intentionally; do not suppress arbitrary
+pairs. Passing one fixture does not guarantee arbitrary typography or edited copies.

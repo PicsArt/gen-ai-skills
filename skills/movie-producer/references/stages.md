@@ -142,9 +142,10 @@ buying footage for a seam before the pair was diagnosed; a separate review per c
 
 **Goal:** the final pixels, one look across the film, the sound decided.
 
-- [ ] The approved draft cut was finished as its own SPEND after the approval: from each draft's
-      `finalizeDraft` handle where it had one, otherwise an upscale or a fresh roll called so; then
-      re-assembled at the finish size with the user's trims.
+- [ ] The finish question was asked and answered, once, after the draft cut's approval (film-finishing's
+      one question), and the answer recorded: either the approved takes finished as its own SPEND (from
+      each draft's `finalizeDraft` handle where it had one, otherwise an upscale or a fresh roll called
+      so) and re-assembled at the finish size with the user's trims, or the drafts kept at the user's word.
 - [ ] Neighbouring shots match within each scene; the chosen look is applied.
 - [ ] Music was offered once, after the cut was final, and the answer recorded; a bed was
       reviewed under the dialogue before it stayed.

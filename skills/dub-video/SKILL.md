@@ -1,0 +1,223 @@
+---
+name: dub-video
+description: Dub the user's own video into one or more other languages - the speaker's words translated and spoken again in a voice close to theirs, on the same pauses, over the video's own background sound, with the lips moved to the new words when one face talks to camera and the user wants it, and captions only when they ask - one finished video per language, each checked against the original before it is given. Use when the user wants their video dubbed, translated into another language with speech, or localized for other countries ("dub my video into Spanish", "make a German and a Hindi version", "translate what I say in this video"). Not for a sound recording with no picture, such as a talk or a podcast (generate-media), subtitles that keep their own voice (spoken-captions), a new voice-over from a script (voice-over-generation), or the same words in another voice (change-voice).
+metadata:
+  uses: spoken-captions
+  optional: spoken-captions
+  title: Dub a video
+  short-description: Your video in other languages, in your voice, on your timing
+  argument-hint: '[your video, and the languages]'
+  starter-prompt: Dub my video into another language.
+argument-hint: '[your video, and the languages]'
+---
+
+# Dub a video
+
+When you read `picsart_scene_capabilities` or the recipe index (`picsart_scene_recipe` without `name`), pass `useCase: "dub-video"`: the answer leads with what this job reads and names the rest in one line.
+
+Read picsart-video-rules first. One job: the user's own video, its speech spoken again in each
+language they name, delivered as one finished video per language. The picture stays theirs, the
+background sound stays theirs, and the new voice keeps their pauses.
+
+| Stage | Gate | Skills |
+|---|---|---|
+| 1. The video, the languages, the route and the voice | ASK | — |
+| 2. What is said, and who says it | ASK | — |
+| 3. The new lines | SHOW | — |
+| 4. The quote | SPEND | — |
+| 5. Voice and background apart | — | — |
+| 6. The new voice, per language | — | — |
+| 7. Lips (when chosen) | SPEND, ASK | — |
+| 8. The dubbed video | REVIEW | spoken-captions |
+| 9. Check and deliver | DELIVER | — |
+
+## The consent gate
+
+Every paid call of this use case passes this one gate first, on every route and fallback; no
+stage has a check of its own. It asks, in one ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says), for what the call would use:
+
+- **Every voice:** whether everyone who speaks in the video is the user or agreed to be dubbed,
+  whatever their number. Asked once stage 2 knows who speaks.
+- **The face**, only when the lips are moved: whether the person shown is the user or agreed to
+  have their face animated. This is asked on its own, also when the voice is the user's own, and
+  whenever the lips are chosen, up front, later or after delivery.
+
+A yes covers only what it named; anything else is asked before its paid call. This is never
+assumed, also when you work unattended or within a spend limit: unattended, write it to
+`openDecisions` as `blocking` and stop before any paid call. Without a yes, make nothing it would
+cover, and say so in one line.
+
+## 1. The video, the languages, the route and the voice
+
+The video goes in as a Picsart-hosted URL, as picsart-video-rules's Asset URLs says: one a tool
+returned in this conversation is used as it is, a file on disk goes up with
+`picsart_upload_local_files` when you have a shell, and otherwise ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) with
+`picsart_drive_upload_ask`.
+
+Then, in one ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says), only what the user has not said:
+
+- **The languages**, one or several. The dubbing model's own list is the menu: read it with
+  `picsart_model_params` for `seed-audio-1.5` (`targetLanguage`). For Spanish and Portuguese ask the
+  region (Mexico or Spain, Brazil or Portugal), since the accent differs.
+- **The route**, as two options:
+  - **Quick translate:** the model translates and speaks in one call, in a voice cloned from the
+    video, and it costs least. The user reads its script before anything is built on it.
+  - **Fitted dub:** you write the lines, fitted to each pause, with names and brands kept as
+    written. Pick this for an ad or a hero video, where every word counts.
+- **Lips moved to the new words?** Offer it only after stage 2 finds one face talking to camera,
+  with its price in the quote (stage 4), never as a default.
+- **Captions?** Only when the user asked for them. Nothing else is printed on the picture: no
+  label saying it was dubbed, no logo, no title.
+
+## 2. What is said, and who says it
+
+Both are free. Read the video with `picsart_media_probe` (its length, and `hasAudio`: with no sound
+there is nothing to dub, so say so and stop). Transcribe it with `picsart_media_transcribe`, with
+`speakers: "auto"`. Look at 4 to 6 moments with `picsart_media_video_stills` (`labels: true`).
+
+From these, note:
+
+- **The sentences and their times.** Each sentence's start and end, and the pauses between them,
+  are what the new voice must keep.
+- **How many people speak.** This use case dubs one speaker. With two or more, say that each
+  speaker would come out in one shared voice, and go on only on a yes.
+
+Then ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) the consent gate for every voice, in one message with that question when there is
+one.
+- **Whether lips can follow.** Lips can be moved only for one face that looks at the camera, is
+  large enough to read the mouth, and stays in frame. Say so when that is not the case, and leave
+  stage 7 out.
+- **Text burned into the picture**, such as captions, and **cuts or zooms**, with their times:
+  stage 7 needs a still without the text, and stage 8 repeats the zooms.
+
+## 3. The new lines
+
+**Fitted dub:** translate the transcript into each language yourself, sentence by sentence, as a
+native speaker would say it to the same audience. Keep each sentence about as long when spoken as
+the original (similar syllable count), so it fits the same pause; shorten a sentence that runs
+long rather than speed it up or let it spill into the next one. The hook in the first second stays
+in the first second. Keep names, brand names and numbers as the speaker said them. SHOW the lines
+for each language beside the original sentences in one message, and go on with the quote in the
+same turn. A change the user asks for is made before anything is charged.
+
+**Quick translate:** the model writes the lines, so there is nothing to show yet; go on with the
+quote. Its script is shown in stage 6.
+
+## 4. The quote
+
+Nothing here runs before the consent gate's yes for every voice.
+
+First take the video's sound out as an audio file, which is free: when you have a shell, with
+ffmpeg, uploaded with `picsart_upload_local_files`. Without a shell there is no audio file: leave
+the split out of the run (stages 5 and 8) and say the dubbed video will have the new voice alone.
+
+Then quote every paid call of the run with `picsart_preflight`, in one message, and read the
+balance with `picsart_balance`:
+
+- the split of voice and background (stage 5), once, with that audio file as `audioUrl`, only
+  when there is one;
+- the new voice per language (stage 6): one call each for a quick translate, one per piece for a
+  fitted dub, quoted with the video alone, since the voice clip of stage 5 does not exist yet.
+
+Then SPEND (the question itself carries the quote, whatever form asks it: the amount in the unit the quote and the balance give (credits, or US dollars for an API balance) and what is left after ("About 40 credits, 120 left after this. Go ahead?"), or, where no amount is known in advance, that it charges and that the amount is not known ("This charges; the amount is not known in advance. Go ahead?"), since a quote only in the text before a question may be folded away or covered; the options, the same on every question surface: for a quote in credits, "Yes, go ahead" / "Yes, up to N credits for this task" / "No"; for a quote in US dollars, or none, "Yes, go ahead" / "No" alone, never the credit-limit option, and no credit spend limit covers that call, since no credit limit can be checked against it; get the yes with `picsart_ask`, found as picsart-video-rules says, with those options, else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says). The lips are quoted on their own in stage 7, once their inputs exist. Captions, the
+assembly and the export are free.
+
+## 5. Voice and background apart
+
+Split the speech from the rest of the sound with `seed-audio-1.5`, `mode: "stem-separation"`, the
+audio file of stage 4 as `audioUrl` and a `prompt` saying which tracks to split ("Split the
+speaking voice from the background sounds"). Send the sound as an audio file, never the video. The result is two
+tracks: probe both, and the one whose speech times match the transcript is the voice; the other is
+the background.
+
+When there is no audio file, or the split is refused (a video with loud music can be), say so in
+one line and go on with the video's sound left out: the dubbed video then has the new voice alone,
+and stage 8 adds no background track.
+
+## 6. The new voice, per language
+
+Every call is `picsart_generate` on `seed-audio-1.5`, with `videoUrl` the user's video, so the new
+voice follows its pauses and its speaker.
+
+**Quick translate:** one call per language, `prompt: ""`, and in `extra`
+`mode: "video-translation"` and that language's `targetLanguage`. It returns the new voice, the
+video with that voice, and the script as subtitle files in both languages. SHOW the translated
+script beside the original and go on only on the user's OK; a line they want changed means the
+fitted dub for that language, quoted again.
+
+**Fitted dub:** in `extra`, `mode: "video-dubbing"`, with `prompt` that language's lines from
+stage 3, every sentence, in order. Keep to what works:
+
+- **At most 10 seconds of video per call.** A longer video goes in pieces cut at pauses between
+  sentences, each with only its own lines. When you have no shell to cut them, offer the quick
+  translate for a longer video.
+- **The voice:** `audioUrls` holds one clip of the speaker's own clean speech, cut from the voice
+  track of stage 5 **inside the same piece** (a clip from another stretch is refused), at most 10
+  seconds. Without a shell, leave `audioUrls` out and say the voice is close to theirs, not theirs.
+- **Pitch:** do not send `pitchRate` with `audioUrls`. Measure the new voice against the original
+  instead, and say it when it lands higher or lower.
+- **Names said as heard:** in a language with its own script, write each brand name in the
+  `prompt` the way it is said there (katakana for Japanese); captions keep it as written.
+- **Several languages:** one call with `items`, one entry per language for the same piece.
+
+A refused call is not charged: change the input as above and send it again; tell the user when a
+second try fails. Check every track with `picsart_media_transcribe` before anything else is built
+on it: every sentence of the lines is there, in order, and starts within about half a second of
+the original's. Put the pieces back in order on the video's timeline.
+
+## 7. Lips (when chosen)
+
+First ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) the consent gate for the face, unless it already has a yes for this person's face.
+Without a yes, leave the lips as filmed.
+
+Take one still of the speaker with `picsart_media_video_stills`: the face to camera, eyes open,
+mouth closed. When text is burned into it, take the text out first with
+`ideogram-4-5-precise-edit`: the still as `startFrame` and a `mask` that is black over the text
+and white elsewhere, asking for what is behind the text and no text.
+
+Before any of it, quote with `picsart_preflight` in one message the text edit (when there is
+text) and, per language, one take on each of the two lip models below, with the real still and
+voice track, and SPEND (the question itself carries the quote, whatever form asks it: the amount in the unit the quote and the balance give (credits, or US dollars for an API balance) and what is left after ("About 40 credits, 120 left after this. Go ahead?"), or, where no amount is known in advance, that it charges and that the amount is not known ("This charges; the amount is not known in advance. Go ahead?"), since a quote only in the text before a question may be folded away or covered; the options, the same on every question surface: for a quote in credits, "Yes, go ahead" / "Yes, up to N credits for this task" / "No"; for a quote in US dollars, or none, "Yes, go ahead" / "No" alone, never the credit-limit option, and no credit spend limit covers that call, since no credit limit can be checked against it; get the yes with `picsart_ask`, found as picsart-video-rules says, with those options, else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says). Then make one take on each of the two models, the still and that
+language's new voice track as `audioUrl`, with every other setting `picsart_model_params` lists:
+
+- `kling-avatar`, the first choice for one person talking to camera;
+- `bytedance-omnihuman-v1.5`, `turboMode: true` at its lowest resolution, which moves the head and
+  hands more.
+
+Both make the shot again from that one still, so the face and the place are kept, the mouth
+follows the new words, and the head and hands move in their own way, not as filmed. ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) which
+take, showing the two side by side in one video, labelled A and B, on the same sound (with a
+shell, stack them with ffmpeg; otherwise give both links), with that line about the gestures. Never drop a take on your own reading of the mouth: the user judges by eye.
+For a video with cuts to another shot, or where the speaker walks or turns away, leave the lips as
+filmed.
+
+## 8. The dubbed video
+
+Build one scene per language with `picsart_scene_apply_template` (`uri: "scene://montage"`,
+`mode: "bootstrap"`): the picture as one clip, the user's video `muted: true`, or the chosen lip
+take with its own sound kept. When the original zooms in or crops closer at a moment, crop the lip
+take the same way from that moment. Then add with `picsart_scene_patch` two audio layers that run
+the whole length: the new voice track (left out under a lip take, which carries it), and the
+background track of stage 5 when there is one.
+
+When the user asked for captions, add them from the new voice track's transcript with
+spoken-captions, in that language.
+
+REVIEW: open the scene with `picsart_scene_editor`, where the user hears the dub against the
+picture, and end the turn. Changes they ask for are made in the scene; a new line or voice is a
+new SPEND.
+
+## 9. Check and deliver
+
+Before you give a file, check it against the original and say each result in the delivery
+message, as picsart-video-rules's DELIVER says:
+
+- **Words:** transcribe the export; every sentence of the lines is there.
+- **Timing:** each sentence starts within about half a second of the original's.
+- **Loudness:** close to the original's.
+- **Lips**, when moved: look at stills on three stressed syllables and on one closed-lip sound
+  (an "m", "b" or "p"); say where the mouth does not match.
+
+Export each approved scene once with `picsart_scene_export` and give one link per language, with
+one line saying what it is. Then offer one next step in a sentence (another language, captions,
+lips), and do it only on a yes.

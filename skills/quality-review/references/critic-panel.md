@@ -75,6 +75,7 @@ Each critic gets the following and nothing else:
   (`format:<element>`), and a push away from an own-brand format is a choice, never a fix;
 - the words timeline;
 - the goal in one line (the message, as the user said it);
+- any label, watermark or credit the user asked for in the picture, in their words, or "none";
 - the destination (where it is posted, and its length);
 - **the brief**, when the user supplied one with the footage (notes, guides, scripts): read in
   full, as picsart-video-rules says, with its main message, audience and must-shows quoted;
@@ -104,8 +105,9 @@ no problems; it never invents one to fill the note.
 at once: `critic-roots`, `critic-radical`, `critic-interface`, `critic-story`, `critic-growth`
 and `critic-art`. Each agent holds its own lens, temper and note shape. Give each only what the
 section above gives: the sheets, the source stills, the words, the goal, the destination, and the
-brief, the look board and the gap list when they exist, as files or links. Each returns its note
-as JSON.
+brief, the look board and the gap list when they exist, as files or links. Also give each any
+label, watermark or credit the user asked for in the picture, in their words, or "none". Each
+returns its note as JSON.
 
 **Otherwise**, run them apart: give each critic to its own fresh reviewer, all six at once. Each
 reviewer's prompt is the whole text of its `references/agent-critic-<id>.md`, then the
@@ -155,8 +157,9 @@ line with the side you took.
    entry when it is marked done: the record goes on to delivery only with it, or with the user's
    skip.
    Where you run commands, mark it with `record.py done <record> critics --verdict '...'`.
-4. The review line opens with the core sentence, then the must-fixes made, the conflicts and how
-   each was decided, and what was dropped.
+4. The review line (said after the user answers when the draft opened cold, picsart-video-rules
+   "A draft opens cold"; otherwise with the draft) opens with the core sentence, then the
+   must-fixes made, the conflicts and how each was decided, and what was dropped.
    Where `critics.py` ran, its `summary` comes first.
 
 The rounds are picsart-video-rules's (Evaluation). Run the critics again only on a new concept, not on

@@ -33,7 +33,7 @@ def panel_shots(scene: Json, at: float) -> List[PanelShot]:
         tau = at - layer['start']
         transform = layer.get('transform')
         if layer.get('mask') and _is_recording(layer['content']):
-            m = layer['mask']['layer']
+            m = layer['mask'].get('clip') or layer['mask']['layer']
             w, h = m['content']['items'][0]['size']
             shots.append(_shot(layer['id'], at, tau, layer, src, comp, m['transform']['position'], {'w': w, 'h': h}))
         elif _is_recording(layer['content']) and transform and transform.get('scale'):

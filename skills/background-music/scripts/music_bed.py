@@ -28,11 +28,19 @@ The input is one JSON object:
   generation or `picsart_media_probe` reports it. It must be at least as long as the scene.
 - `level` is the bed's volume between lines and `duck` its volume under speech, as the scene's
   volume percent (0 to 100). Both are optional: 30 and 15 by default.
-- `fadeIn` and `fadeOut`, in seconds, are optional: 1 and 2 by default.
+- Mixer settings belong at the root beside `music`; misplaced settings are rejected.
+- `floorDb` limits speech attenuation relative to `level` (default 6 dB); `duck` is a requested
+  volume percent, clamped up to that floor. Fades and explicit range caps can fall below it.
+- `attack` / `release` are positive seconds (defaults 0.15 / 0.6).
+- `fadeIn` / `fadeOut` are seconds (defaults 0 / 0.2): frame zero has sound.
+- `offset` starts into the track in source seconds (default 0); enough audio must remain.
+- `ranges` is a list of {start, end, level}, scene seconds and volume percent: explicit caps.
+- `gainDb` applies gain in dB after the envelope (default 0; -60 to 60); output volume may exceed
+  100. Measure the mix and check peaks for clipping after boosting.
 
 Speech closer than 0.8 s to the next speech is one stretch, so the bed does not pump between
-words. The bed reaches `duck` as a stretch starts, from 0.15 s before it, and returns to `level`
-over 0.6 s after it ends. It prints one JSON line, `{scene, speech, notes}`: the scene with the
+words. The bed reaches `duck` as a stretch starts, from `attack` seconds before it, and returns to `level`
+over `release` seconds after it ends. It prints one JSON line, `{scene, speech, notes}`: the scene with the
 bed's asset and its `music` audio layer added, the spoken stretches it ducked under on the
 scene's clock, and `notes`. Input it cannot place a bed from exits 1, with one line on stderr that
 says what is wrong.
@@ -52,8 +60,8 @@ USAGE = 'usage: music_bed.py [input.json]; with no file, the input is read from 
 
 LEVEL = 30
 DUCK = 15
-FADE_IN = 1.0
-FADE_OUT = 2.0
+FADE_IN = 0.0
+FADE_OUT = 0.2
 ATTACK = 0.15
 RELEASE = 0.6
 MERGE_GAP = 0.8
@@ -124,12 +132,20 @@ def windows(scene: Json) -> Tuple[List[Json], float]:
     for a in declared:
         if isinstance(a.get('uri'), str):
             by_uri.setdefault(a['uri'], []).append(a.get('id'))
+    def declared_source(content: Json) -> None:
+        inline = content.get('asset')
+        if (not content.get('muted') and isinstance(inline, dict)
+                and inline.get('type') in ('audio', 'video')
+                and content.get('assetId') not in {a.get('id') for a in declared}):
+            raise InputError('unmuted inline audio/video source: declare an asset id and key transcripts by that id')
+
     spanning = []
     composed = (scene.get('composition') or {}).get('duration')
     for layer in scene.get('layers') or []:
         if not isinstance(layer, dict):
             continue
         content = layer.get('content') or {}
+        declared_source(content)
         at = number(layer.get('start', 0), f'layer "{layer.get("id")}" start')
         if content.get('kind') == 'track':
             # With no composition duration the track stops at its own layer's end, as reel_text.py
@@ -139,6 +155,8 @@ def windows(scene: Json) -> Tuple[List[Json], float]:
                 stop = at + number(layer['duration'], f'layer "{layer.get("id")}" duration')
             for i, clip in enumerate(content.get('clips') or []):
                 media = clip.get('content') or {}
+                if not content.get('muted'):
+                    declared_source(media)
                 trim = media.get('trim')
                 speed = number(media.get('speed', 1), f'clips[{i}] speed')
                 if clip.get('duration') is not None:
@@ -187,9 +205,23 @@ def windows(scene: Json) -> Tuple[List[Json], float]:
             inner = content['asset'].get('scene') if isinstance(content.get('asset'), dict) else scenes[content['assetId']]
             if not isinstance(inner, dict):
                 raise InputError(f'layer "{layer.get("id")}" refers to a scene that is not in the document')
-            plays, inner_end = windows(inner)
-            speed = number(content.get('speed', 1), 'speed')
+            declared_length = (inner.get('composition') or {}).get('duration')
             trim = content.get('trim')
+            own_length = layer.get('duration') is not None or (isinstance(trim, dict) and trim.get('out') is not None)
+            if content.get('muted') and (own_length or declared_length is not None):
+                # Nothing in a muted child is heard, and its length is known: the layer's own duration
+                # or out point wins, the child's declared duration is the fallback. No need to walk it.
+                plays = []
+                inner_end = number(declared_length, 'the nested composition duration') if declared_length is not None else math.inf
+            else:
+                if content.get('muted'):
+                    # Mute every layer rather than drop them: the child still sets its own length, and
+                    # its unmuted inline sources are not rejected, since none of them is heard.
+                    inner = {**inner, 'layers': [
+                        {**l, 'content': {**(l.get('content') or {}), 'muted': True}} if isinstance(l, dict) else l
+                        for l in inner.get('layers') or []]}
+                plays, inner_end = windows(inner)
+            speed = number(content.get('speed', 1), 'speed')
             t_in = number(trim['in'], 'trim in') if trim else 0.0
             t_out = number(trim['out'], 'trim out') if trim else inner_end
             if layer.get('duration') is not None:
@@ -244,32 +276,44 @@ def speech_on_scene(plays: List[Json], spans: Dict[str, List[Span]]) -> List[Spa
     return [(round(a, 3), round(b, 3)) for a, b in merged]
 
 
-def envelope(speech: List[Span], end: float, level: float, duck: float, fade_in: float, fade_out: float) -> List[Json]:
-    def ducked(t: float) -> float:
-        gain = level
-        for a, b in speech:
-            if a - ATTACK <= t <= b:
-                v = duck if t >= a else level - (level - duck) * (t - (a - ATTACK)) / ATTACK
-            elif b < t < b + RELEASE:
-                v = duck + (level - duck) * (t - b) / RELEASE
-            else:
-                continue
-            gain = min(gain, v)
-        return gain
+def envelope(speech: List[Span], end: float, level: float, duck: float, fade_in: float,
+             fade_out: float, attack: float = ATTACK, release: float = RELEASE,
+             ranges: List[Json] = None) -> List[Json]:
+    # Each cap is a trapezoid. Splitting at intersections keeps overlapping caps exact.
+    dips = [(a, b, duck) for a, b in speech]
+    dips += [(r['start'], r['end'], min(level, r['level'])) for r in (ranges or [])]
+
+    def cap(t: float, a: float, b: float, v: float) -> float:
+        if a <= t <= b:
+            return v
+        if attack > 0 and a - attack <= t < a:
+            return level - (level - v) * (t - (a - attack)) / attack
+        if release > 0 and b < t < b + release:
+            return v + (level - v) * (t - b) / release
+        return level
 
     def faded(t: float) -> float:
         rise = min(1.0, t / fade_in) if fade_in > 0 else 1.0
         fall = min(1.0, (end - t) / fade_out) if fade_out > 0 else 1.0
-        return max(0.0, min(rise, fall))
+        return level * max(0.0, min(rise, fall))
 
+    curves = [lambda t: level, faded]
+    for a, b, v in dips:
+        curves.append(lambda t, a=a, b=b, v=v: cap(t, a, b, v))
     times = {0.0, end, min(fade_in, end), max(end - fade_out, 0.0)}
     if fade_in > 0 and fade_out > 0 and fade_in + fade_out > end:
-        # The fades overlap: the bed peaks where the rise meets the fall, so key that point too.
         times.add(end * fade_in / (fade_in + fade_out))
-    for a, b in speech:
-        times.update({a - ATTACK, a, b, b + RELEASE})
+    for a, b, _ in dips:
+        times.update({a - attack, a, b, b + release})
     times = sorted(t for t in times if 0 <= t <= end)
-    keys = [{'time': round(t, 3), 'value': round(ducked(t) * faded(t), 2)} for t in times]
+    crossings = set()
+    for lo, hi in zip(times, times[1:]):
+        for i, left in enumerate(curves):
+            for right in curves[i + 1:]:
+                d0, d1 = left(lo) - right(lo), left(hi) - right(hi)
+                if d0 * d1 < 0:
+                    crossings.add(lo + (hi - lo) * d0 / (d0 - d1))
+    keys = [{'time': t, 'value': min(f(t) for f in curves)} for t in sorted(set(times) | crossings)]
     for k in keys[:-1]:
         k['easing'] = 'linear'
     return keys
@@ -285,13 +329,33 @@ def lay(data: Any, base: str = '.') -> Json:
     music = data.get('music')
     if not isinstance(music, dict) or not isinstance(music.get('url'), str) or not music['url'].startswith('https://'):
         raise InputError('music needs "url", the hosted bed, and "duration", its length in seconds')
+    mixer_keys = {'level', 'duck', 'floorDb', 'release', 'attack', 'fadeIn', 'fadeOut', 'offset', 'ranges', 'gainDb'}
+    misplaced = sorted(mixer_keys.intersection(music))
+    if misplaced:
+        raise InputError('put ' + ', '.join(misplaced) + ' at the root beside music, never inside music')
     length = number(music.get('duration'), 'music duration')
     level = number(data.get('level', LEVEL), 'level')
     duck = number(data.get('duck', DUCK), 'duck')
     if not 0 <= duck <= level <= 100:
         raise InputError('level and duck are volume percent, with 0 <= duck <= level <= 100')
+    floor_db = number(data.get('floorDb', 6), 'floorDb')
+    attack = number(data.get('attack', ATTACK), 'attack')
+    release = number(data.get('release', RELEASE), 'release')
+    offset = number(data.get('offset', 0), 'offset')
+    gain_db = number(data.get('gainDb', 0), 'gainDb')
+    if min(floor_db, attack, release, offset) < 0:
+        raise InputError('floorDb, attack, release and offset must be 0 or more')
+    if attack == 0 or release == 0:
+        raise InputError('attack and release must be greater than 0 seconds')
+    # Volume above 100 is supported gain; keep the input percentages separate from dB.
+    if not -60 <= gain_db <= 60:
+        raise InputError('gainDb must be between -60 and 60 dB')
+    gain = 10 ** (gain_db / 20)
+    duck = max(duck, level * 10 ** (-floor_db / 20))
     fade_in = number(data.get('fadeIn', FADE_IN), 'fadeIn')
     fade_out = number(data.get('fadeOut', FADE_OUT), 'fadeOut')
+    if min(fade_in, fade_out) < 0:
+        raise InputError('fadeIn and fadeOut must be 0 or more seconds')
     raw = data.get('transcripts') or {}
     if not isinstance(raw, dict):
         raise InputError('transcripts must map an asset id to its transcript')
@@ -300,8 +364,17 @@ def lay(data: Any, base: str = '.') -> Json:
     plays, end = windows(scene)
     if end <= 0:
         raise InputError('the scene has no length to lay a bed under')
-    if length + 1e-6 < end:
-        raise InputError(f'the bed is {length:g}s and the scene {end:g}s: generate one at least {math.ceil(end)}s long')
+    if length + 1e-6 < offset + end:
+        raise InputError(f'the bed is {length:g}s and the scene {end:g}s: generate one at least {math.ceil(offset + end)}s long (including offset)')
+    ranges = data.get('ranges', [])
+    if not isinstance(ranges, list):
+        raise InputError('ranges must be a list of {start, end, level}')
+    for r in ranges:
+        if not isinstance(r, dict):
+            raise InputError('each range must be {start, end, level}')
+        lo, hi, v = (number(r.get(k), 'range ' + k) for k in ('start', 'end', 'level'))
+        if not (0 <= lo < hi <= end and 0 <= v <= 100):
+            raise InputError('range needs 0 <= start < end <= scene duration and level in 0-100')
     assets = scene.setdefault('assets', [])
     taken = set(assets) if isinstance(assets, dict) else {a.get('id') for a in assets if isinstance(a, dict)}
     if LAYER_ID in taken or any(isinstance(l, dict) and l.get('id') == LAYER_ID for l in scene['layers']):
@@ -318,10 +391,13 @@ def lay(data: Any, base: str = '.') -> Json:
         assets[LAYER_ID] = asset
     else:
         assets.append({'id': LAYER_ID, **asset})
+    keys = envelope(speech, end, level, duck, fade_in, fade_out, attack, release, ranges)
+    for key in keys:
+        key['value'] *= gain
     scene['layers'].append({
-        'id': LAYER_ID, 'start': 0, 'duration': round(end, 3),
-        'content': {'kind': 'audio', 'assetId': LAYER_ID, 'trim': {'in': 0, 'out': round(end, 3)}, 'volume': level},
-        'animations': {'volume': {'keyframes': envelope(speech, round(end, 3), level, duck, fade_in, fade_out)}},
+        'id': LAYER_ID, 'start': 0, 'duration': end,
+        'content': {'kind': 'audio', 'assetId': LAYER_ID, 'trim': {'in': offset, 'out': offset + end}, 'volume': level * gain},
+        'animations': {'volume': {'keyframes': keys}},
     })
     return {'scene': scene, 'speech': [list(s) for s in speech], 'notes': notes}
 

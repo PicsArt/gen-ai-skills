@@ -35,11 +35,12 @@ ghost merely because another implementation used one.
 
 **Validation:** run `picsart_scene_validate`; resolve painted targets with `picsart_scene_query_layout`.
 During fixed-size/rotation carry, `translation` can check constant relative offset, but establish
-the correct initial grip separately: the assertion learns its initial relationship. Check intended
+the correct initial grip separately: the relationship learns its initial offset. Check intended
 absolute travel too; two stationary subjects can meet the translation check. At release and neighboring
 frames, inspect alignment and paint. After release, constrain the payload's intended center/size/
-rotation with `motion_range` and check that the pointer actually departs. Do not extend the carried
-translation contract through the independent departure. Inspect both families, not only a rig.
+rotation with `value_range` in `picsart_scene_check_motion` and check that the pointer actually
+departs. Do not extend the carried translation relationship's window through the independent
+departure. Inspect both families, not only a rig.
 
 ## A control and its result share progress
 
@@ -63,12 +64,12 @@ text strings accept numeric animation tracks; retrieve the current text schema. 
 layers are used, inspect boundary frames for duplicate or missing labels. Text content needs
 authored-state and rendered inspection; a box query does not verify a displayed number.
 
-Validation: query interior moments as well as endpoints. For nonzero endpoint deltas, compare `(x-x0)/(x1-x0)` and `(width-w0)/(w1-w0)` against an independent intended progress schedule and tolerance. This requires explicit query comparisons; a zero-delta channel needs an absolute band. Equality in one unit cannot prove agreement between pixels and degrees. Check pre-event rest, extrema, release, hold and boundary neighbors. Absolute bands can run as `motion_range` contracts with `picsart_scene_check_contracts`.
+Validation: query interior moments as well as endpoints. For nonzero endpoint deltas, compare `(x-x0)/(x1-x0)` and `(width-w0)/(w1-w0)` against an independent intended progress schedule and tolerance. This requires explicit query comparisons; a zero-delta channel needs an absolute band. Equality in one unit cannot prove agreement between pixels and degrees. Check pre-event rest, extrema, release, hold and boundary neighbors. Absolute bands can run as `value_range` checks with `picsart_scene_check_motion`.
 
 ## Acceptance and fault injection
 
 Follow the frame-grid, event-boundary and evidence rules in `motion-pattern-library` →
-`references/validation-by-pattern.md`. Contract windows are end-exclusive. Inspect decisive
+`references/validation-by-pattern.md`. Lint and motion windows are end-exclusive. Inspect decisive
 rendered frames and continuous playback; report the latter unchecked if only stills were inspected.
 
 Before accepting the check, deliberately give the carried payload a different easing, let it follow

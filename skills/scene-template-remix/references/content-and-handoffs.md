@@ -82,19 +82,21 @@ destination to construct an arrival is legitimate; validating only the source ag
 read-back position is not. Keep the intended relation and tolerance fixed, and compare source and
 destination. Separately check that the destination itself satisfies any required host layout.
 
-- **Same-time identical boxes:** `handoff` can use equal outgoing/incoming `moments` for two
-  distinct live targets. It compares all four root-space box edges, not just position. For only
-  center or one-edge alignment, use the appropriate comparisons described in the UI alignment
-  reference of `linked-element-motion`; do not invent an `align` assertion or force equal sizes.
-- **Cross-time substitution:** use `handoff` with the outgoing last intended visible moment and
-  incoming first visible moment. A layer ending at 3s is absent at exactly 3s; use the actual last
+- **Same-time identical boxes:** one `picsart_scene_query_layout` call at that moment with both
+  distinct live targets in `ids`, comparing all four root-space box edges, not just position. For
+  only center or one-edge alignment, use the appropriate comparisons described in the UI alignment
+  reference of `linked-element-motion`; do not invent an `align` relationship or force equal sizes.
+- **Cross-time substitution:** two `picsart_scene_query_layout` calls, one at the outgoing last
+  intended visible moment and one at the incoming first visible moment, with each box edge compared
+  by hand against the design. A layer ending at 3s is absent at exactly 3s; use the actual last
   output frame, not an arbitrary epsilon. Matching at mathematical endpoints does not prove the
-  sampled video matches. Fetch `motion-scene-continuity` for the runnable sidecar and limitations.
-- **Post-arrival attachment:** check the relevant interval, not only the seam. Use edge attachment,
-  containment and presence as intended. Verify initial alignment before a `translation` check;
-  it preserves offsets but does not prove they were right. It does not cover changing scale/rotation.
+  sampled video matches. Fetch `motion-scene-continuity` for the worked comparison and limitations.
+- **Post-arrival attachment:** check the relevant interval, not only the seam. Use
+  `picsart_scene_lint_layout` edge attachment, containment and presence relationships as intended.
+  Verify initial alignment before a `translation` check; it preserves offsets but does not prove
+  they were right. It does not cover changing scale/rotation.
 
-Check each intended relationship, target ambiguity and uncovered interval using available query/lint evidence. Contract records run with `picsart_scene_check_contracts`. On a disposable copy shift only the arriving object, require the unchanged join comparison to fail, then restore and recheck. Also test drift after arrival; coincident endpoints do not establish persistent attachment.
+Check each intended relationship, target ambiguity and uncovered interval using available query/lint evidence; `picsart_scene_lint_layout` takes the relationships over one window per call and reads each as `pass`, `fail` or `inconclusive`. On a disposable copy shift only the arriving object, require the unchanged join comparison to fail, then restore and recheck. Also test drift after arrival; coincident endpoints do not establish persistent attachment.
 
 Render before/at/after the join and inspect continuous video for crop, occlusion, duplicate paint,
 gaps and motion continuity. Geometry does not prove matching pixels, velocity or semantic identity.

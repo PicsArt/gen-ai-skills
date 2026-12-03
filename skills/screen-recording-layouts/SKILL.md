@@ -41,7 +41,7 @@ scene-building-basics's usual panel + 0.15 s. Other text entrances
 `textAnimations`. `scripts/panels.py` builds the bubble layer, below.
 
 **A panel is a masked media layer.** The recording is `fit: "contain"`, and the panel shape is a
-mask on it: `mask: { layer: { id, transform: { position }, content: { kind: "shape", items: [ { type:
+mask on it: `mask: { clip: { id, transform: { position }, content: { kind: "shape", items: [ { type:
 "rect", size: [w, h], roundness }, { type: "fill", color: "#ffffff" } ] } } }`. The mask's
 `position` is in composition pixels and the rect is centered on it. **Every mask layer id must be
 unique across the whole scene** (`s1_mask`, `grid_0_mask` …); reusing one is a

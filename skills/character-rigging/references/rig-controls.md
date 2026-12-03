@@ -8,7 +8,7 @@ and ranges, so a preset or a keyed track moves every one of them.
 | Rig | Parameter | Range | Meaning |
 |---|---|---|---|
 | both | `blink`, `blinkLeft`, `blinkRight`, `aa`, `happy` | 0..1 | eyes shut, one eye shut (the left eye is on + x), mouth open, smile |
-| both | `headTurn`, `headNod`, `headTilt` | −1..1 | turn toward the viewer's right (0 face on, ±1 a three-quarter view; on the humanoid + toward +x the way its body faces), chin down, roll clockwise |
+| both | `headTurn`, `headNod`, `headTilt` | −1..1 | turn toward the viewer's right (0 face on, ±1 a three-quarter view; on the humanoid + toward +x the way its body faces), chin down, roll clockwise (`headTilt` 1 is 12°; a cut-out's neck limit can stop it sooner: on one cut rig 1 measured about 7°, so a tilt you can see needed about 0.7) |
 | both | `lookUp`, `lookDown`, `lookLeft`, `lookRight` | 0..1 | irises' direction; `lookLeft` is + x on screen (on the humanoid an eye turned away travels less across) |
 | both | `ih`, `ou`, `ee`, `oh` | 0..1 | the other visemes |
 | humanoid | `browInnerUp`, `browOuterUpLeft`, `browOuterUpRight`, `eyeWideLeft`, `eyeWideRight` | 0..1 | both brows' inner ends up; one brow's outer end up; one eye opened wide (a blink still shuts it) |

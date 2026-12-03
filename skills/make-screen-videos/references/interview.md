@@ -109,7 +109,8 @@ These two are independent and weigh the same: ask them together, two questions i
   - "A generated voice with captions" — "Holds viewers with the sound on, and captions carry it
     muted. Costs credits; I'll quote first."
   - "Captions and music, no voice" — "Free except the music. The words carry it."
-  - "My own voice from the recording" — "Kept at normal speed where you speak."
+  - "My own voice from the recording" — "Whole and captioned in a tutorial or a 16:9 explainer; in a
+    short or a promo, only where a clip plays at normal speed, chopped and uncaptioned."
   - "Silent, words on screen" — "Free. You can add a track when you post."
 - Question: "What should the viewer do at the end?" · Header: `Ending`
   - "Try it in <product>" — "Shown, and said if there's a voice, in at most five words."

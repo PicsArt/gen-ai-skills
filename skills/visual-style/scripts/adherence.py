@@ -158,6 +158,8 @@ def text_entrances(scene: Dict[str, Any], inherited: Tuple[str, ...] = (), seen:
         if content.get('kind') == 'text':
             presets = [a['preset'] for a in content.get('animations') or [] if isinstance(a, dict) and a.get('preset')]
             yield from presets
+            if content.get('animations') == [] and not moved and layer.get('start', 0) == 0:
+                yield 'visible from frame zero'
             if not presets and moved:
                 yield 'a layer ' + ' and '.join(p for p in ('opacity', 'position', 'scale') if p in moved) + ' move'
         for key in ('layers', 'clips'):
@@ -190,7 +192,7 @@ def check(scene: Dict[str, Any], tokens: Dict[str, Any]) -> List[Dict[str, Any]]
                 findings.append({'code': 'off_palette', 'layer': lid, 'message': f'{lid} draws {c}, which is not in the style',
                                  'fix': f"use one of the style's colours: {', '.join(sorted(allowed))}"})
     findings += motion(scene)
-    if len(entrances) == 1:
+    if len(entrances) == 1 and entrances != {'visible from frame zero'}:
         findings.append({'code': 'one_entrance', 'message': f'every text layer enters with {next(iter(entrances))}',
                          'fix': "give the titles and the lines the style's own entrances (style.py `entrance`)"})
     return findings

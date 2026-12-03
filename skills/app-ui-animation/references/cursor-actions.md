@@ -109,7 +109,7 @@ Recalculate checks after changing timing, count or placement.
 
 1. Strictly validate structure and tracks with `picsart_scene_validate`.
 2. Query actual ids/root times, including `pointer__hotspot`, `menu__row_N__label` and `target__result_N` in the assembled host.
-3. Compare independently intended arrival, hold, opacity, containment, exit and presence relationships using supported `picsart_scene_lint_layout` checks and explicit queries. The same relationships can run as a contract record with `picsart_scene_check_contracts`.
+3. Compare independently intended arrival, hold, opacity, containment, exit and presence relationships using supported `picsart_scene_lint_layout` checks and explicit queries.
 4. For heading, compare `rotationDeg` against independently computed travel direction, including delayed instances and holds. Position-only evidence cannot establish heading; use `picsart_scene_check_motion` on `rotationDeg` for frame-complete evidence.
 5. Scan event windows with `picsart_scene_lint_layout`, allowing only named intentional overlaps.
 6. Inspect full-resolution stills and continuous approach/turn/click/menu/exit video. Pixel stability is not asserted automatically; geometry cannot establish clipping, legibility or paint quality.

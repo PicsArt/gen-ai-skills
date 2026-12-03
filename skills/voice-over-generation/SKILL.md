@@ -20,6 +20,9 @@ can be timed to.
   picked by name; its `previewUrl` lets the user hear it. When the platform refuses a voice request as content
   involving minors, stop: never reword it to get past the refusal. When no listed voice reads as a child's, the
   user is told plainly: "no child voice available, using a young adult voice".
+- **Never a voice named after a real person.** Some speech models list voices whose name or `id` is a
+  celebrity's (a singer, an actor). Skip those, even when the description fits best, and pick from the
+  rest by description.
 - **Character lines: `eleven-v3`, one emotion tag per line.** A character's dialogue is spoken on `eleven-v3`, each
   line opening with a tag for the mood the acting shows at that beat (`[sad]`, `[excited]`, `[whispering]`), and every
   line of that character keeps the same voice `id`. `eleven-v4-turbo` is for plain narration. The tag is the one thing
@@ -29,10 +32,19 @@ can be timed to.
   sounds in the line you send, and keep its written spelling for the captions and the text on
   screen. Pass a language as its two-letter code (`en`), never a region code, unless the model's
   fields list that exact value.
+- **Transcription and captions.** Pass the original written script as `text` to
+  `picsart_media_transcribe` only when the speech follows it and it fits within 800 JSON-encoded
+  UTF-8 bytes, including quotes and escapes. For a longer script, pass only the bounded spoken
+  line that matches the clip, or omit `text`. Keep brand and name spellings (Picsart, for example)
+  in captions rather than phonetic generation spellings. When the words differ, omit `text` and
+  keep recognized words and measured times, correcting only spelling. Script alignment may
+  return estimated times; never call those measured (spoken-captions).
 - **Length.** Speech runs at about three words a second, so a 4 s step holds about twelve words.
   Probe every voice line's real length with `picsart_media_probe` before anything is timed to
-  it. When a line is longer than the time it has, shorten the line; never stretch the picture to
-  fit it. Only that line is generated again.
+  it. When a line is longer than the time it has, a picture that can grow (a built scene, a still,
+  a screen step) holds until the line ends and you say so; the line is never cut. Only when the
+  picture's length is fixed (a generated take, a length the user set, such as a 30 s ad) is the
+  line shortened, and only that line is generated again.
 - **A failed batch gets one retry, inside what the user approved.** When the voice batch (or some of its lines) fails
   because the speech model itself errors (a server error, not a refusal), take the next speech models
   `picsart_model_catalog` lists, with a voice of the same kind from each model's own voices (`picsart_model_params`),
@@ -42,7 +54,7 @@ can be timed to.
   words: then switch automatically to the first model whose whole-retry quote is no higher than that limit minus
   everything already spent on this request (the lines that succeeded included, and a charge counted unless the tool says
   it was not made), generate the complete quoted set once, keep the lines that worked for the characters the failure did not touch, and say it in one line ("ElevenLabs
-  failed, so these lines were made on <model>, within your limit"). Otherwise SPEND (quote it in one line, then get the yes with `picsart_ask`, found as picsart-video-rules says, "Yes, go ahead" / "Yes, up to N credits for this task" / "No", else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says): ask once with the cheapest
+  failed, so these lines were made on <model>, within your limit"). Otherwise SPEND (the question itself carries the quote, whatever form asks it: the amount in the unit the quote and the balance give (credits, or US dollars for an API balance) and what is left after ("About 40 credits, 120 left after this. Go ahead?"), or, where no amount is known in advance, that it charges and that the amount is not known ("This charges; the amount is not known in advance. Go ahead?"), since a quote only in the text before a question may be folded away or covered; the options, the same on every question surface: for a quote in credits, "Yes, go ahead" / "Yes, up to N credits for this task" / "No"; for a quote in US dollars, or none, "Yes, go ahead" / "No" alone, never the credit-limit option, and no credit spend limit covers that call, since no credit limit can be checked against it; get the yes with `picsart_ask`, found as picsart-video-rules says, with those options, else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says): ask once with the cheapest
   quote and its price, and generate nothing until the user agrees. Never mix two models inside one character's lines: a character with a failed line has all of its lines made again on the new model, in that one quoted set and never twice.
   Ask the user too when the
   retry fails. A refusal for content, a credit error or a bad input is not a model error and is not retried this way.

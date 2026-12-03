@@ -63,7 +63,7 @@ Night and interiors darken the whole picture with a grade, never by redrawing.
 ## Characters
 
 The first character's base names the style in words and passes [the style picture](film-flow.md#the-style-picture) as its reference; every new
-character, creature, prop and set passes it last. Draw it twice and keep the cleaner:
+character, creature, prop and set passes it last. Draw it once, never two to pick from; draw it again only when it fails a check, and quote that redraw first:
 
 > Anime character for 2D cut-out animation, full body, <view and pose, below>. <who they are: age, hair, eyes,
 > expression>, <outfit and its colours>. Clean cel shading, thin clean outlines, soft even light, no shadows,

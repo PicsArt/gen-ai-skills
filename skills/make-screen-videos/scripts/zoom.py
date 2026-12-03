@@ -146,6 +146,11 @@ def zoom_track(src: Size, comp: Size, panel: Box, content: Box, foci: List[Dict[
     ordered = sorted(foci, key=lambda x: x['at'])
 
     def framing_for(focus: Dict[str, Any], settings: Dict[str, Any] = o, floor: float = least) -> Framing:
+        if focus.get('contain'):
+            # A complete result card must retain headers and labels with its supplied margin.
+            cap = fit_scale(focus['box'], panel)
+            S = min(rest['S'] * o['peak'], math.floor(cap * 10000) / 10000)
+            return {'S': S, 'F': clamp_focus(src, panel, S, center(focus['box']))}
         try:
             return peak_framing(src, panel, rest, focus['box'], focus['luma'], settings, focus.get('card'), floor)
         except InputError:

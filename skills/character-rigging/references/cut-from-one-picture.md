@@ -47,9 +47,32 @@ continuous dark outline and a drawn line at each joint. Use these drawing prompt
   or chose. Each character in a cast has its own main outfit colour from the style's palette; blue is never the
   default.
 
-Ask for two pictures and pick one: one often adds what nobody asked for. Draw again rather than edit
-shadows out, since an edit changes the clothes. Keep the base pose neutral and raise an arm in the rig:
-an arm drawn raised above about 30° opens the flank behind it.
+Ask for one picture, never two to pick from: each extra picture spends the user's credits. Look at it, and
+draw it again only when it adds what nobody asked for or fails the spec above; quote that redraw first. Draw
+again rather than edit shadows out, since an edit changes the clothes.
+
+**Every moving part fully visible.** Cut from one picture with no `sheets`, a part the picture shows
+only in part cannot be cut whole. An arm
+hanging against a round body is drawn as its outer strip; raised, it stays that strip and the body is
+bare where it lay. Erasing the body in an edit does not draw the missing side, and a part ordered alone
+("only the two arms") comes back at another size or with its neighbours left in. Look at the picture
+before the cut. When an arm, a leg or a tail lies against the body for much of its length with an
+outline between them, draw the same character again with that part held clear, in the A-pose above,
+as an edit of the picture (Nano Banana Pro, `gemini-3-pro-image`, keeps the character; quote it with `picsart_preflight`
+and SPEND (the question itself carries the quote, whatever form asks it: the amount in the unit the quote and the balance give (credits, or US dollars for an API balance) and what is left after ("About 40 credits, 120 left after this. Go ahead?"), or, where no amount is known in advance, that it charges and that the amount is not known ("This charges; the amount is not known in advance. Go ahead?"), since a quote only in the text before a question may be folded away or covered; the options, the same on every question surface: for a quote in credits, "Yes, go ahead" / "Yes, up to N credits for this task" / "No"; for a quote in US dollars, or none, "Yes, go ahead" / "No" alone, never the credit-limit option, and no credit spend limit covers that call, since no credit limit can be checked against it; get the yes with `picsart_ask`, found as picsart-video-rules says, with those options, else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says)):
+
+> The same character, for animation: redraw the character standing front view with both arms about 35
+> degrees out from the body, so each whole arm is visible from the shoulder to the fingertips and
+> nothing of the body covers it. Keep the same face, clothes, colours, outline style and proportions.
+> Whole figure inside the frame with margin, plain white background, no shadow.
+
+Check it is the same character with nothing cropped, then cut that picture, not the first one. Its arms
+are whole and the body beside them is drawn. Word the pose for the part: legs apart for a covered leg,
+the tail held away for a tail. The part then rests held clear: bring it back with its root bend
+([Cut](#cut)). A side rig cut from `sheets` needs none of this: its near arm hangs by design, and the
+sheet without the arms draws the body under it ([Cut from aligned sheets](#cut-from-aligned-sheets)).
+A character that is generated anyway has a shorter route: the SVG part
+sheet draws every part complete and its rig bends every joint ([cut-out-puppet.md](cut-out-puppet.md)).
 
 **An accessory as its own layer.** A masked edit of the picture adds a hat or a scarf. Pass it as
 `accessory` (`image`, `mask` in picture px, the part it sits `under`): the tool keeps only what changed
@@ -117,6 +140,11 @@ left a soft smear where a band crosses bright windows, so keep close-ups to 12-1
 A picture is held to a pixel budget that shrinks with the layer count: 16 layers take up to
 about 3.0 megapixels (1728 px square), 1 layer about 6.5; a larger one is refused, naming the size that fits.
 
+**A mask in a cloud session.** A cloud session cannot upload a file it made on disk, so a mask PNG drawn there never
+reaches the tool. Give the layer a `polygon`, or build the mask as a scene the picture's size (a black background, a
+white shape over the area) and export it with `picsart_scene_export` `mediaType: "png"` and `startTime: 0`; pass the
+returned URL as the `mask`. The same goes for a depth map or any other picture you make for a cut.
+
 **A depth map instead of masks.** `bands.depthMap` is an 8-bit grey PNG you made, the picture's size, bright = near (a colour map is
 refused, a bright-far one is warned about); no model runs in the tool. It cuts only the far part, at the empty valley of the depth
 histogram, as the base `far`; everything else is `ground`, never sliced, and any `layers` you add (optional then) are nearer; a mask keeps
@@ -174,6 +202,26 @@ An animal needs one where a leg or its tail runs into the body unlined. With `sh
 cuts every sheet; `{sheet, points}` cuts only that sheet (`base` is the picture), as in
 [Cut from aligned sheets](#cut-from-aligned-sheets).
 
+**A limb bends at its root; it never turns as a piece.** In a puppet cut without `rig`, this holds for
+every limb whose join with the body shows: a sleeve into the shirt, a bare leg into the body, a tail.
+(`rig: "humanoid-side"` parts the limb at its elbow, wrist and knee and turns each piece on the standard
+controls; it reads no root bend.) Turned about its pivot, such a
+limb swings its cut edge out of the body: a square corner on one side of the join, a point on the other.
+Give it a bend at its root as its first bend (`shoulder` before `elbow`, `hip` before `knee`, one at a
+tail's base), and swing the limb with that bend's `angle` alone; leave the part's own rotation at 0. No standard control or rig preset (`wave`, `walk_cycle`) drives a
+bend's `angle`: they turn the part, so key the root bend's `angle` yourself, or a preset turns the limb
+as a piece. Put its `at` on the limb's inner side, where its outline meets the body's (the armpit, the crotch, the
+underside of a tail), a few px inside the outline and half a band out from the seam (the band is about
+the limb's width there), so the band starts at the seam. The limb then folds about that corner: its
+inner side stays on the body's outline and its outer side stretches round the joint. The answer warns
+that this bend is off the limb's middle; for a root bend that is intended, leave it. Toward the body
+this is clean. Swung steeply away, the outer side creases (the top of a shoulder on a high raise), so
+zoom there on the widest swing the shot uses. A limb whose root is hidden under a cover (a leg under a
+hem, an arm under a short sleeve) still turns about its pivot under the cover. A bend moves the limb's
+own picture, not a part hung on it: a hand or a paw cut as its own part under the limb stays where it
+was while the limb bends away, so keep it in the limb, with its own bend (`wrist`). A person's shoe is
+its own part on purpose: it stays flat on the floor whatever the leg does.
+
 **Starting values**, read off the grid:
 
 | Field | Start at |
@@ -224,6 +272,11 @@ about ±30° and give gestures to the near hand.
 **A four-legged animal** in side view: `rest: "body"` keeps the head in the body; the far legs and the
 tail draw behind it; each near leg is `front` with a `cap` and a seam where its top runs into the body.
 
+**A tailed animal on the human side rig** (an upright fox or cat with `rig: "humanoid-side"`): tell the user before
+cutting. The rig has no tail part, so the tail never moves, and the far arm, drawn behind the body, draws over the
+tail when it swings back. Keep the far arm's back swing short of the tail, or pose the tail clear of the arm in the
+picture.
+
 The answer's `check` rebuilds the parts at rest. For a cut from the picture alone, `uncoveredPx` and
 `differingPx` must both be 0; when they are not, look at its `overlay` picture: it marks the pixels. A
 cut from sheets differs from the picture wherever a sheet redraws a part (an aligned cut can differ by
@@ -271,16 +324,21 @@ part as its sheet minus another (hair: the picture minus the bald sheet). `overl
   craft takes `edge: "light"`; no outline at all: `edge: "fill"`.
 - **Pivots on a flat-cut top.** A part cut flat at its top (a T-shirt sleeve at the shoulder, a leg at
   the seat seam) has no round end above its pivot: put the pivot a half-width below the cut. A
-  `rig_refused` round-end refusal names a pivot both drawings cover when there is one. On prepared side sheets the cutter moves the joint
-  and retries. Write each `moved` entry’s `to` back into your parts.
+  round end short of its joint names a pivot both drawings cover when there is one. On prepared side sheets the cutter moves the joint
+  and retries. Write each `moved` entry’s `to` back into your parts. With no such point the rig is built on the joint as
+  given, with a warning: watch that joint move before using the model.
 - **Seams per sheet.** Cut the seat on the sheet without the top by a seam across the hip just below
   the hip pivot, with the leg's seeds below it; cut a hand off the thigh by a seam round the hand on
   the picture only. Each as `{sheet, points}`, so the hip seam leaves the picture's hand whole and the
   hand seam leaves the seat whole. A seam loop (round a hand on the thigh) closes off areas of the part
   behind it: seed each one for the part it belongs to (`{sheet, points}`), or it shows as a pale patch at
   rest. The warning "N px around [x, y] are drawn by no part" names such an area: seed that point.
-- **Alignment.** A part is cut only from a sheet at 0 px shift from the picture. `alignment` gives each
-  sheet's shift, and `sheet_misaligned` names a shifted one: draw that edit again.
+- **Alignment.** A sheet matches the picture pixel for pixel: same place, same size, same paint,
+  outlines and colours, with only the one change asked for. A part is cut only from a sheet at 0 px
+  shift from the picture. `alignment` gives each sheet's shift, and `sheet_misaligned` names a shifted
+  one: draw that edit again. A sheet painted differently from the picture (another style, a wider
+  outline, new detail) shows as bands along the part's edge once it moves: draw it again, with another
+  model if this one keeps changing the style.
 - **Smooth edges.** Draw the picture and its sheets antialiased, no smaller than they play, on a
   transparent background. Cut every part another part overlaps from a sheet that draws it alone. Keep
   a limb one width from joint to joint, with round ends.
@@ -289,7 +347,10 @@ part as its sheet minus another (hair: the picture minus the bald sheet). `overl
   or skirt drawn up to the waist, the seat whole), chained on the sheet without arms so no hand lies
   over the seat or thigh; the hair removed (the head and ear whole). In the
   picture, draw the profile standing straight, the near arm hanging with the hand beside or on the
-  thigh, the legs straight, and the top's hem a clear edge over the trousers. Ask for each thigh at
+  thigh, the legs straight, and the top's hem a clear edge over the trousers. Ask for the near
+  shoulder over the middle of the torso, the top showing behind the arm as well as in front of it,
+  and the upper arm at most about half as wide as the chest is deep: an arm hung on the torso's back
+  edge has no torso under its shoulder (a warning, "the disc under the joint"). Ask for each thigh at
   most about two thirds as wide as the hip is deep, with the hip rounded behind it: a thigh as wide as
   the hip (blocky paper-craft legs) swung back comes out behind any cloth over the hip, so the rig
   keeps that seat rigid and the thigh turns under it. So always generate the sheet without the top
@@ -318,8 +379,8 @@ part as its sheet minus another (hair: the picture minus the bald sheet). `overl
   | `torso` | one point in the top (`noarms`) | the waist; `front: true` |
   | `head` | one point in the face (`base`) | the middle of the neck |
   | `arm` | one point each in the upper arm, the forearm and the hand (`base`) | the centre of the shoulder's round top; `front: true`; `elbow` midway, `wrist` at the top of the hand |
-  | `leg` | one point in the thigh below the seat seam and one in the shin (`notop`) | the hip joint, on the thigh's middle line; `knee` on the knee's crease |
-  | `foot` | one point in the shoe (`notop`) | the middle of the ankle |
+  | `leg` | one point in the thigh below the seat seam, one in the shin and one in the sock (`notop`) | the hip joint, on the thigh's middle line; `knee` on the knee's crease |
+  | `foot` | one point in the shoe (`notop`) | the ankle, in the sock just above the shoe's collar all round; a seam along the collar where its line has gaps |
 
   And two seams, each naming its sheet:
   - `{ "sheet": "notop", "points": [...] }`: a straight line across the hip just below the leg's pivot,
@@ -388,13 +449,14 @@ Read every point off these maps, never off the picture.
 | What you see | Cause | Fix |
 |---|---|---|
 | A part carries a neighbour (hips with a whole leg) | a seed crossed a seam, or the seam is missing | move the seed, or add the seam |
+| "Part 'arm' covers N% of 'torso'" | the limb's outline has a gap where it meets the body, so its area took the body in | dry-run `seedMap` on its sheet and add a seam across the gap |
 | Scraps of a neighbour on a part | its loop runs inside the part | move the loop about 4 px out |
 | A notch in a neighbour | the loop runs inside the neighbour | move the loop about 4 px in |
 | A part cut on another sheet too | a bare seam | name the seam's sheet |
 | `platePx` 0 where a part should run on under another | the sheet or seam did not uncover it | seed that part on its sheet, below the seam |
 | `pivot … → [x, y]` | the joint is off its centre | move it to that point, once |
 | "N px around [x, y] are drawn by no part" | an unseeded area | seed it for the part it belongs to |
-| `rig_refused`: a joint outside its piece, or a round end short of 95% | the pivot at a piece's edge, or above a flat cut | move it to the point named after automatic moves are exhausted, round the end or move the joint inward |
+| `rig_refused`: a joint outside its piece; or a warning that the rig is built on its joints as given (a round end short of 95%) | the pivot at a piece's edge, or above a flat cut; or the parent under 85% of the joint's disc (an arm hung on the torso's back edge) | move it to the point named after automatic moves are exhausted, round the end or move the joint inward; a parent short under the joint: draw the picture again with the shoulder over the middle of the torso |
 | `sheet_misaligned` | the sheet drifted | generate that sheet again from the base |
 | `doubled` | two sheets drew one part | check `removedFrom`; redraw its sheet whole if it should own that drawing |
 | `part_doubled` | two parts cut from one drawing | supply the hidden part on its own sheet or keep them one part |
@@ -404,7 +466,9 @@ A second round on the same part means a seed or seam is on the wrong sheet: chec
 **Views.**
 - **Side** (`rig: "humanoid-side"`): cut the near arm and the near leg; the rig copies them as the far
   ones. Sheets: without the arms, and without the top made from the sheet without the arms, so the seat
-  and waist are whole and no hand lies over the seat or thigh.
+  and waist are whole and no hand lies over the seat or thigh. Draw the legs' sheet without the far leg
+  (the near leg whole, nothing behind it): a far leg showing beside the near one runs into its seeds
+  where their outlines meet, and its shoe lands in the near foot, doubled in a walk.
 - **Front or three-quarter:** this tool builds no rig for them. Cut both arms and both legs as parts of
   their own (a seam between the legs on the sheet without the top), and build the hierarchy yourself.
 - **A skirt or dress:** no seat. The legs come out below the hem; the sheet is "without the skirt".
@@ -419,8 +483,14 @@ A second round on the same part means a seed or seam is on the wrong sheet: chec
 | `torso` | one point in the top (`noarms`) | the waist; `front: true` |
 | `head` | one point in the face (`base`) | the middle of the neck |
 | `arm` | one point each in the upper arm, the forearm and the hand (`base`) | the centre of the shoulder's round top; `front: true`; `elbow` midway, `wrist` at the top of the hand |
-| `leg` | one point in the thigh below the seat seam and one in the shin (`notop`) | the hip joint, on the thigh's middle line and above the seat seam; `knee` on the knee's crease |
-| `foot` | one point in the shoe (`notop`) | the middle of the ankle |
+| `leg` | one point in the thigh below the seat seam, one in the shin and one in the sock (`notop`) | the hip joint, on the thigh's middle line and above the seat seam; `knee` on the knee's crease |
+| `foot` | one point in the shoe (`notop`) | the ankle, in the sock just above the shoe's collar all round; a seam along the collar where its line has gaps |
+
+You place every joint; the cut only checks the drawings cover it. Put each where the body's joint is, not where the
+clothes end. A tall boot is the common miss: its ankle is inside the boot just above the heel, with the seam across the
+shaft there so the shaft moves with the shin. A joint at the boot's top makes the shin shorter than the thigh and swings
+the whole boot from its top at every heel lift. For a clean joint with no thin light line across the boot, draw a legs
+sheet with the trousers down to the ankle and no boots, and seed the leg there.
 
 Why each piece is there: the top covers the seat, so the hips are seeded on `notop`. Seat and thigh share
 one area there, so a straight seam on `notop`, across the hip just below the leg's pivot, parts them. A
@@ -428,6 +498,14 @@ hand resting on the thigh in `base` that the map shows as one area with it is fr
 `base`. Check the answer before rigging: the `hips` piece is a seat with a round back that ends just
 below the hip, never a whole leg, and the leg's `platePx` is above 0 (the thigh's top runs on under the
 seat; 0 means no seat was cut).
+
+**Feet in profile.** Most pictures need two more lines for the `foot` row:
+
+- A trouser cuff edged with a soft shadow instead of a dark rim gives the shoe no boundary: draw a seam along the
+  cuff's bottom edge, never through the cuff.
+- In profile the far foot peeks out in front of the near one. Free the near foot with a seam 3-4 px outside its
+  outline, down to the floor, never across the toe cap.
+- Each line runs from background to background. A line that ends inside the figure leaves the two parts one area.
 
 ## Drawn poses
 
@@ -444,7 +522,8 @@ wrong landmark.
 - A child draws behind its parent unless it is `front`. `overlaps` name seams that are not joints
   (the near toe over the far heel). The part in front owns the seam's outline; the part behind gets a
   plate under it, so a turned joint shows no gap.
-- **Feet.** A shoe is its own part, drawn behind the trouser leg and hung from the leg's real end (the
+- **Feet.** A shoe is its own part (its drawn collar, or a seam along it, makes it only the shoe; the
+  sock stays with the leg), drawn behind the trouser leg and hung from the leg's real end (the
   shin, the IK end), never from the foot target: a target out of reach leaves the leg short of it, and a
   shoe hung on the target separates from its foot ([character-rules.md](character-rules.md), section 3).
 - **Legs in a front view.** Animate the hips; each standing foot stays locked on its target. The knee
@@ -468,14 +547,17 @@ with `min`/`max` on the pole's side. Check each sign with one still before keyin
 Key rest and every extreme pose at its own time, on a magenta (`#ff00ff`) background so anything
 see-through shows, and look at them in one `picsart_scene_contact_sheet` call: rest, lean forward and
 back (`spine` ±8°, `neck` ±10°), a crouch, arms forward (near arm 30°, elbow 90°), arms back, the
-near hand raised beside the head, and a step. Then look closely at every joint (neck, shoulders,
-elbows, wrists, hips, crotch, knees, ankles) with a crop scene. Crop one elbow bent about
-90° close, on magenta: a white rim or a fold at the crease shows only there. Look for:
+near hand raised beside the head, a step, and the toes tipped up and down (`<side>FootSwing` ±1). For an
+animal with a tail, add the far arm swung back against the tail. Then look closely at every joint (neck,
+shoulders, elbows, wrists, hips, crotch, knees, ankles) with a crop scene. Crop one elbow bent about
+90° and one ankle with its toes tipped close, on magenta: a white rim or a fold at the crease shows only
+there. Look for:
 
 - a hole or an opening at a joint that rest does not have;
 - a stray fragment, a part in two pieces, or a part stretched into a strip;
 - a flat patch on shaded art (pass a `fill`);
-- a bare edge with no outline, a fold inside a bent joint, a tilting foot or a foot off its target.
+- a bare edge with no outline, a fold inside a bent joint, a tilting foot or a foot off its target;
+- the far arm drawn over the tail.
 
 None may be wider than a hair (about 0.1% of the figure's height). Then follow
 [character-rules.md](character-rules.md)'s Check.
@@ -506,7 +588,7 @@ talks or sits in the plan cannot be cast this way.
 
 **Say it and quote it.** Tell the user in one sentence what failed and that a photo cut comes next. It
 takes about 10 edits of the picture, and 2 or 3 more when the far arm is hidden, with Nano Banana 2
-(`gemini-3.1-flash-image`) at 4 credits each. Quote them with `picsart_preflight`, then SPEND (quote it in one line, then get the yes with `picsart_ask`, found as picsart-video-rules says, "Yes, go ahead" / "Yes, up to N credits for this task" / "No", else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says).
+(`gemini-3.1-flash-image`) at 4 credits each. Quote them with `picsart_preflight`, then SPEND (the question itself carries the quote, whatever form asks it: the amount in the unit the quote and the balance give (credits, or US dollars for an API balance) and what is left after ("About 40 credits, 120 left after this. Go ahead?"), or, where no amount is known in advance, that it charges and that the amount is not known ("This charges; the amount is not known in advance. Go ahead?"), since a quote only in the text before a question may be folded away or covered; the options, the same on every question surface: for a quote in credits, "Yes, go ahead" / "Yes, up to N credits for this task" / "No"; for a quote in US dollars, or none, "Yes, go ahead" / "No" alone, never the credit-limit option, and no credit spend limit covers that call, since no credit limit can be checked against it; get the yes with `picsart_ask`, found as picsart-video-rules says, with those options, else your host's own question tool, such as AskUserQuestion; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says).
 
 **Size.** The photo cut refuses a picture larger than about 768 × 1376 px and names the size that
 fits. Draw every edit at 1K, 9:16. A larger picture (a 2K base, a big upload) is first redrawn at 1K as

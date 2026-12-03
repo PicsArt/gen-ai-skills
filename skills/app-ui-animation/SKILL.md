@@ -246,7 +246,7 @@ Four parts, none of which is a preset of its own:
 4. **`rounded_corners`** on the sheet. This rounds all four corners; placing its bottom exactly
    at the frame bottom does not hide the lower corner arcs. If only the top corners should show,
    extend the backing below the frame far enough to hide its lower arcs and inspect the crop.
-   Update the expected bottom-edge contract to that extended backing's intended position.
+   Update the expected bottom-edge relationship to that extended backing's intended position.
 
 A look cannot supply the dim. A look's fragment is isolated to its own subject, so it can
 paint over the layer it is applied to but never over what sits below it — which is why a
@@ -259,8 +259,8 @@ Its **UI beats** rows specify scroll/carousel,
 press, pointer, drag, synchronized controls, and sheet checks. Name the event and intended result before authoring, convert all
 checks to root time, and test the whole widget owner plus its contents. A moving label inside a
 stationary backing is not a successful button press. A stationary viewport box does not prove its
-content scrolled. Layout contracts cannot prove dimming, clipping, or readable causality: inspect
-those pixels and continuous playback, and report them separately from contract verdicts.
+content scrolled. Layout relationships cannot prove dimming, clipping, or readable causality: inspect
+those pixels and continuous playback, and report them separately from relationship verdicts.
 
 ## Frictions
 
