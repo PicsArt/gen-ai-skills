@@ -177,7 +177,7 @@ Already built and on its way to this repo in an upcoming release.
 
 ## Links
 
-| | |
+| Where | Link |
 |---|---|
 | Picsart | [picsart.com](https://picsart.com) |
 | Picsart for Claude | [picsart.com/plugins/claude](https://picsart.com/plugins/claude/) |
