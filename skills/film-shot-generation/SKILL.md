@@ -38,7 +38,11 @@ before the shots are planned.
 2. Read `picsart_model_params` on each model that survives. Keep only those that hold
    **several cuts inside one generation** at the finish resolution and take enough reference
    images for a run. Note each one's draft setting (Seedance 2.5's `draft`) or, without one, its
-   lowest resolution: the first batch is shot at it.
+   lowest resolution: the first batch is shot at it. When the story has spoken lines, rank first the models whose catalog description says
+   they generate synchronized (native) audio, without dropping the others: the takes are born with
+   their lines, and a speech longer than a run spans several runs, its face and voice checked across
+   them (`references/takes.md`). The catalog names no speech language, so a line not in English is
+   a risk said before the runs are planned and heard in review, never a filter.
 3. For each one kept, find its edit and extend siblings: the `picsart_model_catalog` rows (`concise: false`) from the
    same provider with `purpose: "edit"` that edit or extend a clip. Repairs use them.
 

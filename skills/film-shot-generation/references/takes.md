@@ -26,7 +26,10 @@ its first (picsart-video-rules, Asset URLs). Then check:
 - every shot keeps the START FRAME's visual style when the run has one, otherwise the place's wide
   and the look's; flag any drift in the existing review;
 - light and colour hold with the neighbouring takes;
-- every line's last word finishes before its shot ends, with its beat of silence.
+- every line's last word finishes before its shot ends, with its beat of silence;
+- every line is heard in the take's own audio, in the script's language; when its speaker is on
+  screen it comes from their moving mouth (a `voice-over` or `pov` line is judged by ear alone),
+  and each speaker's face and voice hold with their other takes.
 
 Acting, lines, lip-sync and voice are judged by the user in review, and by you listening where the
 host lets you. Say that the words were not checked against the script by a tool.

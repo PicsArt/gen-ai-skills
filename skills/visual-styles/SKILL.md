@@ -153,8 +153,8 @@ Other graphic styles (Swiss, pictogram and others) are not offered until they ar
   cut into a puppet, the style's shapes, poses drawn as pictures, a rig the user brought), save the accepted
   character with `picsart_scene_library_save`: `kind: "character"`, `scene` its `sceneUrl`, every picture it was
   made from in `referenceImages` (the base, its sheets, its drawn poses), and the tag `style:<id>` in `tags`. Place
-  it in every shot by its `library:` uri. A character drawn in two views is still one character: save each view under
-  the same `name` with `view` (`front` or `side`), and place each shot's view by its `uri` from the item's `views`
+  it in every shot by its `library:` uri. A character drawn in several views is still one character: save each view under
+  the same `name` with `view` (`front`, `threeQuarter` or `side`), and place each shot's view by its `uri` from the item's `views`
   (`library:<libraryId>#side`); `library:<libraryId>` alone places the front. Never save a cartoon character with `picsart_asset_save`: that keeps the
   pictures and loses the rig. If the library refuses a figure with no standard control and no shape layer, place
   it by its `sceneUrl`. One character is one library folder: its scene, every file the scene names and its
