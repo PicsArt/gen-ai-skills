@@ -12,7 +12,7 @@ Thanks for your interest in contributing to `gen-ai-skills`. Contributions that 
 | `.cursor-plugin/`, `.codex-plugin/`, `.agents/plugins/` | Equivalent plugin manifests for Cursor, Codex, and other OpenClaw-compatible agents |
 | `.mcp.json` | The MCP server declaration (`picsart`), referenced by relative path from every plugin manifest above |
 | `generated.json` | The skill folders that are generated rather than hand-written; see [Generated skills](#generated-skills) |
-| `.github/workflows/` | CI workflows; `skill-compliance.yml` blocks merge on any compliance failure |
+| `.github/workflows/` | CI; `skill-checks.yml` runs the compliance check and the security scan on every skill a PR changes |
 | `VERSION` | Single source of truth for the current release version |
 
 ## MCP servers
@@ -121,12 +121,13 @@ Warnings are printed but never block:
 Run the check locally:
 
 ```bash
-python3 scripts/check-skill-compliance.py            # all skills
-python3 scripts/check-skill-compliance.py skills/foo # one skill
-python3 -m unittest discover -s scripts -p 'test_*.py'  # the checker's own tests
+python3 scripts/skill_checks.py                       # compliance + security, all skills
+python3 scripts/skill_checks.py all --base origin/main # only the skills your branch changes
+python3 scripts/check-skill-compliance.py skills/foo   # compliance for one skill
+python3 -m unittest discover -s scripts -p 'test_*.py' # the checkers' own tests
 ```
 
-The CI workflow (`.github/workflows/skill-compliance.yml`) runs the same check on every PR and blocks merge on failure.
+The CI workflow (`.github/workflows/skill-checks.yml`) runs both checks on the skills a PR changes, and on every skill on `main` and each Monday. A compliance error or a blocked security finding fails the PR. Results are in the run's summary, and the PR gets one comment only when there is something to fix or review.
 
 ## Skill conventions
 
@@ -163,7 +164,7 @@ Keep issues focused on a single topic. One issue, one problem.
 
 2. Run `./setup` locally and verify the new or changed skill loads in your agent.
 
-3. Run `python3 scripts/check-skill-compliance.py` and ensure all checks pass.
+3. Run `python3 scripts/skill_checks.py all --base origin/main` and ensure all checks pass.
 
 4. Write clear, scoped commits. One logical change per commit. Commit messages should complete the sentence "This commit will...".
 
