@@ -4,11 +4,11 @@
 
 # Picsart Video for AI agents
 
-**Tell your agent what to make. It plans it with you, shows a preview, and makes it with Picsart.**
+**Make videos, images and sound in Claude and your AI assistant. Describe it, see a preview, get it in your chat.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757)](#1-install-the-plugin-recommended)
-[![MCP server](https://img.shields.io/badge/MCP-api.picsart.com-8A2BE2)](#2-or-connect-the-picsart-mcp-directly)
+[![Picsart MCP](https://img.shields.io/badge/Picsart-MCP-8A2BE2)](https://picsart.com/gen-ai-mcp/)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-555555)](https://agentskills.io/specification)
 
 [**Install**](#install) · [What you can make](#what-you-can-make) · [Commands](#commands) · [Coming soon](#coming-soon) · [FAQ](#faq) · [Links](#links)
@@ -17,11 +17,13 @@
 
 ---
 
+Picsart Video gives your AI agent a creative studio: ready-made workflows for films, dramas, cartoons, explainers, motion design, reels and clips, on Picsart's video, image and audio models. The agent plans with you, shows a preview, and quotes every paid step before anything is charged.
+
 ## Install
 
 ### 1. Install the plugin (recommended)
 
-One install brings every use case, command and skill below, and connects the Picsart MCP server for you.
+One install brings every use case, command and skill below, and connects the Picsart MCP for you.
 
 **Claude Code** (terminal, desktop or IDE):
 
@@ -31,6 +33,8 @@ One install brings every use case, command and skill below, and connects the Pic
 ```
 
 Then say *"Show me what Picsart can do."* It signs you in to Picsart and shows your credits.
+
+**Claude, ChatGPT and more in one click:** open [picsart.com/gen-ai-mcp](https://picsart.com/gen-ai-mcp/) and choose **Add to Claude** or **Add to ChatGPT**.
 
 <details>
 <summary><b>Codex, Cursor and other agents</b></summary>
@@ -50,13 +54,13 @@ codex plugin add picsart@picsart
 npx skills add PicsArt/gen-ai-skills
 ```
 
-Then connect the MCP server as in step 2. Every other route (`gh skill`, the `./setup` script, OpenClaw, Hermes) and how to update are in [INSTALL.md](./INSTALL.md).
+Then connect the MCP as in step 2. Every other route (`gh skill`, the `./setup` script, OpenClaw, Hermes) and how to update are in [INSTALL.md](./INSTALL.md).
 
 </details>
 
 ### 2. Or connect the Picsart MCP directly
 
-For Claude.ai, ChatGPT or any MCP client, add a custom connector with this URL and sign in with your Picsart account:
+In any MCP client, add a custom connector named **Picsart** with this URL, then sign in to Picsart once. No API key needed.
 
 ```
 https://api.picsart.com/gen-ai/mcp
@@ -68,30 +72,30 @@ In Claude Code without the plugin:
 claude mcp add --transport http picsart https://api.picsart.com/gen-ai/mcp
 ```
 
-The direct connection gives you the Picsart tools. The plugin adds the guided use cases and commands on top.
+The direct connection gives you the Picsart tools. The plugin adds the guided use cases and commands on top. Every app's steps are on [picsart.com/gen-ai-mcp](https://picsart.com/gen-ai-mcp/).
 
 > [!TIP]
 > Want to edit your own photos and videos rather than make new ones? [Picsart Media Studio](https://github.com/PicsArt/media-studio) is the sibling plugin for that.
 
 ## What you can make
 
-Type the command with your brief, or just say the example prompt: the agent picks the right use case.
+Type the command with your brief, or just say the example: the agent picks the right use case.
 
 | | Use case | Try saying | Start with |
 |:-:|---|---|---|
-| <img src="https://pcdn.picsart.com/templates-cdn/8dfa1106-be1e-4724-8838-990230c9408e.webp" width="160" alt="An astronaut on a red planet"> | **Produce a short film**<br>A short film from your story, with recurring characters and one look, scene by scene. | *Make a short film from my story.* | `/picsart:movie-producer` |
-| <img src="https://pcdn.picsart.com/templates-cdn/efb15aa8-dae6-471a-b545-18d9356c54ff.webp" width="160" alt="Two characters in a neon-lit street"> | **Make a short drama**<br>A vertical drama series, pilot or episode with a recurring cast and cliffhangers. | *Make a short drama series from my idea.* | `/picsart:make-short-drama` |
-| <img src="https://pcdn.picsart.com/templates-cdn/57cdd348-86ac-4dc1-aa4f-e152c0f83779.webp" width="160" alt="A cartoon fox holding a lantern"> | **Make a cartoon**<br>Cast a character and make a short animated scene you can edit afterwards. | *Make me an animated story with a character.* | `/picsart:cartoon` |
-| <img src="https://pcdn.picsart.com/templates-cdn/0c50ebd7-aca8-47f4-9f27-67947321422c.webp" width="160" alt="A boy beside a drawn mind map"> | **Make an explainer**<br>One idea made clear by a narrator and a diagram that draws itself. | *Make me an animated explainer about an idea.* | `/picsart:explainer` |
-| <img src="https://pcdn.picsart.com/templates-cdn/7f9525f6-6a24-4093-bb28-65a814e5ba5e.webp" width="160" alt="A product bottle with floating shapes"> | **Animate a design**<br>A Figma design, your logo or product photos become a motion-designed ad or reel. | *Animate my design into a short motion video.* | `/picsart:animate-design` |
-| <img src="https://pcdn.picsart.com/templates-cdn/89221869-3df2-4412-8b53-6da90a3529da.webp" width="160" alt="A laptop with app screens"> | **Make screen videos**<br>A screen recording of your app or site becomes a tutorial, how-to shorts or a promo. | *Turn my screen recording into short how-to videos.* | `/picsart:make-screen-videos` |
-| <img src="https://pcdn.picsart.com/templates-cdn/2dc74959-0512-49ea-8334-d7c8de0a4e1b.webp" width="160" alt="A monitor showing a video edit"> | **Edit your footage**<br>Your clips cut into a reel, highlight, montage, lesson or interview, cut on the words. | *Cut my footage into a 30-second vertical reel.* | `/picsart:edit` |
-| <img src="https://pcdn.picsart.com/templates-cdn/1f1a800f-40da-4093-a50a-917db62fae42.webp" width="160" alt="Three vertical clips from one podcast"> | **Make clips**<br>One long video or podcast cut into several ready-to-post vertical clips. | *Cut this podcast episode into three vertical clips.* | `/picsart:clips` |
-| <img src="https://pcdn.picsart.com/templates-cdn/2919f2c8-01c7-49fb-a832-db3be1c6bfbe.webp" width="160" alt="Two phones showing the same layout with new photos"> | **Recreate a video**<br>A reference video rebuilt with your own photos and text: same layout, timing and motion. | *Recreate this reference video with my own photos and text.* | `/picsart:recreate-video` |
-| <img src="https://pcdn.picsart.com/templates-cdn/2502d042-3c95-4b0b-ab3b-c1a1461a2e21.webp" width="160" alt="One shot split between two characters"> | **Recast**<br>Your character, a person or a product put into your own video, the motion kept. | *Put my character into my video.* | `/picsart:recast-video` |
-| <img src="https://pcdn.picsart.com/templates-cdn/d8d8c3ed-05d2-409b-a6d6-2e14408fa9b4.webp" width="160" alt="A character reference sheet from four angles"> | **Make a character**<br>One consistent character, designed and saved to your Assets to reuse. | *Make me an AI character.* | `/picsart:character` |
-| <img src="https://pcdn.picsart.com/templates-cdn/358481c4-ed41-45a0-a572-ab0402e87421.webp" width="160" alt="An open comic book"> | **Make comics**<br>A photo of you becomes the hero of a comic, a tale, a reel or an anime series. | *Turn my photo into a ComicMe creation.* | `/picsart:comic` |
-| <img src="https://pcdn.picsart.com/cms-uploads/ca71e12d-85eb-41c0-8678-e21273f07a21.gif" width="160" alt="A portrait edited step by step"> | **Generate media**<br>Make or edit an image, video, voice line, sound or song, each price quoted first. | *Make an image, a video or audio from my prompt.* | `/picsart:generate-media` |
+| <img src="./assets/readme/uc-film.gif" width="140" alt="A frightened girl in red light, from a short film"> | **Produce a short film**<br>A short film from your story, with recurring characters and one look, scene by scene. | *Make a short film from my story.* | `/picsart:movie-producer` |
+| <img src="./assets/readme/uc-drama.gif" width="140" alt="A woman tends a man in a hospital bed, from a drama episode"> | **Make a short drama**<br>A vertical drama series, pilot or episode with a recurring cast and cliffhangers. | *Make a short drama series from my idea.* | `/picsart:make-short-drama` |
+| <img src="./assets/readme/uc-cartoon.gif" width="140" alt="A 3D cartoon mother and daughter baking cookies"> | **Make a cartoon**<br>Cast a character and make a short animated scene you can edit afterwards. | *Make me an animated story with a character.* | `/picsart:cartoon` |
+| <img src="./assets/readme/uc-explainer.gif" width="140" alt="A chalkboard explainer: how plants eat"> | **Make an explainer**<br>One idea made clear by a narrator and a diagram that draws itself. | *Make me an animated explainer about an idea.* | `/picsart:explainer` |
+| <img src="./assets/readme/uc-design.gif" width="140" alt="Kinetic type: make words move with zoom"> | **Animate a design**<br>A Figma design, your logo or product photos become a motion-designed ad or reel. | *Animate my design into a short motion video.* | `/picsart:animate-design` |
+| <img src="./assets/readme/uc-screen.gif" width="140" alt="A set of how-to shorts made from one screen recording"> | **Make screen videos**<br>A screen recording of your app or site becomes a tutorial, how-to shorts or a promo. | *Turn my screen recording into short how-to videos.* | `/picsart:make-screen-videos` |
+| <img src="./assets/readme/uc-edit.gif" width="140" alt="Travel clips cut into one vertical reel"> | **Edit your footage**<br>Your clips cut into a reel, highlight, montage, lesson or interview, cut on the words. | *Cut my footage into a 30-second vertical reel.* | `/picsart:edit` |
+| <img src="./assets/readme/uc-clips.gif" width="140" alt="Three vertical clips framed from one video"> | **Make clips**<br>One long video or podcast cut into several ready-to-post vertical clips. | *Cut this podcast episode into three vertical clips.* | `/picsart:clips` |
+| <img src="./assets/readme/uc-recreate.gif" width="140" alt="A reference video and the same edit with new footage"> | **Recreate a video**<br>A reference video rebuilt with your own photos and text: same layout, timing and motion. | *Recreate this reference video with my own photos and text.* | `/picsart:recreate-video` |
+| <img src="./assets/readme/uc-recast.gif" width="140" alt="The same subway shot with a woman, then a man"> | **Recast**<br>Your character, a person or a product put into your own video, the motion kept. | *Put my character into my video.* | `/picsart:recast-video` |
+| <img src="./assets/readme/uc-character.gif" width="140" alt="A consistent creator character filming by a ring light"> | **Make a character**<br>One consistent character, designed and saved to your Assets to reuse. | *Make me an AI character.* | `/picsart:character` |
+| <img src="./assets/readme/uc-comics.jpg" width="140" alt="A ComicMe cover: The Umbrella That Knew Too Much"> | **Make comics**<br>A photo of you becomes the hero of a comic, a tale, a reel or an anime series. | *Turn my photo into a ComicMe creation.* | `/picsart:comic` |
+| <img src="./assets/readme/uc-generate.gif" width="140" alt="A coffee shop ad with a barista serving lattes"> | **Generate media**<br>Make or edit an image, video, voice line, sound or song, each price quoted first. | *Make an image, a video or audio from my prompt.* | `/picsart:generate-media` |
 
 ## Commands
 
@@ -141,7 +145,7 @@ With the plugin, commands start with `/picsart:`. A skills-only install drops th
 | `/picsart:upscale-photo` | Upscale a photo: bigger, sharper and cleaner |
 | `/picsart:merge` | Join several clips into one file, in order |
 
-Every use case in the gallery above is a command too, by its own name (for example `/picsart:movie-producer`).
+Every use case in the gallery is a command too, by its own name (for example `/picsart:movie-producer`).
 
 ## Coming soon
 
@@ -169,20 +173,19 @@ Already built and on its way to this repo in an upcoming release.
 
 | Question | Answer |
 |---|---|
-| **What does it cost?** | Steps that make media use your Picsart credits. Every paid step is quoted first, and nothing is charged until you say yes. |
+| **Is it free?** | Adding Picsart is free. Making media uses your Picsart credits, and every paid step is quoted first: nothing is charged until you say yes. |
+| **Do I need an API key?** | No. Sign in to your Picsart account once; the agent asks the first time a step needs it. |
 | **Where are my files saved?** | In your Picsart account: results open from their card, you can save them to your Picsart Drive, and characters and films appear in your Assets. |
 | **Is my content private?** | Your uploads and results stay in your Picsart account, under the [Picsart Privacy Policy](https://picsart.com/privacy-policy/). |
 | **Will it act without asking?** | No. The agent asks before it spends credits, and it posts to your social accounts only when you say so. |
-| **Do I need an account?** | Yes, a Picsart account. The agent asks you to sign in the first time a step needs it. |
 
 ## Links
 
 | Where | Link |
 |---|---|
 | Picsart | [picsart.com](https://picsart.com) |
-| Picsart for Claude | [picsart.com/plugins/claude](https://picsart.com/plugins/claude/) |
-| All Picsart plugins and apps | [picsart.com/plugins](https://picsart.com/plugins/) |
-| Official MCP server | `https://api.picsart.com/gen-ai/mcp` ([`.mcp.json`](./.mcp.json)) |
+| Picsart MCP: install in Claude, ChatGPT and more | [picsart.com/gen-ai-mcp](https://picsart.com/gen-ai-mcp/) |
+| MCP server URL | `https://api.picsart.com/gen-ai/mcp` ([`.mcp.json`](./.mcp.json)) |
 | Picsart Media Studio (edit your own media) | [PicsArt/media-studio](https://github.com/PicsArt/media-studio) |
 | Every install option | [INSTALL.md](./INSTALL.md) |
 
