@@ -81,69 +81,85 @@ The direct connection gives you the Picsart tools. The plugin adds the guided us
 
 Type the command with your brief, or just say the example: the agent picks the right use case.
 
+<!-- use-cases:start -->
+
 | | Use case | Try saying | Start with |
 |:-:|---|---|---|
-| <img src="./assets/readme/uc-film.gif" width="140" alt="A frightened girl in red light, from a short film"> | **Produce a short film**<br>A short film from your story, with recurring characters and one look, scene by scene. | *Make a short film from my story.* | `/picsart:movie-producer` |
-| <img src="./assets/readme/uc-drama.gif" width="140" alt="A woman tends a man in a hospital bed, from a drama episode"> | **Make a short drama**<br>A vertical drama series, pilot or episode with a recurring cast and cliffhangers. | *Make a short drama series from my idea.* | `/picsart:make-short-drama` |
-| <img src="./assets/readme/uc-cartoon.gif" width="140" alt="A 3D cartoon mother and daughter baking cookies"> | **Make a cartoon**<br>Cast a character and make a short animated scene you can edit afterwards. | *Make me an animated story with a character.* | `/picsart:cartoon` |
-| <img src="./assets/readme/uc-explainer.gif" width="140" alt="A chalkboard explainer: how plants eat"> | **Make an explainer**<br>One idea made clear by a narrator and a diagram that draws itself. | *Make me an animated explainer about an idea.* | `/picsart:explainer` |
-| <img src="./assets/readme/uc-design.gif" width="140" alt="Kinetic type: make words move with zoom"> | **Animate a design**<br>A Figma design, your logo or product photos become a motion-designed ad or reel. | *Animate my design into a short motion video.* | `/picsart:animate-design` |
-| <img src="./assets/readme/uc-screen.gif" width="140" alt="A set of how-to shorts made from one screen recording"> | **Make screen videos**<br>A screen recording of your app or site becomes a tutorial, how-to shorts or a promo. | *Turn my screen recording into short how-to videos.* | `/picsart:make-screen-videos` |
-| <img src="./assets/readme/uc-edit.gif" width="140" alt="Travel clips cut into one vertical reel"> | **Edit your footage**<br>Your clips cut into a reel, highlight, montage, lesson or interview, cut on the words. | *Cut my footage into a 30-second vertical reel.* | `/picsart:edit` |
-| <img src="./assets/readme/uc-clips.gif" width="140" alt="Three vertical clips framed from one video"> | **Make clips**<br>One long video or podcast cut into several ready-to-post vertical clips. | *Cut this podcast episode into three vertical clips.* | `/picsart:clips` |
-| <img src="./assets/readme/uc-recreate.gif" width="140" alt="A reference video and the same edit with new footage"> | **Recreate a video**<br>A reference video rebuilt with your own photos and text: same layout, timing and motion. | *Recreate this reference video with my own photos and text.* | `/picsart:recreate-video` |
-| <img src="./assets/readme/uc-recast.gif" width="140" alt="The same subway shot with a woman, then a man"> | **Recast**<br>Your character, a person or a product put into your own video, the motion kept. | *Put my character into my video.* | `/picsart:recast-video` |
-| <img src="./assets/readme/uc-character.gif" width="140" alt="A consistent creator character filming by a ring light"> | **Make a character**<br>One consistent character, designed and saved to your Assets to reuse. | *Make me an AI character.* | `/picsart:character` |
-| <img src="./assets/readme/uc-comics.jpg" width="140" alt="A ComicMe cover: The Umbrella That Knew Too Much"> | **Make comics**<br>A photo of you becomes the hero of a comic, a tale, a reel or an anime series. | *Turn my photo into a ComicMe creation.* | `/picsart:comic` |
-| <img src="./assets/readme/uc-generate.gif" width="140" alt="A coffee shop ad with a barista serving lattes"> | **Generate media**<br>Make or edit an image, video, voice line, sound or song, each price quoted first. | *Make an image, a video or audio from my prompt.* | `/picsart:generate-media` |
+| <img src="./assets/readme/uc-film.gif" width="140" alt="A frightened girl in red light, from a short film"> | **Produce a short film**<br>Make a short film from your story, scene by scene. | *Make a short film from my story.* | `/picsart:movie-producer` |
+| <img src="./assets/readme/uc-drama.gif" width="140" alt="A woman tends a man in a hospital bed, from a drama episode"> | **Make a short drama**<br>Make a vertical drama series with a recurring cast. | *Make a short drama series from my idea.* | `/picsart:make-short-drama` |
+| <img src="./assets/readme/uc-cartoon.gif" width="140" alt="A 3D cartoon mother and daughter baking cookies"> | **Make a cartoon**<br>Cast a character and make a short animated scene. | *Make me an animated story with a character.* | `/picsart:cartoon` |
+| <img src="./assets/readme/uc-explainer.gif" width="140" alt="A chalkboard explainer: how plants eat"> | **Make an explainer**<br>Explain one idea with a narrator and a diagram that grows. | *Make me an animated explainer about an idea.* | `/picsart:explainer` |
+| <img src="./assets/readme/uc-design.gif" width="140" alt="Kinetic type: make words move with zoom"> | **Animate a design**<br>Turn a design or your assets into a motion video. | *Animate my design into a short motion video.* | `/picsart:animate-design` |
+| <img src="./assets/readme/uc-screen.gif" width="140" alt="A set of how-to shorts made from one screen recording"> | **Make screen videos**<br>Turn a screen recording into how-to videos. | *Turn my screen recording into short how-to videos.* | `/picsart:make-screen-videos` |
+| <img src="./assets/readme/uc-edit.gif" width="140" alt="Travel clips cut into one vertical reel"> | **Edit your footage**<br>Edit your footage into a reel or a finished video. | *Cut my footage into a 30-second vertical reel.* | `/picsart:edit` |
+| <img src="./assets/readme/uc-clips.gif" width="140" alt="Three vertical clips framed from one video"> | **Make clips**<br>Cut one long video into several ready-to-post clips. | *Cut this podcast episode into three vertical clips.* | `/picsart:clips` |
+| <img src="./assets/readme/uc-recreate.gif" width="140" alt="A reference video and the same edit with new footage"> | **Recreate a video**<br>Rebuild a reference video with your own photos and text. | *Recreate this reference video with my own photos and text.* | `/picsart:recreate-video` |
+| <img src="./assets/readme/uc-recast.gif" width="140" alt="The same subway shot with a woman, then a man"> | **Recast**<br>Put your character or product into your own video. | *Put my character into my video.* | `/picsart:recast-video` |
+| <img src="./assets/readme/uc-character.gif" width="140" alt="A consistent creator character filming by a ring light"> | **Make a character**<br>Design one consistent character and save it to your Assets. | *Make me an AI character.* | `/picsart:character` |
+| <img src="./assets/readme/uc-comics.jpg" width="140" alt="A comic cover: The Umbrella That Knew Too Much"> | **Make comics**<br>Turn a photo into a comic, tale, video, reel or anime series. | *Turn my photo into a ComicMe creation.* | `/picsart:comic` |
+| <img src="./assets/readme/uc-generate.gif" width="140" alt="A coffee shop ad with a barista serving lattes"> | **Generate media**<br>Make or edit images, video, voice, sound and music. | *Make an image, a video or audio from my prompt.* | `/picsart:generate-media` |
+
+<!-- use-cases:end -->
 
 ## Commands
 
 With the plugin, commands start with `/picsart:`. A skills-only install drops the prefix (`/reel`). Anything you type after a command wins over its defaults.
 
+<!-- commands:start -->
+
 | Command | What it does |
 |---|---|
-| **Getting going** | |
-| `/picsart:get-started` | Connect your account and see what Picsart can do |
-| `/picsart:assets` | See your videos, images, audio, characters and films |
-| **Films and stories** | |
-| `/picsart:script-to-film` | Make a short film from your own script, kept as written |
-| `/picsart:animatic` | Draft your short film as a voiced storyboard animatic, no video yet |
-| `/picsart:fix-film` | Fix a short film made here, from your notes with times |
-| `/picsart:story` | A vertical story episode, built in stages: slides, voice, video |
-| `/picsart:cartoon` | Cast a character and make a short animated scene |
-| `/picsart:explainer` | Explain one idea with a narrator and a diagram that draws itself |
-| `/picsart:character` | Make one AI character with no film, saved to your Assets |
-| `/picsart:comic` | Turn a photo into a comic, a tale, a video, a reel or an anime series |
-| **Your footage** | |
-| `/picsart:edit` | Edit your footage into one finished video |
+| **Edit your footage** | |
 | `/picsart:reel` | Cut your talking footage into one vertical short |
 | `/picsart:highlight` | A highlight reel: the best moments of your footage, back to back |
 | `/picsart:montage` | Join your clips and photos into one music-led short |
 | `/picsart:slideshow` | Turn your photos into a titled vertical slideshow |
 | `/picsart:lesson` | Cut a lesson filmed to camera into a short, one step at a time |
-| `/picsart:interview` | Edit an interview with B-roll, brief to delivery |
-| `/picsart:broll` | Cut B-roll under a voice-over, brief to delivery |
 | `/picsart:remix` | Copy a reference reel's structure onto your script, never its content |
-| `/picsart:recast-video` | Put your character or product into your own video |
-| **Clips** | |
-| `/picsart:clips` | Several standalone shorts from one podcast or interview |
-| `/picsart:clipper` | Clip a long video into standalone shorts |
-| `/picsart:channel-clips` | Clips from a long video or its link, in the look of a short you bring |
-| `/picsart:split-clips` | Split-screen podcast shorts in your channel's format |
+| `/picsart:edit` | Edit your footage into one finished video |
+| `/picsart:broll` | Cut B-roll under a voice-over, brief to delivery |
+| `/picsart:interview` | Edit an interview with B-roll, brief to delivery |
 | `/picsart:repost` | Repost a landscape video as a vertical one, the speaker kept in frame |
-| **Design and ads** | |
-| `/picsart:logo-reveal` | Animate your logo into a short logo reveal |
-| `/picsart:animated-ad` | Turn your logo and product photos into an animated ad |
-| `/picsart:swap-ad-content` | Swap new photos and text into your own animated ad or template |
-| `/picsart:screen-shorts` | Turn a screen recording into how-to shorts |
-| **Quick edits** | |
+| `/picsart:merge` | Join several clips into one file, in order |
+| `/picsart:fix-film` | Fix a short film made here, from your notes with times |
 | `/picsart:captions` | Add word-timed captions to your video in a bold style |
 | `/picsart:voiceover` | Add a voiceover to your video or script, in the language you pick |
-| `/picsart:relight` | Relight your video: a new light, time of day or weather |
+| **Make clips** | |
+| `/picsart:clips` | Several standalone shorts from one podcast or interview |
+| `/picsart:channel-clips` | Clips from a long video or its link, in the look of a short you bring |
+| `/picsart:split-clips` | Split-screen podcast shorts in your channel's format |
+| **Make screen videos** | |
+| `/picsart:screen-shorts` | Turn a screen recording into how-to shorts |
+| **Recast** | |
+| `/picsart:recast-video` | Put your character or product into your own video |
+| **Animate a design** | |
+| `/picsart:logo-reveal` | Animate your logo into a short logo reveal |
+| `/picsart:animated-ad` | Turn your logo and product photos into an animated ad |
+| **Make an explainer** | |
+| `/picsart:explainer` | Explain one idea with a narrator and a diagram that draws itself |
+| **Make a cartoon** | |
+| `/picsart:cartoon` | Cast a character and make a short animated scene |
+| **Recreate a video** | |
+| `/picsart:swap-ad-content` | Swap new photos and text into your own animated ad or template |
+| **Produce a short film** | |
+| `/picsart:animatic` | Draft your short film as a voiced storyboard animatic, no video yet |
+| `/picsart:script-to-film` | Make a short film from your own script, kept as written |
+| **Make a short drama** | |
+| `/picsart:story` | A vertical story episode, built in stages: slides, voice, video |
+| **Make comics** | |
+| `/picsart:comic` | Turn a photo into a comic, a tale, a video, a reel or an anime series |
+| **Make a character** | |
+| `/picsart:character` | Make one AI character with no film, saved to your Assets |
+| **Generate media** | |
 | `/picsart:product-background` | Put your product photo on a clean studio background |
 | `/picsart:upscale-photo` | Upscale a photo: bigger, sharper and cleaner |
-| `/picsart:merge` | Join several clips into one file, in order |
+| `/picsart:relight` | Relight your video: a new light, time of day or weather |
+| **Get started** | |
+| `/picsart:get-started` | Connect your account and see what Picsart can do |
+| **Browse assets** | |
+| `/picsart:assets` | See your videos, images, audio, characters and films |
+
+<!-- commands:end -->
 
 Every use case in the gallery is a command too, by its own name (for example `/picsart:movie-producer`).
 
