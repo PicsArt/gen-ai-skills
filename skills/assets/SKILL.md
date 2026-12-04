@@ -1,6 +1,6 @@
 ---
 name: assets
-description: Open the Picsart Assets panel on what the user made with Picsart - their videos, images, audio, characters and places from films and cartoons, film props and film projects - newest first, with previews, or on one kind or one film when they name it. Use when the user wants to see what they made ("show my assets", "my film characters", "my cartoon characters", "open the two-sisters film") or asks for the assets panel. Not for browsing Drive folders, and not for choosing a film's references for a generation.
+description: Open the Picsart Assets panel on what the user made - videos, images, audio, characters and places from films and cartoons, film props and film projects, newest first. Use for "show my assets", "my film characters" or the assets panel. Not for browsing Drive folders, and not for choosing a film's references.
 metadata:
   title: Browse assets
   short-description: See your videos, images, audio, characters and films
@@ -37,7 +37,7 @@ Call `picsart_asset_show`, read-only and free:
   its name among the projects it returns; while none fits and the reply says `hasNext`, call it
   again with the next `page`. Then call it with that project's `uid` as `projectUid`, and with
   `type` too when they asked for one kind of that film ("the characters of the garage film").
-  When two films fit the name, ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) which one, with their names as the options. When no page
+  When two films fit the name, ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it, found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) which one, with their names as the options. When no page
   has it, say in one line that no film has that name, and stop.
 
 Give a `projectUid` only as a `type: "project"` reply gave it, or as the project folder of the

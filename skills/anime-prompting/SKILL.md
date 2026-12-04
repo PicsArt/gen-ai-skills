@@ -37,19 +37,37 @@ them: generate the sign or surface blank, then add the words as a text layer.
   the captions are removed too. Check that they are gone; a model that keeps them redraws them as
   garbled letters.
 - Check every result for lettering before the user judges it (Check before you show it).
-  Generate key frames and clips with `technical: true`, so the progress card does not show them
-  before that check, then SHOW the ones that pass.
+  Generate every anime picture and clip with `technical: true` and asynchronously (never
+  `async: false`, whose result shows at once), key frames, drafts and a standalone image alike, so the progress card does not show it before that check, then SHOW
+  the ones that pass. A paid take that fails the check is still reported: name it, what it cost
+  and what failed, and never leave it unmentioned. Where generation goes through a plan whose
+  result card shows the take before you can check it (`technical` does not apply there), check
+  it next, before you present or reuse it, and name any lettering found.
 
 ## The look is the user's choice
 
-"Anime" means different looks to different people. Unless the user named one, ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) which look
-before the first paid call: offer the looks in the table under The prompt, in four lines, each in
-one line of what it looks like, with modern TV anime marked recommended. In the same question,
-offer to see the look on a key frame before any video ("Key frame first (recommended)" or
-"Straight to video"): the key frame is a still the user asks for, so picsart-video-rules's
-SPEND rule 8 allows it. Their answer sets the style line for the whole job. When they cannot say
-which look, draft one key frame per look with `items` (one prompt each, its own style line) and
-let them pick by eye.
+"Anime" means different looks to different people. Unless the user named one, ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it, found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) which look
+before the first paid call: offer four looks from the looks table below (modern TV anime marked
+recommended, 1990s cel anime, painted anime film, pastel anime), each in one line of what it
+looks like; early digital anime is taken when the user names it. Four options fit every host's
+question card, `picsart_ask` and its text fallback alike. For a video, put a second question
+in the same call's `next`, not among the look options: whether to see the look on a key frame
+before any video ("Key frame first (recommended)" or "Straight to video"); the key frame is a
+still the user asks for, so picsart-video-rules's SPEND rule 8 allows it. Their answer sets the
+style line for the whole job. When they cannot say which look and chose "Key frame first" (or
+asked for an image), offer to draft one key frame per look with `items` (one prompt each, its
+own style line) and let them pick by eye; after "Straight to video", keep the look they picked,
+take the recommended one only when they left the look open, and buy no stills.
+
+After "Straight to video" there is no key frame. With no photo, footage or voice recording, the clip is generated
+from the prompt alone on a text-to-video model (`inputType: "t2v"`): the subject and place, the
+chosen look's style line, the face design and the no-text line. With the user's photo, or a
+frontal frame of their footage, that picture goes in as a reference (`imageUrls`), never as an
+exact start frame (`extra.startFrame`): an exact start frame opens the clip on the unstyled photo,
+with any logo or lettering it holds. A model whose `imageUrls` is its start image (as
+`picsart_model_params` describes it) counts as an exact start frame: pick one that takes the
+picture as a reference. A voice recording alone goes in as the model's audio reference, on a
+model that takes one with no picture. Every route below then reads "key frame" as that reference.
 
 ## The key frame comes first
 
@@ -64,11 +82,14 @@ frame, and every later call takes it as a reference.
    of {the chosen look}, fully stylised, not a realistic redraw. Keep the same person, pose,
    framing and expression", then the face design, the character line, the chosen look's style
    line and the no-text line. Draft two (`count: 2`) and show them beside the source frame, then
-   ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) which one, or what to change. No video is generated while a key frame waits for the
+   ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it, found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) which one, or what to change. No video is generated while a key frame waits for the
    user's approval: a frame costs a fraction of a video, and every video copies its look.
 3. Keep the picked frame's URL for every call that follows, in the input the chosen model
-   declares for it in `picsart_model_params`: `imageUrls` for a reference, or a start frame such
-   as `extra.startFrame` where the model takes one.
+   declares for it in `picsart_model_params`. An approved key frame the clip must open on goes in
+   the model's exact start frame field (`extra.startFrame` on Seedance 2.5, with
+   `aspectRatio: "adaptive"`, when the call has no other reference media); otherwise it goes in
+   `imageUrls` as a reference. A video edit model takes it in the field it declares for one
+   (`imageUrls`, or `extra.startFrame` where the editor declares that instead).
 
 A photo redrawn with only "anime" and a line-and-shading style keeps its real proportions and
 reads as a comic-book redraw, not anime. Name the anime face design every time: large eyes with
@@ -76,6 +97,15 @@ layered highlights, the nose a small tick of shadow, a small simple mouth, a sof
 and hair drawn as clumps with sharp tips, one hard shadow shape and one shine band.
 
 A film with several characters or places gives each one its own approved frame the same way.
+
+Inside a film or a series (movie-producer, make-short-drama) the use case's own look step is the
+only look approval: the chosen anime treatment is its style, no separate look question or key
+frame is asked, and its cast references compile with the treatment as `reference.customMedium` in
+`picsart_film_compile_prompt`, so the sheets are drawn in it rather than live action. This
+skill's prompt lines and lettering check still apply to every still and shot it makes, except its
+internal room maps, whose wall labels stay. On a scene picture or animatic panel whose model takes a
+negative prompt, drop the compiler's medium words (cartoon, anime, illustration, painting) from it
+and keep its lettering words.
 
 ## The prompt, in four lines
 
@@ -108,7 +138,7 @@ the catalog changes, so pick from what it lists today (`picsart_model_catalog`, 
 
 | Route | What it keeps | What it loses | Fits |
 |---|---|---|---|
-| **Restyle the footage**: a video edit model with the source as `videoUrl` and the key frame in `imageUrls` | the real performance: head moves, gestures, the mouth on the real words, the cuts and zooms | style strength; identity and lines drift late in a clip; flicker at hair and hands | a person talking to camera; anything whose timing must match |
+| **Restyle the footage**: a video edit model with the source as `videoUrl` and the key frame in the reference field it declares (`imageUrls` or `extra.startFrame`) | the real performance: head moves, gestures, the mouth on the real words, the cuts and zooms | style strength; identity and lines drift late in a clip; flicker at hair and hands | a person talking to camera; anything whose timing must match |
 | **Animate the key frame on its voice**: a talking-portrait model with the key frame and the speech audio | a steady drawn style and a clean face | the real body motion and gestures, rebuilt from one still; cuts and zooms | a short line where the style matters more than the gestures |
 | **Animate the key frame from a prompt**: an image-to-video model with the key frame as start frame | the style | the real motion; speech must be lip-synced afterwards | a shot with no one speaking |
 
@@ -132,6 +162,16 @@ are new; say so when you show it.
   or is missing: the voice is never regenerated.
 
 ## Lip-sync on a drawn face
+
+A speaking clip generated from a picture or a prompt (not a restyle) keeps the model's own audio
+for every spoken sentence, with its audio on. Scripted lines are written in the prompt and voiced
+by the model. A user's own recording goes in as the model's audio reference, on a model that
+declares one; on Seedance 2.5 an audio reference cannot sit with `extra.startFrame`, so the key
+frame then goes first in `imageUrls`, named "IMAGE 1 - START FRAME" in the prompt.
+A clip generated silent (`generateAudio: false`) with the voice laid on afterwards always drifts
+off the lips, because nothing timed the mouth to those words; tell the user so before that route,
+never after. Laying sound on afterwards is fine only where the mouth already matches it (the
+restyle) or for music and effects under the voice.
 
 A lip-sync pass over a drawn face can paint a photographic mouth and teeth onto it. Prefer a route
 that keeps the original mouth (the restyle). When a talking-portrait model is used, give it a
