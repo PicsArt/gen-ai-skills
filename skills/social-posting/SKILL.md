@@ -13,9 +13,11 @@ credits.
 
 ## When it runs
 
-After the use case delivered a final video or image and the user approved it, offer posting once,
-in one line beside the delivery: where it could go and that nothing goes out until they press the
-preview's button. A no, or no answer, ends it; never offer again for that post. When the user
+After the use case delivered a final video or image and the user approved it, posting is the
+first next step you offer, in one line: where it could go and that nothing goes out until they
+press the preview's button. It comes back with every new final version (a sharper one, one with
+sound) until the user posts it or says they do not want to post it; choosing another next step is
+not a no. When the user
 asks to post, publish or schedule a delivered video or image on their own, run the steps without the offer.
 A use case that sets its own posting keeps it, as its own skill says: make-clips offers posting in
 its `channel-clips` job

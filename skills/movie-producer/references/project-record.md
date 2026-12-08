@@ -123,7 +123,7 @@ remembered: "locked" is true when the asset's row says so, not when you recall s
   cuts between walls, with or without an animatic, and the opening scene picture only with one
   (`map` is null when no room map is needed); it is null for a place in one run. `geography` is the location line shared by the scene's prompts. These
   are stage 5's location references, independent of any storyboard or animatic.
-- `mode` is `film`, or `ad` for an ad on the light path: a resume of an `ad` record never opens the
+- `mode` is `film`, or `ad` for an ad or short scripted video made in make-scripted-video: a resume of an `ad` record continues there and never opens the
   setup, model or shot-list boards. An absent `mode` is `film`.
 - `animaticChoice` is `"animatic"`, `"straight"` or null: the user's answer to picsart-video-rules's
   SPEND rule 8 question for a film over 30 s where an animatic pays off. Null until asked (or never

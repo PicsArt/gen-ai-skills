@@ -137,6 +137,8 @@ folded wing waving, and lifting it shows the torn rim it lay on.
   beak-to-eye distance, place it at the eye.
 - Swap the drawings every wingbeat (0.1 s), glide in on raised wings, and change to the standing pieces just
   before the feet touch. The cut wing only folds the last few degrees on landing.
+- Save it once, standing pieces and flight pictures in one scene, as
+  [Rules every style shares](../SKILL.md#rules-every-style-shares) says; never only inside the story.
 
 ## Sets and props
 

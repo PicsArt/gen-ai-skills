@@ -17,13 +17,14 @@ grade → export once → masters → archive.** Read `references/delivery.md` b
 
 Runs are shot as drafts (film-shot-generation), so the approved cut is finished before colour.
 **The finish comes only after the user approves the draft cut, on its own quote and its own yes**:
-the draft batch's quote showed it as an estimate, never as bought. Ask once: ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) whether the
+the draft batch's quote showed it as an estimate, never as bought. Ask once: ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it, found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) whether the
 drafts are good enough for where the film goes, with the finish of every approved take priced
 beside them: finish them, or keep the drafts. **That one question is the finish's quote and its
 yes**; keeping the drafts skips this section. Only a model shot at its finish settings (no draft
 setting and no lower resolution) has nothing to finish.
 
-The finish, per take, in this order of preference:
+The finish, per take, in this order of preference, unless the user takes the cheaper upscale that
+film-shot-generation's `references/credit-offer.md` offers (it keeps the draft exactly):
 
 - **A draft that returned a `finalizeDraft` handle** (Seedance 2.5): send its arguments unchanged,
   with the draft's prompt. It renders the same take at the finish settings instead of a fresh
@@ -39,8 +40,10 @@ The finish, per take, in this order of preference:
 Every approved take is finished in one batch, on that one yes, and a repair made during the draft
 review is finished with the rest. Upscale first, then texture, then grade: every correction
 touches the highest-resolution pixels. Then re-assemble the locked cut at the finish size
-(film-cutting), with the user's trims unchanged. A cut with a fresh roll in it is shown once more
-before colour: its differences from the approved draft are the user's to see.
+(film-cutting), with the user's trims unchanged, and show that cut once more, as one video, before
+colour: every finish, an upscale included. The finished cut is what the user paid for, never the
+separate finished takes; with a fresh roll in it, its differences from the approved draft are the
+user's to see.
 
 ## Colour: match, then grade
 

@@ -41,8 +41,8 @@ by hand; asking the runtime, frame or ending as a round of questions before the 
 - [ ] The thing the story is about is seen in the first scene; no camera or film words.
 - [ ] Nothing contradicts what the user's brief fixed.
 - [ ] The user said yes to this text (a pick on the model board with no note counts).
-- [ ] `model_choice_feedback` arrived; the model, its take ceiling and its edit and extend siblings
-      are recorded.
+- [ ] `model_choice_feedback` arrived, or, with one surviving model, the user said yes to it; the
+      model, its take ceiling and its edit and extend siblings are recorded.
 
 Common mistakes: approving a story the user has not read; picking the model silently. How a story
 note is answered, and the writing traps, are film-story-writing's.

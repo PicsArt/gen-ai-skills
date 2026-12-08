@@ -220,23 +220,24 @@ Use cases, the entry points a user asks for:
 
 | Skill | Description |
 |---|---|
-| [`animate-design`](./skills/animate-design) | Turn static material into a real motion-designed video. |
-| [`animated-explainer`](./skills/animated-explainer) | Make an animated explainer you can edit afterwards: one idea made clear by narration and drawn or built 2D or 3D animation (a diagram, objects, numbers, a host character) that grows as each part is named, not generated video. |
-| [`animated-story`](./skills/animated-story) | Make an animated story you can edit afterwards: drawn or built 2D or 3D animation, with characters, objects or just shapes, played as a scene, not generated video. |
-| [`assets`](./skills/assets) | Open the Picsart Assets panel on what the user made with Picsart. |
+| [`animate-design`](./skills/animate-design) | Turn a Figma design or the user's own assets (photos, logos, screens, frames) into a motion-designed video. |
+| [`animated-explainer`](./skills/animated-explainer) | Make an animated explainer you can edit afterwards. |
+| [`animated-story`](./skills/animated-story) | Make an animated story you can edit afterwards. |
+| [`assets`](./skills/assets) | Open the Picsart Assets panel on what the user made. |
 | [`dub-video`](./skills/dub-video) | Dub the user's own video into one or more other languages. |
-| [`edit-footage`](./skills/edit-footage) | Make videos from the user's own footage, or copy a reel's structure onto their script. |
-| [`generate-media`](./skills/generate-media) | Make an image, video, voice line, sound or song from a prompt; edit a picture or product photo. |
+| [`edit-footage`](./skills/edit-footage) | Edit the user's own footage into a video, or copy a reel's structure onto their script. |
+| [`generate-media`](./skills/generate-media) | Make an image, video, voice, sound or song from a prompt, or edit media. |
 | [`get-started`](./skills/get-started) | Get started with Picsart Video. |
 | [`make-character`](./skills/make-character) | Make one AI character with no film. |
 | [`make-clips`](./skills/make-clips) | Cut one long video into several standalone clips. |
 | [`make-comics`](./skills/make-comics) | Turn a photo into a ComicMe creation. |
-| [`make-creature`](./skills/make-creature) | Design an original creature or monster and show it being made. |
+| [`make-creature`](./skills/make-creature) | Design an original creature or monster, epic or cute, and show it being made. |
 | [`make-screen-videos`](./skills/make-screen-videos) | Turn a screen recording of an app or site into videos. |
+| [`make-scripted-video`](./skills/make-scripted-video) | Make a video ad, or any short video that tells a story or follows a script, in any genre or style. |
 | [`make-short-drama`](./skills/make-short-drama) | Make a vertical drama series, pilot or episode with a recurring cast. |
-| [`movie-producer`](./skills/movie-producer) | Make a short narrative film from a story, with recurring characters, one look and approved cast/location references, then draft video and a reviewed cut. |
-| [`recast`](./skills/recast) | Put the user's own characters, people or things into a video of theirs with Recast. |
-| [`recreate-video`](./skills/recreate-video) | Rebuild a reference video as an editable animated scene that moves and looks like it. |
+| [`movie-producer`](./skills/movie-producer) | Make a film or movie when the user asks for one, from a story or script, with an animatic when it pays off, or continue a film. |
+| [`recast`](./skills/recast) | Put the user's own characters, people or products into a video of theirs with Recast. |
+| [`recreate-video`](./skills/recreate-video) | Rebuild a reference video as an editable animated scene with the same layout, timing and motion, with the user's own photos and text in place of the original's. |
 
 Skills the use cases load:
 

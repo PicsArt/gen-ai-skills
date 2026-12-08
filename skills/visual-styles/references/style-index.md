@@ -130,7 +130,10 @@ may appear. Draw every character the story asks for the same way.
 ## Category chips each use case shows
 
 The picker's chips. The first chip is `Recommended`, selected on open; then one chip per name in this table, then
-`Other styles` last. Every row is still on the board.
+`Other styles` last. A board holds only the rows its use case offers, filtered before any chip or recommendation:
+`animated-story` every `film` row and never a `graphic` one; `animated-explainer` every `graphic` row plus the three
+film rows its style step names (`stick-explainer`, `line-boil-sketch`, `one-line`). Every row that filter keeps is on
+the board, and a text fallback lists the same rows, never others.
 
 - **The table.** A cell holds the chip NAME a category takes on that use case's board; a blank cell means
   `Other styles`. Categories that share a chip name merge into one chip. This table is the one place the pairs live.
