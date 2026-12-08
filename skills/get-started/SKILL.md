@@ -1,6 +1,6 @@
 ---
 name: get-started
-description: Get started with Picsart Video - check that your Picsart account is connected and how many credits you have, open Picsart beside the conversation where the host can, and see what you can make and edit. Use when the user has just installed Picsart or Picsart Video, asks to set it up, asks what it can do, or asks how to get started.
+description: Get started with Picsart Video - check the Picsart account and its credits, open Picsart beside the conversation where the host can, and see what it can make. Use when the user has just installed Picsart or Picsart Video, asks to set it up, or asks what it can do.
 metadata:
   uses: open-picsart-app
   optional: open-picsart-app
@@ -59,8 +59,7 @@ user (picsart-video-rules's Tools).
   Picsart, make folders, move and delete (a deleted file goes to the trash first).
   The `picsart_drive_*` tools do this (`picsart_drive_list`, `picsart_drive_create_folder`,
   `picsart_drive_move`, `picsart_drive_delete`). When they bring a file of their own, it comes in with
-  `picsart_drive_upload_ask`. Their saved characters, locations, templates and looks (scene documents)
-  open in the same browser with `picsart_scene_library_list`.
+  `picsart_drive_upload_ask`. Their saved cartoon characters and places show in their Assets.
 - **Create.** Images, videos and audio from a prompt, with a choice of models. They can pick a
   model themselves (`picsart_model_show`), and every creation is quoted before anything is
   charged (`picsart_preflight`, then picsart-video-rules's SPEND).
@@ -97,5 +96,5 @@ are here: look at the skills you have, not at this list. Today they can include:
   clips, each one moment, with captions;
 - `make-comics`: a photo of a person becomes a ComicMe comic, tale, video comic, video tale, reel or anime series.
 
-ASK (with `picsart_ask`, found as picsart-video-rules says, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first; then your host's own question tool, such as AskUserQuestion; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) with 2–4 of them, plus "Just explore". On a use case, start it by its name, from its first
+ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it, found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) with 2–4 of them, plus "Just explore". On a use case, start it by its name, from its first
 stage. On "Just explore", invite them to ask for anything from stage 3, and end the turn.

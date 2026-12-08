@@ -45,9 +45,11 @@ Its answer, `character_chooser_feedback`, has one entry per @tag:
 
 - **`story`** — keep your descriptor.
 - **`preset` with `saved`** — reuse that saved asset as the user’s sheet; compile no sheet and spend nothing.
-- **`preset` without `saved`** — it has no sheet yet. Include its credit cost in the quote, compile with the answer’s `sheetModel`, then save it under the preset’s own name so a later pick reuses it.
-- **`preset` without `saved`** or **`person`** — the answer carries the look as `reference`: pass it unchanged as
-  that character's `reference` on `picsart_film_compile_prompt`. A `person` is a character the
+- **`preset` with neither `saved` nor `changes`** — it has no sheet yet. Include its credit cost in the quote, compile with the answer’s `sheetModel`, then save it under the preset’s own name so a later pick reuses it.
+- **`preset` without `saved`** or **`person`** — the answer carries the look as `reference`: pass it as
+  that character's `reference` on `picsart_film_compile_prompt`, unchanged unless the preset carries `changes` (then
+  written over it first, as the next bullet says); the `fromStory` paths below are added either way, except a path
+  the `changes` already set, which keeps the user's words. A `person` is a character the
   user built on the board: a person, and any of their features, face and hair, outfit, accessories
   and body, already joined into that one `reference`. It holds who they are, how they
   look (an animal's species and coat, the face, the build) and what they wear and hold. Add from
@@ -56,6 +58,31 @@ Its answer, `character_chooser_feedback`, has one entry per @tag:
   look was picked — and `outfit` when no clothes were picked. Accessories picked without clothes
   are already in `faceAndOutfit`: keep them there. A field you add replaces the preset's. Presets carry no voice: the voice line
   stays yours. The descriptor you save is that `reference` in your own line keys, plus the voice.
+- **`preset` with `changes`** — the user picked that look and wrote what to change about it, one
+  `key: text` per line (`face`, `hair`, `outfit`, `voice`…). It never carries `saved`: the changed
+  look is a new sheet. Write each line over the matching part of `reference` before you pass it on
+  (face and hair into `identity` and `faceAndOutfit`, clothes into `outfit`, the voice into your
+  voice line), quote the sheet's credit cost, and save it under the character's own name, never the
+  preset's, so the next pick of that preset still gets the look unchanged.
+- **`saved`** — one of the user's own saved characters (`saved.assetId`): with no `changes`, reuse that
+  sheet as it is; compile no sheet and spend nothing. With `changes` (`key: text` per line, rewritten
+  from what it was saved as), it is a new version of that character. Read its locked manifest with
+  `picsart_asset_list`, passing `saved.projectFolderUid` when the answer has it (the entry whose
+  `assetId` matches; its descriptor, views, tag and `sheetVersion`). An `outfit` or `voice` change
+  alone: write it over those lines and compile the sheet with `reference.usePhoto: true` and its views
+  in `imageUrls`, or its `portraitUrl` when it was saved with no views. A `face` or `hair` change is
+  made on the picture first, since a sheet compiled from the old views keeps their face and hair:
+  change the close-up (or the portrait) with an image edit model, quoted, then compile the sheet with
+  `usePhoto` and only that edited picture in `imageUrls`, never the old views beside it. Its saved voice
+  stays as it was unless a `voice` line changed it.
+  Write every changed line into its descriptor, quote the credit cost, and save under the same `tag`
+  and `projectFolderUid` as the next `sheetVersion`, never over the version they picked.
+- **`photo`** — the user brought a photo of the real person (`photo.url`, uploaded or picked from
+  their images). The photo IS the character, never inspiration for a lookalike: probe it with
+  `picsart_media_probe`, keep it as it came, and generate only the views it lacks (a profile, then
+  the sheet) with `reference.usePhoto: true` and `photo.url` in `imageUrls`. Quote their credit
+  cost first. Its `changes` (`outfit`, `voice`) go into those generated views and your voice line,
+  never onto the photo.
 - **`describe`** — rewrite the descriptor from the user's words. Keep your voice line and every line
   the words leave unsaid.
 

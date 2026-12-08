@@ -17,12 +17,11 @@ A sheet the user draws follows the same layout.
 - [The builder contract](#the-builder-contract)
 - [Prompt to walk](#prompt-to-walk-tool-calls-only)
 - [Hands and mouths](#hands-and-mouths-separate-sets)
-- [Review the body picture](#review-the-body-picture-before-the-user-sees-it)
 
 ## Flow
 
-brief → turnaround sheet → picture check → review → hand and mouth sets → review → rig build → the user approves the
-character in action (or the picture first, only when the use case asks for it).
+Check the turnaround sheet against the brief. If the character needs separate hand or mouth drawings, make and review
+those sets. The user reviews the built character in action. Show the flat picture first only when the use case calls for it.
 
 - The brief names the style in words and numbers (hand length, leg length, proportions). Proportions are the style's: chibi,
   animal, robot and stylised adult each differ.
@@ -139,23 +138,36 @@ The picture is never regenerated for these, only for broken art, and then once a
 
 ## The picture check
 
-Before any rig build, run `picsart_scene_build_model` with `character: {svg, check: true}` on the sheet. It builds nothing and returns
-`pictureCheck` (its `path` names the image): an image of each view split into three columns (the body, the near limbs alone, the far limbs alone) and a
-`pass` or fail per check:
+Before building a biped rig, run `picsart_scene_build_model` once on the whole sheet with `character: {svg, check: true}`
+(use `svgUrl` for a hosted sheet). Read every view’s named results in `pictureCheck.views`:
 
-- every part present and complete; a limb drawn as a stroke-only tube (`fill="none"` plus a stroke width, as an image model
-  draws a rubber-hose limb) counts: the check and the builder both read it as the closed outline of its own stroke (width,
-  caps, joins) filled with the stroke colour. A limb with a fill keeps its drawing; a dashed or tapered stroke is not a tube
-  and the part is named missing;
-- every joint marker inside a part, or inside the garment covering it;
-- the far arm's width against the near arm's;
-- the hair and `hairBack` closed;
-- the head group found.
+- `parts`: the required body and limb groups have painted shapes. A solid stroke-only limb counts through its stroke
+  outline, width, caps and joins. A dashed or tapered stroke does not count as a tube.
+- `joints`: each joint marker is in reach of an adjoining part or its covering garment.
+- `farArmWidth`, `hairClosed`, `headGroup`: the far arm has enough width against the near arm, named hair
+  shapes are closed, and the head group was found.
 
-Open the image and look at it; the checks do not replace the look. A wrong near or far split, a limb in the wrong place, or
-a missing part shows at once. A failed check is fixed on the drawing
-(regenerate the sheet once for broken art),
-then the check is run again.
+Inspect the returned image once (open `pictureCheck.url` if the inline image is absent). Each row shows one view,
+with the body, near limbs and far limbs in separate columns and the markers hidden. Use those columns together:
+
+- Check that limbs are whole and assigned to the intended side. In turned views the near arm lies over the torso,
+  the far arm behind it. Check the neck under the collar, the closed mouth inside the head, and the three-quarter
+  shoulders narrower than the front’s.
+- Look for paint duplicated away from a joint and for missing cloth or skin at a join. Keep open background
+  that belongs to the silhouette. Judge ink against the part’s fill (a dark coat can have a dark outline).
+- Compare proportions with the brief across views (landmarks within ±0.03), and size with the approved picture when there is one.
+
+Use the source sheet for what the marker-free image cannot show: group ids against the brief, socket markers on their
+parts, and joints at the intended overlap of both pieces. Each limb follows the line between its markers, measures one
+to about one and a half marker distances, and the forearm ends at the wrist. In front, the shoulder marker and the rounded
+top of the upper arm belong at the torso’s side edge. The joint check can accept a marker inside the chest.
+
+Fix failed checks on the drawing. Follow Flow for visible defects and minor wobbles.
+Regenerate once for broken art.
+After a sheet edit, run the whole-sheet check on the changed SVG. Read any new failures and inspect the edited parts,
+their joins and affected views. A replacement drawing needs the full inspection. Once the rig is built, use the raised
+arm in its action test to see whether the shoulder pivots at the torso edge or sweeps across the chest. Check new joint
+geometry in motion there. If the drawn shoulder is wrong, redraw the arm top at the edge and keep its marker on it.
 
 ## The builder contract
 
@@ -185,13 +197,13 @@ Do not ask the image model for them.
 
 A finger pose cannot be made by deforming one hand, so each hand pose and each mouth shape is its own drawing,
 generated
-after the body picture is approved and swapped by the rig per action.
+from the checked body picture and swapped by the rig per action. Use the approved version when the use case reviews the picture first.
 
 - Hand poses: relaxed (back, palm), open (palm, back), fist, point, wave, hold, thumbs-up; the point pose angles the
   index finger forward (a lone upright index finger can read as rude). Mouth shapes: closed, the vowel and consonant
   shapes the speech needs (A, E, O, U, F, M, L), smile, surprise.
-- Same style, line weight and colours as the approved body. Each hand starts at the wrist point of the approved hand,
-  its wrist end no wider than the forearm's end and cut flat; give each pose its own length against the approved hand
+- Same style, line weight and colours as the body picture. Each hand starts at the wrist point of the hand on the sheet,
+  its wrist end no wider than the forearm's end and cut flat; give each pose its own length against that hand
   (open hands longer, a fist shorter) and check it.
 - A hand set has a wrist marker per hand and a mouth set a marker at each mouth's centre; every drawing is its own group.
 - The rig blends the hand drawings as path morphs on one hand: it takes five poses (spread: the open hand and the wave; point; fist; grip: the hold; thumbs-up),
@@ -206,25 +218,6 @@ after the body picture is approved and swapped by the rig per action.
 - Check the topology before the build, and look at the interpolated silhouettes before the user approves the set. When a
   pose fails, ask again for that pose only, with the same template.
 - The far hand is the near hand darkened, not a second drawing.
-
-## Review the body picture before the user sees it
-
-Fix every high defect first:
-
-- every part present and non-empty, no id outside the brief;
-- every marker present and inside both parts it joins;
-- each limb's drawn axis along its two markers, its length between one and about one and a half marker distances;
-- landmarks within ±0.03 of the brief, the same across views;
-- no shape drawn twice: two parts painting the same colour away from their joint;
-- the three-quarter shoulders clearly narrower than the front's;
-- the front view's upper arms hang from the torso's side edge, their rounded top ends at the edge and the shoulder markers on those ends. The build copies the markers as drawn and does not check this: an arm painted over the chest pivots there, so a raised arm sweeps across the body (a bear drawn with arm tops 30 px inside the apron edge did). Raise the arms in a test render and redraw the arm tops at the torso edge; never move the markers to hide it;
-- the picture check's near and far split reads right: near limbs over the torso, far limbs behind, the closed mouth inside the head;
-- the limb ends at the wrist, never past it;
-- background between a limb and the body is not a gap (a jacket's open space is its silhouette): a gap is a defect only where the original drawing shows cloth or skin, and nothing is added to fill one;
-- size against the approved picture (see the flow).
-
-Judge ink relative to the part's own fill, never an absolute darkness (a dark coat is not outline). A metric that passes
-on the picture at rest can still fail the lifted arm: check any new geometry rule with the arm raised and by eye.
 
 ## A four-legged animal sheet (`family: "quadruped"`)
 

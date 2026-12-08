@@ -6,7 +6,9 @@ restyling.
 
 ## Finish
 
-A light grain and vignette on one `scene_ref` of the whole film (see "Build with the tools"); motion at the scene's own rate.
+Keep the flat colours clean and evenly lit to the edges of the frame. Leave grain and vignette off
+by default. Play the animation at the scene's own rate. If the user requests a vintage film print,
+apply the [vintage finish](#when-the-user-requests-a-vintage-film-print) before validating and previewing the film.
 
 ## Palette
 
@@ -49,8 +51,14 @@ weight as the drawings. Captions in a plain bold sans.
 ## Build with the tools
 
 Place the library character, play its `content.animation` actions in order, put the place behind it as shape
-layers or a `scene_ref` of a place scene. A finish look (light grain, vignette) goes on one `scene_ref` of the
-whole film, never on a shape layer. Validate, preview, then `picsart_scene_contact_sheet` the clip.
+layers or a `scene_ref` of a place scene. Validate, preview, then `picsart_scene_contact_sheet` the clip.
+
+### When the user requests a vintage film print
+
+Place the drawn scene in `assets` as a `scene` asset. Put this look on the single `scene_ref` layer that
+shows it, so the grain and vignette cover the whole picture.
+
+Set its `looks` to `[{ "look": "analog_film_finish", "params": { "grain": 0.15, "vignette": 0.3, "dust": 0 } }]`.
 
 ## Do / don't
 
