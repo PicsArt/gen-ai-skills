@@ -27,6 +27,16 @@ preview, never an approval.
 
 The editor's approval comes as its `approved` verdict (the Accept button) or as a chat message.
 
+## Work to read before a question
+
+The Claude apps fold text written between tool calls into a short summary, and on a phone a
+question can cover the text above it. So a script, story, plan or list of ideas the user must read
+to choose is never written just before ASK or a board in the same turn. Where the app offers a tool
+that sends the user a message in full (`SendUserMessage`), send the work with it, then ASK or open
+the board. Otherwise end the turn with the work as your last message, closing with one line on how
+to go on ("Reply OK, or tell me what to change"). The user's reply is the answer: OK approves the
+work, a note changes it. Then ASK or open the board for what is still open, as the step says.
+
 ## When a board is not drawn
 
 If a board other than the editor errors twice, or the user says they cannot see it, carry its

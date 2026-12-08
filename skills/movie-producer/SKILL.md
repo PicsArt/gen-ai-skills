@@ -156,7 +156,8 @@ each card's own palette has to fit.
 you inferred ("two faces and one garage") rather than asking for it. Show the track's after-watch questions under the
 story, for correction: they are what the user and the cold watch are asked after each draft.
 
-**The model, in the same turn.** The film's video model is `seedance-2.5`. Drop a candidate only when
+**The model, in the same turn**, or in the next one where picsart-video-rules's `references/HOST.md` has the
+story shown on its own first. The film's video model is `seedance-2.5`. Drop a candidate only when
 its params cannot hold the film's frame or its runs (film-shot-generation's model steps 2 and 3);
 choose another only then, or when the user names one. Ask as the credit offer says
 (film-shot-generation's `references/credit-offer.md`): the recommended model first with the film's
@@ -165,10 +166,13 @@ specs. When only one model is left, after the frame and runs and after the credi
 filters, ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it, found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) a plain yes on it, with More ways to save beside it, instead of opening the board.
 
 Where the host draws `picsart_model_choose`, open it under the story with the candidates that
-survive, in that order, the first one `candidates[].recommended`.
+survive, in that order, the first one `candidates[].recommended`. The user reads the story before the
+board opens, as picsart-video-rules's `references/HOST.md` says.
 
-- The pick is the story's yes unless the user sends a note with it. A note about what happens is
-  answered as film-story-writing says, and the rewritten paragraph is shown again with the model board.
+- The pick is the story's yes unless the user sends a note with it. Where the story was shown on its own
+  first, the user's reply to it is its yes or its note, and the model is asked after it, as above. A note about what happens is
+  answered as film-story-writing says, and the rewritten paragraph is shown again as the first was: on its
+  own first where that is the rule, its yes waited for, then the model is asked as above.
 - On the pick, record the model, its take ceiling and its edit and extend siblings, as film-shot-generation
   finds them. One model for the whole film. A Seedance pick (`seedance-…`) also brings in the `sd25-pe`
   skill for Seedance 2.5 or `sd2-pe` for Seedance 2.0, as film-shot-generation's Seedance reference says.
