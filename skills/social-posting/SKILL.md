@@ -13,9 +13,10 @@ credits.
 
 ## When it runs
 
-After the use case delivered a final video or image and the user approved it, posting is the
-first next step you offer, in one line: where it could go and that nothing goes out until they
-press the preview's button. It comes back with every new final version (a sharper one, one with
+After any use case delivered a final video or image made to be seen, never a part of the work (a
+character sheet, a voice, a sound), and the user approved it, posting is the first next step you
+offer, in one line: where it could go and that nothing goes out until they press the preview's
+button. It comes back with every new final version (a sharper one, one with
 sound) until the user posts it or says they do not want to post it; choosing another next step is
 not a no. When the user
 asks to post, publish or schedule a delivered video or image on their own, run the steps without the offer.
@@ -24,10 +25,11 @@ its `channel-clips` job
 , and recast posts from its board's Post button
 .
 
-Offer it only where the app draws the post preview and the connect panel: both
-`picsart_social_post_preview` and `picsart_social_connect` are among your tools and nothing in
-the app's own notes says otherwise. An app that cannot draw them gets no offer; the file is ready
-to post by hand, and one line says so when the user asks to post.
+Offer or post only a final on a Picsart-hosted HTTPS URL, and only where the app draws the post
+preview and the connect panel: both `picsart_social_post_preview` and `picsart_social_connect` are
+among your tools and nothing in the app's own notes says otherwise. Anything else, a master kept on
+the user's computer too, gets no offer and no preview: the user posts the file by hand, and one line
+says so when they ask to post.
 
 A post is outward-facing: never open a preview the user did not say yes to, and never press its
 buttons for them. Never before delivery: a draft or a preview export is not a final.
