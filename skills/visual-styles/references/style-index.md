@@ -142,10 +142,10 @@ the board, and a text fallback lists the same rows, never others.
   what is left goes under `Other styles`. A board never shows a chip with 1 to 3 cards, and a chip with no cards is
   not shown.
 - **Order.** The widget orders chips by first appearance in the cards, so card order is chip order: the cards go in
-  the table's chip order for that use case (the classic cartoon stays the first card on a film board), every
+  the table's chip order for that use case (on a film board with no story yet the classic cartoon is the first card and the first recommended id), every
   `Other styles` card after all the others.
 - **Recommended.** Mark 4 to 6 cards `recommended` (a request that names a style puts the named style first, 4 to 6
-  in all). A picker with no recommended cards opens on its first category.
+  in all); the first recommended id is the best match and, once the story is known, the default when the user skips. A picker with no recommended cards opens on its first category.
 - `Other styles` and `Recommended` are board labels only, never a category in this index.
 
 | category | animated-story | animated-explainer |
@@ -160,7 +160,7 @@ the board, and a text fallback lists the same rows, never others.
 | Toy, 3D & Technical |  | Toy, 3D & Technical |
 | Screen & Broadcast |  | Screen & Broadcast |
 
-Boards today, computed from the index: the story board (39 film rows) has Cartoon & Anime 20, Paper, Clay & Craft 9,
+Boards today, computed from the index: the story board (40 film rows) has Cartoon & Anime 21, Paper, Clay & Craft 9,
 Ink & Sketch 6, Other styles 4; the explainer board (61 graphic rows) has Pop & Print 13, Explainers & Data 13,
 Screen & Broadcast 11, Retro & Neon 8, Toy, 3D & Technical 7, Drawn & Handmade 9 and no Other styles.
 

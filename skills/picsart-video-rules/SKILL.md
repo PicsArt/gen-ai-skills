@@ -236,7 +236,7 @@ user makes it. Build 2–6 candidates and ASK with `picsart_scene_picker`: one e
 candidate, with its document as `scene` (or the URL it is hosted at) and, when you have one, a
 rendered `previewUrl`. Give each a `label` in the user's terms ("warm
 sunset", "bold title, fast cut"), never an id, a preset name or a tool word. Never choose for
-them, and never describe the options in text instead. Candidates you build stay at 2–6; a catalogue of ready-made tiles (a style index) offers every row, one entry each with its `previewUrl` and a `category` (the chip the use case's column of the index's chip table names for it, else `Other styles`), marks 4 to 6 cards `recommended`, and orders the cards as the chip table orders its chips, `Other styles` last. A board with no `recommended` card opens on its first category; there is no "All" chip.
+them, and never describe the options in text instead. Offer 2–6 candidates you build. For a catalogue board, `source` fills the cards. For explicit style tiles, offer every row with its `previewUrl` and the `category` chip named in the use case’s index column (else `Other styles`). Mark 4 to 6 cards `recommended` and keep chip-table order, `Other styles` last. A board with no `recommended` card opens on its first category; there is no "All" chip.
 
 The reply's `selected` lists the cards they kept, by the `id` you gave (or `scene-<n>`) and its
 `label`. Continue from exactly those, with the documents you passed in, and tell the user in one
