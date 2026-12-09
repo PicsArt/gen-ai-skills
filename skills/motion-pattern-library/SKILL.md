@@ -1,6 +1,6 @@
 ---
 name: motion-pattern-library
-description: Worked scene motion patterns for entrances, exits, stagger, directional nudges, emphasis, ambient life, springs, arcs, layered beats, parenting, parallax, focus, wipes, drawn strokes, cartoon fast motion (smears, multiples, speed lines), slapstick props (a thrown or bounced prop landing on a socket, stars circling a head), and text that counts or swaps words (a price or score counter, a countdown, a timecode). Use when the motion intent is known and you need supported scene properties and keyframe structures to adapt, or when a prop, lid, ball or character drops, falls, bounces and lands with a thud (the `toss` preset); values are starting points, not universal timing rules.
+description: Worked scene motion patterns for entrances, exits, stagger, directional nudges, emphasis, ambient life, springs, arcs, layered beats, parenting, parallax, focus, wipes, text or any layer behind the person, drawn strokes, cartoon fast motion (smears, multiples, speed lines), slapstick props (a thrown or bounced prop landing on a socket, stars circling a head), and text that counts or swaps words (a price or score counter, a countdown, a timecode). Use when the motion intent is known and you need supported scene properties and keyframe structures to adapt, or when a prop, lid, ball or character drops, falls, bounces and lands with a thud (the `toss` preset); values are starting points, not universal timing rules.
 metadata:
   category: authoring
   version: '1.9'
@@ -44,8 +44,7 @@ As a look, both halves are one look played at either end of the layer by `role`:
 ```
 
 Each call appends one `looks[]` entry, so the document keeps both by name and an editor can show and
-swap them. `role: in` starts at the layer's start; `role: out` ends exactly at its end, however the
-layer is later trimmed.
+swap them. `role: in` starts at the layer's start; `role: out` ends exactly at its end, however the layer is later trimmed.
 
 As motion presets, `picsart_scene_apply_preset` with `motionPreset:<id>` (iOS `applyMotionPreset`) expands each into ordinary
 keyframes you then own:
@@ -96,8 +95,7 @@ Preset behaviour at a glance (`picsart_scene_capabilities` with `sections: ["mot
 | `glow_pulse` | continuous pulse, does not resolve |
 | `ken_burns` | `media` / `scene_ref` only |
 
-A one-shot beat at a chosen moment — `spring`, `tap_pulse`, `scale_pop` — is a preset only: looks
-hold entrances, exits and loops.
+A one-shot beat at a chosen moment — `spring`, `tap_pulse`, `scale_pop` — is a preset only: looks hold entrances, exits and loops.
 
 ## A settle with overshoot
 
@@ -385,8 +383,8 @@ event, then watch whether action, response and reveal read as one causal sequenc
 ## Depth from one camera
 
 Parallax and an exploded stack, built from one camera move rather than per-layer offsets, are in
-[references/depth-from-one-camera.md](references/depth-from-one-camera.md). Read it before giving layers
-different depths.
+[references/depth-from-one-camera.md](references/depth-from-one-camera.md). Read it before giving layers different depths.
+Text, a picture or any layer behind the person in the footage: [references/behind-subject.md](references/behind-subject.md).
 
 ## Moving a group without grouping it
 
