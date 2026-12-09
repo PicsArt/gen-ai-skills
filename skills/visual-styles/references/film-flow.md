@@ -1,12 +1,12 @@
 # Styled film flow
 
 The order of work for a short film in one of the styles here. Cast, scene table and sound follow
-the `character-rigging` skill's `references/cartoon-film.md`; this page is where the style
+the `character-rigging` skill's `references/cartoon-film.md` (read with `picsart_scene_recipe`, `name: "character-rigging"`); this page is where the style
 comes in and how a film is assembled and saved.
 
 ## 0. Intake and the story
 
-Before the picker, settle in a few lines: the purpose, the format (9:16, 1:1 or 16:9), the length, the audience,
+In interactive pace, if the user asks to pick a style before giving a story, open the picker in §1 immediately. Otherwise settle in a few lines: the purpose, the format (9:16, 1:1 or 16:9), the length, the audience,
 and one line, "what the viewer should feel or do". The voice and the music are asked later, once the story is approved
 and the picture is built; a style whose `score` is `first` is the exception for music, offered after the plan is
 approved and before any shot is built, since its beats are timed to it ("Score last"). Then shape the story:
@@ -27,18 +27,19 @@ approved and before any shot is built, since its beats are timed to it ("Score l
 
 ## 1. The picker
 
-1. Offer the styles as tiles, one per row of [the style index](style-index.md) whose `use` is `film`: its
-   `label`, its `notes` line and its preview clip, and put it on a card. Set the card's `category` to the chip named
-   in the use case's column of "Category chips each use case shows" in [the style index](style-index.md), else
-   `Other styles`, and mark 4 to 6 cards `recommended` (the picker opens on its `Recommended` chip; a request that names
-   a style puts that style first). The chip rules, the minimum of 4 cards and the card order (chip order, `Other styles`
-   last) are stated once there. The classic cartoon comes first and is the default when the user does not pick.
-   Offer every film row, so the user can see what exists; never shorten the list on
-   your own judgement (the tool takes up to 100 tiles). Rows whose `use` is `graphic` are for a graphic or
-   explainer request, not a film or cartoon.
-2. Ask the rest in the ask panel in one go: palette (take the style's own or the user's brand colours,
+1. Use a style the user already named. In unattended pace, assume the best fit from [the film list](film-styles.md) with a story or Classic cartoon without one. Record the assumed style in `openDecisions` with its free preview. Follow picsart-video-rules’ unattended pace and stop before a step that locks the choice or spends on it.
+   For an interactive style choice before the story, open `picsart_scene_picker` immediately with `source: { catalog: "film-styles" }` and
+   `selection: "one"`. The default on a skip is Classic cartoon. With a story, read only [the film ids, labels and notes](film-styles.md).
+   Rank 4 to 6 fits, best first, and send those ids in `order` and `recommended` inside the same `source`.
+   The first recommended id is the default on a skip. Both calls offer every film style with its catalogue preview and category.
+   Once the picker opens, end the turn. On the next turn read its `scene_picker_feedback`. If `selected` is empty, follow the comment and offer revised choices if needed. Apply the default only on an explicit skip.
+   Once a style is settled, match its label in [the style index](style-index.md) and read that style's recipe.
+   If the host cannot draw the picker, use the film labels and previews from the index for its text choice.
+   If the server lacks the compact list, rank from the index. If the picker lacks `source`, build the same cards from the index as
+   `scenes`, following its chip order and recommendation rules, with `selection: "one"`.
+2. In interactive pace, ask the rest in one panel: palette (take the style's own or the user's brand colours,
    keeping the style's one hero colour), length, and the facts the film must state (names, numbers,
-   places). Do not start drawing before these are answered.
+   places). Wait for the answer before drawing in interactive pace. In unattended pace, put the outstanding questions and assumptions in `openDecisions`. Use the recommended palette and length for free work. Leave missing names, numbers and places as placeholders until confirmed.
 3. For a rigged story or explainer, prove the style in its prescribed built,
    in-action review; for other styled films, show the style frames and ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it, found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) for approval before animating them.
 

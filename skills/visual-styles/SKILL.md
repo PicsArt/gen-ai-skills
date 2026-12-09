@@ -2,7 +2,7 @@
 name: visual-styles
 description: The animation-film and graphic drawing styles (101 recipes - the classic cartoon as default, simple shapes, cel anime, rubber hose, cut paper, shadow puppet, manga panels, stick figure, brick toy and more) each a palette with a hero colour, shape rules, motion habits and a frame checklist, plus the style index the picker serves and the styled-film flow. Use when a request names a look or era to draw in, or a film or scene needs a style chosen.
 metadata:
-  standalone: 'read as a recipe: the animated-story Style step reads its index with picsart_scene_recipe visual-styles, and no step loads it as a skill'
+  standalone: 'read as a recipe: the animated-story Style step opens the film board or reads its compact list with picsart_scene_recipe visual-styles, and no step loads it as a skill'
   category: authoring
   version: '2.0'
   ported-from: visual-styles 2.0, plus the rows only this index has
@@ -126,7 +126,8 @@ Structure adapted from cth9191/animate (MIT); the content is our own.
 Fetch a reference with `picsart_scene_recipe` (`name: "visual-styles"`, `reference: "references/<id>.md"`). Also here:
 
 - [shapes character](references/shapes-character.md): how a `cast: shapes` style builds, saves and talks with its figure.
-- [the style index](references/style-index.md): one row per style (`id`, `label`, `category`, `notes`, `previewUrl`) for the picker, each card carrying its row's `category`. For a film or cartoon the picker offers every row whose `use` is `film` with `category` set to the chip named in the use case's column of "Category chips each use case shows" in the index (else `Other styles`) and 4 to 6 cards `recommended`: the classic cartoon first, the rest in the table's chip order, `Other styles` last, never a shortlist. The rules live in that section. Graphic rows are for graphic or explainer requests;
+- [film styles](references/film-styles.md) gives just the ids, labels and notes to rank when the story is known. With no story, open `picsart_scene_picker` immediately with `source: { catalog: "film-styles" }` and `selection: "one"`. With a story, add the 4 to 6 best ids to `order` and `recommended`. The picker fills every film card. After selection read the chosen recipe.
+- [the style index](references/style-index.md) holds the previews, category chips and planning fields for each style.
 - [FRAME.md](references/FRAME.md): the checklist every shot passes, whatever the style;
 - [the film flow](references/film-flow.md): intake and story, style columns, picker, rough cut, shots, score;
 - [the recipe template](references/recipe-template.md): the sections a recipe has, to write a new one or bring one up to date.
