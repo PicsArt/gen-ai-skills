@@ -5,7 +5,7 @@ registry, ClawHub, so OpenClaw users can find and install them.
 
 This repo contains two publishable things:
 - **Skills** — the `skills/<name>/SKILL.md` packs.
-- **Bundle** — the Claude-style `marketplace.json` + `.mcp.json` (the Picsart gen-ai MCP server).
+- **Bundle** — the Claude-style `marketplace.json` + `.mcp.json` (the Picsart MCP server).
 
 They publish by different commands. The skills path is confirmed and low-risk;
 the bundle path needs a dry-run check first.
