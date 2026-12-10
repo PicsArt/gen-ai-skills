@@ -1,6 +1,6 @@
 ---
 name: picsart-add-media
-description: Bring the user's own clips, photos or audio into Picsart as hosted URLs, through the gen-ai MCP's upload widget or, where a shell can read the file, a direct upload. Use when a Picsart tool needs a URL and the media is on the user's machine or in a chat attachment.
+description: Bring the user's own clips, photos or audio into Picsart as hosted URLs, through the Picsart MCP's upload widget or, where a shell can read the file, a direct upload. Use when a Picsart tool needs a URL and the media is on the user's machine or in a chat attachment.
 version: 1.0.0
 author: Picsart
 license: MIT
@@ -31,7 +31,7 @@ else not already a public `https://` link.
 
 ## Prerequisites
 
-The Picsart gen-ai MCP server (`picsart`, declared in this repo's `.mcp.json`) in the
+The Picsart MCP server (`picsart`, declared in this repo's `.mcp.json`) in the
 current tool list. It offers two routes:
 
 - **`picsart_media_upload`** — opens the upload widget. Works on every host, including ones with

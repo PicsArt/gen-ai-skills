@@ -1,7 +1,7 @@
 {
   "name": "picsart",
   "version": "0.6.15",
-  "description": "Picsart AI video skills for Codex, on the Picsart gen-ai MCP.",
+  "description": "Picsart AI video skills for Codex, on the Picsart MCP.",
   "author": {
     "name": "Picsart",
     "url": "https://picsart.com"
@@ -23,9 +23,9 @@
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
-    "displayName": "Picsart GenAI & Video",
+    "displayName": "Picsart",
     "shortDescription": "Make finished short videos with Picsart.",
-    "longDescription": "Turn a screen recording into a promo or a step-by-step tutorial, an interview or vlog into a tight vertical reel, a design into a motion ad, and a story into a short film. Built on the Picsart gen-ai MCP and one Picsart account; every paid step is quoted before anything is charged.",
+    "longDescription": "Turn a screen recording into a promo or a step-by-step tutorial, an interview or vlog into a tight vertical reel, a design into a motion ad, and a story into a short film. Built on the Picsart MCP and one Picsart account; every paid step is quoted before anything is charged.",
     "developerName": "Picsart",
     "category": "Creativity",
     "capabilities": [

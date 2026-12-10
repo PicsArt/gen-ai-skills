@@ -59,7 +59,7 @@ After `./setup` completes, open your Claude agent and confirm the skill registry
    ```markdown
    ---
    name: picsart-upscale
-   description: Upscale an image with the Picsart gen-ai MCP. Use when the user wants a photo larger or sharper.
+   description: Upscale an image with the Picsart MCP. Use when the user wants a photo larger or sharper.
    license: MIT
    ---
 
@@ -135,7 +135,7 @@ The CI workflow (`.github/workflows/skill-checks.yml`) runs both checks on the s
 - `description` is the single most important field — agents use it to decide whether to invoke the skill. Say what the skill does and when to use it, in the words a user would say.
 - Keep `SKILL.md` self-contained. Long references go in `references/` and link from `SKILL.md`.
 - Don't shell out to anything that requires interactive input.
-- Name MCP tools by their exact server names (`picsart_media_upload`, `picsart_generate`, ...), and only tools the gen-ai MCP serves.
+- Name MCP tools by their exact server names (`picsart_media_upload`, `picsart_generate`, ...), and only tools the Picsart MCP serves.
 - If your skill requires a third-party CLI tool, API, or Python package, list it in the `## Prerequisites` section of `SKILL.md` with the minimum required version and where to obtain it. Do not assume the tool is installed.
 - Do not introduce Python package dependencies in `scripts/` without updating the top-level `README.md` and noting the package name, version, and license.
 

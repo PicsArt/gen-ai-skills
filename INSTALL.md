@@ -1,4 +1,4 @@
-# Install Picsart GenAI & Video
+# Install Picsart
 
 Skills shipped in this repo are listed in [README.md](./README.md). Each skill is a directory under `skills/` containing a `SKILL.md`.
 
@@ -6,7 +6,7 @@ Install them all. A use case such as `screen-promo` loads other skills by name (
 
 ## Prerequisites
 
-The skills call the Picsart gen-ai MCP server (`picsart`, `https://api.picsart.com/gen-ai/mcp`), declared in [`.mcp.json`](./.mcp.json). The plugin installs (Claude Code, Cursor, Codex, OpenClaw bundle) connect it for you; with a skills-only install, add that server to your agent yourself. You need a Picsart account: the server asks you to sign in the first time a step needs it, and every paid step is quoted before anything is charged.
+The skills call the Picsart MCP server (`picsart`, `https://api.picsart.com/gen-ai/mcp`), declared in [`.mcp.json`](./.mcp.json). The plugin installs (Claude Code, Cursor, Codex, OpenClaw bundle) connect it for you; with a skills-only install, add that server to your agent yourself. You need a Picsart account: the server asks you to sign in the first time a step needs it, and every paid step is quoted before anything is charged.
 
 ## Option 1 — `npx skills` (recommended, cross-agent)
 
@@ -90,7 +90,7 @@ openclaw skills install git:PicsArt/gen-ai-skills@main
 openclaw skills install git:PicsArt/gen-ai-skills@main --global
 ```
 
-Or install the whole thing as a bundle (skills + the Picsart gen-ai MCP server), reading
+Or install the whole thing as a bundle (skills + the Picsart MCP server), reading
 this repo's Claude-style `marketplace.json`:
 
 ```bash
