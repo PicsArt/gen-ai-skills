@@ -1,0 +1,4 @@
+interface:
+  display_name: "Produce a short film"
+  short_description: "Make a short film from your story, scene by scene"
+  default_prompt: "Make a short film from my story."

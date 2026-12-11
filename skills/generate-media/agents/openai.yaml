@@ -1,0 +1,4 @@
+interface:
+  display_name: "Generate media"
+  short_description: "Make or edit images, video, voice, sound and music"
+  default_prompt: "Make an image, a video or audio from my prompt."

@@ -1,0 +1,237 @@
+# Short commands for animated-story
+
+A message whose first word is exactly one of these names (with the slash, or bare as a label: "repost this to TikTok" is no command) asks for that job. Match the whole name: `/remix` is not `/remix-reel-structure`. Work as `animated-story` says, starting from the command's preset. Anything the user says wins over the preset; ask only for what is still missing.
+
+## /animated-story-classic
+
+A classic cartoon: thick outlines, flat bright colour, bouncy motion. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `classic-cartoon` style of visual-styles (Classic cartoon), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-simple-shapes
+
+A cartoon of simple shapes: flat colour under one even line. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `simple-shapes` style of visual-styles (Simple shapes), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-lofi
+
+A lofi room loop: a lamp-lit night, rain on the window. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `lofi-room` style of visual-styles (Lofi room), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-kids
+
+A Kid show cartoon for young children: soft shading, big friendly eyes. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `kid-show` style of visual-styles (Kid show), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-anime
+
+A cel anime cartoon: flat summer skies and two-tone clouds. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `cel-anime` style of visual-styles (Cel anime), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-painted-anime
+
+A painted anime cartoon: hand-painted backgrounds in depth. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `painted-anime` style of visual-styles (Painted anime), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-retro-anime
+
+A retro 90s anime cartoon: painted cels, warm colour and grain. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `retro-anime` style of visual-styles (Retro 90s anime), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-pastel-anime
+
+A pastel anime cartoon: soft cel shading and sparkle magic. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `pastel-anime` style of visual-styles (Pastel anime), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-action-anime
+
+An action anime cartoon: bold lines, speed lines, impact frames. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `action-anime` style of visual-styles (Action anime), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-chibi
+
+A chibi anime cartoon: tiny big-headed characters, snappy motion. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `chibi-anime` style of visual-styles (Chibi anime), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-watercolour-anime
+
+A watercolour anime cartoon: pale washes and soft pencil lines. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `watercolour-anime` style of visual-styles (Watercolour anime), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-night-city-anime
+
+A night-city anime cartoon: neon signs over a wet street. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `night-city-anime` style of visual-styles (Night-city anime), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-rubber-hose
+
+A rubber hose cartoon: black-and-cream ink, tube limbs, bounce. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `rubber-hose` style of visual-styles (Rubber hose), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-paper
+
+A Cut paper cartoon: textured paper layers, stop-motion bounce. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `cut-paper` style of visual-styles (Cut paper), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-paper-playhouse
+
+A paper playhouse cartoon: a paper theatre with a rod puppet. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `paper-playhouse` style of visual-styles (Paper playhouse), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-storybook
+
+A watercolour storybook cartoon with words on the music's beat. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `watercolour-storybook` style of visual-styles (Watercolour storybook), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-shadow-puppet
+
+A shadow puppet cartoon: black silhouettes on a warm lit screen. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `shadow-puppet` style of visual-styles (Shadow puppet), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-manga
+
+A Manga panels cartoon: black-and-white panels, screentone, sound effects. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `manga-panels` style of visual-styles (Manga panels), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-mid-century
+
+A Mid-century toon cartoon: angular figures, mustard and teal. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `midcentury-toon` style of visual-styles (Mid-century toon), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-silhouette
+
+A Silhouette rhythm cartoon: black shapes on colour fields on the beat. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `silhouette-rhythm` style of visual-styles (Silhouette rhythm), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-retro-future
+
+A Retro-futurism cartoon: saucers and rockets in ink and flat colour. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `retro-future-toon` style of visual-styles (Retro-futurism), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-pop-up-book
+
+A pop-up book cartoon: paper scenery folds up off an open book. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `pop-up-book` style of visual-styles (Pop-up book), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-clay
+
+A clay animation cartoon: soft plasticine, trembling outlines. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `clay-on-twos` style of visual-styles (Clay animation), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-silent-film
+
+A silent film cartoon: grey slapstick, intertitles and flicker. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `silent-reel` style of visual-styles (Silent film), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-one-line
+
+A Continuous line cartoon: one ink line draws and erases it. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `one-line` style of visual-styles (Continuous line), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-stick-figure
+
+A stick figure cartoon: round heads and slapstick action. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `stick-figure` style of visual-styles (Stick figure), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-stained-glass
+
+A stained glass cartoon: jewel panes lit from the centre. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `stained-glass` style of visual-styles (Stained glass), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-woodblock-print
+
+A woodblock print cartoon: graded sky, red sun, flat blues. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `woodblock-print` style of visual-styles (Woodblock print), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-ink-wash
+
+An ink wash cartoon: grey washed hills, drifting mist, a red sun. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `ink-wash` style of visual-styles (Ink wash), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-woodblock
+
+A Woodblock cartoon: Japanese colour woodblock prints, poses held. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `woodblock-cartoon` style of visual-styles (Woodblock cartoon), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-woodcut
+
+A woodcut cartoon: a black ink block carved in white. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `woodcut` style of visual-styles (Woodcut), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-sketch
+
+A Line-boil sketch cartoon: wobbling pencil lines, stroke by stroke. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `line-boil-sketch` style of visual-styles (Line-boil sketch), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-brick
+
+A brick stop-motion cartoon: studded bricks on a desk, in 3D. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `brick-toy` style of visual-styles (Brick stop-motion), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-blocky
+
+A Blocky world cartoon: a 3D world of blocks with walking figures. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `blocky-world` style of visual-styles (Blocky world), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-cutout
+
+A picture cut-out cartoon: paper-craft puppets on joints. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `picture-cutout` style of visual-styles (Picture cut-out), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-flat-ink
+
+A Flat ink cast cartoon: one thick black line, muted fills, a red accent. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `flat-ink-cast` style of visual-styles (Flat ink cast), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-pixel
+
+A pixel art cartoon: whole-pixel steps and a fixed palette. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `pixel-hop` style of visual-styles (Pixel art), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-tone-on-tone
+
+A Tone-on-tone flat cartoon: one-colour world, noodle people. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `tone-on-tone-flat` style of visual-styles (Tone-on-tone flat), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-nursery-rhyme
+
+A nursery rhyme sing-along: round animals, big lit captions. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `nursery-rhyme` style of visual-styles (Nursery rhyme), taken as asked with no style picker; ask who is in it and what happens when the user has not said.

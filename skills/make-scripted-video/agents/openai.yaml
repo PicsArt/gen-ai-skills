@@ -1,0 +1,4 @@
+interface:
+  display_name: "Make an ad or scripted short"
+  short_description: "An ad or short scripted video, script and price first"
+  default_prompt: "Make a video ad for my product."

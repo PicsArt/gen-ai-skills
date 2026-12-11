@@ -1,13 +1,14 @@
 ---
 name: recast
-description: Put the user's own characters, people or products into a video of theirs with Recast - each picture replaces one person or thing, and the motion, place and sound stay as filmed. A character swap for a mascot, person or product. Use for "swap me into this video" or "replace the cup with my product". Commands /recast-video. Not for a new video from a prompt or a picture (generate-media), cutting their footage (edit-footage), or an ad rebuilt with new photos (recreate-video).
+description: Put the user's own characters, people or products into a video of theirs with Recast - each picture replaces one person or thing, and the motion, place and sound stay as filmed. A character swap for a mascot, person or product. Use for "swap me into this video" or "replace the cup with my product". Commands /recast-video. Not for a new video from a prompt or a picture (generate-media), cutting their footage (edit-footage), or an ad or reel redone with new photos or actors (recreate-video).
 metadata:
   title: Recast
   short-description: Put your character or product into your own video
   argument-hint: '[your video, and who or what goes in]'
   starter-prompt: Put my character into my video.
-argument-hint: '[your video, and who or what goes in]'
 ---
+
+**Short commands.** When the first word of the user's message is exactly `/recast-video` (with the slash, or bare as a label: "repost this to TikTok" is no command), read [COMMANDS.md](COMMANDS.md) first and start from that command's preset. Match the whole name: `/remix` is not `/remix-reel-structure`.
 
 # Recast
 
@@ -47,7 +48,7 @@ from their device, and its Place step adds a place from their images, so never h
 picture: open it with what you have. A picture
 that does not exist yet (a new character, a product shot) is a job of its own: offer make-character
 or generate-media in one sentence, and do it only on a yes. So is a video the user does not have
-yet: ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it, found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) in one sentence whether to make a short source clip with generate-media, and make it
+yet: ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) in one sentence whether to make a short source clip with generate-media, and make it
 only on a yes.
 
 The board checks the video's length, size and frame rate against each model and says which ones
@@ -102,3 +103,7 @@ Run nothing again unless the user asks: Change and run again and Try another mod
 board. Then offer one next step in a sentence (another version, another model, posting it), and do
 it only on a yes. A call to action or an end card on the result is animate-design's: hand it the
 video.
+
+## Skills inside this plugin
+This plugin keeps its supporting skills inside its folder, not as separate skills. When these instructions say to load, read or follow a supporting skill, read its guide at the path listed below (GUIDE.md, never SKILL.md; the path is relative to this file's folder) and use the files beside it as that skill's own; each guide's own map works the same way. Never search the skill list for them.
+

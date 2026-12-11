@@ -11,10 +11,8 @@ in a call of its own. A refused call's error lists the valid names: take the nam
 
 **Probe a source before sizing around it.** `picsart_media_probe` gives a source's size and
 duration to size a composition, choose `fit`, set clip windows or check that an asset matches the
-scene. It reads PNG/JPEG/GIF/WebP/HEIC/AVIF/SVG/TIFF dimensions, mp4/mov/m4a dimensions and
-duration (moov-at-end files too), and a Lottie's frames and length up to 256 KiB. A fragmented MP4
-or streaming upload has no duration in its header; the probe walks its fragments with a few more
-small reads and usually recovers it. Skip the probe when an earlier result (a generation's own
+scene. Skip the probe when an earlier result (a
+generation's own
 response, say) already gave the exact numbers.
 
 **Look with a contact sheet at moments you choose.** Give `times` at the moments that matter:

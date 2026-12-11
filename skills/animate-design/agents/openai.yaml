@@ -1,0 +1,4 @@
+interface:
+  display_name: "Animate a design"
+  short_description: "Turn a design or your assets into a motion video"
+  default_prompt: "Animate my design into a short motion video."

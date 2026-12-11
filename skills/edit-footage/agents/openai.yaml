@@ -1,0 +1,4 @@
+interface:
+  display_name: "Edit your footage"
+  short_description: "Edit your footage into a reel or a finished video"
+  default_prompt: "Cut my footage into a 30-second vertical reel."

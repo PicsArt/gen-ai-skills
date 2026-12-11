@@ -1,0 +1,4 @@
+interface:
+  display_name: "Make a cartoon"
+  short_description: "Cast a character and make a short animated scene"
+  default_prompt: "Make me an animated story with a character."
