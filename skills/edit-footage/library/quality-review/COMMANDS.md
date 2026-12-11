@@ -1,0 +1,9 @@
+# Short commands for quality-review
+
+A message whose first word is exactly one of these names (with the slash, or bare as a label: "repost this to TikTok" is no command) asks for that job. Match the whole name: `/remix` is not `/remix-reel-structure`. Work as `quality-review` says, starting from the command's preset. Anything the user says wins over the preset; ask only for what is still missing.
+
+## /score-video
+
+Get a hook and retention read on your short: the stop, the drops, fixes. The user gives: [your video or its link, and where it will be posted]
+
+Start from this preset: a hook and retention read of the user's own finished short, as the skill's Scoring a video the user brings says, changing nothing in the video. Get the video (the link they gave, or picsart_drive_upload_ask for a file), picsart_media_probe it, take its frames every 0.5 s with picsart_media_video_stills (free; a window at fps 2 with labels, one call per 29.5 s at most (0-29.5 s, then 29.5-59 s), since 60 stills is the limit; they are also the source stills) and, when it has speech, its words with picsart_media_transcribe (free). Run only the growth critic (critic-growth, or its brief), never the whole panel. Return the first-second stop, each predicted drop with its time, what would make a viewer save or send it, its length against the destination (a 9:16 short for a feed unless the user names one), and two or three concrete fixes with their times. Say plainly it is a judgement from the frames and words, not a data-backed prediction: no score, percentage, view count or chance of going viral. If you have picsart_media_describe_video, it charges credits on every call with no quote in advance: run it only when the picture carries what the words do not, after saying so and getting the go-ahead as the skill's SPEND says.

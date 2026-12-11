@@ -1,0 +1,4 @@
+interface:
+  display_name: "Recast"
+  short_description: "Put your character or product into your own video"
+  default_prompt: "Put my character into my video."

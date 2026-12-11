@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Picsart - AI video skills for Claude Code and other agents that read SKILL.md files, on the Picsart MCP.",
-    "version": "2.7.4"
+    "version": "2.7.5"
   },
   "plugins": [
     {
@@ -14,7 +14,7 @@
       "source": "./",
       "description": "Picsart AI video skills on the Picsart MCP: screen recordings become promos and tutorials, your own footage becomes short reels, designs become motion ads, and a story becomes a short film. Every paid step is quoted first.",
       "category": "design",
-      "version": "2.7.4"
+      "version": "2.7.5"
     }
   ]
 }

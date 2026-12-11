@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "The official Picsart plugin: generate and edit images, video and audio with Picsart AI, and turn your recordings, designs and ideas into finished short videos you review before export.",
-    "version": "2.7.4"
+    "version": "2.7.5"
   },
   "plugins": [
     {

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Make comics"
+  short_description: "Turn a photo into a comic, tale, video, reel or anime series"
+  default_prompt: "Turn my photo into a ComicMe creation."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Make a creature"
+  short_description: "Design a creature, from clay sculpt to final scene"
+  default_prompt: "Design a creature for me and show it from clay sculpt to final."
