@@ -1,6 +1,6 @@
 ---
 name: photo-slideshow
-description: Build a photo promo or slideshow in a scene — probe the photos, sequence them as a track of clips with transitions, fill off-aspect photos with a blurred copy, add an animated title that stays readable over any photo, choose a font, and verify with a sweep of full-resolution frames. Use when asked for a photo slideshow, photo montage, photo reel, promo video from photos, Reels/Shorts/TikTok from pictures, or a titled sequence of images.
+description: Build a photo promo or slideshow in a scene — probe the photos, sequence them as a track of clips with transitions, fill off-aspect photos with a blurred copy, add an animated title that stays readable over any photo, choose a font, and verify with a sweep of preview frames. Use when asked for a photo slideshow, photo montage, photo reel, promo video from photos, Reels/Shorts/TikTok from pictures, or a titled sequence of images.
 metadata:
   category: authoring
   version: '1'
@@ -193,7 +193,7 @@ hand-edit.
 To keep a layer aligned with another's placement over time (a title that follows a photo's drift), compute the offset (the `computing-values` recipe) and write it as a live `expression`.
 
 
-Ask for the decisive moments in as few calls as possible: `picsart_scene_contact_sheet` with `times: [t1, t2, …]` and `resolution` set to the scene's `composition.width` and `composition.height`. Without `resolution` the sheet returns downscaled thumbnails, which are not for judging position. The sheet image scales every frame to fit one picture; to judge full-resolution detail, open a frame's `url`.
+Ask for the decisive moments in as few calls as possible: `picsart_scene_contact_sheet` with `times: [t1, t2, …]` and `resolution` set to the scene's `composition.width` and `composition.height`. Without `resolution` the sheet returns downscaled thumbnails, which are not for judging position. For a closer look, call the sheet again with one moment in `times` and `resolution` set to the scene's dimensions; it shows that moment larger, but the preview is capped. A check needing native pixels, such as small placement or edge detail, stays unchecked; name it as unchecked.
 The example has twelve moments, so it takes two calls, both with `resolution: { width: 1080, height: 1920 }`:
 
 ```

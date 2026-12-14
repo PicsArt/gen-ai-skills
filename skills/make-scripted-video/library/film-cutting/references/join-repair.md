@@ -6,7 +6,7 @@ stays exactly as it is while the pair is diagnosed and candidates are compared.
 ## Evidence
 
 Resolve the exact source files of both sides and any trims the user made. Look at real frames around the
-boundary: take them with `picsart_scene_contact_sheet` and open them (picsart-video-rules, Asset URLs),
+boundary: take them with `picsart_scene_contact_sheet` and look at the sheet (picsart-video-rules, Asset URLs),
 with enough of the action either side to follow the exchange, and say what you observed, with
 source times:
 

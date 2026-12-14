@@ -302,9 +302,9 @@ Do not assume every highlighted decoration slides continuously.
 Use the scene tools through MCP:
 
 1. Call `picsart_scene_validate` with the complete scene and require `valid: true` with no error diagnostics.
-2. Render full-resolution stills of both moments in one call: a representative caption
+2. Render previews of both moments in one call: a representative caption
    time `t1`, and a time `t2` where the decoration's movement should have carried it somewhere
-   different. Call `picsart_scene_contact_sheet` with `times: [t1, t2, …]` and `resolution` set to the scene's `composition.width` and `composition.height`. Decoration detail is small; full resolution is what shows it. Without `resolution` the sheet returns downscaled thumbnails, which are not for judging position. The sheet image scales every frame to fit one picture; to judge full-resolution detail, open a frame's `url`.
+   different. Call `picsart_scene_contact_sheet` with `times: [t1, t2, …]` and `resolution` set to the scene's `composition.width` and `composition.height`. Without `resolution` the sheet returns downscaled thumbnails, which are not for judging position. For a closer look, call the sheet again with one moment in `times` and `resolution` set to the scene's dimensions; it shows that moment larger, but the preview is capped. A check needing native pixels, such as small placement or edge detail, stays unchecked; name it as unchecked.
 
 Treat schema validation and the rendered frames as separate checks: a schema-valid declaration can still land wrong once its text is measured and the artwork placed. Inspect the returned images; a successful tool call alone does not establish correct placement.
 

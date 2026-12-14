@@ -30,9 +30,9 @@ Check that every time you sent came back before you read the batch. A sheet lays
 time order, so after a reorder its tiles no longer line up: match each pair by the recorded draft
 and reference times, through each tile's or frame's `time`, never by position.
 
-**When you cannot see the frames.** A sheet that comes back without a picture you can open (its
-`sheet` null, or an image that will not load): open its frame URLs instead, pair by pair. When those cannot be seen either, the comparison has not run, and the
-draft is not checked. Never say it is. REVIEW may still open, but write that warning before you
+**When you cannot see the frames.** If a sheet comes back without a picture you can see (`sheet`
+is null, or the image will not load), the comparison has not run, and the draft is not checked.
+Never say it is. REVIEW may still open, but write that warning before you
 call the editor, and open your reply with it, never with the draft being ready or open: "I could not compare 0–15 s with
 your reference, so those seconds are unchecked." Name the uncompared seconds in it, and after it
 any gap a fragment still carries from stage 6; never say a fragment passed when it did not.
@@ -43,8 +43,7 @@ any gap a fragment still carries from stage 6; never say a fragment passed when 
   size, so scale the reference frame to the draft frame's size first (`scale2ref`). Name filter
   labels with a letter and a digit (`[r1]`, `[m1]`): a one-letter label such as `[a]` or `[v]` is
   read as a stream and the graph fails.
-- **Otherwise**, read the two sheets of each batch side by side, pair by pair (or their frame URLs,
-  when a sheet is null). There is no
+- **Otherwise**, read the two sheets of each batch side by side, pair by pair. There is no
   difference image on this route: compare the pairs by eye.
 
 ## Read every second

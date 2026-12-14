@@ -268,9 +268,9 @@ of both. Design the beat around that.
 ## Verifying one
 
 The definition is data, so the only question worth asking is what the renderer
-drew. Validate it with `picsart_scene_validate`, then render full-resolution stills at the
+drew. Validate it with `picsart_scene_validate`, then render previews at the
 sample times below in ONE call per `duration`:
-`picsart_scene_contact_sheet` with `times: [t1, t2, …]` and `resolution` set to the scene's `composition.width` and `composition.height`. Without `resolution` the sheet returns downscaled thumbnails, which are not for judging position. The sheet image scales every frame to fit one picture; to judge full-resolution detail, open a frame's `url`.
+`picsart_scene_contact_sheet` with `times: [t1, t2, …]` and `resolution` set to the scene's `composition.width` and `composition.height`. Without `resolution` the sheet returns downscaled thumbnails, which are not for judging position. For a closer look, call the sheet again with one moment in `times` and `resolution` set to the scene's dimensions; it shows that moment larger, but the preview is capped. A check needing native pixels, such as small placement or edge detail, stays unchecked; name it as unchecked.
 
 Sample ACROSS the window, not at its midpoint: the failures above all look fine
 at 50%. For a window `[c - d/2, c + d/2]` take at least `0.0, 0.25, 0.5, 0.75,

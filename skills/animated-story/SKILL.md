@@ -278,7 +278,8 @@ one `scene` asset per shot (`uri` the shot's `sceneUrl`) and a `track` of clips 
 duration its shot's. Put the shot list's transitions on the clips. Captions, if any, go over the root, and
 background music goes on the root under every voice.
 
-A caption never sits on a character or a prop. Before placing one, read the figures' extent in that shot (a rig's
+A caption's `font.family` is a catalog key whose file Picsart hosts, such as `inter-tight-900`; never a bare family
+name such as "Inter". A caption never sits on a character or a prop. Before placing one, read the figures' extent in that shot (a rig's
 `anchor.bounds` from `picsart_scene_build_model`, or `picsart_scene_query_layout` with `ids` naming the rig layer and
 the prop), then put the caption in the band they leave free: `verticalAlign: "top"` when they stand low in the
 frame, the bottom when they stand high, with a `margin` that clears the tallest figure at the caption's time. A shot

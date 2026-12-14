@@ -164,6 +164,42 @@ A dolly zoom: you hold still while the room falls away. The user gives: [your vi
 
 Start from this preset: a dolly zoom on the person: they keep their size while the room behind them falls away, over 1.5 to 2.5 s. The effect is added to the user's video, kept whole, as the effects job says; a reel or any editing asked for too is a cut, with the effect added at its build. A cut-out of the person, as the motion-pattern-library skill's "Anything behind the person" reference says, holds at 1.35 about the face while the video under it scales from 1.35 to 1 about the same point, then the cut-out returns to 1 before it ends; only on a shot where the person reaches the bottom of the frame with nothing in front of them, since a desk cuts the cut-out off. Where that cut-out is a paid generation, quote it first.
 
+## /effects-punch-in
+
+The shot snaps in close on the word you stress. The user gives: [your video, and the word if you don't say it]
+
+Start from this preset: the shot snaps in close on the word the person stresses, holds to the end of that sentence, then cuts back. The effect is added to the user's video, kept whole, as the effects job says; a reel or any editing asked for too is a cut, with the effect added at its build. Built as keys on the video's own `scale`, from its framed scale (1 when shown whole, larger when reframed) to about 1.2 times that in 0.1 s on the word, its `anchor` the face's point in the video's own pixels and its `position` where that face sits in the frame now, so the framing holds and the face stays put, held, then back to the framed scale in one frame at the sentence's end; never so close that the head leaves the frame. Two or three in a video at most, never on back-to-back sentences.
+
+## /effects-comment-reply
+
+A comment you answer pops up as a reply sticker. The user gives: [your video, the comment and who wrote it]
+
+Start from this preset: the comment the person answers shows as a reply sticker: a white card with `Reply to @name's comment` in small grey over the comment in dark. The effect is added to the user's video, kept whole, as the effects job says; a reel or any editing asked for too is a cut, with the effect added at its build. Built from `scene://ui-card` drawn at its own size (`fit: "none"`), text only (`imageOpacity` 0, `textTop` about 66, `titleSize` about 30 in grey, `bodySize` about 44), about 700 by 200 on a 1080-wide frame, widened to fit the comment on its one line (about 22 px a character plus 96 for its padding) up to the frame's width less 80, a longer comment shortened with …, over the chest, never the face, from the start of the answer for 2 to 3 s; the comment and the handle are the user's, never invented.
+
+## /effects-follow
+
+A Follow button on your name gets tapped. The user gives: [your video, your name and handle]
+
+Start from this preset: a profile chip with the person's name and handle slides up and its Follow button is tapped to Following, on the call to follow or at the end. The effect is added to the user's video, kept whole, as the effects job says; a reel or any editing asked for too is a cut, with the effect added at its build. Built from `scene://follow-button` drawn at its own size (`fit: "none"`): its chip sits at (540, 1690) in the template, so that point is its `anchor`, placed about 70% down the frame, on the chest, never the face, above the app's caption area; starting at least 1.6 s before the video's end so the tap shows, `exitAt` the time left to the end; the name, handle and `followers` the user's, never invented, `followers` empty when not given; the avatar their picture when given, else their initials.
+
+## /effects-camcorder
+
+A camcorder REC frame with the date over your video. The user gives: [your video, and the date if not today's]
+
+Start from this preset: a camcorder viewfinder over the whole video: a blinking REC dot, a battery, the date and a running counter. The effect is added to the user's video, kept whole, as the effects job says; a reel or any editing asked for too is a cut, with the effect added at its build. Built from the `camcorder_hud` look on the video, its `timestamp` the date and time the user gives, else the recording's, else today's (`DEC 11 2026\n4:20 PM`), its `modeText` naming the video's shape (`SP · 9:16`); the `vcr` look instead for an old worn tape.
+
+## /effects-now-playing
+
+A now-playing music card slides in when the song starts. The user gives: [your video, the song and the artist]
+
+Start from this preset: a music player card with the song's cover, title, artist and a moving progress bar slides in when the music starts. The effect is added to the user's video, kept whole, as the effects job says; a reel or any editing asked for too is a cut, with the effect added at its build. Built from `scene://now-playing-card` drawn at its own size (`fit: "none"`) and scaled to about 0.55: its card is centred at (540, 990) in the template, so that point is its `anchor`, placed beside the person at chest height, never over the face, for about 3 s (`exitAt`); `progressFrom` 0 and `elapsedText` `0:00` at the song's start, `progressTo` the card's seconds over the song's (0 when its length is unknown), `totalText` its length when known, else both time labels empty; the title and artist the user's, never invented; the cover their picture, else a still of the video, never the template's own.
+
+## /effects-breaking-news
+
+A breaking-news ticker with your headline runs under you. The user gives: [your video and the headline]
+
+Start from this preset: a TV news ticker runs across the lower frame: a LIVE label, the person's headline and short lines scrolling under it. The effect is added to the user's video, kept whole, as the effects job says; a reel or any editing asked for too is a cut, with the effect added at its build. Built from `scene://news-ticker` drawn at its own size (`fit: "none"`), `panelWidth` the frame's width less about 80 px, within 640 to 1824 (the overlay scaled down on a frame under 720 wide), `messageWidth` about 520: its panel is centred at (960, 930) in the template, so that point is its `anchor`, placed about 70% down the frame, under the chin; the headline and lines the user's, else short ones from what the person says.
+
 ## /cut-footage-into-reel
 
 Cut your talking footage into a vertical short (now /reel). The user gives: [your footage and the length you want]
