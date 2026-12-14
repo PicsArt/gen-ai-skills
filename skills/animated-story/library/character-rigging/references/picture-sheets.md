@@ -43,11 +43,11 @@ Quote every batch with `picsart_preflight` and SPEND (the question itself carrie
 5. Look at every result before building on it: a sheet that moved, changed the face or the clothes, or came back
    on a grey background is drawn again, never used. The cut's `alignment` names a shifted sheet
    (a warning that the sheet is shifted).
-6. Cut, check, save the character with every picture in `referenceImages`. A later film that needs a new pose
+6. Cut, check that a rig cut's answer has a `model` (without one it saved only the parts at rest), save the character with every picture in `referenceImages`. A later film that needs a new pose
    adds one edit of the same base and cuts again; it never draws the character again.
 
 **When the cut does not hold** after its named fix (the base still comes back as one or two areas, a refusal
-returns, the check shows a hole or a joint out of place, or the user turns the character down for a cut fault),
+returns, a rig cut still answers with no `model`, the check shows a hole or a joint out of place, or the user turns the character down for a cut fault),
 fall back once to the photo cut when it fits ([cut-from-one-picture.md](cut-from-one-picture.md#the-photo-cut)): a side
 view in trousers with no drawn poses, blink or mouth swaps. Say what failed and quote its edits first. When the
 character needs those, the photo cut came first, or it fails too, stop and say what failed in each route.
