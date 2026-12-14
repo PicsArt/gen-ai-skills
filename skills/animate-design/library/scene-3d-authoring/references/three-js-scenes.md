@@ -52,8 +52,9 @@ export async function createScene({ THREE, renderer, width, height, fps, duratio
   the three.js layer. Set `scene.background = new THREE.Color(...)` when the scene should fill
   the frame. Over an empty composition, the see-through parts show the composition's black.
 - **Motion depends on `t` only.** Frames render out of order and more than once, so a frame must be
-  the same every time: pose from `t`, never by adding up `dt`. Use the given `random`, never
-  `Math.random` or `Date`.
+  the same every time: pose from `t`, never by adding up `dt`. Use the given `random(...keys)`, never
+  `Math.random` or `Date`: the same keys always give the same number in [0, 1), so key it by what it
+  is for (`random("radius", i)`), not by call order.
 - Shadows (`renderer.shadowMap.enabled`), fog and `MeshStandardMaterial` all render.
 
 ## What a module may not name
@@ -81,10 +82,8 @@ The render checks the module source before it draws a frame. A refusal reads
   `const p = geometry.getAttribute("position")`, then `p.setXYZ(i, x, y, z)` (or write `p.array`) and
   `p.needsUpdate = true`. `InstancedMesh` with `setMatrixAt` and `instanceMatrix.needsUpdate = true`
   also works, as does computing motion in a `ShaderMaterial` from a time uniform.
-  `geometry.setAttribute(name, attribute)` and `geometry.attributes.name` are being enabled for
-  extra per-particle attributes (colour, size). If a render refuses them
-  (`banned-member setAttribute` or `banned-member attributes`), use the forms above. Even once they
-  work, only that dot form on a BufferGeometry is allowed: never `geometry["attributes"]`,
+  `geometry.setAttribute(name, attribute)` and `geometry.attributes.name` also work, for extra
+  per-particle attributes (colour, size). Only that dot form on a BufferGeometry is allowed: never `geometry["attributes"]`,
   `const { attributes } = geometry` or `geometry.attributes = ...`.
 
 ## Starter: a spinning lit torus
@@ -116,15 +115,69 @@ export async function createScene({ THREE, renderer, width, height }) {
 }
 ```
 
+## Starter: particles orbiting
+
+An orbit, a swirl or a vortex of particles is a three.js scene: the 2D `particles` field throws
+particles in straight lines and cannot orbit. Each point stores its orbit, not its place, and the
+vertex shader turns it from the time uniform, so the module never rewrites geometry. The
+background stays transparent, so text under the three.js layer shows through the ring.
+
+```js
+export async function createScene({ THREE, renderer, width, height, random }) {
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+  camera.position.set(0, 1.2, 5);
+  camera.lookAt(0, 0, 0);
+  // Each point stores its orbit, not its place: x = radius, y = height, z = start angle.
+  const orbits = [];
+  for (let i = 0; i < 4000; i++) {
+    orbits.push(new THREE.Vector3(1 + random("r", i) * 1.2, (random("y", i) - 0.5) * 0.4, random("a", i) * Math.PI * 2));
+  }
+  const material = new THREE.ShaderMaterial({
+    uniforms: { uT: { value: 0 }, uSize: { value: height / 20 } },
+    vertexShader: `
+      uniform float uT;
+      uniform float uSize;
+      varying float vHue;
+      void main() {
+        float r = position.x;
+        float a = position.z + uT * 1.6 / r;
+        vec3 p = vec3(cos(a) * r, position.y + 0.15 * sin(a * 3.0 + uT), sin(a) * r);
+        vHue = fract(position.z / 6.2831853);
+        vec4 mv = modelViewMatrix * vec4(p, 1.0);
+        gl_PointSize = uSize / -mv.z;
+        gl_Position = projectionMatrix * mv;
+      }`,
+    fragmentShader: `
+      varying float vHue;
+      void main() {
+        float d = length(gl_PointCoord - 0.5);
+        if (d > 0.5) discard;
+        vec3 c = mix(vec3(0.2, 0.9, 1.0), vec3(0.8, 0.4, 1.0), vHue);
+        gl_FragColor = vec4(c, 1.0 - d * 2.0);
+      }`,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+  });
+  scene.add(new THREE.Points(new THREE.BufferGeometry().setFromPoints(orbits), material));
+  return {
+    render({ t }) {
+      material.uniforms.uT.value = t;
+      renderer.render(scene, camera);
+    },
+  };
+}
+```
+
 ## Render and look
 
-- **Render time is the limit, not length or size.** Each three.js scene has a few minutes to
-  render; past that it fails with `three_module_bake_failed`. A light scene takes about 0.2 s
-  per frame at 1280×720 and about 1.3 s at 1920×1080, so at 30 fps about 45 s fits at 720p
-  and about 7 s at 1080p. Many objects, shadows and post-processing cost more. Before a long
+- **Render time is the limit, not length or size.** Each three.js scene has about 10 minutes
+  to render; past that it fails with `three_module_bake_failed`. A light scene takes about 0.2 s
+  per frame at 1280×720 and about 1.3 s at 1920×1080, so at 30 fps about 60 s fits at 720p
+  and about 10 s at 1080p. Many objects, shadows and post-processing cost more. Before a long
   render, time a 2 s copy of the scene at the same size and fps and scale it up: a contact
-  sheet of the full scene renders the whole three.js scene first, so it takes as long as the
-  render itself. If it is too slow, lower the fps or the size, or simplify the scene.
+  sheet first renders the whole three.js scene (below), so it takes as long as the render. If it is too slow, lower the fps or the size, or simplify the scene.
 - **`picsart_scene_validate`** checks the document; it does not run the module, so a module error
   shows up only when it renders.
 - **`picsart_scene_editor`** cannot draw a module in the browser: it bakes a 2D copy
@@ -134,7 +187,10 @@ export async function createScene({ THREE, renderer, width, height }) {
   references opens unbaked: the editor leaves that one layer out (`three_module_needs_bake`)
   and plays the rest. So put the module in the scene you open, not in a hosted shot.
 - **`picsart_scene_export`** renders the video from the source scene.
-- **`picsart_scene_contact_sheet`** renders real frames of the module, like export.
+- **`picsart_scene_contact_sheet`** on a three.js scene answers a job first: it renders every
+  three.js scene in the document in full, as export does. Wait for it with `picsart_job_status`,
+  then call the contact sheet again with the finished job's `result.loweredSceneUrl` as the scene,
+  and send the first call's `times` or `frames` and any `resolution` again: the job does not keep them. Asking again for the same unchanged scene can reuse that render.
 
 ## What the other tools see
 
