@@ -1,0 +1,4 @@
+interface:
+  display_name: "Make a character"
+  short_description: "Design one consistent character and save it to your Assets"
+  default_prompt: "Make me an AI character."

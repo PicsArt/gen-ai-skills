@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dub a video"
+  short_description: "Your video in other languages, in your voice, on your timing"
+  default_prompt: "Dub my video into another language."

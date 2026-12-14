@@ -1,0 +1,4 @@
+interface:
+  display_name: "Recreate a video"
+  short_description: "Rebuild a reference video with your own photos and text"
+  default_prompt: "Recreate this reference video with my own photos and text."

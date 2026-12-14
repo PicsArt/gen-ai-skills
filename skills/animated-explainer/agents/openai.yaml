@@ -1,0 +1,4 @@
+interface:
+  display_name: "Make an explainer"
+  short_description: "Explain one idea with a narrator and a diagram that grows"
+  default_prompt: "Make me an animated explainer about an idea."

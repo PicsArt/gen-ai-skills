@@ -1,0 +1,4 @@
+interface:
+  display_name: "Browse assets"
+  short_description: "See your videos, images, audio, characters and films"
+  default_prompt: "Show my Picsart assets."

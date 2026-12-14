@@ -1,0 +1,4 @@
+interface:
+  display_name: "Make a short drama"
+  short_description: "Make a vertical drama series with a recurring cast"
+  default_prompt: "Make a short drama series from my idea."

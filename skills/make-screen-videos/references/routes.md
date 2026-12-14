@@ -81,7 +81,7 @@ runs as long as its stages and its result take. The recording decides the shape 
 **The questions only a promo has**, each in its own turn after the interview's:
 
 - **An edited video** (`tier: "recut"`, `input.edited`): say in one line that it is already edited,
-  so you'd re-cut its screen shots under new text, then ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it, found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) "Re-cut it, muted" / "Re-cut it, and
+  so you'd re-cut its screen shots under new text, then ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) "Re-cut it, muted" / "Re-cut it, and
   keep the sound where a shot plays untouched" (only with `input.hasAudio`) / "Stop here". On
   "Stop here", say a raw recording gives the other shapes, and stop.
 - **The recording's own sound**, when `input.hasAudio` and the sound chosen was not a generated
@@ -123,13 +123,18 @@ sound gets none either.
 ## The presenter (promo only)
 
 A presenter on camera is offered only on the promo route, only when the ai-presenter, voice-over-generation and
-spoken-captions skills are all available, and never as the default. If the user asks for one where they
+spoken-captions skills are all available, and never as the default. A generated presenter also needs
+the film-cast-design skill, since they are cast and locked before any take: where it is not available,
+only the user's own photo is offered. If the user asks for one where they
 are not, say a presenter is not available here, and go on without one.
 
 - **Their own photo**: open `picsart_drive_upload_ask({ accept: 'image', purpose: 'a portrait photo of you' })`,
   and check it as the ai-presenter skill says before any quote. When it fails, say what fails and
-  ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it, found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) "Another photo" / "Generate a presenter".
-- **The SPEND** covers everything once: a generated portrait (one call for four candidates), then
+  ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) "Another photo" / "Generate a presenter".
+- **The SPEND** covers everything once: a generated presenter's character sheet (one sheet, as
+  film-cast-design says, the presenter being a locked character as the ai-presenter skill says) and
+  their portrait made from its saved views (one call, as ai-presenter's `references/portrait.md`
+  says), then
   the ai-presenter skill's native route when a model fits (a speaking clip for the hook, the step
   narration's clips if the presenter is in the steps, an outro clip if the presenter delivers the
   outro on camera, and a native clip for every line the presenter is not on screen for, an
@@ -139,8 +144,11 @@ are not, say a presenter is not available here, and go on without one.
   before its voice line exists is quoted as a count with its amount not known in advance. Describe a
   generated presenter in one line in the quote. The presenter's voice replaces the recording's own
   sound (`sourceAudio: "mute"`).
-- After the yes: the portrait and any voice lines first, then SHOW the portrait that passed and ASK
-  "Use this presenter" / "Try another". Generate the takes only after "Use this presenter". Build
+- After the yes, for a generated presenter: the sheet and any voice lines first, then SHOW the sheet
+  and ASK "Use this presenter" / "Try another". On "Use this presenter", cut its views and save it
+  locked (film-cast-design), and make the portrait from the saved views. Generate the takes only
+  after that, from the saved views. For their own photo there is no sheet: the photo that passed
+  the check is the portrait, and the takes start from it. Build
   again with `hook.duration` set to the hook line's length (on the native route, the hook clip's
   speech), add the hook take full frame and the step
   take as a head bubble with `picsart_scene_patch` (ai-presenter), and caption the whole

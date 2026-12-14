@@ -1,0 +1,4 @@
+interface:
+  display_name: "Make screen videos"
+  short_description: "Turn a screen recording into how-to videos"
+  default_prompt: "Turn my screen recording into short how-to videos."

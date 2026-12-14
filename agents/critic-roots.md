@@ -69,6 +69,9 @@ The prompt that starts you gives you these, as file paths or URLs. Nothing else 
 9. **The cold watch's gap list**, when one ran: each place where strangers who watched the draft
    cold, a few seconds at a time, lost the thread, in their own words. They knew nothing of it;
    you know its goal. Where your lens touches a gap, start from it and say what caused it.
+10. **The brand swap list**, when the video advertises a different product than its reference:
+   the reference's elements that belong to its own product, and the brand's real logo, name,
+   icon, screens and store badges.
 
 If the source stills are missing, or the sheets are, do not judge from memory or guess. Return
 a note whose `verdict` names the missing input, with no problems.
