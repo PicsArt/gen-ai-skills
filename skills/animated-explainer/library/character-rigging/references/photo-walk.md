@@ -24,7 +24,8 @@ colors. It may be another size at the same aspect ratio. A changed aspect is ref
 | Glass, water or smoke | Cut the object behind the see-through layer separately. | |
 
 **The gate on a key.** Look at the key beside the picture before cutting: one shape per colour, on the
-part, nothing else painted. If no pixel newly matches the key, the cut refuses `key_color_missing`.
+part, nothing else painted. If no pixel newly matches a part's key, the cut warns and the part keeps only its pivot px; a band
+layer's key is refused (`key_color_missing`).
 Ask for a new key or go down a rung. The cut excludes pixels that already matched in the picture
 and warns if they account for at least a quarter of the matches. Choose a more distinct colour or lower
 `tolerance` if the part has holes. The cut also warns when a key lost a quarter of its px off the figure
