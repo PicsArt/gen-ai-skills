@@ -1,0 +1,44 @@
+# Film styles
+
+| id | label | notes |
+|---|---|---|
+| `classic-cartoon` | Classic cartoon | thick outlines, flat bright colour, bouncy friendly motion |
+| `simple-shapes` | Simple shapes | primitive shapes under one even slate line, flat colour, the shape-built rig acting |
+| `lofi-room` | Lofi room | a lamp-lit night room: a reader in an armchair, rain on the window, a steaming cup, swaying plants, a seamless slow loop |
+| `kid-show` | Kid show | a cartoon for young children cut from pictures: thin coloured lines, soft cel shading, big friendly eyes, bright clear colour |
+| `cel-anime` | Cel anime | flat summer skies, two-tone clouds, wind in the grass |
+| `painted-anime` | Painted anime | hand-painted film backgrounds in depth, cel-shaded characters walking through them |
+| `retro-anime` | Retro 90s anime | hand-painted cels shot on film: muted warm colour, soft lines, glowing highlights, grain, a weaving 4:3 picture |
+| `pastel-anime` | Pastel anime | pastel anime characters cut from pictures, thin tinted lines, soft cel shading, star and sparkle magic |
+| `action-anime` | Action anime | bold dark outlines, hard two-tone shading, drawn key poses held between fast moves, speed lines, impact frames and camera shake |
+| `chibi-anime` | Chibi anime | tiny big-headed characters cut from pictures, a bold round line, snappy squash and stretch, reaction marks on a flat colour card |
+| `watercolour-anime` | Watercolour anime | anime characters and places in pale watercolour washes, soft pencil lines, paper showing, slow drifting motion |
+| `night-city-anime` | Night-city anime | neon signs over a wet street, rain, picture characters graded for night with a coloured rim |
+| `rubber-hose` | Rubber hose | black-and-cream ink, tube limbs, everything bounces on the beat |
+| `cut-paper` | Cut paper | textured paper layers, stop-motion bounce |
+| `paper-playhouse` | Paper playhouse | a snowy-night paper theatre: curtains part, flats slide in from the wings, a puppet fox on a rod crosses the stage in a warm pool of light, soft shadows and a slow push |
+| `watercolour-storybook` | Watercolour storybook | dusk washes with soft bleeding edges, a wobbling ink line, added window light, lyric words filling on the beat |
+| `shadow-puppet` | Shadow puppet | black silhouettes against a warm lit screen |
+| `manga-panels` | Manga panels | black-and-white panels, screentone, speed lines, sound effects |
+| `midcentury-toon` | Mid-century toon | angular figures, flat retro shapes, mustard and teal |
+| `silhouette-rhythm` | Silhouette rhythm | black shapes on bold colour fields that switch with the beat |
+| `retro-future-toon` | Retro-futurism | dusk planet, atom-sign house, saucer and rocket in ink and flat colour |
+| `pop-up-book` | Pop-up book | paper scenery folds up off an open book, camera sways |
+| `clay-on-twos` | Clay animation | soft plasticine lumps, trembling outline, held every second frame |
+| `silent-reel` | Silent film | grey slapstick with iris, intertitle, flicker and scratches |
+| `one-line` | Continuous line | a single unbroken ink line draws the picture and erases itself |
+| `stick-figure` | Stick figure | stroke-only figures, round heads, plain coloured ground, slapstick action |
+| `stained-glass` | Stained glass | jewel panes between lead, lit from the centre, beams and glare |
+| `woodblock-print` | Woodblock print | graded sky, red sun, flat blues, scale-wave sea |
+| `ink-wash` | Ink wash | grey washed hills with one heavy brush edge on warm paper, drifting mist, a red sun, a boat bobbing, a swallow, willows swaying |
+| `woodblock-cartoon` | Woodblock cartoon | a cartoon as a series of Japanese colour woodblock prints: still printed poses swapped and held, a walk of a few drawings with planted feet, flat colour in a bold line, cloth patterns, graded skies, one red |
+| `stick-explainer` | Whiteboard explainer | stick figure, idea bulb, arrow and chart drawn on |
+| `woodcut` | Woodcut | black ink block with tapered white gouge marks, carved in by steps |
+| `line-boil-sketch` | Line-boil sketch | pencil outlines that wobble each frame, drawn stroke by stroke |
+| `brick-toy` | Brick stop-motion | glossy studded bricks on a wooden desk, macro focus, figures on twos (3D) |
+| `blocky-world` | Blocky world | a world of 1 m blocks with crisp 8×8 texels: teal turf, orange soil, hard sun shadows, a slow camera over stepped terrain, with walking blocky figures (3D) |
+| `picture-cutout` | Picture cut-out | paper-craft pictures (the tile's look; storybook only on request) cut along their own edges, puppets on joints, a set that drifts and sways |
+| `flat-ink-cast` | Flat ink cast | one thick even black line, flat muted fills, calm held acting on twos, a loud red accent |
+| `pixel-hop` | Pixel art | whole-pixel steps, fixed palette, twos timing, circular iris |
+| `tone-on-tone-flat` | Tone-on-tone flat | one salmon world, no outlines, big-headed noodle people, eyes that act, a camera slide |
+| `nursery-rhyme` | Nursery rhyme | a vertical sing-along: one round soft-shaded SVG animal per line with big glossy eyes, soft storybook places, all painted over with oil-pastel strokes, big rounded white captions with the key word lit in yellow |

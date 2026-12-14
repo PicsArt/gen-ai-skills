@@ -6,7 +6,6 @@ metadata:
   short-description: See your videos, images, audio, characters and films
   argument-hint: '[videos | images | audio | characters | scenes | props | a film]'
   starter-prompt: Show my Picsart assets.
-argument-hint: '[videos | images | audio | characters | scenes | props | a film]'
 ---
 
 # Browse assets
@@ -39,7 +38,7 @@ Call `picsart_asset_show`, read-only and free:
   its name among the projects it returns; while none fits and the reply says `hasNext`, call it
   again with the next `page`. Then call it with that project's `uid` as `projectUid`, and with
   `type` too when they asked for one kind of that film ("the characters of the garage film").
-  When two films fit the name, ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it, found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) which one, with their names as the options. When no page
+  When two films fit the name, ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) which one, with their names as the options. When no page
   has it, say in one line that no film has that name, and stop.
 
 Give a `projectUid` only as a `type: "project"` reply gave it, or as the project folder of the
@@ -57,3 +56,7 @@ documents (templates, looks…) is `picsart_scene_library_list`, which shows not
 
 The panel already shows every file. Say in one short sentence what is open ("Your film characters
 are open."), and never list the files back, by name or by count.
+
+## Skills inside this plugin
+This plugin keeps its supporting skills inside its folder, not as separate skills. When these instructions say to load, read or follow a supporting skill, read its guide at the path listed below (GUIDE.md, never SKILL.md; the path is relative to this file's folder) and use the files beside it as that skill's own; each guide's own map works the same way. Never search the skill list for them.
+

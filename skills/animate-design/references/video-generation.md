@@ -1,6 +1,6 @@
-1. **Show the balance FIRST.** Call `picsart_balance` and tell the designer what they have (the `amount`
-   in `balances`, already rounded down to 2 decimals, plus `resetsAt` when the plan credits refill) **before** anything is chosen — this frames every cost
-   decision that follows.
+1. **Don't show the balance up front.** Skip `picsart_balance` here — it draws a balance card every
+   time it runs. Call it only if the designer asks, or after a generation is refused for credits; then tell
+   the designer what they have, as the tool returns it.
 2. **Let the designer pick the model.** Narrow with `picsart_model_catalog` (`concise: false`) (plain
    data, no UI), then open **`picsart_model_choose`** with 2–3 candidates that fit the brief (exactly
    one marked `recommended`, each with a `creditsNote`); the pick returns as widget context. Don't
@@ -9,8 +9,7 @@
    resolution.
 4. **Get the EXACT cost — `picsart_preflight`** (free): it validates the params *and* returns
    the price in credits, a dry run with no charge. Fix every `errors` entry before going on.
-5. **Ask for consent, showing the number.** State it plainly — *"this will cost ~N credits; you have
-   M"* — and wait for an explicit **yes**. **No preflight cost shown + no explicit yes = no
+5. **Ask for consent, showing the number.** State it plainly — *"this will cost ~N credits"* — and wait for an explicit **yes**. **No preflight cost shown + no explicit yes = no
    generation.** This is a hard gate: the only credit-spending action in the plugin, never run
    unasked. If `picsart_preflight` returns `credits: null` (pricing unavailable), say so and either get
    consent to proceed at unknown cost or stop — never charge silently.

@@ -30,12 +30,19 @@ The record's `pipeline` for each job, in the core order. The defaults of the ree
 | `footage-story` | the same, without `takes` |
 | `reel`, `highlight`, `montage`, `slideshow`, `lesson` | `intake, reference, log, story, plan, build, qc, critics, review, deliver` (`reference` only when a reference reel was given or the cut is Vibe or Match a reel, both known before the record starts) |
 | `remix` | `intake, reference, story, plan, build, qc, critics, review, finish, deliver` |
+| `effects` | no record: intake, build, check, review and deliver in one go |
+
+The `effects` job's video is the user's finished video, or after a reel delivered here, that delivered
+cut (its scene or its export), never a recut of the raw footage, unless the user gives a new
+video to put the effects on; a reel sent as an example only guides them. Unless the user asks to
+keep the whole video uncut, a reel or editing asked for, with or without effects, is a cut job, with
+the effects added at the chosen job's build step.
 
 Every job's checks are the same: the challenger's verdict in `challenges` before the run goes on
 from `story` (the moments, the map or the mapping) and from `plan` (the cut and its opener, or the
 route), and the QC inspector's and the critic panel's verdicts on `qc` and `critics` before
 delivery: the CHALLENGE, QC and CRITICS gates of SKILL.md's flow. Only the user skips one, by
-name, and the skip is recorded in their words.
+name, and the skip is recorded in their words. The `effects` job cuts nothing, so it has only the QC check.
 
 ## An old record, carried on by hand
 

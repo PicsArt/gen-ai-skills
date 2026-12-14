@@ -1,0 +1,4 @@
+interface:
+  display_name: "Make clips"
+  short_description: "Cut one long video into several ready-to-post clips"
+  default_prompt: "Cut this podcast episode into three vertical clips."
