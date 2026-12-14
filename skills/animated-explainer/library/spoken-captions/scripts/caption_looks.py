@@ -750,16 +750,35 @@ def mute(content):
         content['muted'] = True
 
 
+def shared_layers(layer):
+    """Track clips and masks share their host's ID scope. Composition children have their own."""
+    yield layer
+    mask = layer.get('mask')
+    if isinstance(mask, dict) and isinstance(mask.get('clip'), dict):
+        yield from shared_layers(mask['clip'])
+    content = layer.get('content')
+    if isinstance(content, dict) and content.get('kind') == 'track':
+        for clip in content.get('clips') or []:
+            if isinstance(clip, dict):
+                yield from shared_layers(clip)
+
+
 def person_copy(footage):
     """The footage again, muted, showing only the person: a layer beneath it stands behind them."""
     if not isinstance(footage, dict) or not isinstance(footage.get('content'), dict):
         raise InputError('footage: expected the video layer, an object with `content`')
     copy = json.loads(json.dumps(footage))
-    copy['id'] = 'captions-person'
-    # A mask clip with its own id is drawn under that id: the copy's would clash with the footage's.
-    clip = (copy.get('mask') or {}).get('clip') if isinstance(copy.get('mask'), dict) else None
-    if isinstance(clip, dict) and 'id' in clip:
-        clip['id'] = f"captions-person-{clip['id']}"
+    taken = {part['id'] for part in shared_layers(footage) if isinstance(part.get('id'), str)}
+    for part in shared_layers(copy):
+        if part is not copy and not isinstance(part.get('id'), str):
+            continue
+        base = 'captions-person' if part is copy else f"captions-person-{part['id']}"
+        name, suffix = base, 2
+        while name in taken:
+            name = f'{base}-{suffix}'
+            suffix += 1
+        part['id'] = name
+        taken.add(name)
     mute(copy['content'])
     copy['effects'] = list(copy.get('effects') or []) + [{'id': 'remove_segment', 'mask': dict(PERSON_ONLY)}]
     return copy
