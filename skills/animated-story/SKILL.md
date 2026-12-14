@@ -52,30 +52,7 @@ character-rigging is read by section, not whole: `references/cartoon-film.md` fo
 
 ## 1. Style
 
-No plan is written or approved before the film's look is fixed, from whatever the user starts with, as picsart-video-rules' "A choice made by eye" says:
-- **A style named in the request** (by its label or id, or a look the index names) is taken as asked, with no picker.
-- **Unattended pace:** use the best fit from `references/film-styles.md` of visual-styles when there is a story, or Classic cartoon before the story. Record the assumed style in `openDecisions` with its free preview. Follow picsart-video-rules’ unattended pace and stop before a step that locks the choice or spends on it. For interactive choices:
-- **A style asked for first, with no story yet:** immediately open `picsart_scene_picker` with `source: { catalog: "film-styles" }` and `selection: "one"`. Skip intake and all style reads until the user picks.
-  The board opens with its usual recommendations, Classic cartoon first and the default on a skip. Keep the pick when the story arrives.
-- **The story is known:** read only the film ids, labels and notes with `picsart_scene_recipe`, `name: "visual-styles"` and `reference: "references/film-styles.md"`. Rank 4 to 6 fits by mood, audience and setting.
-  Open `picsart_scene_picker` with `source: { catalog: "film-styles", order, recommended }` and `selection: "one"`. Give the ranked ids in `recommended` and `order`. The best match is the first id in `recommended` and the default when the user skips.
-
-In both cases the picker fills every film card, including the ones you did not rank, with its label, notes, preview and category. Once the picker opens, end the turn. Read its `scene_picker_feedback` on the next turn. If `selected` is empty, follow the comment and offer revised choices if needed. Apply the default only on an explicit skip.
-If this host cannot draw the picker, read visual-styles' `references/style-index.md` for the film labels and previews and offer the choice in the host’s text format.
-
-After the selection (or a named, skipped or unattended choice), match the chosen label to its row in visual-styles' `references/style-index.md`.
-Read only that style's detailed recipe, `references/<id>.md` of visual-styles. Use the chosen row for `words`, `rows`, `cast` and `score`; an empty cell takes the defaults: `words` `voice-over, captions` for a clip (a narrator's voice offered, with the captions) and `lip-sync` for an episode, `rows` shots,
-`cast` rig, `score` last. A default never overrides the chosen style's own recipe
-(visual-styles' `references/<id>.md`): where it says how its words are carried (cards, captions, no voice), that its characters are drawn
-as shapes, or that its music is planned first, the recipe is followed, so a silent style gets no voice or lip-sync. They decide the rest of the flow: `words` how the plan's words reach the viewer (a comma-separated set
-of `voice-over`, `lip-sync`, `captions` (which covers speech balloons), `intertitles`, `sound-words`; `none` means no words), `rows` what a row of the plan
-is (`shots`, `panels` or `drawing`), `cast` whether stage 2 builds a rig (`rig`), the characters are drawn as shapes
-(`shapes`, no rig build; `lip-sync` needs `rig`) every character is cut from pictures (`pictures`), or every key pose is its own whole picture held and cut to the next (`poses`, no rig and no part cuts), and `score` whether the music (score) is planned before the shots (`first`)
-or laid after the picture (`last`).
-
-**Build the chosen style's default finish into the first preview.** Follow its recipe for the picture
-and motion, including any specified frame rate, title card or iris. Apply a finish marked optional
-only when the user requests it. If the tools cannot apply a required or requested finish, say so in the delivery.
+No plan is written or approved before the film's look is fixed. Read [references/style-and-plan.md](references/style-and-plan.md) at this stage: it says when the request names the style, when the style picker opens (`picsart_scene_picker`, `source: { catalog: "film-styles" }`, `selection: "one"`, then end the turn), and how the chosen style's row and recipe (visual-styles' `references/<id>.md`) set `words`, `rows`, `cast` and `score` for the rest of the flow. A default never overrides the chosen style's own recipe, and its default finish goes into the first preview.
 
 **Every scene animation shown to the user opens in `picsart_scene_editor`** (picsart-video-rules, "Every scene animation is reviewed in the editor"): a character test render, each revision and the film's rounds, not only stage 6.
 
@@ -87,23 +64,10 @@ remains (a name card is only a placeholder for a shot not built yet, never opene
 
 ## 1b. The plan
 
-Choose the mode (above). Turn the request into one short paragraph and ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) the user to approve or edit it in one turn (this check before anything is paid for guards the credits, so it is the one exception to picsart-video-rules' rules 7 and 8 on yes-or-tweak questions), with the style and how its words are carried (from `words`) shown beside it: who (any number of characters), where (a clip: one place), what happens, as a guide in 3 to 5 beats and never a limit, the words the style's `words` carries (narration lines, captions, intertitles or sound words, and no voice line where `words` has none), the palette (the style's own, or the brand's colours keeping the style's one hero colour), the length, and the facts the film must state. This ask is the story only: it suggests no voice and no music, because the film goes part by part and the sound is its own step once the picture is accepted (**The sound**, stage 5). A beat is
+Choose the mode (above), then write the plan as [references/style-and-plan.md](references/style-and-plan.md) "1b. The plan" says, and ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) the user to approve or edit it in one turn before anything is paid for: a clip's one paragraph (its beats as the reference gives them, 3 to 5 as a guide and never a limit), or an episode's shot list, one row per shot. A beat is
 one of: walk in or out, idle, wave, reach, pick up, hold or carry a prop, put it down, jump, jog.
 Think and hand-over join the list when `picsart_scene_capabilities` shows them. Read the allowed actions
 from `picsart_scene_capabilities`, not from memory: a beat it does not list is reworded or refused.
-
-**Plan before building** (character-rigging `references/cartoon-film.md` §1): every story question that changes a
-drawing (who waves to whom, which way they walk) is settled in the same turn. Each beat also carries every
-character's mood and reaction, worked out from the plot (cartoon-film §4 "Acting from the plot"), not left for the user to spell out.
-The plan also names every picture it needs with its credit cost; its lines are words here, and a voice's cost is quoted only in the sound step. Quote each picture for the plan with `picsart_preflight` on its model, size and count and a one-line prompt, and call that quote provisional; the stage that draws a picture writes its full prompt and quotes it again with its real inputs (such as `imageUrls`) before the spend. A character's part sheet is quoted on model `gpt-image-2.6-sunburst`, aspect ratio 3:2, `extra` `{"outputFormat": "svg", "complexity": "medium"}`, count 1; it is drawn at Cast, and only then is character-rigging's `part-sheet-prompt.md` read for its full prompt. Build a face, a pose or a small prop in
-the scene first; a generation is proposed only after that attempt visibly fails.
-
-**Episode: the shot list.** Instead of the paragraph's beats, write one row per shot, approved in the
-same ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says): place, who is in it, its beats, its lines (speaker and text), its size (wide, medium or close,
-as Staging says), its camera move or hold, and the transition into it (a cut by default, `crossfade` when time
-passes, `iris` or a `shape_reveal` wipe for a new chapter: cartoon-film §4 "Camera and cuts"). Cast and places are fixed for
-the whole episode; its length is the sum of the shots. One world holds for every shot (cartoon-film §2): the same light,
-grade and fades, each character's height from one reference figure, and each voice's first-line settings. The user reads the shot list before the question, as picsart-video-rules's `references/HOST.md` says; where it has the shot list shown on its own first, the user's reply approves or edits it, and the ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) after it carries only what is still open. A long film is built shot by shot and reviewed by round (stage 1). Where the style's `rows` is `panels` or `drawing`, a row is that unit and not a shot.
 
 ## 2. Cast
 
@@ -111,27 +75,7 @@ grade and fades, each character's height from one reference figure, and each voi
 saved with `picsart_scene_library_save` (`kind: "character"`, tagged `style:<style id>`), and then placed in every shot by
 its `library:` uri (Pick, below), never inlined, so it is the same drawing in every shot. A drawn character follows it too.
 
-A style whose `cast` is `shapes` builds no rig: its characters are drawn as that style's recipe says (**A shapes character** in [references/new-character.md](references/new-character.md)), and this stage places and checks them, never rigging them. A style whose `cast` is `pictures` opens the cast board first, and a ready-made pick (`choice: "ready"`) or a saved one with a `libraryId` (`choice: "saved"`) goes straight to Pick, with no picture asked for or drawn; every other character is cast **From one picture** (below): the pose list per beat comes first, then each base picture, its sheets and plot poses as character-rigging's `references/picture-sheets.md` lays out; it never offers a part sheet. A style whose `cast` is `poses` builds no rig and cuts no parts: draw each character's base, save it, then per shot generate only the key poses that shot's beat needs, each an edit of the base, as the style's "Shots" section says. Only a `rig` cast is built, as below.
-
-**Only when the plan has a character** (a story of scenery or objects has no cast step, board or lookup). One character at a time. The pick is the cast board, `picsart_asset_choose_characters`, with `flow: "cartoon"` and the chosen style's id as `style`, so it offers only the saved characters drawn in this style: one card per character, never one per view, and never
-`picsart_scene_picker`. The board lists the user's saved characters itself, on every card's Your assets tab, each with its
-picture and its style tag, only their saved cartoon characters, never a film's pictured people, so look nothing up first: a lookup draws nothing
-(picsart-video-rules, "A lookup draws nothing"). **If the board shows no saved character, never say "pick from your characters"**: the ready-made
-cast and the new-character options are what it offers, as for a new user. With saved ones on it, those stay offered too.
-The answer's `choice: "saved"` names the card: with a `libraryId` it is ready to use (`library:<libraryId>`). `choice: "ready"` is one of Picsart's rigged cartoon characters from the board's Ready-made tab, which on this board offers only these, in the chosen style, never a film's looks: it is ready to use, each view by its own `uri` in `ready.views`, and nothing is built, saved or spent. A film character's
-portrait or turnaround is not on this board; when the user brings one, it has no `library:` id, so it is "make a cartoon of your saved character": a build path (below)
-runs with that picture as the reference, then the in-action review, then a save to the scene library, and never straight to Pick.
-**A saved character carries the style it was drawn in, as the tag `style:<style id>`** (the id of the chosen style's row in
-the style index), which the board shows on the card. Never pick a character for the user, and never leave a saved one out. If the user asks for a saved
-character from another style, open the board again without `style`, say once that it will not match the film's style and offer to draw it
-again in this style; then do what they choose. The board asks which:
-a saved or ready-made one,
-a new one described in their words,
-or one built from a part sheet they drew.
-Or one cut from a single finished picture of the character, or a Spine rig they bring.
-
-A character built here must satisfy character-rigging's `references/character-rules.md`: plan its poses and its cover map
-(§4 and §5) before its sheet is drawn, so every covered part is drawn whole on the sheet.
+Read [references/cast.md](references/cast.md) before the cast board opens: it says what each style's `cast` builds, how the board (`picsart_asset_choose_characters`, `flow: "cartoon"`, the style's id as `style`) is opened and read, a new character's look and its build path in [references/new-character.md](references/new-character.md), and the in-action review, one `picsart_scene_editor` opening for the whole cast. Only when the plan has a character, one character at a time; never pick a character for the user.
 
 **Pick.** A saved character is a scene in the library, placed by reference so a second scene with the same
 character is identical: `picsart_scene_apply_template` with `uri: "library:<libraryId>"` (no `mode`) returns a
@@ -139,35 +83,6 @@ character is identical: `picsart_scene_apply_template` with `uri: "library:<libr
 `value` `{ id, start, duration, content: <the snippet> }`. A character saved in several views (front, three-quarter, side) is one item: `library:<libraryId>` places its front, and each shot takes the view it needs by the `uri` that `picsart_scene_library_list` gives in the item's `views` (`library:<libraryId>#side` for a walk). The reply may also carry a `transform` (`scale: [-1, 1]` for a character stored facing the other way): put it on that outer layer, or the character faces the wrong way and shots staged face to face break. A ready-made one
 is the exception, placed inline: `picsart_scene_apply_template` with the `uri` of the view the shot needs from the answer's `ready.views` (the front unless the shot walks or is in profile), `mode: "inline"`, the shot as `scene` and `at` for where it enters. It goes in as one layer carrying the character's own body and plays to the shot's end, so give the shot its composition `duration` first: a shot with none is refused.
 Actions are applied later, to the placed character, with `picsart_scene_apply_preset`.
-
-**A new character's look.** Once you know which characters are drawn new (Describe or From one picture), settle their look before the first
-quote; a look the user's words give (build, hair, clothes) is used as given. For the rest, ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) once for the whole cast, in ONE text question,
-never a picker or board: 2 or 3 looks that fit the story and style, one line each with build, hair and outfit colours (a cast's line names every new
-character), then an open line for the user's own. Each gets its own main outfit colour, never blue by default, named per garment in `{outfit}`.
-
-**Character pictures are transparent** (base, pose, view): transparent PNG, else `picsart_image_remove_bg`. A picture a cut
-reads (a sheet, Woodblock's paper) keeps its ground.
-
-**Build a new character** by its path, each laid out in [references/new-character.md](references/new-character.md):
-**A dog or cat** (free, no sheet; read it too for any other four-legged animal drawn on a sheet) or **Their own sheet** (a part sheet the user drew).
-The others are **Describe** (a part sheet drawn from the user's words), **From one picture** (parts cut from one picture) and **A Spine rig**.
-Read that path before its first call; it spends only where it says and names its own review and save (tag `style:<id>`).
-
-**The in-action review.** Once the cast's new characters are built, the user reviews them together in ONE `picsart_scene_editor`
-opening, never in a still picture first and then an actions test. It is short and simple, one cast-check scene built for the whole
-cast: one row per character, its views side by side, each with a small name label ("Mia, side"), showing only the views the story's
-shots use. Every character idles at the same time, blinking where its rig has blinks, and one that speaks also talks: a `talk_beat` with a short silent mouth cycle (`motionPreset:cycle` on its `aa` viseme, `period` about 0.3 s), its row drawn large enough (or with a head close-up) that the mouth is seen to move, so the clip lasts one beat of about 3 s
-whatever the cast size; it shows each rig reads and holds together in every view it appears in. A frame holds at most 4 characters
-and 6 rig views; a bigger cast goes in frames of up to 4 characters, about 3 s each, one after another in the same opening. A
-character reused unchanged from the library is left out, unless the story uses a view of it never shown before. Story motions (walk, jump, reach, sit, point) are not played here: they are reviewed in the shots, in the editor, where they are used. A build path's "in-action review" is this one opening, after the cast's last new character is built.
-
-Apply the motions in as few `picsart_scene_apply_preset` calls as fit, at most 32 `presets` entries per call (one call per frame for a big cast) (each entry its own `layerId`, `preset` and
-`params`): a scene of hosted rigs is read once per call, so one call per preset costs about half a minute each. Never fake a view the
-build lacks (a mirrored front or a squashed one), and say which view is missing when one is. The review is for comments only: open it with `tools: []` and `comments: "canvas"`, which leaves the user pins on the picture,
-no editing and no Edit note on the timeline (picsart-video-rules, "Open the editor"), and tell the user in one line that this view is for comments. Route an appearance defect to the sheet, a joint or assembly defect to the build, and a preset
-that misposes an otherwise correct rig to that beat's rig controls; replace the failed preset with those controls, report the substitution, and save after acceptance.
-
-After a sheet or rig fix, rebuild the affected views and check their affected actions here. After a beat-control edit, replay that beat.
 
 ## 3. Place
 
