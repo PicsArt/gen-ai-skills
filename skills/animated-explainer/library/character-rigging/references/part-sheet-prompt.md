@@ -45,7 +45,8 @@ those sets. The user reviews the built character in action. Show the flat pictur
 
 One request draws the front, three-quarter and side views of the same character in one SVG, so the three share
 proportions, colours and line weight; it beat views generated one at a time. Generate it with `picsart_generate`, model
-`gpt-image-2.6-sunburst`, aspect ratio 3:2, `extra` `{"outputFormat": "svg", "complexity": "medium"}`, with the frozen
+`gpt-image-2.6-sunburst`, aspect ratio 3:2, `extra` `{"outputFormat": "svg", "complexity": "medium"}`, a `label` naming the
+character ("Mia's turnaround sheet", so the card does not show the prompt's first words), with the frozen
 template below and only the character description filled in; the result is an SVG file. The old long
 rule-by-rule block is retired: a long prompt failed, and the rules it carried belong to the builder.
 The sheet has front, three-quarter and side views of the same character in one SVG, sharing proportions, colours and line weight.

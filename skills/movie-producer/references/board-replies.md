@@ -65,7 +65,8 @@ A change is a new generation: its own SPEND.
 
 ## Renders: `render_monitor_feedback`
 
-Posted by the batch's own card when every job of the call has finished. Match each row, `done` or
+Put in the widget context by the batch's own card when every job of the call has finished. It is
+not a chat message (on Claude, one chat turn for the batch): read it on the user's next message. Match each row, `done` or
 `failed`, to its run or asset by its `jobId`, against the `id` of the `job` each call returned.
 Only a row without a `jobId` is matched by the `label` you gave it.
 

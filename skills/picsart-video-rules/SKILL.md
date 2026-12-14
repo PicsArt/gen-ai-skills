@@ -280,8 +280,7 @@ analysis required by the step, applying the same pricing rule. Before a charged 
    entry each, sharing `model`, `resolution` and `folderUid`, sent before you follow any.
    The yes for the batch covers every entry in it. Several candidates of ONE prompt are `count` on
    one call, never a call per candidate. Give the call a `title` (pick one: "<thing> — N versions"; several: add ", keep the K you prefer"; ask nothing where its card shows) and each entry a `label` that names it (a shot id, an asset tag). The call's own card
-   follows its jobs and posts `render_monitor_feedback` when all have finished; never ask anyone to
-   wait or check back. A row under its `unchecked` is a job the card could not check, so it may
+   reports `render_monitor_feedback` when all finish, silently off Claude; never ask anyone to wait or check back. A row under its `unchecked` is a job the card could not check, so it may
    have finished: call `picsart_job_status` once for it with its `job` and `model`, file what that
    returns, and never regenerate it for this. One call takes at most 10 `items` × `count`: a bigger batch is quoted once and sent as calls of at most 10, under the same yes.
    **The card files what it follows.** With `folderUid` set, the card saves the finished results into that
