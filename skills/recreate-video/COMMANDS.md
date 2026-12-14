@@ -1,6 +1,6 @@
 # Short commands for recreate-video
 
-A message whose first word is exactly one of these names (with the slash, or bare as a label: "repost this to TikTok" is no command) asks for that job. Match the whole name: `/remix` is not `/remix-reel-structure`. Work as `recreate-video` says, starting from the command's preset. Anything the user says wins over the preset; ask only for what is still missing.
+A message whose first word is exactly one of these names (with the slash, or bare as a label: "repost this to TikTok" is no command) asks for that job. Match the whole name: `/clips` is not `/clipper`. Work as `recreate-video` says, starting from the command's preset. Anything the user says wins over the preset; ask only for what is still missing.
 
 ## /swap-ad-content
 

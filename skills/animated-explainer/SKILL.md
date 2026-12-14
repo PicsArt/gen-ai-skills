@@ -10,7 +10,7 @@ metadata:
   starter-prompt: Make me an animated explainer about an idea.
 ---
 
-**Short commands.** When the first word of the user's message is exactly `/explainer`, `/whiteboard`, `/hand-drawn-explainer`, `/paper-diorama`, `/mixed-media` (with the slash, or bare as a label: "repost this to TikTok" is no command), read [COMMANDS.md](COMMANDS.md) first and start from that command's preset. Match the whole name: `/remix` is not `/remix-reel-structure`.
+**Short commands.** When the first word of the user's message is exactly `/explainer`, `/whiteboard`, `/hand-drawn-explainer`, `/paper-diorama`, `/mixed-media` (with the slash, or bare as a label: "repost this to TikTok" is no command), read [COMMANDS.md](COMMANDS.md) first and start from that command's preset. Match the whole name: `/clips` is not `/clipper`.
 
 # Make an explainer
 

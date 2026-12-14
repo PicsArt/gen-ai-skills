@@ -3,7 +3,7 @@ name: voice-over-generation
 description: Generate a voice-over from written lines - one voice line per script line in one voice, as one batch, the words alone (a character's line also opens with an emotion tag) with pace and energy in the model's own fields, names spelled as they sound, and every line's real length probed before anything is timed to it. Use when a video needs a generated voice, with a presenter on screen or with no face at all. Commands /voiceover.
 ---
 
-**Short commands.** When the first word of the user's message is exactly `/voiceover` (with the slash, or bare as a label: "repost this to TikTok" is no command), read [COMMANDS.md](COMMANDS.md) first and start from that command's preset. Match the whole name: `/remix` is not `/remix-reel-structure`.
+**Short commands.** When the first word of the user's message is exactly `/voiceover` (with the slash, or bare as a label: "repost this to TikTok" is no command), read [COMMANDS.md](COMMANDS.md) first and start from that command's preset. Match the whole name: `/clips` is not `/clipper`.
 
 # Voice-over
 

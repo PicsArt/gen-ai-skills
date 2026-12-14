@@ -3,7 +3,7 @@ name: film-cutting
 description: Cut a film's accepted takes into one scene - the montage bootstrap with hard cuts, separate dialogue and ambience, and diagnosing a bad join before choosing the smallest repair. Use when a film's takes are assembled into a cut, a cut is changed or fixed from notes ("fix my film"), or a join between two shots is repaired. Commands /fix-film.
 ---
 
-**Short commands.** When the first word of the user's message is exactly `/fix-film` (with the slash, or bare as a label: "repost this to TikTok" is no command), read [COMMANDS.md](COMMANDS.md) first and start from that command's preset. Match the whole name: `/remix` is not `/remix-reel-structure`.
+**Short commands.** When the first word of the user's message is exactly `/fix-film` (with the slash, or bare as a label: "repost this to TikTok" is no command), read [COMMANDS.md](COMMANDS.md) first and start from that command's preset. Match the whole name: `/clips` is not `/clipper`.
 
 # Film edit
 
