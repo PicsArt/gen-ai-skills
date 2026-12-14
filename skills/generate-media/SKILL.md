@@ -138,7 +138,7 @@ An edit skips this stage. For `picsart_generate`:
      `inputType` (`t2v` or `i2v` for a video, `tts` for a voice line, `sfx` for a sound, `music`
      for a song, `v2a` for music written to a video) and `acceptsImage` or `acceptsVideo` when
      the user brought one. Take the first row that holds the frame, the length and the inputs the
-     request needs. Music for a video they give (an ad, a montage, a reel) follows the
+     request needs, and its sound when the video should be heard (picsart-video-rules, SPEND rule 9). Music for a video they give (an ad, a montage, a reel) follows the
      music-scoring skill: music models differ in how they hold a length.
 
    A video's model is offered once, with cheaper ones beside it, where the host says to, as
