@@ -25,8 +25,9 @@ The paths animated-story's Cast step builds a new character by. Read the one the
 4. After two failed builds, stop. Tell the user, in a sentence, what failed and why, and offer the
    ready-made characters as their choice. Never fall back to one silently, and never build a third
    time.
-5. Save each built view with `picsart_scene_library_save`, using the same `name`, `kind: "character"`,
-   that view's `sceneUrl` and its `view` value; reuse the returned library item and its listed view URIs. Include the sheet in `referenceImages`, the description in `prompt`, a portrait in `previewUrl`. Add the tag `style:<id>` to `tags` (`<id>` the chosen style's id from the style index), so the library records the style it was drawn in.
+5. Save the built views with `picsart_scene_library_save`, all in one call when the tool lists `views`: the `name`,
+   `kind: "character"` and `views: [{"view": "front", "scene": <its sceneUrl>}, …]`; otherwise one call per view, each with
+   the same `name`, that view's `sceneUrl` and its `view` value. Reuse the returned library item and its listed view URIs. Include the sheet in `referenceImages`, the description in `prompt`, a portrait in `previewUrl`. Add the tag `style:<id>` to `tags` (`<id>` the chosen style's id from the style index), so the library records the style it was drawn in.
    It is reused from the library, never generated again.
 
 **From one picture.** Follow character-rigging's `references/cut-from-one-picture.md`, and read its "The first call" before the first `picsart_scene_cut_parts` call (a set piece cut from the set picture too). Its "The photo cut" says which characters the photo cut fits: a side view in trousers who neither talks nor sits.
