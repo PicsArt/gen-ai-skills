@@ -1,5 +1,7 @@
 # Confetti, sparks and snow
 
+Particles that orbit, swirl or move in depth (a ring around a title, a vortex, a galaxy) are a three.js scene, not this field, because `particles` throws them only in straight lines: read the `scene-3d-authoring` skill's three.js reference (`picsart_scene_recipe scene-3d-authoring`). Where three.js is not available (validate answers "unsupported executable content"), use `particles` or a turning `repeater`.
+
 Many small copies of one thing, thrown and falling, are one layer with `particles`, not hand-copied
 layers. The layer's `content` is the particle; its `transform.position` places the emitter:
 

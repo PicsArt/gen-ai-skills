@@ -148,7 +148,7 @@ Painted tree crowns, grass or water (`mesh:auto` with `motion`), a drifting clou
 
 ## Confetti, sparks and snow
 
-Many small copies of one thing are one layer with `particles`: [references/confetti-sparks-snow.md](references/confetti-sparks-snow.md).
+Many small copies of one thing are one layer with `particles`: [references/confetti-sparks-snow.md](references/confetti-sparks-snow.md). Particles that orbit, swirl or move in depth (a ring around a title, a vortex, a galaxy) are a three.js scene, because `particles` throws them only in straight lines: read the `scene-3d-authoring` skill's three.js reference (`picsart_scene_recipe scene-3d-authoring`). Where three.js is not available (validate answers "unsupported executable content"), use `particles` or a turning `repeater`.
 
 ## An arc instead of a straight line
 
@@ -504,4 +504,5 @@ This plugin keeps its supporting skills inside its folder, not as separate skill
 - `linked-element-motion`: `../linked-element-motion/GUIDE.md`
 - `motion-intent`: `../../../animate-design/library/motion-intent/GUIDE.md`
 - `motion-scene-continuity`: `../../../animate-design/library/motion-scene-continuity/GUIDE.md`
+- `scene-3d-authoring`: `../../../animate-design/library/scene-3d-authoring/GUIDE.md`
 - `scene-animation-reference`: `../scene-animation-reference/GUIDE.md`
