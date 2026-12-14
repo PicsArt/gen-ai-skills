@@ -1,6 +1,6 @@
 # Short commands for edit-footage
 
-A message whose first word is exactly one of these names (with the slash, or bare as a label: "repost this to TikTok" is no command) asks for that job. Match the whole name: `/remix` is not `/remix-reel-structure`. Work as `edit-footage` says, starting from the command's preset. Anything the user says wins over the preset; ask only for what is still missing.
+A message whose first word is exactly one of these names (with the slash, or bare as a label: "repost this to TikTok" is no command) asks for that job. Match the whole name: `/clips` is not `/clipper`. Work as `edit-footage` says, starting from the command's preset. Anything the user says wins over the preset; ask only for what is still missing.
 
 ## /reel
 
@@ -199,15 +199,3 @@ Start from this preset: a music player card with the song's cover, title, artist
 A breaking-news ticker with your headline runs under you. The user gives: [your video and the headline]
 
 Start from this preset: a TV news ticker runs across the lower frame: a LIVE label, the person's headline and short lines scrolling under it. The effect is added to the user's video, kept whole, as the effects job says; a reel or any editing asked for too is a cut, with the effect added at its build. Built from `scene://news-ticker` drawn at its own size (`fit: "none"`), `panelWidth` the frame's width less about 80 px, within 640 to 1824 (the overlay scaled down on a frame under 720 wide), `messageWidth` about 520: its panel is centred at (960, 930) in the template, so that point is its `anchor`, placed about 70% down the frame, under the chin; the headline and lines the user's, else short ones from what the person says.
-
-## /cut-footage-into-reel
-
-Cut your talking footage into a vertical short (now /reel). The user gives: [your footage and the length you want]
-
-Start from this preset: one of the reel jobs (reel, highlight, montage, slideshow, lesson), picked from the footage and the brief.
-
-## /remix-reel-structure
-
-Copy a reference reel's structure onto your script (now /remix). The user gives: [reference] [script.md or topic]
-
-Start from this preset: the remix job: copy the reference's structure onto the user's script or topic, never its content.

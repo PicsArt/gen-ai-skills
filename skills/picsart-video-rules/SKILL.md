@@ -454,7 +454,7 @@ Check your own work before the user sees it, as the `quality-review` skill says.
 Brief and concrete, like a producer. Post one short line before any step that takes more than a few seconds. Never end a turn without a message the user can read.
 
 ## Short commands of supporting skills
-A message whose first word is exactly one of these names (with the slash, or bare as a label: "repost this to TikTok" is no command) asks for that command's job: read the file it links before anything else, and work from its preset. Match the whole name: `/remix` is not `/remix-reel-structure`.
+A message whose first word is exactly one of these names (with the slash, or bare as a label: "repost this to TikTok" is no command) asks for that command's job: read the file it links before anything else, and work from its preset. Match the whole name: `/clips` is not `/clipper`.
 - `/fix-film`: [film-cutting](../edit-footage/library/film-cutting/COMMANDS.md)
 - `/repost`: [footage-reframing](../edit-footage/library/footage-reframing/COMMANDS.md)
 - `/score-video`: [quality-review](../edit-footage/library/quality-review/COMMANDS.md)

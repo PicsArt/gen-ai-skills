@@ -7,7 +7,7 @@ metadata:
   ported-from: color-realism 1.1 at 55.75.0
 ---
 
-**Short commands.** When the first word of the user's message is exactly `/color-grade` (with the slash, or bare as a label: "repost this to TikTok" is no command), read [COMMANDS.md](COMMANDS.md) first and start from that command's preset. Match the whole name: `/remix` is not `/remix-reel-structure`.
+**Short commands.** When the first word of the user's message is exactly `/color-grade` (with the slash, or bare as a label: "repost this to TikTok" is no command), read [COMMANDS.md](COMMANDS.md) first and start from that command's preset. Match the whole name: `/clips` is not `/clipper`.
 
 # Colour realism with `ai_realism`
 

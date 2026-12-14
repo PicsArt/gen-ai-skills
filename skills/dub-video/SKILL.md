@@ -1,6 +1,6 @@
 ---
 name: dub-video
-description: Dub the user's own video into one or more other languages - their words translated and spoken in a voice close to theirs, lips matched when wanted. Use for "dub my video into Spanish" or a localized version. Not for a new actor re-performing it (recreate-video), audio with no picture (generate-media), subtitles (spoken-captions), a new voice-over from a script (voice-over-generation), or the same words in another voice (change-voice).
+description: Dub the user's own video into one or more other languages - their words translated and spoken in a voice close to theirs, lips matched when wanted. Use for "dub my video into Spanish" or a localized version. Not for a new actor re-performing it (recreate-video), audio with no picture (generate-media), subtitles (spoken-captions), a new voice-over from a script (voice-over-generation), or the same words in another voice (generate-media).
 metadata:
   uses: spoken-captions
   optional: spoken-captions
@@ -10,7 +10,7 @@ metadata:
   starter-prompt: Dub my video into another language.
 ---
 
-**Short commands.** When the first word of the user's message is exactly `/dub` (with the slash, or bare as a label: "repost this to TikTok" is no command), read [COMMANDS.md](COMMANDS.md) first and start from that command's preset. Match the whole name: `/remix` is not `/remix-reel-structure`.
+**Short commands.** When the first word of the user's message is exactly `/dub` (with the slash, or bare as a label: "repost this to TikTok" is no command), read [COMMANDS.md](COMMANDS.md) first and start from that command's preset. Match the whole name: `/clips` is not `/clipper`.
 
 # Dub a video
 

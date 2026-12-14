@@ -10,7 +10,7 @@ metadata:
   starter-prompt: Design a creature for me and show it from clay sculpt to final.
 ---
 
-**Short commands.** When the first word of the user's message is exactly `/creature`, `/monster` (with the slash, or bare as a label: "repost this to TikTok" is no command), read [COMMANDS.md](COMMANDS.md) first and start from that command's preset. Match the whole name: `/remix` is not `/remix-reel-structure`.
+**Short commands.** When the first word of the user's message is exactly `/creature` (with the slash, or bare as a label: "repost this to TikTok" is no command), read [COMMANDS.md](COMMANDS.md) first and start from that command's preset. Match the whole name: `/clips` is not `/clipper`.
 
 # Make a creature
 

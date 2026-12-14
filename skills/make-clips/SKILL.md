@@ -10,7 +10,7 @@ metadata:
   starter-prompt: Cut this podcast episode into three vertical clips.
 ---
 
-**Short commands.** When the first word of the user's message is exactly `/clips`, `/channel-clips`, `/split-clips`, `/clipper` (with the slash, or bare as a label: "repost this to TikTok" is no command), read [COMMANDS.md](COMMANDS.md) first and start from that command's preset. Match the whole name: `/remix` is not `/remix-reel-structure`.
+**Short commands.** When the first word of the user's message is exactly `/clips`, `/channel-clips`, `/split-clips`, `/clipper` (with the slash, or bare as a label: "repost this to TikTok" is no command), read [COMMANDS.md](COMMANDS.md) first and start from that command's preset. Match the whole name: `/clips` is not `/clipper`.
 
 # Make clips
 

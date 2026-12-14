@@ -10,7 +10,7 @@ metadata:
   starter-prompt: Recreate this reference video with my own photos and text.
 ---
 
-**Short commands.** When the first word of the user's message is exactly `/swap-ad-content` (with the slash, or bare as a label: "repost this to TikTok" is no command), read [COMMANDS.md](COMMANDS.md) first and start from that command's preset. Match the whole name: `/remix` is not `/remix-reel-structure`.
+**Short commands.** When the first word of the user's message is exactly `/swap-ad-content` (with the slash, or bare as a label: "repost this to TikTok" is no command), read [COMMANDS.md](COMMANDS.md) first and start from that command's preset. Match the whole name: `/clips` is not `/clipper`.
 
 # Recreate a video
 
