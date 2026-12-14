@@ -59,9 +59,10 @@ export async function createScene({ THREE, renderer, width, height, fps, duratio
 
 ## What a module may not name
 
-The render checks the module source before it draws a frame. A refusal reads
-`three-module: source refused: line N: <rule>` and shows up only when the scene renders
-(validate does not run the module). The rules:
+When three.js is available, `picsart_scene_validate` checks the source of up to 16 modules
+it can read. A refused name gives `three_module_refused` with the line and rule. A hosted
+module needs a direct HTTPS URL. A redirect fails even on the same host. The render checks
+every module again before it draws a frame.
 
 - **No network, page, timer or code-from-string globals.** fetch, XMLHttpRequest, WebSocket,
   document, window, globalThis, eval, Function, Reflect, Proxy, Symbol, setTimeout and the other
@@ -178,8 +179,8 @@ export async function createScene({ THREE, renderer, width, height, random }) {
   and about 10 s at 1080p. Many objects, shadows and post-processing cost more. Before a long
   render, time a 2 s copy of the scene at the same size and fps and scale it up: a contact
   sheet first renders the whole three.js scene (below), so it takes as long as the render. If it is too slow, lower the fps or the size, or simplify the scene.
-- **`picsart_scene_validate`** checks the document; it does not run the module, so a module error
-  shows up only when it renders.
+- **`picsart_scene_validate`** checks the document and module source as described above.
+  It does not draw frames. Check for drawing errors with a short render.
 - **`picsart_scene_editor`** cannot draw a module in the browser: it bakes a 2D copy
   and opens that (a job: read `lowering.job` with `picsart_job_status`). Fix the source scene
   (`source.sceneUrl`), never the baked copy, and open it again.
