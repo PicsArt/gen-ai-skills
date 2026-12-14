@@ -1,9 +1,9 @@
 ---
 name: spoken-captions
-description: Put spoken words on screen from the transcript - word-timed captions on the user's own talking footage, and on a cut reel, captions per clip and a few highlight phrases timed to the words they call out, placed with scripts/reel_text.py. Use when a video is watched muted and its speech must be read, or when a short's key lines should land on screen.
+description: Put spoken words on screen from the transcript - word-timed captions on the user's own talking footage, and on a cut reel, captions per clip and a few highlight phrases timed to the words they call out, placed with scripts/reel_text.py. Use when a video is watched muted and its speech must be read, or when a short's key lines should land on screen. Commands /captions-*.
 ---
 
-**Short commands.** When the first word of the user's message is exactly `/captions` (with the slash, or bare as a label: "repost this to TikTok" is no command), read [COMMANDS.md](COMMANDS.md) first and start from that command's preset. Match the whole name: `/remix` is not `/remix-reel-structure`.
+**Short commands.** When the first word of the user's message is exactly `/captions`, `/captions-directors-cut`, `/captions-pop`, `/captions-depth`, `/captions-tape-97`, `/captions-neon`, `/captions-red-pen`, `/captions-comic`, `/captions-silent-film`, `/captions-label-maker`, `/captions-ink`, `/captions-board`, `/captions-editorial`, `/captions-breath`, `/captions-orbit`, `/captions-swiss-stack`, `/captions-decode`, `/captions-ransom`, `/captions-glass`, `/captions-molten`, `/captions-dust` (with the slash, or bare as a label: "repost this to TikTok" is no command), read [COMMANDS.md](COMMANDS.md) first and start from that command's preset. Match the whole name: `/remix` is not `/remix-reel-structure`.
 
 # Captions
 
@@ -77,21 +77,21 @@ user named one, ASK (with the question tool `references/HOST.md` puts first for 
 Then place it:
 
 1. Transcribe as above. Measure the same source with `picsart_media_analyze_audio` and save its
-   `energy.curves.levelDb` to a file. Without one, go on: the marks then come from the words alone.
+   `energy.curves.levelDb` to a file. Without one, go on: the marks then come from the words alone;
+   `breath` needs it, so offer another look.
 2. `python3 scripts/caption_looks.py look.json`, with
    `{"look": "pop", "transcript": "transcript.json", "level": {"curve": "level.json", "frameRateHz": 50}}`
    (`frameRateHz` from the same result). It groups the words the way the look reads them and marks
    each caption's tone, stressed words and, for the looks that perform them, its role, from how it
-   was said; the word times stay as measured. It prints `layers`: add each with
-   `picsart_scene_patch`, in order (`depth` puts its keyword layer first, beneath the line), and
+   was said; the word times stay as measured. For `depth` and `orbit` add `"footage"`: the video
+   layer as the scene holds it, so the keyword (the ring's back half) stands behind the person in
+   the export too. It prints `layers`: add each over the footage with `picsart_scene_patch`, in order, and
    tell the user its `notes`. A `captions_unmapped_tag` warning on these layers is expected (that
    look draws the line plain); leave it.
 3. Where you cannot run commands, place `{"kind": "captions", "stylePreset": "<look>", transcript,
-   timeOffset}` as in "Captions on a voice-over": the look draws without the voice's marks. Not
-   `depth`: its keyword layer needs the script, so offer another look.
-
-`depth` and `orbit` stand behind the person only where the player cuts the person out (the Apple
-apps); in an exported video the keyword draws in front. Say so before the user picks one of them.
+   timeOffset}` as in "Captions on a voice-over": the look draws without the voice's marks, and
+   `orbit` stands behind the person only in the Apple apps (say so). Not `depth` or `breath`: they
+   need the script, so offer another look.
 
 ## Words on a cut reel
 

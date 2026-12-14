@@ -44,7 +44,8 @@ would clarify. Reject it when it only repeats another layer's gesture or compete
    `picsart_scene_lint_layout` `relationships` over its intended window (one call per window), and
    `picsart_scene_check_motion` for frame-complete motion expectations.
 3. Use `picsart_scene_contact_sheet` with explicit `times` for decisive frames, including an
-   interior frame rather than endpoints alone. Inspect pixels for visibility, crop, blur, text
+   interior frame rather than endpoints alone. Look at one sheet per round at its default size (more only when a clip needs more frames than the 24 one sheet holds), and ask for
+   `sheetSize: "large"` only for a detail one frame needs. Inspect pixels for visibility, crop, blur, text
    readability, and overlapping attention.
 4. Watch the **continuous rendered interval** at its intended viewing speed when the issue is
    pacing, acceleration, causality, or a seam. Stills can suggest where to look but cannot settle

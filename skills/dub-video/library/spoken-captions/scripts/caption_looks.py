@@ -24,12 +24,16 @@ The input is one JSON object:
   with its words by index, stays one caption over its own span, unmarked; no caption crosses it.
 - `level` is optional: `picsart_media_analyze_audio`'s `energy.curves.levelDb`, fetched to a file
   (or given inline as its array), with that result's `frameRateHz`. Without it nothing is judged
-  from the voice: the marks come from the words alone.
+  from the voice: the marks come from the words alone. `breath` needs it.
 - `language` defaults to the transcript's. `timeOffset` is passed through to each layer.
+- `footage` is optional, for `depth` and `orbit`: the video layer as the scene holds it. With it,
+  a muted copy of it showing only the person goes over the keyword (or the ring's back half), so
+  that stands behind the person in Picsart's renders too, not only in the Apple apps.
 
-It prints one JSON line, `{layers, notes}`: the captions layers to add, in drawing order (a
-keyword layer for `depth` comes first, beneath the read-along line), each `{id, content}` with
-`content.stylePreset` set to the look. Input it cannot read exits 1, with one line on stderr.
+It prints one JSON line, `{layers, notes}`: the layers to add over the footage, in drawing order
+(a keyword layer for `depth` comes first, beneath the read-along line; with `footage`, the person
+copy follows; for `orbit` the ring is split, its back half beneath the copy and its front half over
+it), each `{id, content}`. Input it cannot read exits 1, with one line on stderr.
 
 How the voice is read: each word's level is the mean power of the curve's frames over its span,
 in dB from its speaker's median (the whole take's, for a speaker with too few words). A caption
@@ -63,6 +67,12 @@ CAST = {'tape_97', 'neon', 'red_pen', 'comic', 'silent_film', 'label_maker', 'in
         'editorial', 'swiss_stack', 'decode', 'ransom'}
 # These colour each key word where it stands, so a second one may sit apart from the first.
 APART = {'ink', 'board', 'editorial', 'swiss_stack', 'decode', 'ransom'}
+
+# Orbit's ring is centred this far above the frame's centre (its preset's offset), in composition px.
+ORBIT_CENTRE_Y = -260
+# Everything but the person goes. Where no such mask runs (the Apple apps) an inverted mask removes
+# the whole copy, and the look's own person mask puts the words behind the person instead.
+PERSON_ONLY = {'provider': 'scene', 'segments': ['person'], 'invert': True}
 
 SHOUT, WHISPER, SOFT = 'tone:shout', 'tone:whisper', 'tone:soft'
 TAG_LABELS = {
@@ -730,6 +740,40 @@ def layer(layer_id, look, segments, language, offset, loud):
     return {'id': layer_id, 'content': content}
 
 
+def mute(content):
+    """Silence a copied layer's content: a track has no `muted`, so each of its clips is muted."""
+    if content.get('kind') == 'track':
+        for clip in content.get('clips') or []:
+            if isinstance(clip, dict) and isinstance(clip.get('content'), dict):
+                mute(clip['content'])
+    elif content.get('kind') in ('media', 'audio', 'composition', 'scene_ref'):
+        content['muted'] = True
+
+
+def person_copy(footage):
+    """The footage again, muted, showing only the person: a layer beneath it stands behind them."""
+    if not isinstance(footage, dict) or not isinstance(footage.get('content'), dict):
+        raise InputError('footage: expected the video layer, an object with `content`')
+    copy = json.loads(json.dumps(footage))
+    copy['id'] = 'captions-person'
+    # A mask clip with its own id is drawn under that id: the copy's would clash with the footage's.
+    clip = (copy.get('mask') or {}).get('clip') if isinstance(copy.get('mask'), dict) else None
+    if isinstance(clip, dict) and 'id' in clip:
+        clip['id'] = f"captions-person-{clip['id']}"
+    mute(copy['content'])
+    copy['effects'] = list(copy.get('effects') or []) + [{'id': 'remove_segment', 'mask': dict(PERSON_ONLY)}]
+    return copy
+
+
+def ring_half(captions, front):
+    """The ring shown only below its centre (its front half, over the person) or above it (its back half,
+    beneath them), so no part of it is drawn twice."""
+    edge = {'type': 'rect', 'position': [0, ORBIT_CENTRE_Y + (2000 if front else -2000)], 'size': [20000, 4000]}
+    return {'id': 'captions-front' if front else captions['id'],
+            'content': {'kind': 'composition', 'layers': [{'id': 'ring', 'content': json.loads(json.dumps(captions['content']))}]},
+            'mask': {'clip': {'content': {'kind': 'shape', 'items': [edge, {'type': 'fill', 'color': '#FFFFFF'}]}}}}
+
+
 def dress(spec):
     if not isinstance(spec, dict):
         raise InputError('input: expected one JSON object')
@@ -741,6 +785,9 @@ def dress(spec):
     # The grammar's language: the stated one, else English when the words read as English.
     language = stated or ('en' if is_english(None, ' '.join(w['text'] for w in words)) else None)
     level = read_level(spec.get('level'))
+    if look == 'breath' and level is None:
+        raise InputError('level: `breath` sets each word at its loudness; without the level curve its '
+                         'words stay faint. Measure it with picsart_media_analyze_audio, or pick another look.')
     offset = spec.get('timeOffset', 0)
     notes = []
 
@@ -781,6 +828,9 @@ def dress(spec):
         raise InputError('transcript: no spoken words to caption')
 
     loud = any('loudness' in w for s in segments for w in s.get('words', []))
+    if look == 'breath' and not loud:
+        raise InputError('transcript: `breath` sets each word at its loudness and needs word timings; '
+                         'this transcript has none the level curve can measure. Pick another look.')
     layers = [layer('captions', look, segments, stated, offset, loud)]
     if look == 'depth':
         keywords = []
@@ -792,6 +842,14 @@ def dress(spec):
             keywords.append(segment(c, [word], soft))
         if keywords:
             layers.insert(0, layer('captions-keywords', 'depth_words', keywords, stated, offset, loud))
+    if look in ('depth', 'orbit'):
+        footage = spec.get('footage')
+        if footage is None:
+            notes.append(f'No footage: in an exported video the {"keyword" if look == "depth" else "ring"} draws in front of the person.')
+        else:
+            layers.insert(len(layers) - 1 if look == 'depth' else 1, person_copy(footage))
+            if look == 'orbit':
+                layers[:] = [ring_half(layers[0], front=False), layers[1], ring_half(layers[0], front=True)]
     return {'layers': layers, 'notes': notes}
 
 

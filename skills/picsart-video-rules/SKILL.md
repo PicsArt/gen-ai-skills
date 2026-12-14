@@ -1,6 +1,6 @@
 ---
 name: picsart-video-rules
-description: The rules every Picsart Video use case follows - how to talk to the user and ask, the five interactions (ASK, REVIEW, SHOW, SPEND, DELIVER), credit consent, asset URLs, when to preview and when to export, and the evaluation budget. Read it first, before any step of a use case. Also for /fix-film, /repost, /score-video, /merge, /color-grade, /captions, /voiceover.
+description: The rules every Picsart Video use case follows - how to talk to the user and ask, the five interactions (ASK, REVIEW, SHOW, SPEND, DELIVER), credit consent, asset URLs, when to preview and export, and the evaluation budget. Read it before any step of a use case. Also for /fix-film, /repost, /score-video, /merge, /color-grade, /captions, /captions-*, /voiceover.
 ---
 
 # Picsart Video core
@@ -460,7 +460,7 @@ A message whose first word is exactly one of these names (with the slash, or bar
 - `/score-video`: [quality-review](../edit-footage/library/quality-review/COMMANDS.md)
 - `/merge`: [quick-merge-and-export](../animate-design/library/quick-merge-and-export/COMMANDS.md)
 - `/color-grade`: [realistic-color-grade](../edit-footage/library/realistic-color-grade/COMMANDS.md)
-- `/captions`: [spoken-captions](../animated-explainer/library/spoken-captions/COMMANDS.md)
+- `/captions`, `/captions-directors-cut`, `/captions-pop`, `/captions-depth`, `/captions-tape-97`, `/captions-neon`, `/captions-red-pen`, `/captions-comic`, `/captions-silent-film`, `/captions-label-maker`, `/captions-ink`, `/captions-board`, `/captions-editorial`, `/captions-breath`, `/captions-orbit`, `/captions-swiss-stack`, `/captions-decode`, `/captions-ransom`, `/captions-glass`, `/captions-molten`, `/captions-dust`: [spoken-captions](../animated-explainer/library/spoken-captions/COMMANDS.md)
 - `/voiceover`: [voice-over-generation](../animated-explainer/library/voice-over-generation/COMMANDS.md)
 
 ## Skills inside this plugin
