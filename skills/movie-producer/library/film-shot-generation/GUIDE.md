@@ -38,7 +38,7 @@ before the shots are planned.
 2. Read `picsart_model_params` on each model that survives. Keep only those that hold
    **several cuts inside one generation** at the finish resolution and take enough reference
    images for a run. Note each one's draft setting (Seedance 2.5's `draft`) or, without one, its
-   lowest resolution: the first batch is shot at it. When the story has spoken lines, rank first the models whose catalog description says
+   lowest resolution: the first batch is shot at it. When the story has spoken lines or sounds, rank first the models whose catalog description says
    they generate synchronized (native) audio, without dropping the others: the takes are born with
    their lines, and a speech longer than a run spans several runs, its face and voice checked across
    them (`references/takes.md`). The catalog names no speech language, so a line not in English is
@@ -197,8 +197,8 @@ prompt.
 
 ## Voice
 
-- The film keeps the voice its takes are born with. Native audio is on for any run with a line, off
-  for a run without one.
+- The film keeps the sound its takes are born with. Native audio is on for any run with a line or a
+  sound the scene names (effects, ambience); off only for a run meant to be silent or under music alone.
 - Every speaking block carries the speaker's saved voice line verbatim, repairs and extends
   included. Emotion and loudness go in the delivery.
 - Every line has a beat of silence after it inside its shot. A line running into the cut fails.
