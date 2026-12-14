@@ -51,6 +51,10 @@ of it: `media` set to its URL, with `times` set to the seconds you need, at most
 picture reaches you (`sheet` is null, or the host does not show it), say that you did not look, show
 the image as the tool returns it, and let the user's review stand in for your check, as
 `picsart-video-rules` says.
+Look at frames through the sheet, never by opening their URLs; for a closer look, call the sheet again
+with one moment in `times` and `resolution` set to the scene's `composition.width` and `composition.height`
+to show it larger. The preview is capped: a check needing native pixels, such as small placement or
+edge detail, stays unchecked; name it as unchecked.
 
 ## When a board does not show
 
