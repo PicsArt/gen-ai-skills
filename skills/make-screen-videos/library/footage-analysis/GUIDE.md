@@ -19,7 +19,8 @@ transcribed here like any talking footage, and nothing in it is watched.
    `answer`. Apply picsart-video-rules's SPEND rule to each tool's billing contract.
 3. Unless the probe reports `hasAudio: false`, and when the narration is worth quoting,
    `picsart_media_transcribe` the file. The probe leaves `hasAudio` out when it cannot tell, and
-   that is not a no.
+   that is not a no. It charges credits per started minute of audio, so the use case gets consent
+   before it runs; transcribe each source once and reuse the transcript.
 
 The probe and the watch do not depend on each other; run them at the same time. **The watch is
 critical.** If it fails, or its `answer` is not the JSON you asked for, retry the same call once.

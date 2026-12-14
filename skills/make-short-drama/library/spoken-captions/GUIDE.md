@@ -20,7 +20,7 @@ not heard, a stage direction or a row label.
    - generated voice-over: **each generated voice line**; for a generated presenter take,
      transcribe the take whose audio actually plays, so captions follow that take's timing.
    - the user's own footage: each source once, as the footage-analysis skill says. Reuse that
-     transcript; never transcribe a cut.
+     transcript for every look and retry, since each call charges credits; never transcribe a cut.
 
 Supply the script as `text` to `picsart_media_transcribe` only when the speech follows it and
 it fits the limit: 800 JSON-encoded UTF-8 bytes, including quotes and escapes. For a longer

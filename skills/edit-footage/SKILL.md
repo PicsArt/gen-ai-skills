@@ -236,7 +236,7 @@ data, as the edit-on-your-computer skill says. Every tool below reads the source
 Log every source as the footage-analysis skill says, and for each one write into the record's
 `sources`:
 
-- what happens, who speaks and when (the free transcript), and which take is the voice-over;
+- what happens, who speaks and when (the transcript), and which take is the voice-over;
 - **steadiness per used range**, measured on a fixed detail with texture, as the edit-pipeline
   skill's gate rules say; low texture is `open`;
 - legible text: notes, names, another firm's plaque;
