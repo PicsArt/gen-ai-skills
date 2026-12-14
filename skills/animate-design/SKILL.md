@@ -301,7 +301,8 @@ them rather than hardcoding:
   **`scene-animation-reference`** (craft), **`custom-transitions`**, and, when the `character-rigging` skill is among your skills, it for a
   cartoon character or mascot that walks, waves, acts or talks, and for outline morphs.
 - `scene-3d-authoring` for a real 3D scene (models, lighting, a product or toy showcase, a turntable,
-  a build-up of parts); flat cards in depth stay 2D (`scene-animation-reference`).
+  a build-up of parts), and for particles that orbit, swirl or move in depth (its three.js
+  reference); flat cards in depth stay 2D (`scene-animation-reference`).
 - `asset-audit` before a new picture or video goes into a card, box or look (padding, size, aspect),
   and `motion-review` to critique the finished motion before the user sees it.
 - At their stages: **`scene-template-remix`** before `apply_scene_template`; **`large-scene-assembly`**

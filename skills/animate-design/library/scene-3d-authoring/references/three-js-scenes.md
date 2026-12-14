@@ -44,15 +44,48 @@ export async function createScene({ THREE, renderer, width, height, fps, duratio
 }
 ```
 
-- **`THREE` is given to you.** Never `import * as THREE from "three"`. The only imports allowed
-  are `three` and the allowlisted `three/addons/...` modules.
+- **`THREE` is given to you.** `import * as THREE from "three"` also works and is the same
+  three.js. The only imports allowed are `three` and the allowlisted `three/addons/...` modules.
 - **`render` draws the frame itself**: it calls `renderer.render(scene, camera)`.
-- **Give the scene an opaque background** (`scene.background = new THREE.Color(...)`), or the
-  frames come out black.
+- **Transparent where nothing is drawn.** Leave `scene.background` unset and the render keeps
+  the transparency, so particles and glows can cross in front of text and 2D layers placed under
+  the three.js layer. Set `scene.background = new THREE.Color(...)` when the scene should fill
+  the frame. Over an empty composition, the see-through parts show the composition's black.
 - **Motion depends on `t` only.** Frames render out of order and more than once, so a frame must be
   the same every time: pose from `t`, never by adding up `dt`. Use the given `random`, never
   `Math.random` or `Date`.
 - Shadows (`renderer.shadowMap.enabled`), fog and `MeshStandardMaterial` all render.
+
+## What a module may not name
+
+The render checks the module source before it draws a frame. A refusal reads
+`three-module: source refused: line N: <rule>` and shows up only when the scene renders
+(validate does not run the module). The rules:
+
+- **No network, page, timer or code-from-string globals.** fetch, XMLHttpRequest, WebSocket,
+  document, window, globalThis, eval, Function, Reflect, Proxy, Symbol, setTimeout and the other
+  timers, requestAnimationFrame, Worker, WebAssembly, console, Date, performance, Blob, URL, Image,
+  OffscreenCanvas, AudioContext. Free names are limited to Math, Number, String, Boolean, Array, the
+  typed arrays, ArrayBuffer, DataView, Map, Set, WeakMap, WeakSet, Promise, the Error classes,
+  isFinite, isNaN, parseFloat and parseInt, plus `JSON.parse`/`JSON.stringify` and
+  `Object.{assign, entries, freeze, fromEntries, hasOwn, is, isFrozen, isSealed, keys, seal, values}`.
+- **No loaders.** Any name starting with `load` or `fetch` or ending in `Loader` is refused
+  (`TextureLoader`, `loadAsync`, ...). Build geometry, materials and textures in code
+  (`DataTexture` from a typed array works; a canvas does not).
+- **No page elements.** `domElement`, `canvas`, `createElement`, `createCanvasElement`,
+  `ownerDocument`, `parentNode`, `innerHTML`, `src`, `href`, `open` and the other DOM members are
+  refused, as are `constructor`, `prototype`, `__proto__`, `arguments`, `String.fromCharCode` and
+  `String.raw`. The same names are refused as object keys, as strings and as `o[name]` keys.
+- **Particles and per-frame geometry.** Build positions with
+  `new THREE.BufferGeometry().setFromPoints(points)`, and move them in `render` with
+  `const p = geometry.getAttribute("position")`, then `p.setXYZ(i, x, y, z)` (or write `p.array`) and
+  `p.needsUpdate = true`. `InstancedMesh` with `setMatrixAt` and `instanceMatrix.needsUpdate = true`
+  also works, as does computing motion in a `ShaderMaterial` from a time uniform.
+  `geometry.setAttribute(name, attribute)` and `geometry.attributes.name` are being enabled for
+  extra per-particle attributes (colour, size). If a render refuses them
+  (`banned-member setAttribute` or `banned-member attributes`), use the forms above. Even once they
+  work, only that dot form on a BufferGeometry is allowed: never `geometry["attributes"]`,
+  `const { attributes } = geometry` or `geometry.attributes = ...`.
 
 ## Starter: a spinning lit torus
 
@@ -85,8 +118,13 @@ export async function createScene({ THREE, renderer, width, height }) {
 
 ## Render and look
 
-- **Keep it short.** A render takes about 0.2 to 0.3 s per frame at 720p and stops at 300 s,
-  so keep a three.js scene near 1280×720 and at most 4 s. Longer is several scenes joined.
+- **Render time is the limit, not length or size.** Each three.js scene has a few minutes to
+  render; past that it fails with `three_module_bake_failed`. A light scene takes about 0.2 s
+  per frame at 1280×720 and about 1.3 s at 1920×1080, so at 30 fps about 45 s fits at 720p
+  and about 7 s at 1080p. Many objects, shadows and post-processing cost more. Before a long
+  render, time a 2 s copy of the scene at the same size and fps and scale it up: a contact
+  sheet of the full scene renders the whole three.js scene first, so it takes as long as the
+  render itself. If it is too slow, lower the fps or the size, or simplify the scene.
 - **`picsart_scene_validate`** checks the document; it does not run the module, so a module error
   shows up only when it renders.
 - **`picsart_scene_editor`** cannot draw a module in the browser: it bakes a 2D copy
