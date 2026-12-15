@@ -42,7 +42,7 @@ the drifting petals. Three to four values per object.
 ## Motion on threes
 
 Hold each pose for three frames: under a 24 fps root the stepped rate is 8, under a 30 fps root 10 (a divisor of
-the root, as in [film-flow](film-flow.md)). Pieces keyed with plain keys go in a nested composition at that
+the root, as in [animated-story-flow](animated-story-flow.md)). Pieces keyed with plain keys go in a nested composition at that
 `composition.fps`; a layer whose motion is one expression reads time through `math.floor(time*8)/8` (`*10)/10`
 under 30 fps) so every value changes together on the held frame. The poses hold on threes, but a root that
 travels (a walk, a run, a vehicle) under a following camera stays continuous: key its position on the placed

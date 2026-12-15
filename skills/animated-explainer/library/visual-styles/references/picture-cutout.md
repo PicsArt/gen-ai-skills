@@ -43,7 +43,7 @@ picture and use its style line. Use Storybook, or any other look the image model
 and take the look of the user's own picture when they bring one; record that look instead. Every picture after the
 first character's base passes that base as its reference and repeats the recorded look's style line, so the whole
 film keeps one hand. With Paper craft, the look this style's tile shows, the first base and every new picture also
-pass [the style picture](film-flow.md#the-style-picture) last; another look takes the user's own picture of it, when
+pass [the style picture](animated-story-flow.md#the-style-picture) last; another look takes the user's own picture of it, when
 they brought one.
 
 | Look | Style line for every prompt | Where the cut goes | Shapes |

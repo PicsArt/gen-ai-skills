@@ -89,7 +89,7 @@ last.
   first.
 - **Every new picture passes an earlier picture of the same cartoon as its style reference** (`imageUrls`): a
   later character passes the earlier bases, a creature, a prop or a set passes a character base, an edit passes
-  the picture it changes. The first base passes [the style picture](film-flow.md#the-style-picture) as its reference, and every new picture
+  the picture it changes. The first base passes [the style picture](animated-story-flow.md#the-style-picture) as its reference, and every new picture
   passes it last.
 - **Keep the same in every prompt:** the medium's words (transparent watercolour on white paper, pale washes with
   soft wet edges, pigment pooling at the edge of a wash, paper grain, thin soft brown pencil lines that break, no

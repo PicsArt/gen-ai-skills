@@ -6,11 +6,11 @@ Read at stage 1, before the style is chosen, and again when the style or the pla
 
 No plan is written or approved before the film's look is fixed, from whatever the user starts with, as picsart-video-rules' "A choice made by eye" says:
 - **A style named in the request** (by its label or id, or a look the index names) is taken as asked, with no picker.
-- **Unattended pace:** use the best fit from `references/film-styles.md` of visual-styles when there is a story, or Classic cartoon before the story. Record the assumed style in `openDecisions` with its free preview. Follow picsart-video-rules’ unattended pace and stop before a step that locks the choice or spends on it. For interactive choices:
-- **A style asked for first, with no story yet:** immediately open `picsart_scene_picker` with `source: { catalog: "film-styles" }` and `selection: "one"`. Skip intake and all style reads until the user picks.
+- **Unattended pace:** use the best fit from `references/animated-story-styles.md` of visual-styles when there is a story, or Classic cartoon before the story. Record the assumed style in `openDecisions` with its free preview. Follow picsart-video-rules’ unattended pace and stop before a step that locks the choice or spends on it. For interactive choices:
+- **A style asked for first, with no story yet:** immediately open `picsart_scene_picker` with `source: { catalog: "animated-story-styles" }` and `selection: "one"`. Skip intake and all style reads until the user picks.
   The board opens with its usual recommendations, Classic cartoon first and the default on a skip. Keep the pick when the story arrives.
-- **The story is known:** read only the film ids, labels and notes with `picsart_scene_recipe`, `name: "visual-styles"` and `reference: "references/film-styles.md"`. Rank 4 to 6 fits by mood, audience and setting.
-  Open `picsart_scene_picker` with `source: { catalog: "film-styles", order, recommended }` and `selection: "one"`. Give the ranked ids in `recommended` and `order`. The best match is the first id in `recommended` and the default when the user skips.
+- **The story is known:** read only the film ids, labels and notes with `picsart_scene_recipe`, `name: "visual-styles"` and `reference: "references/animated-story-styles.md"`. Rank 4 to 6 fits by mood, audience and setting.
+  Open `picsart_scene_picker` with `source: { catalog: "animated-story-styles", order, recommended }` and `selection: "one"`. Give the ranked ids in `recommended` and `order`. The best match is the first id in `recommended` and the default when the user skips.
 
 In both cases the picker fills every film card, including the ones you did not rank, with its label, notes, preview and category. Once the picker opens, end the turn. Read its `scene_picker_feedback` on the next turn. If `selected` is empty, follow the comment and offer revised choices if needed. Apply the default only on an explicit skip.
 If this host cannot draw the picker, read visual-styles' `references/style-index.md` for the film labels and previews and offer the choice in the host’s text format.

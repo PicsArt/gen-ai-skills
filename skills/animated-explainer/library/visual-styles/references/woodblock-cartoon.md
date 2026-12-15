@@ -105,7 +105,7 @@ the same from the first picture to the last.
   film, 21:9 for a pan).
 - **References:** a later character passes the earlier bases; a pose or a part edit passes only the picture it
   changes; a creature, a prop or a place passes a character base; a second place passes the first place too.
-  The first base passes [the style picture](film-flow.md#the-style-picture), and every new picture passes it last.
+  The first base passes [the style picture](animated-story-flow.md#the-style-picture), and every new picture passes it last.
 - **Keep the same in every prompt:** the medium's sentence ("in the style of a Japanese colour woodblock print:
   flat colour areas with a bold even dark outline, printed patterns on cloth, no shading, no gradients on the
   figure, the colours of aged paper, deep blue, indigo and one red, the paper grain showing in the colour"), soft

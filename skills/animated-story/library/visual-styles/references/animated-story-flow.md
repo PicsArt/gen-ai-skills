@@ -1,4 +1,4 @@
-# Styled film flow
+# Animated-story flow
 
 The order of work for a short film in one of the styles here. Cast, scene table and sound follow
 the `character-rigging` skill's `references/cartoon-film.md` (read with `picsart_scene_recipe`, `name: "character-rigging"`); this page is where the style
@@ -27,9 +27,9 @@ approved and before any shot is built, since its beats are timed to it ("Score l
 
 ## 1. The picker
 
-1. Use a style the user already named. In unattended pace, assume the best fit from [the film list](film-styles.md) with a story or Classic cartoon without one. Record the assumed style in `openDecisions` with its free preview. Follow picsart-video-rules’ unattended pace and stop before a step that locks the choice or spends on it.
-   For an interactive style choice before the story, open `picsart_scene_picker` immediately with `source: { catalog: "film-styles" }` and
-   `selection: "one"`. The default on a skip is Classic cartoon. With a story, read only [the film ids, labels and notes](film-styles.md).
+1. Use a style the user already named. In unattended pace, assume the best fit from [the animated-story list](animated-story-styles.md) with a story or Classic cartoon without one. Record the assumed style in `openDecisions` with its free preview. Follow picsart-video-rules’ unattended pace and stop before a step that locks the choice or spends on it.
+   For an interactive style choice before the story, open `picsart_scene_picker` immediately with `source: { catalog: "animated-story-styles" }` and
+   `selection: "one"`. The default on a skip is Classic cartoon. With a story, read only [the film ids, labels and notes](animated-story-styles.md).
    Rank 4 to 6 fits, best first, and send those ids in `order` and `recommended` inside the same `source`.
    The first recommended id is the default on a skip. Both calls offer every film style with its catalogue preview and category.
    Once the picker opens, end the turn. On the next turn read its `scene_picker_feedback`. If `selected` is empty, follow the comment and offer revised choices if needed. Apply the default only on an explicit skip.

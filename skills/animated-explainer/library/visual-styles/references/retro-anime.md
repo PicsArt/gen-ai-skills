@@ -75,7 +75,7 @@ pass, never a second pass.
 
 Once a cartoon is in this style, every character, creature, prop and background in it is made from the prompts
 below, used as written with only the `<slots>` changed, so the look holds from the first picture to the last.
-The first character's base passes [the style picture](film-flow.md#the-style-picture) as its reference. Every picture after it passes an earlier
+The first character's base passes [the style picture](animated-story-flow.md#the-style-picture) as its reference. Every picture after it passes an earlier
 picture of the same cartoon as its style reference (`imageUrls`): the first character's base always, with the style
 picture last, and for an edit, the picture being edited.
 
@@ -100,7 +100,7 @@ Characters are cut from generated pictures (`cast: pictures`), by the route of
 eyes are what the period's drawing has and a shape sheet draws too cleanly; the pass softens a picture's line
 into the frame, while a vector line under the same blur stays even and reads as modern.
 
-The first character's base names the style in words and passes [the style picture](film-flow.md#the-style-picture), last in `imageUrls`. Draw it once, never two to pick from (draw it again only when it fails a check, and quote that redraw first): it is the style reference for the whole cartoon.
+The first character's base names the style in words and passes [the style picture](animated-story-flow.md#the-style-picture), last in `imageUrls`. Draw it once, never two to pick from (draw it again only when it fails a check, and quote that redraw first): it is the style reference for the whole cartoon.
 
 > Character from a 1990s hand-drawn TV anime, drawn as a painted animation cel photographed on film. <view and
 > pose, below>. <who they are: age, hair, eyes, expression>, <outfit and its colours>. Flat cel colours with one

@@ -82,7 +82,7 @@ look holds from the first shot to the last.
   button nose, round soft shapes, bright clear colours, soft even light, no cast shadows.
 - **Every new picture passes an earlier one of the same cartoon in `imageUrls`:** the first character's base for
   every later character, creature, prop and background; the picture being edited for every part edit. The
-  very first base has no earlier picture: it passes [the style picture](film-flow.md#the-style-picture) instead, and every new picture passes it last.
+  very first base has no earlier picture: it passes [the style picture](animated-story-flow.md#the-style-picture) instead, and every new picture passes it last.
 - Fill the `<slots>` from the story in plain words. A prompt never carries a hex code, a number or a name.
 
 ## Characters

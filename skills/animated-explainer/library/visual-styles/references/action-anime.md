@@ -87,7 +87,7 @@ drifts from one picture to the next.
 
 Every new picture passes an earlier picture of the same cartoon in `imageUrls` as its style reference: the first
 character's base for a new character, a creature, a prop or a set; the pose's own base for a pose or a part edit.
-The very first base passes [the style picture](film-flow.md#the-style-picture) as its reference, and every new picture passes it last. That keeps the outline weight, the one hard shade tone,
+The very first base passes [the style picture](animated-story-flow.md#the-style-picture) as its reference, and every new picture passes it last. That keeps the outline weight, the one hard shade tone,
 the white rim light on one side, the flat saturated colour and the body proportions the same from the first
 picture to the last.
 
