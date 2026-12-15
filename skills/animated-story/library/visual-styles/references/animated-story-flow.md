@@ -32,7 +32,7 @@ approved and before any shot is built, since its beats are timed to it ("Score l
    `selection: "one"`. The default on a skip is Classic cartoon. With a story, read only [the film ids, labels and notes](animated-story-styles.md).
    Rank 4 to 6 fits, best first, and send those ids in `order` and `recommended` inside the same `source`.
    The first recommended id is the default on a skip. Both calls offer every film style with its catalogue preview and category.
-   Once the picker opens, end the turn. On the next turn read its `scene_picker_feedback`. If `selected` is empty, follow the comment and offer revised choices if needed. Apply the default only on an explicit skip.
+   Once the picker opens, end the turn. On the next turn read its `scene_picker_feedback`. If `selected` is empty, follow the comment and offer revised choices if needed. Apply the default only on an explicit skip. A comment that names a story, a title, a character or an idea is the story, or its seed: write the plan from it and never ask which story or what happens.
    Once a style is settled, match its label in [the style index](style-index.md) and read that style's recipe.
    If the host cannot draw the picker, use the film labels and previews from the index for its text choice.
    If the server lacks the compact list, rank from the index. If the picker lacks `source`, build the same cards from the index as

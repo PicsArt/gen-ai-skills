@@ -99,7 +99,7 @@ runs out, so to render several exports at once, start each with the default and 
 
 ## Asking
 
-1. **Read before you ask.** Read their message, their file and the project record first. Never ask what they said or what you can see, and say it back instead: "Reels, so
+1. **Read before you ask.** Read their message, their file and the project record first. Never ask what they said (a board's note too) or what you can see, and say it back instead: "Reels, so
    9:16."
 2. **One field per question, the recommended answer first.** Put the reason in each option's own
    line: what it changes in the video. Every option must lead to a visibly different result.
