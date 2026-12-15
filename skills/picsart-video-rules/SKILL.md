@@ -49,7 +49,7 @@ as each skill and SPEND say.
 **A skill's script** (`python3 scripts/<name>.py`) checks what the skill's text already says. Where you cannot run commands,
 do that step by hand as the text describes it; a measurement only the script makes is `open`, never an OK. A script that
 builds the scene is the exception: never work a scene out by hand. Where a Picsart tool does that step, use it. Where only
-the script does, say the step needs the scene builder, which runs where commands do, on the desktop or in the Picsart app;
+the script does, say the step needs the scene builder, which runs where commands do, on the desktop or in the Picsart Video app;
 offer to carry on there from the project record, and stop that step. Never leave the user at "cannot".
 
 Before your first scene tool call, read `references/scene-tools.md`: `picsart_scene_capabilities`
