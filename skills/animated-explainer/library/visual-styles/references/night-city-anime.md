@@ -71,7 +71,7 @@ picture to the last. Use them as written and change only the `<slots>`. **Every 
 an earlier picture of the same cartoon as its style reference** (`imageUrls`): the first character's base for
 characters, creatures and props, that base plus an earlier set for a set, the base itself for its views and part
 edits. That reference, not the words, is what keeps the look the same across the film. The first base passes
-[the style picture](film-flow.md#the-style-picture), and every new picture passes it last.
+[the style picture](animated-story-flow.md#the-style-picture), and every new picture passes it last.
 
 Every picture is made with Nano Banana 2 (`gemini-3.1-flash-image`) at 2K: characters, views and creatures at
 9:16, sets at 16:9 (21:9 for a pan). Keep the same across all of them: the line, the shading, the proportions,

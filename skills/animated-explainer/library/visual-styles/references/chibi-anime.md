@@ -104,7 +104,7 @@ same from the first picture to the last.
   proportions ("about two and a half heads tall"). Change only the slots.
 - **No numbers and no colour codes in a prompt:** name colours in words ("mint green", "coral").
 - An edit takes the base as its only `imageUrls` entry and starts with "Same picture"; a new character, creature,
-  prop or place takes one or two earlier bases, then [the style picture](film-flow.md#the-style-picture) last. The first base takes the style
+  prop or place takes one or two earlier bases, then [the style picture](animated-story-flow.md#the-style-picture) last. The first base takes the style
   picture alone.
 
 ## Characters

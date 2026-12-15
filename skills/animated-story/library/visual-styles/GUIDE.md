@@ -126,10 +126,10 @@ Structure adapted from cth9191/animate (MIT); the content is our own.
 Fetch a reference with `picsart_scene_recipe` (`name: "visual-styles"`, `reference: "references/<id>.md"`). Also here:
 
 - [shapes character](references/shapes-character.md): how a `cast: shapes` style builds, saves and talks with its figure.
-- [film styles](references/film-styles.md) gives just the ids, labels and notes to rank when the story is known. With no story, open `picsart_scene_picker` immediately with `source: { catalog: "film-styles" }` and `selection: "one"`. With a story, add the 4 to 6 best ids to `order` and `recommended`. The picker fills every film card. After selection read the chosen recipe.
+- [animated-story styles](references/animated-story-styles.md) gives just the ids, labels and notes to rank when the story is known. With no story, open `picsart_scene_picker` immediately with `source: { catalog: "animated-story-styles" }` and `selection: "one"`. With a story, add the 4 to 6 best ids to `order` and `recommended`. The picker fills every film card. After selection read the chosen recipe.
 - [the style index](references/style-index.md) holds the previews, category chips and planning fields for each style.
 - [FRAME.md](references/FRAME.md): the checklist every shot passes, whatever the style;
-- [the film flow](references/film-flow.md): intake and story, style columns, picker, rough cut, shots, score;
+- [the film flow](references/animated-story-flow.md): intake and story, style columns, picker, rough cut, shots, score;
 - [the recipe template](references/recipe-template.md): the sections a recipe has, to write a new one or bring one up to date.
 - [brick parts](references/brick-parts.md): the part scripts the `brick-toy` style builds its bricks from;
 - [painted anime looks](references/painted-anime-looks.md): the character looks that go with the `painted-anime` style.

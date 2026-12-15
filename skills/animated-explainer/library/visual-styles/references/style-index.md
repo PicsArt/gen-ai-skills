@@ -9,7 +9,7 @@ tile.
   as the `category` of each card, and the picker groups the cards under chips.
 
 The four columns `words`, `rows`, `cast` and `score` apply to film rows only, and say how a film in that style is
-planned; an empty cell takes the defaults in [the film flow](film-flow.md), and the graphic rows leave them empty.
+planned; an empty cell takes the defaults in [the film flow](animated-story-flow.md), and the graphic rows leave them empty.
 
 - `words`: how the plan's words reach the viewer, comma-separated from `voice-over`, `lip-sync`, `captions`
   (which also covers speech balloons), `intertitles` and `sound-words` (drawn words for sounds); `none` is a style

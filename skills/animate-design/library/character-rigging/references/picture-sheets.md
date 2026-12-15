@@ -63,7 +63,7 @@ fails a check below (a grey background, a shadow, a part that will not cut), and
 > clothes with no folds, plain white background. For a cut-out animation rig.
 
 - The first character of a film names the drawing style in words; in a `pictures` or `poses` style it also passes
-  the film style's still as its reference (visual-styles' `references/film-flow.md`, "The style picture"). Every
+  the film style's still as its reference (visual-styles' `references/animated-story-flow.md`, "The style picture"). Every
   later one passes the first one's base picture as the reference ("Same drawing style as this boy"), with that
   still last in a `pictures` or `poses` style. A `shapes` or `rig` style passes no still.
 - Each garment named with its colour, from the look the user gave or chose. Each character in a film has its own

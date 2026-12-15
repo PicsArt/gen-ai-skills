@@ -10,7 +10,7 @@ The join is `large-scene-assembly`'s "A film is a root of
 shots that share saved rigs" (`picsart_scene_recipe` `{name: "large-scene-assembly"}`).
 Voices are cast as the `voice-over-generation` skill says, and music is laid as `background-music` says.
 
-**Style.** A style the user named is used as named, and in unattended pace the style is assumed and recorded as visual-styles' `references/film-flow.md` §1 says, with no picker. Otherwise, when asked to pick before the story, open `picsart_scene_picker` immediately with `source: { catalog: "film-styles" }` and `selection: "one"`. With a story, rank 4 to 6 choices from visual-styles' `references/film-styles.md` and send their ids in the source's `order` and `recommended`. The picker fills every film card. On a skip, use the best match with a story or Classic cartoon without one. Once chosen, read the style's own recipe and visual-styles' `references/film-flow.md` for the rough cut and shot landings.
+**Style.** A style the user named is used as named, and in unattended pace the style is assumed and recorded as visual-styles' `references/animated-story-flow.md` §1 says, with no picker. Otherwise, when asked to pick before the story, open `picsart_scene_picker` immediately with `source: { catalog: "animated-story-styles" }` and `selection: "one"`. With a story, rank 4 to 6 choices from visual-styles' `references/animated-story-styles.md` and send their ids in the source's `order` and `recommended`. The picker fills every film card. On a skip, use the best match with a story or Classic cartoon without one. Once chosen, read the style's own recipe and visual-styles' `references/animated-story-flow.md` for the rough cut and shot landings.
 
 ## Contents
 
