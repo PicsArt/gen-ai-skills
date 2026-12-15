@@ -202,7 +202,8 @@ Stage every shot as [references/staging.md](references/staging.md) lays out, rea
 
 Join the shots as character-rigging's "Films are scenes of scenes" says: no joiner tool. Build a root scene with
 one `scene` asset per shot (`uri` the shot's `sceneUrl`) and a `track` of clips in shot-list order, each clip's
-duration its shot's. Put the shot list's transitions on the clips. Captions, if any, go over the root, and
+duration its shot's, and the root's `composition.duration` the sum of the clips: the editor and the export stop at
+it, so a shorter one cuts the last shots off. Put the shot list's transitions on the clips. Captions, if any, go over the root, and
 background music goes on the root under every voice.
 
 A caption's `font.family` is a catalog key whose file Picsart hosts, such as `inter-tight-900`; never a bare family
