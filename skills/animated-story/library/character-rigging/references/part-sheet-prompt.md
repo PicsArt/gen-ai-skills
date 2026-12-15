@@ -196,9 +196,42 @@ Do not ask the image model for them.
 
 ## Hands and mouths: separate sets
 
-A finger pose cannot be made by deforming one hand, so each hand pose and each mouth shape is its own drawing,
+### Fit a five-digit hand to a checked SVG
+
+For a human cartoon with relaxed hands, run `scripts/fit_hand_poses.py` after the picture check when a shot needs a
+point, open palm, fist, grip or thumbs-up. Keep the checked sheet. The script prepares a separate rig input,
+with the pose drawings stacked at each selected wrist. Review those drawings on the built rig.
+Keep a character's own hand set, gloves, paws and intentional four-digit style.
+
+Run `python3 scripts/fit_hand_poses.py < request.json > character.json`. Use one JSON object on standard input.
+Replace the example's `svg` value with the full sheet text.
+
+```json
+{"svg":"…","view":"front","hands":{"L":"left","R":"right"}}
+```
+
+- Choose `front`, `threeQuarter` or `side` separately. Keys match the sheet's hand group suffixes.
+  Values say where the thumb sits on the page when that hand hangs fingers down. Look at each drawing.
+  In a profile both thumbs can face the same way. Include just one key to leave the other hand alone.
+- Use a single filled hand outline with explicit absolute M, L, Q, C commands and a closing Z. The hand and
+  circular wrist marker must share sheet coordinates. The script replaces the selected hand including any
+  crease lines. It keeps a flat fill or anchors a simple linear gradient at the wrist.
+- The script measures the wrist and fingertip reach separately. If the width includes part of the palm,
+  measure the width across the end of the forearm inside the outline, in sheet units. Add
+  `"wristWidths":{"L":32}` to override that side with your measurement. Keep the original when the fit is uncertain.
+- Use the returned object as `character` in `picsart_scene_build_model`. Check the grip and hand sockets before
+  attaching props. If the build rejects a socket, check it against the new palm in that view.
+- Check a close-up and the whole figure as the hand opens, holds and relaxes. Ease one hand control from 0 to 1
+  over about 0.4 seconds. Check the contours at 25%, 50%, 75% and full weight. On a thumbs-up look for
+  one raised thumb, four curled fingers and a smooth join to the sleeve. A palm bump can read as a sixth digit
+  even when the path count passes. Check thumb direction again with the arm raised.
+- Reuse the fitted rig in later shots. Use the custom set below for a different drawing style.
+
+### Custom drawings
+
+Give each hand pose and each mouth shape its own drawing,
 generated
-from the checked body picture and swapped by the rig per action. Use the approved version when the use case reviews the picture first.
+from the checked body picture and blended by the rig per action. Use the approved version when the use case reviews the picture first.
 
 - Hand poses: relaxed (back, palm), open (palm, back), fist, point, wave, hold, thumbs-up; the point pose angles the
   index finger forward (a lone upright index finger can read as rude). Mouth shapes: closed, the vowel and consonant
@@ -208,17 +241,18 @@ from the checked body picture and swapped by the rig per action. Use the approve
   (open hands longer, a fist shorter) and check it.
 - A hand set has a wrist marker per hand and a mouth set a marker at each mouth's centre; every drawing is its own group.
 - The rig blends the hand drawings as path morphs on one hand: it takes five poses (spread: the open hand and the wave; point; fist; grip: the hold; thumbs-up),
-  each registered to the base hand's wrist pivot, and refuses by name a set with a missing pose, a wrist that does not
-  line up, or drawings whose path counts, vertex counts, grouping or paint differ.
+  each registered to the base hand's wrist pivot. Check that every wrist lines up. A set with a missing pose or
+  drawings whose path counts, vertex counts, grouping or paint differ fails to build.
 - Draw the set from a multi-path template: a palm path plus one path per finger, the thumb a separate bump (not a line
-  loop), each path in its own group (path, fill and stroke), every path ending at the wrist.
-  Ask for "five edited copies, same commands, move the numbers only".
+  loop). Keep the palm's wrist endpoints fixed and overlap the base of each finger with the palm.
+  Use “Five edited copies, same commands, move the numbers only. Keep a smooth palm, four fingers and one thumb.
+  On thumbs-up, curl the four fingers together. Keep the little finger clear of the wrist.”
   A one-path hand matched the topology on one of two tries and crossed itself
   mid-blend; the multi-path template matched on the first try with no self-crossing in any pose or any 25, 50 and 75%
   blend.
 - Check the topology before the build, and look at the interpolated silhouettes before the user approves the set. When a
   pose fails, ask again for that pose only, with the same template.
-- The far hand is the near hand darkened, not a second drawing.
+- Match the far hand’s own colour and angle. Check its thumb side before mirroring.
 
 ## A four-legged animal sheet (`family: "quadruped"`)
 
