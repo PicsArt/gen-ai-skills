@@ -38,6 +38,7 @@ Structure adapted from cth9191/animate (MIT); the content is our own.
 | `retro-future-toon` | a dusk planet, atom-sign house, saucer and rocket in heavy ink and flat colour | [retro-future-toon](references/retro-future-toon.md) |
 | `pop-up-book` | paper scenery folding up off an open book under a swaying camera | [pop-up-book](references/pop-up-book.md) |
 | `clay-on-twos` | soft plasticine lumps with a thumbprint shine, trembling, on twos | [clay-on-twos](references/clay-on-twos.md) |
+| `clay-3d` | a cinematic claymation in 3D: hand-sculpted plasticine characters with fingerprints, seams and dents, a miniature clay world, matte light, 12 fps on ones, close-ups (3D) | [clay-3d](references/clay-3d.md) |
 | `silent-reel` | grey slapstick on a worn reel: iris, intertitle, flicker, scratches | [silent-reel](references/silent-reel.md) |
 | `one-line` | one unbroken ink line that draws a subject, holds and erases itself | [one-line](references/one-line.md) |
 | `stick-figure` | a story acted by stick figures of ink strokes that walk, run, leap and point on a flat coloured ground, on twos | [stick-figure](references/stick-figure.md) |
