@@ -52,6 +52,7 @@ A 2D cartoon character starts from a catalog rig (`scene://rig-humanoid`, `scene
 | Bring a rig made in Spine | `picsart_scene_import_spine` | the skeleton .json, its .atlas and PNG pages (or one .zip) become an editable rig scene with its animations as actions, a scene that plays it, and a report of what was approximated or left out; a binary .skel and unsupported attachments or constraints are refused by name; review `playbackUrl` in `picsart_scene_editor`; the cartoon flow is in the animated-story use case |
 | Know a rig's controls | `references/rig-controls.md` | the standard control names and ranges (visemes, moods, arms, hands, held props, head) |
 | Act: walk, gesture, act, drive | `references/rig-act.md` | IK, gesture arms and the wave rule, `walk_cycle`, gestures, `acting`, actions, parameter drivers, ink lines |
+| Story reactions | `references/story-motions.md` | Choose a front, three-quarter or side gesture for greetings, listening, surprise, invitations, apologies, relief, help, comfort, hesitation, suspicion, excitement, embarrassment or disagreement. |
 | Your own gesture | `references/rig-clip.md` | a `clip`: look first, poses, overlay, touch, the check's numbers, three tries, the look |
 | Hand-built limbs, skin, pins | `references/character-motion.md`, `references/skin-weights.md`, `references/live-pins.md` | a rig no template fits |
 | Plan a cut-out character, check it before it acts | `references/character-rules.md` | clothes at every joint, shoulder with a raised arm, foot and shoe, the pose plan and cover map, real motion |

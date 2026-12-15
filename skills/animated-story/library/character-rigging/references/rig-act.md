@@ -88,6 +88,8 @@ For a presenter gesture, see [the clip guide](rig-clip.md) for front-view starte
 - `clip` (tag `rig-motion`, `gesture`): a gesture or acting beat no preset gives (a bow, a head scratch), written
   pose to pose on the standard arm, hand, spine, head and face controls and checked on apply. The whole procedure,
   from looking first to the three-try limit, is in `rig-clip.md`.
+  For a front, three-quarter or side character, [choose a story reaction](story-motions.md) before writing a new clip.
+  Try a hesitant reach followed by a reassuring gesture from the listener.
 - `acting` (tag `rig-motion`): the character acts from commands. Key the text parameter `<layer id>Action` (the layer's id with any character that is not a letter or digit as `_`, e.g. `kidAction`) on
   the scene holding the rig layer (the preset declares it, default `idle`, when it has none) and the
   rig plays each key's motion from that key: `idle` (weight shifting leg to leg),
