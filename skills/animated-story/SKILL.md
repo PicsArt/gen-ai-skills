@@ -171,6 +171,14 @@ The same keys twice are `copyAnimation`; the same layer several times (three sta
 - **A run across a place moves the place.** A walk, jog or run across a place moves the background in depth: at least
   three layers (far, middle, near) moving at different speeds, the near one fastest. A background that stays put under a
   moving character reads as a walk in place.
+- **A run, then a jump: one body move per layer.** A layer plays one body move (`walk_cycle`, `jog`, `run`, `jump`,
+  `sit`); a gesture (`wave`, `point`) lays over it. End the run with `steps` (it ends at `start + steps × stepDuration`),
+  trim its layer there, add a second layer of the rig from then, and apply both in one batch:
+  `{"presets":[{"preset":"motionPreset:run","layerId":"pip","params":{"start":0.2,"stepDuration":0.16,"steps":12}},{"preset":"motionPreset:jump","layerId":"pip2","params":{"start":2.12,"duration":0.9,"height":80}}]}`.
+  Then `picsart_scene_query_layout` the runner on its last visible frame (2.1 s, not 2.12) and move the second layer
+  there, so the jump takes off where the run ended.
+  A walk on a layer that cannot carry travel (a rig scene shorter than its layer, a parent, an effect) takes
+  `travel: "in_place"`: give it, and key the layer's position to cover the ground.
 
 A fade of a prop or any layer is keyed in `animations.opacity`, never `transform.opacity` (one constant value):
 `"animations": {"opacity": {"keyframes": [{"time": 4, "value": 1}, {"time": 4.5, "value": 0}]}}`; the same fade is the
