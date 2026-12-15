@@ -48,6 +48,7 @@ may appear. Draw every character the story asks for the same way.
 | `retro-future-toon` | Retro-futurism | Cartoon & TV | film |  |  | shapes |  | dusk planet, atom-sign house, saucer and rocket in ink and flat colour | https://pcdn.picsart.com/templates-cdn/8cfb26e6-6588-4830-a28a-fcfc8afb2209.mp4 |
 | `pop-up-book` | Pop-up book | Paper, Clay & Craft | film |  |  |  |  | paper scenery folds up off an open book, camera sways | https://pcdn.picsart.com/templates-cdn/0937d1b5-bc8f-4546-826c-681e6f50b8f0.mp4 |
 | `clay-on-twos` | Clay animation | Paper, Clay & Craft | film |  |  | shapes |  | soft plasticine lumps, trembling outline, held every second frame | https://pcdn.picsart.com/templates-cdn/2848eae5-e1a9-4b51-a346-77967d915bd1.mp4 |
+| `clay-3d` | 3D claymation | Paper, Clay & Craft | film |  | shots | shapes |  | hand-sculpted plasticine figures with fingerprints and dents, matte clay world, 12 fps on ones, close-ups (3D) | https://pcdn.picsart.com/templates-cdn/0990665e-6a12-4efe-9aa1-74a279874b22.mp4 |
 | `silent-reel` | Silent film | Cartoon & TV | film | intertitles |  | shapes |  | grey slapstick with iris, intertitle, flicker and scratches | https://pcdn.picsart.com/templates-cdn/278be1ad-dbe3-4141-9412-47c10ab3cac1.mp4 |
 | `one-line` | Continuous line | Ink & Sketch | film |  |  | shapes |  | a single unbroken ink line draws the picture and erases itself | https://pcdn.picsart.com/templates-cdn/7db45122-e998-43df-b08b-e0b17e9230ac.mp4 |
 | `stick-figure` | Stick figure | Cartoon & TV | film |  |  | shapes |  | stroke-only figures, round heads, plain coloured ground, slapstick action | https://pcdn.picsart.com/templates-cdn/d1eeade9-7e14-4fa8-9c25-1b65510c3063.mp4 |
@@ -160,7 +161,7 @@ the board, and a text fallback lists the same rows, never others.
 | Toy, 3D & Technical |  | Toy, 3D & Technical |
 | Screen & Broadcast |  | Screen & Broadcast |
 
-Boards today, computed from the index: the story board (40 film rows) has Cartoon & Anime 21, Paper, Clay & Craft 9,
+Boards today, computed from the index: the story board (41 film rows) has Cartoon & Anime 21, Paper, Clay & Craft 10,
 Ink & Sketch 6, Other styles 4; the explainer board (61 graphic rows) has Pop & Print 13, Explainers & Data 13,
 Screen & Broadcast 11, Retro & Neon 8, Toy, 3D & Technical 7, Drawn & Handmade 9 and no Other styles.
 

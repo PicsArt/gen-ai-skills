@@ -25,6 +25,7 @@
 | `retro-future-toon` | Retro-futurism | dusk planet, atom-sign house, saucer and rocket in ink and flat colour |
 | `pop-up-book` | Pop-up book | paper scenery folds up off an open book, camera sways |
 | `clay-on-twos` | Clay animation | soft plasticine lumps, trembling outline, held every second frame |
+| `clay-3d` | 3D claymation | hand-sculpted plasticine figures with fingerprints and dents, matte clay world, 12 fps on ones, close-ups (3D) |
 | `silent-reel` | Silent film | grey slapstick with iris, intertitle, flicker and scratches |
 | `one-line` | Continuous line | a single unbroken ink line draws the picture and erases itself |
 | `stick-figure` | Stick figure | stroke-only figures, round heads, plain coloured ground, slapstick action |
