@@ -188,7 +188,9 @@ track that exists, add to the `keyframes` array (`"path":"animations/opacity/key
 Check it with `picsart_scene_check_motion` per beat, as the self-check before the editor review says.
 A foot's travel over a window is one `value_range` check on the rig's `foot` parts, with the `window` it reads, for
 example `{"version":1,"timeSpace":"root","fps":10,"window":{"start":0,"end":6},"checks":[{"id":"feet","target":{"rig":"fox","parts":["foot"]},"kind":"value_range","channel":"centerY","min":-400,"max":400}]}`;
-for a foot or hand that must keep moving use `kind: "must_move"` with `min`, `within` and its own `window`.
+for a foot or hand that must keep moving use `kind: "must_move"` with `min`, `within` and its own `window`, for example
+`{"id":"hand","target":{"rig":"fox","parts":["rightHand"]},"kind":"must_move","channel":"centerY","min":2,"within":1.5,"window":{"start":0.4,"end":2.9}}`
+(`channel` is the axis it moves on: `centerX` for a step or a sideways swing, `centerY` for a lift).
 
 ### Staging
 
