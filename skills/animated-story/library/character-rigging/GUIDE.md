@@ -1,9 +1,9 @@
 ---
 name: character-rigging
-description: Build and animate a 2D cartoon character in a scene — rig-humanoid and rig-face and their controls, walk_cycle, acting and drivers on a rig, two-bone IK, draw order, tapered ink lines, lip sync, a cut-out puppet built from named SVG parts, sockets, reach and held props — and the craft of morphing a shape's outline — drawings that morph without twisting, outline keyframes vs morph targets or per-vertex tracks, blend-target hygiene, timing, volume-keeping squash, face visemes and blinks, scene-to-scene morph transitions, bending a picture over an art mesh, and explicit skin weights. Use when making a cartoon, a cartoon film or a character rig; when a cartoon character, mascot or face walks, waves or talks; when a path's outline becomes another drawing; a jelly, blob or character squashes, stretches, bounces, wobbles or breathes; a cartoon face talks (lip sync, mouth shapes), smiles or blinks; a cut is hidden by a morph; or an image, text or composition has to bend.
+description: Build and animate a 2D cartoon character with rig-humanoid, rig-face, walk_cycle, acting, rig controls and drivers, two-bone IK, draw order, tapered ink lines, lip sync, a cut-out puppet built from named SVG parts, sockets, reach, held props and shape morphing. Covers twist-free outlines, outline keyframes vs morph targets or per-vertex tracks, blend-target hygiene, timing, volume-keeping squash, face visemes and blinks, scene-to-scene morph transitions, bending a picture over an art mesh, and explicit skin weights. Use when making a cartoon, cartoon film or character rig, especially when a mascot walks, waves, presents a product, points or talks. Also use for smiles, blinks, lip sync, mouth shapes, squash and stretch, bounces, wobble, breathing, morphing one drawing into another, hiding cuts with morphs or bending an image, text or composition.
 metadata:
   category: authoring
-  version: '1.9'
+  version: '1.10'
   ported-from: shape-morphing 1.8 at 59.45.0
 ---
 
@@ -11,6 +11,9 @@ metadata:
 
 Field names are the `path` item's (`picsart_scene_capabilities` with `sections: ["schema:ShapeContent"]`); the outline mechanics are in
 [references/outline-mechanics.md](references/outline-mechanics.md).
+
+For a cartoon presenter introducing a product, comparing options or pointing down to a link,
+read [Presenter gestures](references/rig-clip.md) before writing poses.
 
 ## Making a cartoon: read first
 

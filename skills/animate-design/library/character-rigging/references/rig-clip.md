@@ -1,8 +1,8 @@
-# Your own gesture: a `clip`, step by step
+# Presenter gestures and custom clips
 
 Part of [the character-rigging recipe](../GUIDE.md); one section of it, read on its own.
 
-A `clip` is a gesture or acting beat no preset gives, written pose to pose on the rig's standard controls. It is only for arms, hands, spine, head and face (a bow, a head scratch). A missing walk, jump, sit or carry is not yours to make: use the nearest preset, or tell the user what the character can do instead.
+A `clip` adds a gesture to one character. For a front-facing presenter, check the starters below first. You can also write a clip pose by pose on the rig's standard controls. It is only for arms, hands, spine, head and face (a bow, a head scratch). A missing walk, jump, sit or carry is not yours to make: use the nearest preset, or tell the user what the character can do instead.
 
 - **Look first.** The motion presets in `rig-act.md`, the `acting` clips and the rig's own actions come before anything you make; a near match with its parameters changed beats a new motion.
 - **Read the controls.** `rig-controls.md` lists the control names and their ranges; `rig-act.md` gives the safe arm pairs. Write for the view this rig is drawn in. A gesture that bends forward or reaches the head reads best from the side or three-quarter view. On some front rigs `spineLean` tips the body sideways instead of bowing, and the near hand is drawn behind the head, so it cannot touch it: look at one still of the front bow first. If it leans sideways, or a scratch is refused for a hand behind the head, use the character's side or three-quarter rig if the cast has one, or a front gesture (a nod, a shrug).
@@ -14,3 +14,35 @@ A `clip` is a gesture or acting beat no preset gives, written pose to pose on th
 - **Stop after three tries.** A try is an apply the check refused, or a passing one you redo after the look. ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) the user, in one question: say what the character cannot do in this view, and offer the nearest preset by name or leaving the gesture out.
 - **Look once.** When the check passes, take one `picsart_scene_contact_sheet` with `times` in scene seconds: `start`, and `start` plus each pose's `at`, and judge whether it reads as the gesture from this view. The check does not see an arm across the face, nor whether a pose tells the story: look for both.
 - **Show the user** the shot in `picsart_scene_editor`, as every scene animation is shown; their comments decide what changes.
+
+## Presenter gestures
+
+Read the `clip` entry from `picsart_scene_capabilities` with `sections: ["motionPresetList"]`.
+Use a starter only on a front-facing rig when the entry lists `starter`. For a different view
+or an older server, use a suitable existing action or the pose steps above. Send only parameters
+the entry lists. If there is no `clip` entry, stay with an available preset or action.
+
+| What the character does | Starter |
+| --- | --- |
+| Show a product with an open hand on the viewer’s right | `present` |
+| Direct attention to a link below with two beats | `point_down` |
+| Weigh two options, left then right | `compare` |
+| Open both arms to greet the viewer | `welcome` |
+| Look twice at an unexpected reveal | `double_take` |
+| Nod in agreement and add a thumbs-up if the hand supports it | `approve` |
+| Raise both arms after a win | `celebrate` |
+| Raise a palm to ask for a pause | `pause` |
+| Give a short bow | `thank_you` |
+
+For a product on the viewer’s **left**, use `picsart_scene_apply_preset` on the original scene
+with these fields. Replace `kid` with the character’s layer ID.
+
+```json
+{"layerId":"kid","preset":"motionPreset:clip","params":{"starter":"present","orientation":"mirrored","start":0.2,"pace":1.25}}
+```
+
+- Omit `poses` for a starter. `orientation: "mirrored"` swaps the arms, gaze and tilt. Check the hand against the product on the contact sheet, especially if the layer is flipped.
+- `pace: 1.25` plays 25% faster. It adjusts pose times, touch intervals and the fade together, keeping `start` fixed. For a longer hold alone, delay the release poses instead.
+- Read `notes` for controls the character lacks. A fixed hand may show only a nod for `approve`. Check that the result still conveys the intent.
+- To customize, copy the returned `clipParams` into `params`, edit the poses and apply to the **original scene**. The times and direction are already resolved. Leave out `starter`, `orientation` and `pace` on replay. For example, hold a product reveal, then lower the wrist and point toward the link in the same clip. Resolve the starter again for a different character.
+- Follow the same apply checks and contact sheet review as for custom poses. Use the returned times when choosing frames.

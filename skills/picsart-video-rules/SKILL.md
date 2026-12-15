@@ -5,12 +5,9 @@ description: The rules every Picsart Video use case follows - how to talk to the
 
 # Picsart Video core
 
-How this host performs each interaction is in `references/HOST.md`: read it before the first
-interaction.
+How this host performs each interaction is in `references/HOST.md`: read it before the first interaction.
 
-A use case's stage table names each stage's skills. Before acting on a stage, load those in its
-row that apply to this job (a row may list alternatives, such as one per model), also when the
-work resumes there.
+A use case's stage table names each stage's skills. Before acting on a stage, load those in its row that apply to this job (a row may list alternatives, such as one per model), also when the work resumes there.
 
 ## Image generation and supplied photos
 
@@ -72,10 +69,8 @@ runs out, so to render several exports at once, start each with the default and 
   names, no accounting of the last step's cost, no explaining how the machine works, no
   standing offers ("send more clips any time"). Two sentences and one question is a good turn.
 - **One decision per turn.** Keep everything else in the project record's `openDecisions` until
-  it blocks. Two questions share a turn only when independent and of equal weight,
-  such as a length and a sound.
-- **One confirmation covers a set.** Things shown together get one "anything to change?", never
-  one per item.
+  it blocks. Two questions share a turn only when independent and of equal weight, such as a length and a sound.
+- **One confirmation covers a set.** Things shown together get one "anything to change?", never one per item.
 - **Free work never asks permission.** Opening a board, drafting, building a preview, updating the
   record: do it. Questions are for taste and for money.
 - **A board is the whole turn.** Open it, add at most one line, and end the turn. Never write the
@@ -95,8 +90,7 @@ runs out, so to render several exports at once, start each with the default and 
   screen would look like is shown as the plan's picture ("the plan's picture of the opening"),
   never as the product's output or as something the app made. When the user's brief says no
   finished footage exists, say so beside it.
-- **Progress is never damage.** Mid-stage state is "not yet". Alarm words are for a real gate
-  violation.
+- **Progress is never damage.** Mid-stage state is "not yet". Alarm words are for a real gate violation.
 - **Pace, unless the user chose one: express for a video up to 30 s, their script, "just make it" or
   "you decide"; otherwise director**, where they see each decision before the next step.
   Express takes the recommended answers and brings the user in only for the choices made by eye, every charged call no stated spend limit covers and every review. Pace
