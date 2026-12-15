@@ -259,7 +259,7 @@ yourself.
 
 Building is free and calls no tool. **Where you cannot run Python**, the build stops as
 picsart-video-rules says for a script that builds the scene: say this video needs the scene builder,
-offer to carry on on the desktop or in the Picsart app from the record, and stop. Never hand-build it.
+offer to carry on on the desktop or in the Picsart Video app from the record, and stop. Never hand-build it.
 
 A timelapse omits stages with no usable footage inside their source bounds and cut guards.
 
