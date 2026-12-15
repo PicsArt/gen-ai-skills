@@ -133,7 +133,7 @@ a `.json` is taken as a scene only with that `type`.
 
 Take a motion at the first step that gives it:
 1. **A preset, by intent.** `picsart_scene_capabilities` with `sections: ["motionPresetList"]` lists every preset with its category, tags and parameter names (add `tag:<name>` to narrow it); the table below is the slapstick starting point.
-2. **A gesture no preset gives: a `clip`** (a bow, a head scratch), step by step as character-rigging's `references/rig-clip.md` says.
+2. **A presenter gesture or custom `clip`.** For a front-facing character showing a product, comparing options or pointing down, check for a starter before writing poses. Follow character-rigging's `references/rig-clip.md` for starters and custom gestures.
 3. **A live `expression`** on the property, for anything that repeats, decays, orbits or follows another layer: `"animations": {"rotation": {"expression": "return 12*math.exp(-6*time)*math.cos(18*time)"}}`. A vec2 property (position, scale) returns `Vec.v2(x, y)`, never `{x, y}`.
 4. **A few eased keys through `picsart_scene_patch` `animate`**, for a one-off pose or path: `{"op":"animate","layer":"lid","property":"rotation","keys":[[0,0],[0.5,-25,"ease_out"],[0.9,0]]}`; an easing shapes the move from its key to the next, so the last key takes none.
 5. **Never keys sampled from a formula.** Evenly spaced keys on one track are a formula: a sine typed as eleven keys is an `expression`, a bounce typed as thirty is a preset or an `expression`. A helper in your own script that turns a formula into keys is the same thing; a script may compute places, preset parameters and expression text, and nothing else.

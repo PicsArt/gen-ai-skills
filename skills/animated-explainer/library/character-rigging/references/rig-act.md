@@ -30,6 +30,8 @@ joint the action turns (waist, neck, shoulder, hip, elbow, knee) at its start, e
 crack or doubled art at a seam. A pose the rig cannot reach cleanly takes a smaller value (a shallower `crouch`, `bow` or
 `height`) or another action, never a workaround.
 
+For a presenter gesture, see [the clip guide](rig-clip.md) for front-view starters, timing and how to edit a gesture.
+
 **Motion.** Everything goes on the rig's `scene_ref` layer with `picsart_scene_apply_preset`
 (`preset` `motionPreset:<id>`, `layerId` the rig layer), and writes bindings in its `content.parameters`:
 
