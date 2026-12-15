@@ -271,8 +271,7 @@ analysis required by the step, applying the same pricing rule. Before a charged 
      whose acceptance is ambiguous, ask again whatever the limit.
 4. **A batch is one quote and one yes.** Several generations on one model (a cast's sheets,
    a set of shots, a script's voice lines) are one `picsart_generate` call with one `items`
-   entry each, sharing `model`, `resolution` and `folderUid`.
-   Several candidates of ONE prompt are `count` on
+   entry each, sharing `model`, `resolution` and `folderUid`. Several candidates of ONE prompt are `count` on
    one call, never a call per candidate. Give the call a `title` (pick one: "<thing> — N versions"; several: add ", keep the K you prefer"; ask nothing where its card shows) and each entry a `label` that names it (a shot id, an asset tag). The call's own card
    reports `render_monitor_feedback` when all finish, silently off Claude; never ask anyone to wait or check back. A row under its `unchecked` is a job the card could not check, so it may
    have finished: call `picsart_job_status` once for it with its `job` and `model`, file what that
@@ -307,11 +306,9 @@ analysis required by the step, applying the same pricing rule. Before a charged 
    the same tool's reference kinds (`portrait`, `profile`, `sheet`, `plate`), in any use case, a
    single shot in a screen video included. An SVG part sheet uses character-rigging's frozen prompt and settings.
    An audio-driven presenter portrait uses ai-presenter's template. Compiled output is checked with `picsart_film_verify_prompt` and sent verbatim, as film-shot-generation says.
-   The shot's size and lens go in the compile call: a close-up is
-   generated as a close-up, never cut out of a wide take with a zoom.
+   The shot's size and lens go in the compile call: a close-up is generated as a close-up, never cut out of a wide take with a zoom.
    **A shot meant to be heard is generated with its sound**: a model that makes audio (per its catalog
-   description, or `generateAudio` in `picsart_model_params`: send `true`), the sound in its prompt. Audio apart only for music under speech, a dub, the
-   user's own audio, a model with none, or on request.
+   description, or `generateAudio` in `picsart_model_params`: send `true`), the sound in its prompt. Audio apart only for music under speech, a dub, the user's own audio, a model with none, or on request.
 
 If the user declines, say plainly what the work cannot do without it, and stop that part.
 `picsart_scene_export`, `picsart_scene_contact_sheet`, `picsart_scene_validate` and the
