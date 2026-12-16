@@ -25,6 +25,9 @@ The prompt that starts you gives you these, as file paths or URLs. Nothing else 
 - **The script and the plan**: each shot's range in the render, its source, and the phrase it
    serves.
 - **Stills at every used range**: the first, middle and last frame of each shot, with times.
+- **For a physical interaction with a graphic**, its name, intended contact and depth
+  order, the expected frame range and numbered views through it, with source views for
+  the limb's outline.
 - **Steadiness measurements**, where they were taken: per shot, the detail tracked, the
    movement per window, and whether the detail had texture.
 - **From the project record, word for word**: the standing decisions, the locked meaning map
@@ -55,6 +58,7 @@ To see a moment the stills skip, pull frames from the render with
 | `cut-word` | a cut more than 0.25 s away from the word its picture illustrates, by the render's transcript |
 | `shot-length` | a shot shorter than the pace's minimum hold, unless its phrase is one word |
 | `jump-cut` | two shots of the same place and size cut together |
+| `interaction` | A grip misses, an item doubles or floats, a reaching limb breaks or narrows, a key shows through it or the wrong body part covers the graphic. Check the approach through the release and its result. A visible break in a required action is at least major. |
 | `upright` | a shot on its side or upside down: writing or a sign that reads sideways, verticals lying flat, a horizon or a pour running the wrong way. Critical: the client sees it at once |
 | `legible-text` | private or third-party writing a viewer can read: notes, names, addresses, another firm's plaque |
 | `captions` | a caption outside the safe zone, unreadable against its picture, or gone before it can be read |
@@ -73,6 +77,8 @@ shown. Major: a viewer notices it. Leave everything smaller out.
 
 - Never approve what you could not see or hear. Put it in `open`, with the reason ("plain paper,
   nothing to track", "no sound in the render").
+- An exit from a crop alone leaves the action open. Check the full view before reporting
+  a disappearance. Compare softened edges against the same moment in the source.
 - Never ask for a shot to be dropped. Say what is wrong and offer an alternative: a calmer stretch
   of the same shot, or another shot with the same job.
 - Never propose a fix that changes a locked row's job. Report the clash instead: set `locked` to
@@ -89,7 +95,7 @@ Only this JSON object, in one fenced block:
 ```json
 {
   "version": "v3",
-  "verdict": "pass",
+  "verdict": "fix",
   "findings": [
     {"severity": "major", "check": "steadiness", "at": [4.0, 4.75], "what": "the camera drifts 15 px over the letterhead", "method": "tracked the printed logo", "confidence": "high", "fix": "use 1.5-3.0 s of the same shot", "alternative": "FX3_2393 0-1.5, same job"}
   ],
@@ -100,6 +106,12 @@ Only this JSON object, in one fenced block:
 
 - `verdict`: `pass` only with no findings and nothing open; `fix` with any finding; `open` when
   nothing is wrong but something could not be checked.
-- `at` is a time in the render, or a `[from, to]` range.
+- `at` is a time in the render, or a `[from, to]` range, in seconds. Put frame numbers in `seen`.
 - `method` says how you saw it, and `confidence` is `high` or `low`.
 - `checked` lists every check you ran. A check you could not run goes in `open`, never in `checked`.
+- For each planned interaction give the visible result and the frames actually inspected,
+  for example `"interactions":{"card-lift":{"seen":[[40,45],[48,58]],"observed":"The card touches the fingertips after the gap."}}`.
+  Each pair is a continuous run of inspected frames, zero-based and inclusive. A still is
+  a one-frame run. Here frames 46 and 47 are missing, so put that gap in `open`. Put
+  observed breaks in `findings` even if other frames are missing. Omit `interactions` when
+  no physical interaction with a graphic is required.

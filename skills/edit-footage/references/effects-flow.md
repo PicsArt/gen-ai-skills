@@ -24,10 +24,14 @@ and delivers the draft the user approved.
    video. Design them as the motion-design-craft skill says. Animate them
    as the motion-pattern-library skill says. A reel sent along only shows which effects to use and
    when: none of its length, cut, layout or pace.
+   For a filmed hand touching a graphic, use motion-tracking-from-video's **Hand contact**
+   on the uncut take. Bring forward only the parts that cross the graphic.
    A label's arrow and an editing timeline are layers from `scripts/effect_layers.py` (`arrow`,
    `timeline`; `--help` lists the options).
    Anything behind the person goes under a cut-out of them, as motion-pattern-library's "Anything behind the person" reference says.
+   That placement applies only when the whole person belongs in front.
 3. **Check.** The independent check (QC in SKILL.md's flow) judges the effects only: on their words or
    times, legible, inside the safe zones, and the video otherwise unchanged.
+   Include quality-review's **Contact and occlusion** check for each such action.
 4. **Review and deliver**, as SKILL.md's 11 and 13 say, in the video's own shape, with no map or critic
    panel: deliver the draft the user approved, once the check passed.

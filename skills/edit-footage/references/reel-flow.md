@@ -398,6 +398,10 @@ each clip's motion, the text and its entrance, the look, then any template. Load
 style's Skills field names and follow it for its part; add nothing the style does not name, besides
 the effects the user asks for.
 
+**A filmed hand interacting with a graphic** follows motion-tracking-from-video's **Hand contact**.
+Use the reference's action and the chosen take's actual grip. Keep the graphic attached to
+those fingers even where the two performances differ.
+
 **A reel to a reference video** gets the reference's moves as they were measured at stage 2.
 Place each one on its clip or layer from its tracking result, as the motion-tracking-from-video
 skill says, scaled to the clip's time. Never write a move from the sheet's words alone. Build each
@@ -407,7 +411,7 @@ only its timing: a title the reference wipes in behind a moving sticker is a mas
 that sticker, never letters fading in one by one. A frame or border that is not a plain shape is
 built as it was read from the crop sheets, never a plain rounded rectangle. Mind the scene's
 coordinates as the scene-building-basics skill says: a shape inside a card at `[0, 0]`, a mask in its
-layer's pixels, a group's scale as a ratio.
+holding composition's pixels, a group's scale as a ratio.
 
 A plain join, where the user asked only to merge their clips in a given order with no cut, is built
 as the quick-merge-and-export skill says when it is among your skills; there is nothing to pick.
@@ -417,6 +421,7 @@ time or on an action the user gives; else on the words they match, else on the o
 matches, else on a join of the cut, else spread evenly through the video. Design them as the motion-design-craft skill says. Animate them as the
 motion-pattern-library skill says.
 Anything behind the person goes under a cut-out of them, as motion-pattern-library's "Anything behind the person" reference says.
+That placement applies only when the whole person belongs in front.
 
 ## 8. Check it
 
@@ -438,6 +443,9 @@ edit-footage.json scene.json` checks both (the edit-pipeline skill).
 
 A reel to a reference video is also checked for its motion, with the motion tools:
 apply picsart-video-rules's SPEND rule to their billing contracts.
+For a pickup, compare the held graphic with the grip in the chosen take. Use the
+reference for the sequence of actions. Run quality-review's **Contact and occlusion**
+check on each reach. Compare moves independent of the performer as follows.
 1. Export the draft.
 2. Track each measured move's window on the draft with the same box as the reference's (the same
    part of the object, the same size against it), the same `mode` and the same estimator. A fast

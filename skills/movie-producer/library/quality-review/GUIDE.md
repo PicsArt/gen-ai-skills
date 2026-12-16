@@ -25,6 +25,21 @@ metadata:
    reads layer geometry, not painted pixels.
 4. `picsart_scene_contact_sheet` at each moment the use case names. Look at every frame and answer
    the use case's questions about it.
+   **Contact and occlusion.** When the effect depends on physical contact or on just part of
+   a person crossing a graphic, check each action separately on the current version. Inspect
+   the approach, touch, carry, release or change, and the result. Use consecutive frames
+   through the crossing and any rapid change, including a frame on each side. Request up to
+   eight `times` per sheet at the video's own frame rate. Use the scene for a build and the
+   rendered file as `media` when checking an export. Reuse frames already seen on this version.
+   If the grip exits a detail crop, look at the whole frame before judging a disappearance.
+
+   Follow the visible grip and the item's edge. Does the same item leave its place once,
+   stay in the fingers and disappear as the real item appears, if that is the effect?
+   Compare the reaching limb with the footage. Check its full width through bends, any
+   graphic showing through it, and any other body part brought forward by mistake.
+   Use the corresponding source frame to separate natural blur from a missing piece.
+   One visible break fails the action. Unseen parts stay open. Box overlap, a smooth path
+   and a clean final pose cannot settle either question.
 5. `picsart_scene_contact_sheet` once across the whole timeline — order, seams, nothing blank.
    Then, for every cut, its `times` at the cut and one frame either side (`cut − 1/fps`, `cut`,
    `cut + 1/fps`): a one-frame black gap falls between evenly spaced samples. Also look at the
@@ -57,7 +72,9 @@ metadata:
    Fix each finding, or keep it and say why in the review line ("the app itself is navy, so the
    canvas follows it"). The review line is said with the draft, or, when the draft opened cold
    (picsart-video-rules, "A draft opens cold"), after the user replies.
-7. Fix the layers and check again. Building is free.
+7. Fix the layers and check again. Building is free. Recheck the affected action on the
+   new version before marking the note fixed. After a recut, find it again by the action.
+   Report the observed defect or the gap in coverage if it remains.
 
 **A generated take, before it is shown or cut in.** Stills of its first second, its middle and its
 last second with `picsart_media_video_stills` (free, `labels: true`); on each, count the people
