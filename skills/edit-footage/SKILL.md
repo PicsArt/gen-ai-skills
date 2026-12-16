@@ -145,7 +145,8 @@ memory. The user never has to drive the stages; they answer questions and choose
   scene sets comes from it; `record.py palette-check` checks a scene against it where commands
   run, as the edit-pipeline skill says.
 - **Where the footage is** sets how the files are handled, never the edit. Drive files, links and
-  files attached to the message are read by the tools from their URLs. A folder or paths on this
+  files attached to the message are read by the tools from their URLs; a Drive file the user names
+  is found as picsart-video-rules's Asset URLs say. A folder or paths on this
   computer, where you can run commands, also load the edit-on-your-computer skill at once, even
   while the folder is still being copied: it makes and uploads proxies and keeps the originals here. Footage on the user's computer that you cannot
   reach, or cannot run commands on, goes up through `picsart_drive_upload_ask`, which opens the

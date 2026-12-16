@@ -111,7 +111,8 @@ the URLs arrive with the user's next message.
 
 Each goes in as an https URL a Picsart tool returned in this conversation, as those same rules
 say (a link or an attachment with `picsart_drive_upload`, a photo in their Picsart Drive with
-`picsart_drive_list`); a file on disk, where you can run shell commands, comes in with
+`picsart_drive_find`, which shows nothing); a file on disk,
+where you can run shell commands, comes in with
 `picsart_upload_local_files`, as its description says. The hero's URL is `heroImage`. One upload
 serves the whole conversation.
 
