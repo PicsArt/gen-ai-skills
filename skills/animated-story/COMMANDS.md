@@ -241,3 +241,45 @@ Start from this preset: one animated story in the `tone-on-tone-flat` style of v
 A nursery rhyme sing-along: round animals, big lit captions. The user gives: [who is in it and what happens]
 
 Start from this preset: one animated story in the `nursery-rhyme` style of visual-styles (Nursery rhyme), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-wooden-wonders
+
+Wooden Wonders — animate a carved toy or a tiny workshop. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `wooden-wonders` style of visual-styles (Wooden Wonders), taken as asked with no style picker. Ask who is involved and what happens only if missing.
+
+## /animated-story-snow-globe
+
+Snow Globe — send a Christmas or winter greeting. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `snow-globe` style of visual-styles (Snow Globe), taken as asked with no style picker. Ask who is involved and what happens only if missing.
+
+## /animated-story-advent-doors
+
+Advent Doors — reveal three daily surprises. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `advent-doors` style of visual-styles (Advent Doors), taken as asked with no style picker. Ask who is involved and what happens only if missing.
+
+## /animated-story-window-stories
+
+Window Stories — tell a story across two rooms. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `window-stories` style of visual-styles (Window Stories), taken as asked with no style picker. Ask who is involved and what happens only if missing.
+
+## /animated-story-screen-face
+
+Screen Face — give a mascot an expressive display. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `screen-face` style of visual-styles (Screen Face), taken as asked with no style picker. Ask who is involved and what happens only if missing.
+
+## /animated-story-wild-stride
+
+Wild Stride — stage a chase, jump or escape. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `wild-stride` style of visual-styles (Wild Stride), taken as asked with no style picker. Ask who is involved and what happens only if missing.
+
+## /animated-story-wish-party
+
+Wish Party — make a personalized character greeting. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `wish-party` style of visual-styles (Wish Party), taken as asked with no style picker. Ask who is involved and what happens only if missing.

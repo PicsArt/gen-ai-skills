@@ -1,6 +1,6 @@
 ---
 name: visual-styles
-description: The animation-film and graphic drawing styles (101 recipes - the classic cartoon as default, simple shapes, cel anime, rubber hose, cut paper, shadow puppet, manga panels, stick figure, brick toy and more) each a palette with a hero colour, shape rules, motion habits and a frame checklist, plus the style index the picker serves and the styled-film flow. Use when a request names a look or era to draw in, or a film or scene needs a style chosen.
+description: Film and graphic styles for animation, from classic cartoon (default), cel anime and cut paper to carved toys, working models and mixed 2D/3D scenes. Each recipe covers colour, form, motion and frame checks. Includes the picker index and styled-film flow. Use when choosing a style or matching a requested look or era.
 metadata:
   standalone: 'read as a recipe: the animated-story Style step opens the film board or reads its compact list with picsart_scene_recipe visual-styles, and no step loads it as a skill'
   category: authoring
@@ -12,9 +12,9 @@ metadata:
 
 A style is a set of choices held across a whole scene: a small palette with one reserved hero colour, how its
 shapes are built, how time is stepped, one typeface and a frame checklist. Pick the style first, take its
-reference and keep to it; mixing two styles in one scene reads as a mistake. Every reference was built as shapes
-and text in one scene and rendered and checked frame by frame; the lines in them are fragments to adapt, not
-ready-to-run calls.
+reference and keep to it; mixing two styles in one scene reads as a mistake. When a recipe separates a film shot from a
+standalone preview, follow **Build the film shot** for the whole story or explainer. The standalone study
+documents the tile. A hosted shot with a module can pass validation and still lose that layer in the editor.
 
 Structure adapted from cth9191/animate (MIT); the content is our own.
 
@@ -122,6 +122,35 @@ Structure adapted from cth9191/animate (MIT); the content is our own.
 | `chibi-anime` | a comic anime of tiny characters two to three heads tall with huge heads and a bold round line: puppets cut from pictures with four joints, snappy squash and stretch, feelings drawn as reaction marks on a flat colour card; for comedy and reactions | [chibi-anime](references/chibi-anime.md) |
 | `watercolour-anime` | a quiet anime painted in pale watercolour washes with soft pencil lines and paper showing through: characters cut from pictures, slow drifting motion, petals and light spots | [watercolour-anime](references/watercolour-anime.md) |
 | `woodblock-cartoon` | a whole cartoon in the look of a Japanese colour woodblock print, played as a series of prints: figures in old Japan clothing as still printed poses from pictures, held in falling rain and cut to the next pose, flat colour in a bold even line, printed cloth patterns, graded skies, one red | [woodblock-cartoon](references/woodblock-cartoon.md) |
+| `wooden-wonders` | Animate a carved toy or a tiny workshop | [wooden-wonders](references/wooden-wonders.md) |
+| `snow-globe` | Send a Christmas or winter greeting | [snow-globe](references/snow-globe.md) |
+| `advent-doors` | Reveal three daily surprises | [advent-doors](references/advent-doors.md) |
+| `window-stories` | Tell a story across two rooms | [window-stories](references/window-stories.md) |
+| `screen-face` | Give a mascot an expressive display | [screen-face](references/screen-face.md) |
+| `wild-stride` | Stage a chase, jump or escape | [wild-stride](references/wild-stride.md) |
+| `wish-party` | Make a personalized character greeting | [wish-party](references/wish-party.md) |
+| `flavor-drop` | Launch a product in three flavors | [flavor-drop](references/flavor-drop.md) |
+| `soft-clay` | Press clay pellets into a character | [soft-clay](references/soft-clay.md) |
+| `sleeve-spin` | Announce a record, playlist or podcast | [sleeve-spin](references/sleeve-spin.md) |
+| `living-layers` | Explain what happens below the surface | [living-layers](references/living-layers.md) |
+| `threadwork` | Sew a crest, invitation or animated emblem | [threadwork](references/threadwork.md) |
+| `split-flap` | Flip through destinations, scores or headlines | [split-flap](references/split-flap.md) |
+| `deep-glow` | Animate translucent life, light or flowing signals | [deep-glow](references/deep-glow.md) |
+| `pin-wall` | Show terrain, waves or a moving imprint | [pin-wall](references/pin-wall.md) |
+| `painted` | Bring a landscape to life with moving brushstrokes | [painted](references/painted.md) |
+| `marble-run` | Sort, route and count with glass marbles | [marble-run](references/marble-run.md) |
+| `circuit-city` | Trace a signal from input to output | [circuit-city](references/circuit-city.md) |
+| `voxel` | Grow a miniature world block by block | [voxel](references/voxel.md) |
+| `glass-pour` | Layer a drink, measure ingredients or show a mixture | [glass-pour](references/glass-pour.md) |
+| `faceted-world` | Follow a journey through a miniature landscape | [faceted-world](references/faceted-world.md) |
+| `inflated-pop` | Animate a character, icon or word in glossy vinyl | [inflated-pop](references/inflated-pop.md) |
+| `kinetic-model` | Follow a moving part from input to output | [kinetic-model](references/kinetic-model.md) |
+| `paper-kingdom` | Turn the page from a castle to a moonlit voyage | [paper-kingdom](references/paper-kingdom.md) |
+| `blueprint-build` | Turn a drawing into a working object | [blueprint-build](references/blueprint-build.md) |
+| `product-teardown` | Reveal the parts inside a camera or everyday object | [product-teardown](references/product-teardown.md) |
+| `pencil-sketch` | Draw a moving design in a sketchbook | [pencil-sketch](references/pencil-sketch.md) |
+| `dithered` | Animate a two-colour computer display | [dithered](references/dithered.md) |
+| `ink-and-toon` | Give an everyday action a comic reaction | [ink-and-toon](references/ink-and-toon.md) |
 
 Fetch a reference with `picsart_scene_recipe` (`name: "visual-styles"`, `reference: "references/<id>.md"`). Also here:
 

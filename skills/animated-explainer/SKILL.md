@@ -1,6 +1,6 @@
 ---
 name: animated-explainer
-description: Make an animated explainer you can edit afterwards - 2D or 3D, whiteboard stick figure, hand-drawn, paper diorama or mixed-media. Use for explain how or why X works, an educational or how-it-works video. Also "explain how X works", "explain why X", "how does X work", "teach me / show me how X works". "Explain how X works" comes here, not to a text answer, when the user is in a video or Picsart context. Commands /hand-drawn-explainer, /paper-diorama. A question about the user's own code ("explain how this function works") stays a normal answer.
+description: Make an animated explainer you can edit afterwards - 2D or 3D, whiteboard stick figure, hand-drawn, paper diorama or mixed-media. Use for explain how or why X works, an educational or how-it-works video. Also "explain how X works", "explain why X", "how does X work", "teach me / show me how X works". "Explain how X works" comes here, not to a text answer, when the user is in a video or Picsart context. Commands /hand-drawn-explainer, /paper-diorama, /animated-explainer-*. A question about the user's own code ("explain how this function works") stays a normal answer.
 metadata:
   uses: scene-building-basics, visual-styles, voice-over-generation, spoken-captions, scene-animation-reference, motion-pattern-library, linked-element-motion, character-rigging, lip-sync-lines, background-music, motion-review
   optional: visual-styles, voice-over-generation, character-rigging, lip-sync-lines, background-music
@@ -10,7 +10,7 @@ metadata:
   starter-prompt: Make me an animated explainer about an idea.
 ---
 
-**Short commands.** When the first word of the user's message is exactly `/explainer`, `/whiteboard`, `/hand-drawn-explainer`, `/paper-diorama`, `/mixed-media` (with the slash, or bare as a label: "repost this to TikTok" is no command), read [COMMANDS.md](COMMANDS.md) first and start from that command's preset. Match the whole name: `/clips` is not `/clipper`.
+**Short commands.** When the first word of the user's message is exactly `/explainer`, `/whiteboard`, `/hand-drawn-explainer`, `/paper-diorama`, `/mixed-media`, `/animated-explainer-flavor-drop`, `/animated-explainer-soft-clay`, `/animated-explainer-sleeve-spin`, `/animated-explainer-living-layers`, `/animated-explainer-threadwork`, `/animated-explainer-split-flap`, `/animated-explainer-deep-glow`, `/animated-explainer-pin-wall`, `/animated-explainer-painted`, `/animated-explainer-marble-run`, `/animated-explainer-circuit-city`, `/animated-explainer-voxel`, `/animated-explainer-glass-pour`, `/animated-explainer-faceted-world`, `/animated-explainer-inflated-pop`, `/animated-explainer-kinetic-model`, `/animated-explainer-paper-kingdom`, `/animated-explainer-blueprint-build`, `/animated-explainer-product-teardown`, `/animated-explainer-pencil-sketch`, `/animated-explainer-dithered`, `/animated-explainer-ink-and-toon` (with the slash, or bare as a label: "repost this to TikTok" is no command), read [COMMANDS.md](COMMANDS.md) first and start from that command's preset. Match the whole name: `/clips` is not `/clipper`.
 
 # Make an explainer
 
