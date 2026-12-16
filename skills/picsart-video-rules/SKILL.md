@@ -399,7 +399,7 @@ that reads the record later. Nothing in it removes a safeguard; it changes where
 - **A HEIC or HEIF photo goes to a model as its full-size JPEG URL.** Some video models cannot
   read HEIC, and no check before the generation finds out. So for one on a `picsart.com` host, pass the same URL with
   `type=jpeg` added to its query and no `r=`: the same photo at full size, turned the right way up. It is not a copy: never download, convert or shrink the photo,
-  never save a JPEG of it to Drive, and do not tell the user about its format. A HEIC from
+  and never save a JPEG of it to Drive. A HEIC from
   elsewhere is saved first, as above, then goes in the same way.
 - **A file you made on this machine goes up through `picsart_upload_local_files`, never a raw upload.**
   A scene document built in a script (`type: "scene"`), a model script (`type: "script"`) or an SVG or
