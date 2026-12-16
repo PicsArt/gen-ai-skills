@@ -43,3 +43,10 @@
 | `pixel-hop` | Pixel art | whole-pixel steps, fixed palette, twos timing, circular iris |
 | `tone-on-tone-flat` | Tone-on-tone flat | one salmon world, no outlines, big-headed noodle people, eyes that act, a camera slide |
 | `nursery-rhyme` | Nursery rhyme | a vertical sing-along: one round soft-shaded SVG animal per line with big glossy eyes, soft storybook places, all painted over with oil-pastel strokes, big rounded white captions with the key word lit in yellow |
+| `wooden-wonders` | Wooden Wonders | An axle, a carved figure and a moving prop tell a mechanical story. Each strike releases drawn notes. |
+| `snow-globe` | Snow Globe | A tiny snowy world rotates inside a fixed glass rim. The greeting stays readable on the base. |
+| `advent-doors` | Advent Doors | A decorated cabinet opens in order. Every printed door folds into a shelf before its surprise emerges. |
+| `window-stories` | Window Stories | Two illustrated actors in separate 3D rooms share one prop. A catch changes both performances. |
+| `screen-face` | Screen Face | A drawn face acts on a moving 3D head. A butterfly landing on the antenna changes the expression. |
+| `wild-stride` | Wild Stride | A hand-drawn runner crosses a moving 3D course. The gait compresses, clears an obstacle and resumes. |
+| `wish-party` | Wish Party | A rigged 3D guest acts between illustrated decorations and a foreground cake. The candle flames respond to the performance. |
