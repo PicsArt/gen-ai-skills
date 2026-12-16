@@ -219,7 +219,9 @@ facing +z; `lit: false` shows it at its own colours.
 - **Media card** — `content.kind: "media"` with an `image`, `svg`, `video` or `video_with_matte`
   asset. A video plays on the layer's clock: at layer time t it shows `trim.in + t × speed`,
   holding its last frame past `trim.out` unless `loop`. A `video_with_matte` is cut out by its
-  matte. A card plays no sound: put the audio in the 2D scene around the 3D one.
+  matte. A video card is muted, played live or rendered: put the sound in the 2D scene around the
+  3D one. Where a 3D scene plays live (`picsart_scene_editor`), each 2D or video card takes one
+  more of the browser's drawing surfaces, and a page has about 16: keep a live scene to a few cards.
 - **Scene card** — a `scene_ref` whose scene is 2D (`assetId`, or an inline `asset`): the scene
   drawn flat, its composition `width`/`height` its aspect. `parameters` are its bindings, keyed
   on the card layer's clock: a sign's text, a screen's colour, a track a 2D template animates.
@@ -318,6 +320,9 @@ Where a node or point lands under parenting and the camera, or an orbit or dolly
 - **Pitfalls.**
   - A `parameters` name the scene does not declare is refused, naming the tool and the names it
     does declare: read them from the scene's `parameters` block, not from memory.
+  - A value passed to the 3D scene is a constant or keyframes on the 3D scene's clock. One that reads
+    the 2D scene around it (an `expression`, or a `by` dial) is refused as
+    `scene_3d_argument_reads_host`, naming it: key the value in the 3D scene instead.
   - The render is a video at the scene's `fps`: a time between two of its frames draws one of them.
     Ask for times on the grid (`n / fps`) when comparing moments, or two "different" times can show
     the same frame.
