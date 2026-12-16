@@ -181,12 +181,10 @@ export async function createScene({ THREE, renderer, width, height, random }) {
   sheet first renders the whole three.js scene (below), so it takes as long as the render. If it is too slow, lower the fps or the size, or simplify the scene.
 - **`picsart_scene_validate`** checks the document and module source as described above.
   It does not draw frames. Check for drawing errors with a short render.
-- **`picsart_scene_editor`** cannot draw a module in the browser: it bakes a 2D copy
-  and opens that (a job: read `lowering.job` with `picsart_job_status`). Fix the source scene
-  (`source.sceneUrl`), never the baked copy, and open it again.
-  It bakes only a module in the scene itself. A module inside a hosted shot that the scene
-  references opens unbaked: the editor leaves that one layer out (`three_module_needs_bake`)
-  and plays the rest. So put the module in the scene you open, not in a hosted shot.
+- **`picsart_scene_editor`** plays the module live in the user's browser, in a sandbox, so
+  the user sees and edits the scene itself. A module inside a hosted shot plays live too, where
+  three.js modules are available; elsewhere the editor refuses the scene. The module must be
+  inline (`data:text/javascript`) or hosted on Picsart: the editor refuses one on another host.
 - **`picsart_scene_export`** renders the video from the source scene.
 - **`picsart_scene_contact_sheet`** on a three.js scene answers a job first: it renders every
   three.js scene in the document in full, as export does. Wait for it with `picsart_job_status`,
