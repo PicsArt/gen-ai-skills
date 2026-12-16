@@ -15,15 +15,56 @@ import sys
 CHECKS = ['steadiness', 'lips', 'cut-word', 'shot-length', 'jump-cut', 'upright', 'legible-text', 'captions', 'audio', 'end-card', 'unasked-label', 'meaning', 'keepers']
 # Checks owed only when the record holds what they check: the reference's format.
 FORMAT_CHECKS = ['reference-match']
-# In the inspector's table and accepted in a finding, but owed only when a cold watch ran.
-OPTIONAL_CHECKS = ['gaps']
+# The cold watch and physical interactions apply only to edits that include them.
+OPTIONAL_CHECKS = ['gaps', 'interaction']
 KNOWN = CHECKS + FORMAT_CHECKS + OPTIONAL_CHECKS
 SEVERITIES = ['critical', 'major']
 BELOW = ['minor', 'nit']  # left out of the report on purpose: dropped and counted
 CONFIDENCES = ['high', 'low']
 
 
-def read(report: dict, locked: list[str] | None = None, has_format: bool = False) -> dict:
+def _frame_range(pair: object) -> bool:
+    return (isinstance(pair, list) and len(pair) == 2
+            and all(type(n) is int for n in pair) and 0 <= pair[0] <= pair[1])
+
+
+def _interaction_gaps(plan: dict, report: dict) -> list[dict]:
+    """Verify declared coverage, never infer visual success from frame numbers."""
+    def gap(why: str) -> dict:
+        return {'check': 'interaction', 'why': why}
+
+    if not isinstance(plan, dict) or not plan.get('version') or plan['version'] != report.get('version'):
+        return [gap('missing interaction plan or render version mismatch')]
+    windows = plan.get('frames')
+    if not isinstance(windows, dict) or not windows:
+        return [gap('missing interaction windows for this render')]
+    evidence = report.get('interactions')
+    missing = []
+    for name, window in windows.items():
+        item = evidence.get(name) if isinstance(evidence, dict) else None
+        if not _frame_range(window):
+            missing.append(gap(f'{name}: invalid planned frame range'))
+            continue
+        if not isinstance(item, dict) or not isinstance(item.get('observed'), str) or not item['observed'].strip():
+            missing.append(gap(f'{name}: no visual observation for this action'))
+            continue
+        runs = item.get('seen')
+        if not isinstance(runs, list) or not all(_frame_range(run) for run in runs):
+            missing.append(gap(f'{name}: invalid inspected frame ranges'))
+            continue
+        # Runs may overlap or arrive out of order. Never fill holes between stills.
+        cursor, last = window
+        for start, end in sorted(runs):
+            if start > cursor:
+                break
+            cursor = max(cursor, end + 1)
+        if cursor <= last:
+            missing.append(gap(f'{name}: coverage missing at frame {cursor}'))
+    return missing
+
+
+def read(report: dict, locked: list[str] | None = None, has_format: bool = False,
+         interaction_windows: dict | None = None) -> dict:
     problems: list[str] = []
     findings, dropped = [], 0
     for i, f in enumerate(report.get('findings') or []):
@@ -61,9 +102,16 @@ def read(report: dict, locked: list[str] | None = None, has_format: bool = False
         problems.append('checked must be a list')
         checked_input = []
     checked = [c for c in checked_input if isinstance(c, str) and c in KNOWN]
+    if interaction_windows is not None or 'interaction' in checked or report.get('interactions'):
+        opened.extend(_interaction_gaps(interaction_windows, report))
+        if any(o.get('check') == 'interaction' for o in opened):
+            checked = [c for c in checked if c != 'interaction']
     accounted = set(checked) | {o.get('check') for o in opened if isinstance(o.get('check'), str)} \
         | {f.get('check') for f in findings if isinstance(f.get('check'), str)}
-    for check in CHECKS + (FORMAT_CHECKS if has_format else []):
+    required = CHECKS + (FORMAT_CHECKS if has_format else [])
+    if interaction_windows is not None:
+        required.append('interaction')
+    for check in required:
         if check not in accounted:
             opened.append({'check': check, 'why': 'the report neither ran it nor said why not'})
     locked_phrases = set(locked or [])
@@ -102,13 +150,15 @@ def main(argv: list[str]) -> int:
     except (OSError, ValueError, IndexError) as err:
         print(json.dumps({'verdict': 'open', 'problems': [f'the report is not JSON: {err}']}))
         return 2
-    locked, has_format = None, False
+    locked, has_format, interaction_windows = None, False, None
     if args.record:
         with open(args.record, encoding='utf-8') as f:
             record = json.load(f)
         locked = [row.get('phrase') for row in record.get('locked', []) if isinstance(row, dict)]
         has_format = isinstance(record.get('format'), dict)
-    out = read(report, locked, has_format)
+        if 'interactionWindows' in record:
+            interaction_windows = record['interactionWindows'] or {}
+    out = read(report, locked, has_format, interaction_windows)
     print(json.dumps(out, indent=1, ensure_ascii=False))
     if out['problems']:
         return 2

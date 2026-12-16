@@ -24,6 +24,9 @@ as `references/agent-qc-inspector.md`. Give it only:
 - the script and the plan: each shot's range in the render, its source and its phrase;
 - stills at every used range: `picsart_scene_contact_sheet` with the render as `media`, at each
   shot's first, middle and last frame, eight times a call. It is free;
+- for **Contact and occlusion**, the intended action and depth order for each interaction,
+  its frame range in this render and the numbered frames from the contact check. Include
+  the matching source views for limb edges. The inspector cannot fetch missing images;
 - the steadiness of the sources' used ranges, where it was measured: the detail tracked, the
   movement per window, and whether the detail had texture. Measure each source range once, with
   `picsart_media_track_motion` on a fixed patch with texture, captions left out, keep it in the
@@ -51,6 +54,12 @@ Keep its JSON with the version in the project record.
 Where you run commands, name it `qc-<version>-r<round>.json` and run
 `python3 scripts/inspection.py qc-<version>-r<round>.json --record <record>` from this skill's
 folder. It checks the report's shape and applies the rules below.
+For those interactions, set `interactionWindows` before inspection in the record, for example
+`{"version":"v3","frames":{"card-lift":[40,58],"ring-lift":[76,96]}}`. Give repeated
+actions distinct names. Count from frame zero, both ends included. Cover the crossing and
+handoff with a frame on either side. On a job without a record, use a scratch JSON file
+holding just this field for `--record`. Recompute windows for each render. The script checks
+reported coverage against the plan. Only looking at the frames can establish contact.
 Read the report by these rules: anything below major is dropped, and it gives:
 
 - `verdict`: `pass`, `fix` or `open`, recomputed from the findings;

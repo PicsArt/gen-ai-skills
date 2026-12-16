@@ -34,6 +34,11 @@ line, and keep it in the record's `job`. Ask only when two jobs fit equally. A c
 | `remix` | a reference reel's structure (beats, shots, caption pattern, pace, bed) on the user's own script or topic, as slides, voice and video | `references/remix-flow.md` |
 | `effects` | effects or motion graphics on the user's finished video, kept whole: asked for with no edit, cut or recut, or a reel asked to stay uncut; after a reel delivered here, on that cut, never recut; never ask whether to cut | `references/effects-flow.md` |
 
+When a filmed hand interacts with a graphic, load motion-tracking-from-video's **Hand contact**
+at build and quality-review's **Contact and occlusion** at QC, including on a fix. This applies
+with or without a reference. Find the action from the user's words and clips without requiring
+them to supply coordinates or timestamps.
+
 A swap into the user's own clip ("replace her with me", with a video of who goes in) is
 `footage-story` with the original as the reference: its shots keep their order, length and sound,
 and the user's clip is cut into the shots of the person replaced. Only those shots come from their
@@ -401,6 +406,8 @@ Then check the final master, whichever finish it is, before it is delivered:
 - **Captions**: every line present, in sync, in the brand font, inside the safe zone.
 - **Crop and safe zone**: nothing that matters cut off by the delivery shape or the platform's UI.
 - **Grade**: matches the approved version, and holds across every cut.
+- **Hand contact** where requested. Repeat the contact check on the master, using its own
+  frame rate and dimensions. Approval of the draft covers only the draft.
 - **Output spec**: the format, resolution, fps, codec and length asked, and only those: never a
   second size or version nobody asked for.
 

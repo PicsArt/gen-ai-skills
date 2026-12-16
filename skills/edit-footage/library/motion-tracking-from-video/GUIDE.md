@@ -83,6 +83,10 @@ Too tight on a compressed source and the keyframes chase codec noise.
 
 ## Choosing targets
 
+When a filmed hand touches, picks up or carries a graphic, read
+[Hand contact](references/hand-contact.md) before choosing targets. The user's performance
+determines where contact happens, even when another take supplies the reference motion.
+
 - **Start where the object is solid.** During a fade-in its features are weak, the track dies on
   the first frame and freezes. Start `t0` once it is fully opaque.
 - **A tight box inside the object's face.** A box over a tilted card in a stack catches its
@@ -253,6 +257,8 @@ Both tracks are read at every sample time of either, over the time both cover. F
 
 The move passes on `moveDev`, within the threshold the use case sets. The placement is the layout:
 report it, and fix it when the layout should match.
+For a held graphic, also check where its grip meets the fingers in the render. Removing
+`startOffset` hides a constant gap, even when `moveDev` is zero.
 `picsart_media_track_motion_diff` gives the raw `maxDev`, `meanDev` and `worstT` for the same pair. A number replaces "it looks about right".
 
 **Then check the feel.** A linear move can satisfy the position check against one that eases. Compare
@@ -288,3 +294,4 @@ replace, interrupt or reset it. A close numeric fit does not by itself prove a r
 ## Skills inside this plugin
 This plugin keeps its supporting skills inside its folder, not as separate skills. When these instructions say to load, read or follow a supporting skill, read its guide at the path listed below (GUIDE.md, never SKILL.md; the path is relative to this file's folder) and use the files beside it as that skill's own; each guide's own map works the same way. Never search the skill list for them.
 - `motion-scene-continuity`: `../../../animate-design/library/motion-scene-continuity/GUIDE.md`
+- `quality-review`: `../quality-review/GUIDE.md`

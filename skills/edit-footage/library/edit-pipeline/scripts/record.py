@@ -60,11 +60,14 @@ BY_ID = {s['id']: s for s in STAGES}
 JOB_WRITES = {'reference': ['sheet'], 'story': ['moments', 'mapping'], 'plan': ['route', 'takes']}
 # Keys a stage reads only when the record holds them, so a record without one hashes as before:
 # the reference's format (reel-structure's `references/format.md`) and the brand guide's palette and
-# fonts bind the plan and all after it.
-OPTIONAL_READS = {'plan': ['format', 'brand']}
+# fonts bind the plan and all after it; the interaction windows the QC inspection checks
+# (quality-review's `scripts/inspection.py`) bind the check, so a changed window reopens it.
+OPTIONAL_READS = {'plan': ['format', 'brand'], 'qc': ['interactionWindows']}
 # Keys a stage writes only when the record holds them, so a record kept before the stage wrote one
 # hashes as before: the look stage's board, spec and check (edit-footage's `references/film-look.md`).
 OPTIONAL_WRITES = {'look': ['look']}
+# Every key a stage reads or writes only when the record holds it.
+OPTIONAL_KEYS = sorted({k for keys in (*OPTIONAL_READS.values(), *OPTIONAL_WRITES.values()) for k in keys})
 # What `done deliver` needs, for every job: the map approved, then the check, the critics and the
 # review done. A job that leaves one out of its pipeline cannot deliver.
 DELIVER_NEEDS = ['story', 'qc', 'critics', 'review']
@@ -432,6 +435,9 @@ def status(record: dict) -> dict:
             # builds on read or wrote, has changed since
             changed = any(value(record, k) != value({**record, k: entry['reads'].get(k)}, k)
                           for k in hand_keys(record, stage))
+            # an optional key the snapshot kept but the record no longer holds was removed since,
+            # which hand_keys (present keys only) cannot see: removing it is a change too
+            changed = changed or any(k in entry['reads'] and k not in record for k in OPTIONAL_KEYS)
             states[stage] = 'stale' if changed else 'done'
         elif entry.get('inputsHash') != inputs_hash(record, stage, cache) and (
                 'story' in record or entry.get('inputsHash') != inputs_hash(record, stage, old, True)) and (

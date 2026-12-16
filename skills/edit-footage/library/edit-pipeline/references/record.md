@@ -44,8 +44,8 @@ A snapshot saved before it kept the reads of earlier stages lacks them, so such 
 | `look` | `taste`, `takes`, `footage`, `sources`, `brief`, `job`, `reference` |
 | `story` | `takes`, `footage`, `sources`, `brief`, `job`, `reference` |
 | `plan`, `build` | `cutPace`, `standing`, `format`, `brand` and `look` (when held), `taste`, `takes`, `footage`, `sources`, `brief`, `job`, `reference`, `story` |
-| `qc`, `critics`, `review` | `standing`, `cutPace`, `format`, `brand` and `look` (when held), `taste`, `takes`, `footage`, `sources`, `brief`, `job`, `reference`, `story` |
-| `finish`, `deliver` | `finish`, `locked`, `approvals`, `standing`, `cutPace`, `format`, `brand` and `look` (when held), `taste`, `takes`, `footage`, `sources`, `brief`, `job`, `reference`, `story` |
+| `qc`, `critics`, `review` | `standing`, `cutPace`, `format`, `brand`, `look` and `interactionWindows` (when held), `taste`, `takes`, `footage`, `sources`, `brief`, `job`, `reference`, `story` |
+| `finish`, `deliver` | `finish`, `locked`, `approvals`, `standing`, `cutPace`, `format`, `brand`, `look` and `interactionWindows` (when held), `taste`, `takes`, `footage`, `sources`, `brief`, `job`, `reference`, `story` |
 
 A job that leaves a stage out keeps what the stages before it read and wrote all the same. A reel or remix
 job's stages also write their own keys, and a change to one makes what follows stale, whether the
