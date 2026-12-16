@@ -12,6 +12,10 @@ instead uses explicitly estimated script timings from its approved script. **Nev
 rewrite the word times.** A caption carries only what is said: never a speaker's name the viewer has
 not heard, a stage direction or a row label.
 
+The video the user names in their Picsart Drive is found with `picsart_drive_find`, which shows
+nothing; never open the Drive browser for it. When several files share the name, take the newest
+with an audio track (`hasAudio` from `picsart_media_probe`) and say which in one line.
+
 ## The transcript
 
 1. **Probe before you transcribe.** Check `hasAudio` from `picsart_media_probe` first, and
