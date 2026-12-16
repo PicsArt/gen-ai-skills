@@ -272,7 +272,7 @@ Each edit is a `patch_scene` → a new `sceneRef`. Read the `scene_editor_feedba
 
 - `primary` and `related` also take a root layer id or a joint (a `vec2` parameter's name), not only a parameter name. Names must be exact ids; an unknown one is silently ignored.
 - `title` names what is tuned; `note` is at most 120 characters, in the user's language.
-- Nothing arrives until the user presses Accept; there is no close event. No `scene_tuner_feedback` means no change: keep the scene as it was and claim none.
+- Nothing arrives until the user saves their tuning; there is no close event. No `scene_tuner_feedback` means no change: keep the scene as it was and claim none.
 - Say which way in the `note`, never "left" alone: name the screen side or edge (on `rig-humanoid-front`, `+x` is the figure's left, the viewer's right).
 - Hand over the pair that moves together: a title and its subtitle are two layers; declare both positions (or parent one to the other) or the second stays behind.
 - Where the tool is not offered (`hiddenFrom: google`), keep iterating by chat.

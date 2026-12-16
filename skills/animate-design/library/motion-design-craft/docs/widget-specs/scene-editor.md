@@ -106,7 +106,7 @@ Sent when the designer files a verdict:
   its own **`text`** and its `start`/`end` seconds, so they say *where* a change goes. Fold each
   into the motion via `patch_scene`.
 - **Either comment set may be absent** = the designer placed none. **Both absent on
-  `needs_changes`** = they edited the scene without saying anything more (Submit needs an edit or a
+  `needs_changes`** = they edited the scene without saying anything more (Send edits and notes needs an edit or a
   comment) → treat their document as the answer.
 - **`stateHash`** names the committed edit, so re-opening the same state round-trips as the same
   edit, not a new one.
