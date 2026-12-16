@@ -177,13 +177,13 @@ The track's after-watch questions are for the cold watch, never the user.
 Once the user replies, say what viewers missed, what the critics
 found and the notes' lines.
 
-Then end the turn. The editor is free and renders nothing. The user answers in one of three ways:
+Then end the turn. The editor is free and renders nothing. The user answers in one of three ways (never say Accept or Submit):
 
-- **Accept** in the editor, with nothing edited or commented: the reply's `verdict` is `approved`.
+- **Approve** in the editor, with nothing edited or commented: the reply's `verdict` is `approved`.
   That is the approval.
-- **In chat**, saying it is ready: that message is the approval. Where the editor has no Accept
+- **In chat**, saying it is ready: that message is the approval. Where the editor has no Approve
   button, this is the only way to approve.
-- **Submit** in the editor, after editing or commenting: the reply's `verdict` is `needs_changes`,
+- **Send edits and notes** in the editor, after editing or commenting: the reply's `verdict` is `needs_changes`,
   with `edited`, `documentUrl`, `comments`, `timelineComments` and `duration`.
 
 The reply names their scene by `documentUrl`, a hosted copy of it as they left it. Give that URL

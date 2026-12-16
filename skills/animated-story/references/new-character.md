@@ -60,5 +60,5 @@ stays visible and the feet meet the floor. Save the accepted character with `pic
 **A shapes character.** Before drawing it, fetch the recipe's character section: `picsart_scene_recipe` with
 `name: "visual-styles"` and the style's reference (`references/<id>.md`), and read its proportions, shape vocabulary,
 face and controls. Draw the character to them, save it as the use case's Cast step says, and before any shot build a look review: open it in
-`picsart_scene_editor` posed as the recipe shows, as the rig path's test render is, and end the turn: Accept
-approves the look, and Submit says what to change. No shot is built before they approve it.
+`picsart_scene_editor` posed as the recipe shows, as the rig path's test render is, and end the turn: its Approve
+button approves the look, and Send edits and notes says what to change. No shot is built before they approve it.
