@@ -42,6 +42,7 @@ character-rigging is read by section, not whole: `references/cartoon-film.md` fo
 |---|---|---|
 | 1. Style | ASK | visual-style, visual-styles |
 | 1b. The plan | ASK | character-rigging |
+| 1c. The project | | |
 | 2. Cast | ASK, SPEND, REVIEW | character-rigging, scene-building-basics |
 | 3. Place | SPEND | character-rigging, scene-building-basics |
 | 4. Prop | SPEND | character-rigging |
@@ -70,6 +71,17 @@ Choose the mode (above), then write the plan as [references/style-and-plan.md](r
 one of: walk in or out, idle, wave, reach, pick up, hold or carry a prop, put it down, jump, jog.
 Think and hand-over join the list when `picsart_scene_capabilities` shows them. Read the allowed actions
 from `picsart_scene_capabilities`, not from memory: a beat it does not list is reworded or refused.
+
+## 1c. The project
+
+**The project folder first**, as a film's: once the plan is approved, before anything is built, saved or paid for, `picsart_drive_create_folder` with `path: "Picsart Plugin/<cartoon-slug>"` and `children: ["Library", "Assets", "Shots", "Exports"]`. Keep every uid it returns. Say it once, plainly: "Created Picsart Plugin/pip-and-the-lost-star in your Picsart Drive. Everything this cartoon makes is filed there." Never say it again. The folder's uid is the cartoon's project, and it is passed on every call of the cartoon:
+
+- `projectFolderUid` on every `picsart_scene_library_save` made for it: each new character (all its views), place and prop, and the cartoon itself in stage 7;
+- `folderUid` on every `picsart_generate` and `picsart_job_status` (the voice, the music, any picture): Assets;
+- `folderUid` on every `picsart_scene_export`: Shots for a draft or a preview, Exports for the final. A result card files a finished export there itself. Only where the conversation draws no result cards, an export that finishes with no `driveUid` is saved into that folder with `picsart_drive_upload`, once, before you deliver it;
+- `projectUid` on every `picsart_scene_editor` opening, so its Assets opens on the cartoon.
+
+A library item reused in this cartoon and made for another is not saved again, and a ready-made character is never saved: stage 7 names each on the cartoon's save. A cartoon resumed from before it had a folder goes on without one. If the folder cannot be made, say so once and go on without a project: leave these four parameters out, and never send a uid the call did not return.
 
 ## 2. Cast
 
@@ -228,7 +240,7 @@ you opened, unless they said in words to skip the review.
 ## 7. Export
 
 Only after the editor review in stage 6 is approved (or skipped at the user's word; where the host cannot draw the editor, its fallback review on a draft preview export stands in): the final `picsart_scene_export`, 1080 by 1920 (16:9: 1920 by 1080) at 30 fps (an episode: the root scene). DELIVER the `downloadUrl`, naming each check that failed its bar and each shortfall you saw in the frames (a point that stops short of its target, a finish not applied) before any praise, and never saying the brief was met when you saw it was not, and for each character whether it was loaded from the library or newly drawn (DELIVER in picsart-video-rules), naming any character whose style is not the film's (or is unknown) as a style mismatch. Save the approved scene to
-the library as kind `story` with `picsart_scene_library_save` (an episode: each shot's scene and the root scene), and say where it is kept. Say where each
+the library as kind `story` with `picsart_scene_library_save` (an episode: each shot's scene and the root scene), with the project as `projectFolderUid` and a `cast:<libraryId>` tag for each library character, place and prop it reused that was not saved for this cartoon, a `cast:ready:<id>` tag for each ready-made character in it (the `ready.id` of the cast board's answer), and say where it is kept. Say where each
 described
 character is kept.
 
