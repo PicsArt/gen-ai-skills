@@ -81,7 +81,7 @@ from `picsart_scene_capabilities`, not from memory: a beat it does not list is r
 - `folderUid` on every `picsart_scene_export`: Shots for a draft or a preview, Exports for the final. A result card files a finished export there itself. Only where the conversation draws no result cards, an export that finishes with no `driveUid` is saved into that folder with `picsart_drive_upload`, once, before you deliver it;
 - `projectUid` on every `picsart_scene_editor` opening, so its Assets opens on the cartoon.
 
-A library item reused in this cartoon and made for another is not saved again, and a ready-made character is never saved: stage 7 names each on the cartoon's save. A cartoon resumed from before it had a folder goes on without one. If the folder cannot be made, say so once and go on without a project: leave these four parameters out, and never send a uid the call did not return.
+A library item reused in this cartoon and made for another is not saved again, and a ready-made character is never saved: stage 7 names each on the cartoon's save. A cartoon resumed from before it had a folder goes on without one. If the folder cannot be made, say so once and go on without a project: leave these parameters out, and never send a uid the call did not return.
 
 ## 2. Cast
 
