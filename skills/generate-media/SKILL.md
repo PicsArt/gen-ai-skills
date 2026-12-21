@@ -2,7 +2,8 @@
 name: generate-media
 description: Make an image, video, voice, sound or song from a prompt, or edit media - a product photo's background, enhance, upscale or vectorize a picture, relight or upscale a video, outpaint, dub a recording into a new language, change the voice, copy a reference video's motion, camera move. Commands /product-background, /upscale-*, /camera-move, /voice-change, /motion-copy. Models, prices, credits, Drive. Load it first for unattended work or a spend limit. Not for a video ad or story (make-scripted-video) or a video dub (dub-video). Load it before calling any Picsart model, generation or image tool.
 metadata:
-  uses: film-shot-generation, sd25-pe, sd2-pe, music-scoring, anime-prompting
+  uses: film-shot-generation, sd25-pe, sd2-pe, music-scoring, anime-prompting, layered-design-craft, scene-building-basics
+  optional: layered-design-craft, scene-building-basics
   title: Generate media
   short-description: Make or edit images, video, voice, sound and music
   argument-hint: '[what to make or edit]'
@@ -26,7 +27,7 @@ Before acting on a stage, load the skills in its row that apply to this job, als
 |---|---|---|
 | 1. What to make, and from what | ASK | — |
 | 2. The user's files, as URLs | — | — |
-| 3. The model and its settings | ASK | film-shot-generation, sd2-pe, sd25-pe, music-scoring, anime-prompting |
+| 3. The model and its settings | ASK | film-shot-generation, sd2-pe, sd25-pe, music-scoring, anime-prompting, layered-design-craft, scene-building-basics |
 | 4. The quote | SPEND | — |
 | 5. Run it | — | film-shot-generation |
 | 6. Show it | SHOW | — |
@@ -41,6 +42,10 @@ Read the request before you ask (picsart-video-rules's Asking). Most say all of 
 subject, and any picture or clip to start from. Say back what follows from it in one line ("a 9:16
 image for a story"). ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) only for what is open and changes the result: the medium when it is not
 said, the frame when the destination does not set it, a voice or a song when "audio" is not said.
+
+**A design with editable layers** (a poster, a flyer, an ad, a cover or a post whose words or parts
+the user will change later) is made as the layered-design-craft skill says: load it, and it
+replaces stages 3 to 6 for that job.
 
 An edit names its tool by what it does to the picture:
 
@@ -242,6 +247,8 @@ All of these are free. Answer in a few lines; never paste a whole list or table.
 This plugin keeps its supporting skills inside its folder, not as separate skills. When these instructions say to load, read or follow a supporting skill, read its guide at the path listed below (GUIDE.md, never SKILL.md; the path is relative to this file's folder) and use the files beside it as that skill's own; each guide's own map works the same way. Never search the skill list for them.
 - `anime-prompting`: `library/anime-prompting/GUIDE.md`
 - `film-shot-generation`: `library/film-shot-generation/GUIDE.md`
+- `layered-design-craft`: `library/layered-design-craft/GUIDE.md`
 - `music-scoring`: `library/music-scoring/GUIDE.md`
+- `scene-building-basics`: `library/scene-building-basics/GUIDE.md`
 - `sd2-pe`: `library/sd2-pe/GUIDE.md`
 - `sd25-pe`: `library/sd25-pe/GUIDE.md`

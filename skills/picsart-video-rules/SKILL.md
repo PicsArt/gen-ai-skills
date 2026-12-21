@@ -1,6 +1,6 @@
 ---
 name: picsart-video-rules
-description: The rules every Picsart Video use case follows - how to talk to the user and ask, the five interactions (ASK, REVIEW, SHOW, SPEND, DELIVER), credit consent, asset URLs, when to preview and export, and the evaluation budget. Read it before any step of a use case. Also for /fix-film, /repost, /score-video, /merge, /color-grade, /captions, /captions-*, /voiceover.
+description: The rules every Picsart Video use case follows - how to talk to the user and ask, the five interactions (ASK, REVIEW, SHOW, SPEND, DELIVER), credit consent, asset URLs, when to preview and export, and the evaluation budget. Read it before any step of a use case. Also for /fix-film, /repost, /layered-design, /score-video, /merge, /color-grade, /captions, /captions-*, /voiceover.
 ---
 
 # Picsart Video core
@@ -454,6 +454,7 @@ Brief and concrete, like a producer. Post one short line before any step that ta
 A message whose first word is exactly one of these names (with the slash, or bare as a label: "repost this to TikTok" is no command) asks for that command's job: read the file it links before anything else, and work from its preset. Match the whole name: `/clips` is not `/clipper`.
 - `/fix-film`: [film-cutting](../edit-footage/library/film-cutting/COMMANDS.md)
 - `/repost`: [footage-reframing](../edit-footage/library/footage-reframing/COMMANDS.md)
+- `/layered-design`: [layered-design-craft](../generate-media/library/layered-design-craft/COMMANDS.md)
 - `/score-video`: [quality-review](../edit-footage/library/quality-review/COMMANDS.md)
 - `/merge`: [quick-merge-and-export](../animate-design/library/quick-merge-and-export/COMMANDS.md)
 - `/color-grade`: [realistic-color-grade](../edit-footage/library/realistic-color-grade/COMMANDS.md)
@@ -469,6 +470,7 @@ This plugin keeps its supporting skills inside its folder, not as separate skill
 - `film-cutting`: `../edit-footage/library/film-cutting/GUIDE.md`
 - `film-shot-generation`: `../edit-footage/library/film-shot-generation/GUIDE.md`
 - `footage-reframing`: `../edit-footage/library/footage-reframing/GUIDE.md`
+- `layered-design-craft`: `../generate-media/library/layered-design-craft/GUIDE.md`
 - `quality-review`: `../edit-footage/library/quality-review/GUIDE.md`
 - `quick-merge-and-export`: `../animate-design/library/quick-merge-and-export/GUIDE.md`
 - `realistic-color-grade`: `../edit-footage/library/realistic-color-grade/GUIDE.md`
