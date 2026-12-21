@@ -196,11 +196,11 @@ On `needs_changes`:
 - `edited: true` means their scene replaces yours. Make further changes to theirs.
 - Each of `comments` is a pin on the picture, with its `instruction` and the moment it is about.
   Each of `timelineComments` is a marked stretch, with its `text` and its `start` and `end`. Apply
-  each one there, check again, and open the editor again.
-- Each of `plannedShots` is a shot they added with Add shot, with what should happen in it: make it
-  as the use case makes its other shots, put it in its slot, and open the editor again.
-- If all three are absent, their edits are the whole answer: never ask what they meant. Check their
-  scene and open the editor again on it.
+  each one there, check again, and reopen the editor.
+- Each of `plannedShots` is a shot they added with Add shot, with what should happen in it: make it like the other shots, in its slot, and reopen the editor.
+- `captions`: follow its instruction.
+- If none of these came, their edits are the whole answer: never ask what they meant. Check their
+  scene and reopen the editor.
 - The reply carries no video. Never say anything was rendered or saved because of it.
 
 ### Every scene animation is reviewed in the editor
