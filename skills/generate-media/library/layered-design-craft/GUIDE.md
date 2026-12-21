@@ -98,8 +98,13 @@ and end the turn.
 ## 5. The picture
 
 On the user's approval, export the approved scene once with `picsart_scene_export`,
-`mediaType: "png"` and `startTime: 0`, and DELIVER it as picsart-video-rules says. Offer the scene
-too: the layers stay editable for the next change.
+`mediaType: "png"` and `startTime: 0`, and DELIVER it as picsart-video-rules says.
+
+Then put the approved scene into the Picsart editor: call `picsart_scene_create_project` with its
+`sceneUrl` as `scene` and the design's name as `name`. It is free. Follow its job as its receipt
+says. Give the user its `editorUrl` as a link ("Open in Picsart editor"): the design is saved in
+their Picsart account as a project, each layer editable there. Say each of its `notes` in plain
+words. When the project fails, say so in one line; the exported picture still stands.
 
 ## Skills inside this plugin
 This plugin keeps its supporting skills inside its folder, not as separate skills. When these instructions say to load, read or follow a supporting skill, read its guide at the path listed below (GUIDE.md, never SKILL.md; the path is relative to this file's folder) and use the files beside it as that skill's own; each guide's own map works the same way. Never search the skill list for them.
