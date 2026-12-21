@@ -6,4 +6,4 @@ A message whose first word is exactly one of these names (with the slash, or bar
 
 A poster or post with every part on its own editable layer. The user gives: [what it is for, and the exact words on it]
 
-Start from this preset: a still design (a poster unless the user names a flyer, ad, cover or post) made as a layered design, every part on its own editable layer, reviewed in the editor before it is exported as a picture.
+Start from this preset: a still design (a poster unless the user names a flyer, ad, cover or post) made as a layered design, every part on its own editable layer, opened in the Picsart editor as a project before it is exported as a picture.

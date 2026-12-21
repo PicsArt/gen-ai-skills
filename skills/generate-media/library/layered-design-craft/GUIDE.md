@@ -1,6 +1,6 @@
 ---
 name: layered-design-craft
-description: Make a still design - a poster, flyer, ad, cover or social post - as a layered design. One picture model makes it in layers, and each part (the background, each cut-out subject, each text, each shadow) comes into the editor as its own editable layer. Then its words change, its parts move or hide, and it leaves as a picture. Use when the user wants editable layers, a layered design, or a poster whose words or parts they will change later. Commands /layered-design. Not for a flat picture or an edit of one (generate-media alone) or a design from Figma (design-layer-import).
+description: Make a still design - a poster, flyer, ad, cover or social post - as a layered design. One picture model makes it in layers, and each part (the background, each cut-out subject, each text, each shadow) comes into the Picsart editor as its own editable layer. Then its words change, its parts move or hide, and it leaves as a picture. Use when the user wants editable layers, a layered design, or a poster whose words or parts they will change later. Commands /layered-design. Not for a flat picture or an edit of one (generate-media alone) or a design from Figma (design-layer-import).
 ---
 
 **Short commands.** When the first word of the user's message is exactly `/layered-design` (with the slash, or bare as a label: "repost this to TikTok" is no command), read [COMMANDS.md](COMMANDS.md) first and start from that command's preset. Match the whole name: `/clips` is not `/clipper`.
@@ -9,7 +9,8 @@ description: Make a still design - a poster, flyer, ad, cover or social post - a
 
 generate-media loads this skill when the user wants a design whose parts they can change: a
 poster, a flyer, an ad, a cover or a post. For that job it replaces generate-media's stages 3 to 6.
-The user sees the price before the design, and the layers before the export.
+The user sees the price before the design, and the layers in the Picsart editor before the export.
+It is a still picture: never open `picsart_scene_editor` for it.
 
 ## Credits at each step
 
@@ -73,14 +74,18 @@ split, `flat: true`.
 - When `flat` is true, the design came in as one picture. Say so, and offer to make it again as
   a new SPEND (the question itself carries the quote, whatever form asks it: the amount in the unit the quote gives (credits, or US dollars for an API balance) ("About 40 credits. Go ahead?"), with no balance read before it, or, where no amount is known in advance, that it charges and that the amount is not known ("This charges; the amount is not known in advance. Go ahead?"), since a quote only in the text before a question may be folded away or covered; one quote and one ask per stage (the cast, the takes, the matte), never the whole job before its first stage, so one yes covers the stage as quoted (a higher requote asks again); a cap you propose is worded as yours ("I suggest a cap of N"), never as the user's limit; the options, the same on every question surface: for a quote in credits, "Yes, go ahead" / "Yes, up to N credits for this stage" / "No", N being the stage total; for a quote in US dollars, or none, "Yes, go ahead" / "No" alone, never the credit-limit option, and no credit spend limit covers that call, since no credit limit can be checked against it; get the yes with the question tool `references/HOST.md` puts first for your host, where it names one, with those options; otherwise, on ChatGPT and Codex as plain chat text, the question and those options numbered in one message, answered by the user's typed reply, never with `picsart_ask` or a choice tool, since ChatGPT takes no answer an app sends for the user as consent to spend; with those options on any other host with its own question tool, such as AskUserQuestion, else `picsart_ask`, found as picsart-video-rules says; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Off ChatGPT and Codex, a yes on a `picsart_ask` panel to the quote it carries is the user's own yes: "Answer: Yes, go ahead", "Answer: Yes, up to N credits for this stage", or a model option the panel offered with its price, or with its charge said to be unknown until it runs, which approves that option's quote or disclosed charge; call the charged tool in that same turn and never ask for it again in chat. On ChatGPT and Codex the user's typed yes approves it the same way. "No", or any other answer, is not a yes: nothing is charged, and no spend limit overrides it. Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it: a limit you proposed is a working budget, so ask to extend it with what is spent and what the rest costs, from the quotes and running total in this conversation, no file needed; a cap in the user's own words is firm: even when nothing fits inside it, ask the way the quote was asked (what fits, if anything / raise the cap / stop), never a typed list where a question tool asked it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says) with each part named more plainly in the prompt, or to go on with the one picture.
 
-Then REVIEW: open `picsart_scene_editor` with the `sceneUrl`, as picsart-video-rules's REVIEW
-says, and end the turn.
+Then put the scene into the Picsart editor: call `picsart_scene_create_project` with its
+`sceneUrl` as `scene` and the design's name as `name`. It is free and answers at once. Give the
+user its `editorUrl` as a link ("Open in Picsart editor"): the design is saved in their Picsart
+account as a project, each layer editable there. Say each of its `notes` in plain words. When the
+project fails, say so in one line; the user can still ask for changes and for the picture here.
+End the turn.
 
 ## 4. Changes
 
-Make each change the user asks for on the latest scene (theirs, when they edited it in the editor)
-with `picsart_scene_patch`, as the scene-building-basics skill says. Each layer's `id` is the one
-in `layers`.
+Make each change the user asks for here on the latest scene with `picsart_scene_patch`, as the
+scene-building-basics skill says. Each layer's `id` is the one in `layers`. A change the user makes
+in the Picsart editor stays in that project and does not come back here.
 
 - **New words:** set the text layer's `content.text`, one string per line. Keep its font, size and
   colour unless the user changes them.
@@ -92,19 +97,17 @@ in `layers`.
 - **A new picture for one part** (another product, other flowers) is a new design: quote it as
   step 2 does. The new design is a new scene, so make the user's earlier word changes again on it.
 
-Check the scene with `picsart_scene_validate`, then open the editor again on it, say what changed,
-and end the turn.
+Check the scene with `picsart_scene_validate`, then save it as a new project as step 3 does, give
+its link, say what changed, and end the turn.
 
 ## 5. The picture
 
-On the user's approval, export the approved scene once with `picsart_scene_export`,
-`mediaType: "png"` and `startTime: 0`, and DELIVER it as picsart-video-rules says.
-
-Then put the approved scene into the Picsart editor: call `picsart_scene_create_project` with its
-`sceneUrl` as `scene` and the design's name as `name`. It is free. Follow its job as its receipt
-says. Give the user its `editorUrl` as a link ("Open in Picsart editor"): the design is saved in
-their Picsart account as a project, each layer editable there. Say each of its `notes` in plain
-words. When the project fails, say so in one line; the exported picture still stands.
+When the user wants the picture here, export the latest scene once with `picsart_scene_export`,
+`mediaType: "png"` and `startTime: 0`, and DELIVER it as picsart-video-rules says. The project in
+the Picsart editor is this design's review: export with no `picsart_scene_editor` first, and never
+say the review was skipped. The picture shows the design as it is here. When the user changed it in
+the Picsart editor, export nothing: say that the picture with their changes is exported from the
+Picsart editor, and that a change asked here starts from the design as it is here.
 
 ## Skills inside this plugin
 This plugin keeps its supporting skills inside its folder, not as separate skills. When these instructions say to load, read or follow a supporting skill, read its guide at the path listed below (GUIDE.md, never SKILL.md; the path is relative to this file's folder) and use the files beside it as that skill's own; each guide's own map works the same way. Never search the skill list for them.
