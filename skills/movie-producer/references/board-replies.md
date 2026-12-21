@@ -70,6 +70,16 @@ not a chat message (on Claude, one chat turn for the batch): read it on the user
 `failed`, to its run or asset by its `jobId`, against the `id` of the `job` each call returned.
 Only a row without a `jobId` is matched by the `label` you gave it.
 
+Where the widget context cannot be read, the same report comes in the chat turn as plain lines, not
+JSON, one row a line with the same fields: `- "<label>" (<model>, <mediaType>, technical): <url> (job <jobId>)`
+for a finished take (several outputs numbered under it, each with `saved in Drive: <driveUrl>` or
+`not saved in Drive` when the card filed them), and `- "<label>" (<model>) (job <jobId>): failed: <error>`
+for a failed one, `failed (askFirst)` when it must not be made again without the user. The label is
+the text between the first quotes, as you gave it; the take's URL and job id are the ones after the
+quotes, never ones inside them, and a failed take's job id is the one before `failed`, never one in
+its error. Read them as the fields below. A report still comes as JSON when it has an `unchecked`
+row, a structured result, or a title, label or URL that cannot be put on one line as it is.
+
 | Field | Use |
 |---|---|
 | `done[]` | `{ label, model, url, jobId }` per finished job, with `urls` too when it made several. With `filedIn` set the card already saved them into the call's folder: use each `driveUrl` (`driveUrls` for several outputs) and make no `picsart_drive_upload` for them; save only an output it did not file (a take with neither field, or a URL under `unsavedUrls`), with one `picsart_drive_upload` (picsart-video-rules's SPEND rule 4). Log each and look at it in this turn. A take waits for the user's verdict on the cut; a cast, prop or place picture that passes your check needs none |
