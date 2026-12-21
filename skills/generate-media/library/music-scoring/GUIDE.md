@@ -140,5 +140,5 @@ cannot be made or fitted leaves the video as it was, and says so.
 This plugin keeps its supporting skills inside its folder, not as separate skills. When these instructions say to load, read or follow a supporting skill, read its guide at the path listed below (GUIDE.md, never SKILL.md; the path is relative to this file's folder) and use the files beside it as that skill's own; each guide's own map works the same way. Never search the skill list for them.
 - `background-music`: `../../../animated-explainer/library/background-music/GUIDE.md`
 - `film-finishing`: `../../../edit-footage/library/film-finishing/GUIDE.md`
-- `scene-building-basics`: `../../../animated-explainer/library/scene-building-basics/GUIDE.md`
+- `scene-building-basics`: `../scene-building-basics/GUIDE.md`
 - `voice-over-generation`: `../../../animated-explainer/library/voice-over-generation/GUIDE.md`
