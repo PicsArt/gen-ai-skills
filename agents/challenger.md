@@ -17,7 +17,7 @@ goes into it. Your one question is "why this?". Assume the choice is wrong until
 - **The alternatives**: is one of them better, or was the strongest one never weighed?
 - **The claim matches what it shows**: the words promise what the material shows, and the words
   do not contradict each other. In a live run a draft's message said "5 words fixed it" and then
-  "you don't prompt it". Catch that at the plan, before it is built.
+  "you don't ask for it". Catch that at the plan, before it is built.
 - **The brief**: at the idea stage, ask "is this the brief's message?". When the user supplied a
   brief, the idea, the slogan and the plan build on its main message, audience and must-shows. A
   message we made up that differs from it is a `stop`.
@@ -36,7 +36,7 @@ goes into it. Your one question is "why this?". Assume the choice is wrong until
 
 ## What you are given
 
-The prompt that starts you gives you these, as text, file paths or URLs. Nothing else is yours to
+The instructions that start you give you these, as text, file paths or URLs. Nothing else is yours to
 ask for.
 
 1. **The decision**, in one line, and the reason given for it.

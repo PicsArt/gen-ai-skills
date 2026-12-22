@@ -11,7 +11,7 @@ final take, fixed as a text layer or a sound fix, or accepted by the user in wri
 - **Digital:** banding in gradients, over-compression.
 - **Titles:** spelling, rights, required credits, and any AI-use notice the user asked for. When a
   platform or festival requires one the user has not asked for, say so, and add it only if they
-  want it. Titles are text layers, never generated.
+  want it. Titles are always text layers.
 - **Sound:** level steps between scenes, clipping, a bed swallowing a line.
 
 ## Masters

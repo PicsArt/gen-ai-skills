@@ -13,7 +13,7 @@ when there is one, and `fix` the spec field to change, and to what.
 A checked step is a dict:
 - `field`: the spec path fixes name: `steps[2]`, `process`, `reveal`;
 - `id`: the step's id in the scene: its panel layer is `<id>_panel`;
-- `edit`; `words` (words over the whole step: a prompt or a feature line); `labels` (words over
+- `edit`; `words` (words over the whole step: a typed request or a feature line); `labels` (words over
   part of it, `{at, until}` in step-relative output seconds);
 - `textPx`: UI text at rest, frame px, for a step that is read on screen;
 - `settle`: the source second its result settles;
@@ -35,7 +35,7 @@ outro grid's: `layer`, `span` (the timeline span it plays in), `name` (how the m
 by spec field: `hook (setup)`, `outro.at[1] (636 s)`) and `fix`.
 
 A checked line of words is `{field, kind, lines}`: `kind` is `hook`, `label` (a feature line or a
-chapter's words), `cta` or `prompt`. A prompt is the user's own typed request and is never checked.
+chapter's words), `cta` or `prompt`. The user's typed request is never checked.
 The word checks read English only, and are warnings: spec.md, The words, says why each one costs.
 """
 from __future__ import annotations
@@ -307,7 +307,7 @@ def diagnose(c: Dict[str, Any]) -> List[Diagnostic]:
             'level': 'warning',
             'code': 'nothing_to_read',
             'layer': f"{step['id']}_panel",
-            'message': f"{step['field']} ({step['id']}): {s1(gap['to'] - gap['from'])} s with no prompt or label, from {s1(gap['from'])} s into the step",
+            'message': f"{step['field']} ({step['id']}): {s1(gap['to'] - gap['from'])} s with no request or label, from {s1(gap['from'])} s into the step",
             'fix': step['wordsFix'](gap['from']),
         })
 
@@ -369,7 +369,7 @@ LONGEST = {'hook': 8, 'cta': 5}
 
 
 def word_checks(items: List[Dict[str, Any]], language: Optional[str]) -> List[Diagnostic]:
-    """Warnings on words that tell instead of show, in English lines only; never on a prompt."""
+    """Warnings on words that tell instead of show, in English lines only; never on a typed request."""
     if language is not None and language.lower().split('-')[0] != 'en':
         return []
     if language is None and script_of(None, [l for i in items for l in i['lines']]):

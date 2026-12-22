@@ -66,7 +66,7 @@ def line(f: Dict[str, str]) -> str:
 
 
 def fenced(f: Dict[str, str], text: str) -> str:
-    """A style whose file is generative-only gets its index line fenced the same way (generative:start/end)."""
+    """A restricted style gets its index line fenced with matching markers."""
     if not f.get("generative"):
         return text
     return "<!-- generative:start -->\n" + text + "\n<!-- generative:end -->"

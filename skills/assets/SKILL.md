@@ -47,7 +47,7 @@ When the tool says the user is not signed in, or that Drive is unavailable, say 
 
 This panel is for looking. A saved cartoon character, place or scene the user picks here comes back
 with its `library:<id>`, to place it in a scene. Browsing Drive folders is `picsart_drive_list`, reading a film's
-assets for a generation is `picsart_asset_list`, and reading the user's other saved scene
+assets for the scene is `picsart_asset_list`, and reading the user's other saved scene
 documents (templates, looks…) is `picsart_scene_library_list`, which shows nothing: each item's
 `libraryId` and `sceneUrl` open with the scene tools or go to `picsart_scene_apply_preset`
 (`library:<id>`) or `picsart_scene_apply_template`.

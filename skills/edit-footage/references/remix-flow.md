@@ -167,8 +167,8 @@ Record the route. A format the table does not name takes the nearest row, said i
 When the user asks for one stage by name (`slides`, `voice` or `video`, as the `story` command
 passes it), build only that stage and stop at its REVIEW. Each stage opens only once the user
 approved the one before it. A stage asked for early says, in one line, which approval is missing,
-and offers to show that stage again. Without a named stage, the reel runs straight through, but a
-beat made from generated footage gets no still first: it drafts as video, as picsart-video-rules's
+and offers to show that stage again. Without a named stage, the reel runs straight through.
+A beat made from generated footage gets no still first: it drafts as video, as picsart-video-rules's
 SPEND rule 8 says, and generated slides are made only when the user names `slides`.
 
 | Stage | What it builds | Paid |

@@ -15,7 +15,7 @@ Read the captions reference by part, not whole: `picsart_scene_capabilities` wit
 
 | Need | Declare | Caption row |
 |---|---|---|
-| Artwork generated from measured word/line geometry | `type: "decoration"` with a procedural shape definition | `preset: "<asset-id>"` plus `params` |
+| Artwork drawn from measured word/line geometry | `type: "decoration"` with a procedural shape definition | `preset: "<asset-id>"` plus `params` |
 | Arbitrary editable artwork: shapes, text, media, nested scenes, stickers | `type: "scene"` with a scene body | `content.kind: "scene_ref"` |
 | External image/video/Lottie/SVG | its ordinary media asset type | `content.kind: "media"` |
 
@@ -27,7 +27,7 @@ Set the caption size with `style.font.size` (composition pixels); left out, it i
 
 **Line wrapping** happens at the style's `wrapWidth` (composition pixels) when it sets one, else at the FULL WIDTH of the composition it renders in (no margin). Either width is fixed in PIXELS, never scaled to font size, so a SMALLER font fits more characters before it wraps: shrinking the font can turn two wrapped lines into one wider one, up to that width.
 
-**Generated decoration/segment layer ids share a stem.** A caption segment/decoration gets a `<layer>__seg<i>__dec<d>` stem, so an id containing `__seg0__dec0` belongs to the first segment's first decoration. It is followed by a form suffix (e.g. `__band`, `__stick`, `__bandreveal`, `__pillw<word>`) that is not part of the contract. Select a decoration by its stem or its structure (target/place/row index), never by its full generated id.
+**Decoration/segment layer ids share a stem.** A caption segment/decoration gets a `<layer>__seg<i>__dec<d>` stem, so an id containing `__seg0__dec0` belongs to the first segment's first decoration. It is followed by a form suffix (e.g. `__band`, `__stick`, `__bandreveal`, `__pillw<word>`) that is not part of the contract. Select a decoration by its stem or its structure (target/place/row index), never by its full id.
 
 A segment of a stacked style (below) draws one text layer per run instead, `<layer>__seg<i>__run<N>` (N from 0 in reading order), a stressed run `<layer>__seg<i>__run<N>__stressed`, and each run's decorations stem from its own id: `<layer>__seg<i>__run<N>__stressed__dec<d>`.
 

@@ -42,7 +42,7 @@ pipeline currently charges.
 
 **About the "writes" / "charged" badge on `export` / `contact_sheet`.** Both dispatch a real GPU
 render and leave a Drive-saved file, so they carry a *behavioral* annotation (`readOnlyHint:
-false`, artifact-producing) that a connector UI or permission prompt may surface as "writes" /
+false`, artifact-producing) that a connector UI or permission dialog may surface as "writes" /
 "charged." That flag describes behavior (a file is written), not a credit price; these tools
 currently cost no credits. If the host shows a charge, mention it plainly. Still author with care: a render costs *time* even when it costs nothing, so
 decide on the panel's free previews and render the export when the reel is worth rendering.
@@ -488,7 +488,7 @@ screen):
 2. **Propose the motion — author it, don't ask first.** Lead with the best role×energy /
    principle-based suggestion for the pair: each element's entrance/continuous motion **and** the
    matched-element smart-animate carrying shared layers A→B. A rendered proposal on screen is a far
-   better prompt than a blank *"how do you want this to move?"* — so author, then show. (If the
+   better starting request than a blank *"how do you want this to move?"* — so author, then show. (If the
    designer *has* stated an idea, author that instead — never impose your proposal over a stated one.)
 3. **Show it moving, framed as a proposal** — open `picsart_scene_editor` **on the whole scene
    built so far** (titled for this pair) to play the motion in context (or export the whole reel):

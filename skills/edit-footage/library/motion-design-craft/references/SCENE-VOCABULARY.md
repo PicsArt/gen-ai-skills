@@ -164,6 +164,6 @@ presets, effects, animatable properties) and the scene model. `get_capabilities`
 runtime.*
 
 *Keeping this current: this sheet is a hand-maintained snapshot. The drift-proof fix is to
-**generate it from `get_capabilities`** on release, so the index tracks the catalogue automatically.
+**build it from `get_capabilities`** on release, so the index tracks the catalogue automatically.
 Until then, the runtime rule above (always choose from `get_capabilities`) means a stale sheet degrades
 to a slightly-incomplete guide, never a wrong instruction.*

@@ -23,7 +23,7 @@ Apply this request with `picsart_scene_apply_template`:
 Retain the returned scene. Run `picsart_scene_validate` with strict validation. Query
 default holds at 1.5, 4, 8, 10.8, 12.8 and 14.4 seconds. Read `active` as well as
 `visible`: inactive authored layers can retain their visibility flag. Get actual
-IDs from the query after nesting/inline edits; do not guess generated prefixes.
+IDs from the query after nesting/inline edits; do not guess prefixes.
 
 The following three lint inputs, one window each, record two intended relationships (panel-copy-fits, then panel-exits-together) and a rotated-containment limitation (tilted-heading-containment). Run each with `picsart_scene_lint_layout` and read each relationship's verdict. Retain unsupported rotated containment as inconclusive; do not silently count it as success:
 

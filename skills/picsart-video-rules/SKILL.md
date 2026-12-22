@@ -123,7 +123,9 @@ runs out, so to render several exports at once, start each with the default and 
     point, ask what causes the misses (look, pace, words) instead of patching.
 11. **A note stays open until a version fixes it.** Keep each note verbatim in `notes` with its frame or time and status: `open`, `fixed in vN`, or `deferred to <step>` (its gate fails while open). With each version's SHOW or REVIEW (beside a board too), one line per note not fixed earlier, and why (a draft that opens cold: none before their reply); "next generation will fix it" fixes nothing. Before the export that delivers (not a check's), name open and deferred notes and ask: fix or ship? A general note is a standing decision. A changed goal: reread the use case.
 12. **A closed choice goes through `picsart_ask` where the host's ASK names it; elsewhere that ASK wins.** Before calling it absent, look it up in your tool list or by tool search: a host can defer or prefix it. Plain chat only if that lookup finds nothing, a call errors or the card cannot show; never a first choice, never on assumption. A step's questions share one call: the first in `question`, the rest in `next` (up to five in all), each with its `options`. Questions a use case asks in separate turns stay separate; one that needs an answer waits for it. One `picsart_ask` panel a turn, nothing beside it (a host's own ASK keeps its rules); no second until it is answered or the user drops or replaces it in chat. A version 1 answer covers only the first: ask the rest.
-13. **A lookup draws nothing.** Read what the user already has (saved characters, library entries, Drive files) silently, before asking: with a data-only tool (`picsart_asset_list`, `picsart_scene_library_list`), or through the board that follows. A browse widget (`picsart_drive_list`, the Assets panel) has no confirm button: never open it for a lookup or as a choice, only when the user asks to browse, and what they open there is context, not an answer. **A result is never shown in the Assets panel:** after a generation, an edit or an export, the picture, video or audio is shown as SHOW says, and `picsart_asset_show` is not called, even though the file is saved there. A choice goes through a board with a confirm button (`picsart_ask`, the cast board, `picsart_scene_picker`, the upload board, any model or effect chooser). **No character step without a character:** a plan with none (a product promo, an explainer with no presenter, a scenery or object story) never opens the cast board or a library widget and never looks characters up.
+13. **A lookup draws nothing.** Read what the user already has (saved characters, library entries, Drive files) silently, before asking: with a data-only tool (`picsart_asset_list`, `picsart_scene_library_list`), or through the board that follows. A browse widget (`picsart_drive_list`, the Assets panel) has no confirm button: never open it for a lookup or as a choice, only when the user asks to browse, and what they open there is context, not an answer.
+    **A result is never shown in the Assets panel:** after an edit or an export, the picture, video or audio is shown as SHOW says, and `picsart_asset_show` is not called, even though the file is saved there.
+    A choice goes through a board with a confirm button (`picsart_ask`, the cast board, `picsart_scene_picker`, the upload board, any model or effect chooser). **No character step without a character:** a plan with none (a product promo, an explainer with no presenter, a scenery or object story) never opens the cast board or a library widget and never looks characters up.
 
 ## The project record
 
@@ -143,7 +145,7 @@ In unattended pace the record also keeps `pace: "unattended"` and two more lists
     "options": [{ "label": "The phone close-up", "effect": "the stake reads in 1 s" }],
     "recommended": 0, "assumed": 0, "blocking": false, "dependsOnIt": ["5c"], "answer": null }],
   "pendingReviews": [{ "id": "r-02", "stage": "5e", "what": "the draft cut", "link": "<editor or file URL>", "approval": null }],
-  "pendingSpends":  [{ "id": "s-03", "stage": "voice", "what": "8 voice lines, one batch", "quote": 14, "consent": null }] }
+  "pendingSpends":  [{ "id": "s-03", "stage": "batch", "what": "8 takes, one batch", "quote": 14, "consent": null }] }
 ```
 
 **A summary is not the rules.** When work resumes from a summary, read
@@ -208,9 +210,8 @@ Every scene animation a flow shows the user for review opens in `picsart_scene_e
 defects on frames: a rough cut, each shot, a character's test render, a revision, and the final review before the
 export. A preview video, an exported draft or a contact sheet is never a substitute for it: they are your checks, and
 the pins are the user's. After you fix the pins, open the editor again on the new version and say which pins you
-addressed (by what each one pointed at) and which you did not, and why. Where the host cannot draw the editor, the
-fallback in `references/HOST.md` (a draft preview export) still applies. Video a model generated, rather than a scene
-you built, is not a scene animation: its use case says how it is reviewed.
+addressed (by what each one pointed at) and which you did not, and why. Where the host cannot draw the editor, the fallback in `references/HOST.md` (a draft preview export) still applies.
+Video a model generated, rather than a scene you built, is not a scene animation: its use case says how it is reviewed.
 
 On approval at the use case's last review, DELIVER the latest document: theirs if they edited it,
 otherwise yours. An approval at an earlier review (a cut before its music, one transition of
@@ -386,8 +387,8 @@ that reads the record later. Nothing in it removes a safeguard; it changes where
 - Asset URLs are opaque handles. Show them to the user as links and give them back into tools
   exactly as returned. Never read a hostname, a path or a query string as meaning anything.
 - Never open, download or fetch a video or audio URL yourself: the tools read it. An image is the
-  one exception. To look at one yourself (a still sheet, a contact-sheet frame, a generated
-  picture, a reference the user brought), look at it as `references/HOST.md` says under "Looking at an
+  one exception. To look at one yourself (a still sheet, a contact-sheet frame, a picture,
+  a reference the user brought), look at it as `references/HOST.md` says under "Looking at an
   image". Never describe an image you have not looked at. Where the host cannot show one, say that
   you did not look, and let the user's review on the board stand in for your check.
 - **Where a URL came from decides what it is, never how it looks.** A URL a Picsart tool returned

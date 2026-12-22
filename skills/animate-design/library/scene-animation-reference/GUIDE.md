@@ -393,7 +393,7 @@ is swapped (`vertices` tracks, `deformers`, outline expressions), bent limbs and
 targets are all in `character-rigging` as well, when it is among your skills. Pose the catalog rig (`rig-humanoid`, `rig-face`) when it
 fits; build by hand only when it does not. A humanoid rig holds a prop itself through its `held` parameter, and a `reach` constraint on its instance layer (`{"type": "reach", "socket": "rightHand", "target": {"layer": "ball"}, "mix": 1}`) puts a hand, foot or the `seat` on a stage point: both in `character-rigging`, when it is among your skills. Within a shape's `items`, and a group's `contents`, the
 first item paints on top, as After Effects stacks layers: list a face's mouth and eyes before the head
-they sit on. A `fill`, `stroke` or text content can take a `brush`; read [references/brushed-paint.md](references/brushed-paint.md). A number substituted into generated Lua goes in parentheses, because a bare negative after `a-` reads as a `--` comment.
+they sit on. A `fill`, `stroke` or text content can take a `brush`; read [references/brushed-paint.md](references/brushed-paint.md). A number substituted into Lua you write goes in parentheses, because a bare negative after `a-` reads as a `--` comment.
 
 ## Held drawings: animating on twos
 
