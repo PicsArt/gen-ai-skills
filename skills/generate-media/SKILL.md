@@ -53,7 +53,7 @@ An edit names its tool by what it does to the picture:
 |---|---|---|
 | The background removed, the subject cut out | `picsart_image_remove_bg` | `image` |
 | The background replaced ("put it on a beach") | `picsart_image_change_bg` | `image`, and `prompt` for the new background |
-| Sharper, cleaner or bigger ("make it 4k") | `picsart_image_enhance` | `image`, and `scaleFactor` when they gave one |
+| Sharper, cleaner or bigger | `picsart_image_enhance` | `image`; the model sets the size |
 | A vector, an SVG | `picsart_image_vectorize` | `image` |
 
 Each picks its own model. Before a vector of a photo, say once that photos vectorize poorly and

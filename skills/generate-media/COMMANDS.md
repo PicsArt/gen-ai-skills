@@ -10,9 +10,9 @@ Start from this preset: a background swap with picsart_image_change_bg: the user
 
 ## /upscale-photo
 
-Upscale a photo: bigger, sharper and cleaner. The user gives: [your photo, and how much bigger]
+Upscale a photo: bigger, sharper and cleaner. The user gives: [your photo]
 
-Start from this preset: an upscale with picsart_image_enhance at scaleFactor 4 unless the user names a factor, one call per photo, nothing generated. Quote it and get the go-ahead as the use case's SPEND says.
+Start from this preset: an upscale with picsart_image_enhance, one call per photo, nothing generated. Quote it, say the model sets the size and may not match one the user named, and get the go-ahead as the use case's SPEND says.
 
 ## /relight
 
