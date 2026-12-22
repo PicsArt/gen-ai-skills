@@ -114,7 +114,7 @@ label, watermark or credit the user asked for in the picture, in their words, or
 returns its note as JSON.
 
 **Otherwise**, run them apart: give each critic to its own fresh reviewer, all six at once. Each
-reviewer's prompt is the whole text of its `references/agent-critic-<id>.md`, then the
+reviewer's instructions are the whole text of its `references/agent-critic-<id>.md`, then the
 "Looking at an image" section of picsart-video-rules's `references/HOST.md`, then
 what the section above gives, as files or links, and nothing else. Each returns only its JSON note.
 When you cannot start reviewers, run the critics yourself, one after another, the first-principles

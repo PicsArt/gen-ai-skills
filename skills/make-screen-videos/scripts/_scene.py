@@ -14,11 +14,11 @@ wherever words sit on the video without a bubble: black under light ink, the can
 
 A step here is `{id, prompt?, label?, edit, zoom, result, labels?, panel?, backdrop?}`:
 - `prompt`: the request, re-typed large, one entry per line (about 30 characters at 42 px);
-- `label`: a feature line, for a step with no typed request: shown on the prompt's bubble, sliding
-  up rather than typed, and ignored when there is a prompt;
+- `label`: a feature line, for a step with no typed request: shown on the request bubble, sliding
+  up rather than typed, and ignored when there is a typed request;
 - `result`: the moment its hook and grid cell show (`Shown`, below);
 - `labels`: words in the top band while it plays, `{at, until, text}` in step-relative seconds;
-- `panel`: by default the prompt layout's when there are words, else the tall panel;
+- `panel`: by default the request layout's when there are words, else the tall panel;
 - `backdrop`: fill the frame behind the panel with the same clips, blurred and darkened.
 
 A `Shown` is `{box, settle, subject?, at?, length?}`: a source-px box and the second it settles; its

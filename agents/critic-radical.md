@@ -33,7 +33,7 @@ Your `critic` id is `radical`. Beside `problems`, your note also has:
 
 ## What you are given
 
-The prompt that starts you gives you these, as file paths or URLs. Nothing else is yours to ask for.
+The instructions that start you give you these, as file paths or URLs. Nothing else is yours to ask for.
 
 1. **The draft's contact sheets**: frames every 0.5 s, each with its time.
 2. **The source stills**: the real app UI or footage the video depicts, at its key moments. They

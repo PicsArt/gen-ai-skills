@@ -50,7 +50,7 @@ For default parameters (592×200, 3.3s), a readable-row `motion` record for `pic
 }
 ```
 
-This one check is not the complete check set. Generate per-row fit, separation and phase
+This one check is not the complete check set. Create per-row fit, separation and phase
 checks from the intended request. Rebase windows and expected geometry after parameter changes.
 Use negative controls without weakening intent: overflowing copy must fail fit, late reveal
 must fail the agreed reading window, and independently drifting text must fail pixel stability.

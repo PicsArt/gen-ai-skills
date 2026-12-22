@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Build a layout's panel pieces as scene JSON: a panel's mask, the rim behind it, the prompt bubble,
+Build a layout's panel pieces as scene JSON: a panel's mask, the rim behind it, the request bubble,
 and a masked panel turned into a nested scene.
 
     python3 scripts/panels.py input.json
@@ -17,7 +17,7 @@ The input is one JSON object, `{items: [...]}`, and each item is one piece:
 - `mask` gives the value of a media layer's `mask`; `roundness` is 36 by default.
 - `rim` gives a shape layer 6 px larger on every side, to go under the panel; `roundness` is 42 by
   default.
-- `bubble` gives the prompt bubble, a shape layer that fades in over 0.2 s.
+- `bubble` gives the request bubble, a shape layer that fades in over 0.2 s.
 - `nest` gives `{layer, assets}`: the panel as a `scene_ref` layer placed on its mask, and the nested
   scene to add to the scene's `assets`. The media layer's asset is `rec` inside the nest.
 - `frame`, beside `items`, is the composition's size, 1080x1920 by default.
@@ -188,7 +188,7 @@ def nest_panel(layer: Layer, src: Size, rec: Dict[str, Any], assets: Dict[str, A
 
 
 def bubble(id_: str, box: Box, color: str, start: float, duration: float) -> Layer:
-    """The prompt bubble: a rounded shape that fades in over 0.2 s (the fade presets skip shapes)."""
+    """The request bubble: a rounded shape that fades in over 0.2 s (the fade presets skip shapes)."""
     return {
         'id': id_,
         'start': round(start, 3),

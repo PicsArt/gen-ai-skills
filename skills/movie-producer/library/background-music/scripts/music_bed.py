@@ -24,8 +24,8 @@ The input is one JSON object:
   nested scene renames (panels.py's `rec`) is read by the id the parent declares for its uri.
 - `transcripts` maps an asset id in the scene to its `picsart_media_transcribe` result (or that
   result's `transcript`), or to the path of a file that holds it.
-- `music` is the generated bed: its hosted `url`, and its `duration` in seconds, as the
-  generation or `picsart_media_probe` reports it. It must be at least as long as the scene.
+- `music` is the music bed: its hosted `url`, and its `duration` in seconds, as the
+  source or `picsart_media_probe` reports it. It must be at least as long as the scene.
 - `level` is the bed's volume between lines and `duck` its volume under speech, as the scene's
   volume percent (0 to 100). Both are optional: 30 and 15 by default.
 - Mixer settings belong at the root beside `music`; misplaced settings are rejected.
@@ -406,7 +406,7 @@ def lay(data: Any, base: str = '.') -> Json:
     if end <= 0:
         raise InputError('the scene has no length to lay a bed under')
     if length + 1e-6 < offset + end:
-        raise InputError(f'the bed is {length:g}s and the scene {end:g}s: generate one at least {math.ceil(offset + end)}s long (including offset)')
+        raise InputError(f'the bed is {length:g}s and the scene {end:g}s: use one at least {math.ceil(offset + end)}s long (including offset)')
     ranges = data.get('ranges', [])
     if not isinstance(ranges, list):
         raise InputError('ranges must be a list of {start, end, level}')

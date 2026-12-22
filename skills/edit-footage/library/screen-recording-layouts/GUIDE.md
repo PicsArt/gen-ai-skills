@@ -22,16 +22,16 @@ slideshow; switching between two is enough.
 | Layout | Use for | Frame (1080×1920) |
 |---|---|---|
 | **Full frame** | The hook; an outro on camera; every beat of a portrait recording | The presenter's clip, `fit: "cover"`; a portrait recording as the last section says |
-| **Prompt over result** | A step that is a typed request and its answer (chat UIs, AI tools, search) | Captions at y ≈ 290, just below the band the platforms cover, a prompt bubble under them (≈ y 340–550), the recording panel below (1000×1280 at y 600–1880) |
+| **Prompt over result** | A step that is a typed request and its answer (chat UIs, AI tools, search) | Captions at y ≈ 290, just below the band the platforms cover, a request bubble under them (≈ y 340–550), the recording panel below (1000×1280 at y 600–1880) |
 | **Head and screen** | A step the presenter explains; the handoff out of the hook | The presenter band on top (1080×760, face in its upper half), the recording panel below (1000×1080), captions on the seam between them |
 | **Screen with head bubble** | Steps where the screen needs the most room but the presenter stays present | The recording panel full height, a round presenter bubble in a corner (the ai-presenter skill) |
 | **Results grid** | The end card: every result side by side | 2×2 cells (470×700, 24 px gaps), each a panel on its own result, then the call to action under the grid |
 
 **Prompt over result is the typing beat.** Typing is the most engaging thing a chat-style recording
-has, so re-type the user's prompt large instead of hoping the viewer reads the tiny input box: the
+has, so re-type the user's typed request large instead of hoping the viewer reads the tiny input box: the
 bubble is a `shape` layer (`rect` + `fill`, `roundness` ≈ 44, a fill one step lighter than the
 background) faded in over 0.2 s with `opacity` keyframes (the fade presets do not apply to a shape
-layer), and the prompt is a `text` layer on it whose `content.text` is a list
+layer), and the request is a `text` layer on it whose `content.text` is a list
 of lines (wrap at ≈ 30 characters for 42 px; there is no wrap box) and whose
 `content.animations: [{ preset: "typewriter", params: { duration: 0.9 } }]` types it out. Start the
 text 0.1 s after the bubble; in this beat the voice line starts with the text, not at
@@ -49,7 +49,7 @@ than the background, gives it a rim so it reads as a card.
 
 **Build the pieces with `scripts/panels.py`.** From this skill's folder, run
 `python3 scripts/panels.py <file>` on `{ items: [...] }`, one item per piece: a panel's `mask`, its
-`rim`, the prompt `bubble`, or a masked panel to `nest` (below). It prints one result per item, in
+`rim`, the request `bubble`, or a masked panel to `nest` (below). It prints one result per item, in
 order; its docstring lists each item's fields.
 
 **Masks did not render on Dev on 2026-09-30.** Every layer with a `mask`, in exports and contact
@@ -79,7 +79,7 @@ uses the smallest scale that covers the panel, and without `F` the source's cent
 above says what it does, for a host that cannot run it.
 
 **Keep text off bright content.** A white caption over a white result disappears. Captions and
-prompts live in the dark bands of the layout, never over the panel; on a portrait source that fills
+typed requests live in the dark bands of the layout, never over the panel; on a portrait source that fills
 the frame, over its quiet area on a bubble or a scrim.
 
 ## Will it read
@@ -162,12 +162,12 @@ already edited to 9:16) has the reel's shape, so it needs no panel card on a bac
   focus clamped so the frame never shows past the source's edge.
 - **Text goes over the source's own quiet area**: a band where nothing changes while the text is
   on screen (an app's empty header, the space under a short list), where no event's box reaches
-  in that stretch, as the screen-recording-analysis skill reads them. Put it on the prompt bubble or a dark
+  in that stretch, as the screen-recording-analysis skill reads them. Put it on the request bubble or a dark
   scrim, never straight on the picture. If the source has no quiet band while the text shows, put
   the text at the top on the bubble, and keep the push away from it.
 
 A **square** source fills the frame's width, not its height: one panel the frame's width less the
-margins (1000×1000), below the text band (the prompt bubble keeps its place at y ≈ 340–550), with
+margins (1000×1000), below the text band (the request bubble keeps its place at y ≈ 340–550), with
 the band under it for the call to action. It needs no backdrop either: the bands above and below
 are the layout's own. A results grid of portrait or square results keeps the grid's cells, each
 framed on its result.

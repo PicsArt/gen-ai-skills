@@ -43,7 +43,7 @@ A swap into the user's own clip ("replace her with me", with a video of who goes
 `footage-story` with the original as the reference: its shots keep their order, length and sound,
 and the user's clip is cut into the shots of the person replaced. Only those shots come from their
 clip; the rest of the original stays as filmed through every stage: no look, grade, music, recut or
-check's fix changes it without their yes. The swap generates nothing; a paid check stays its SPEND.
+check's fix changes it without their yes. The swap adds no new media; a paid check stays its SPEND.
 A swap from a photo is not an edit here: it is the recast use case's, where you have it.
 
 Several standalone clips from one long video (podcast clips, split-screen podcast shorts, clips

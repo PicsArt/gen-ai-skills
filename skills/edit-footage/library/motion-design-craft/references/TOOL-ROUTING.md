@@ -217,4 +217,4 @@ Not: *"it's ~1.2s, I'll make it 0.6s ease-in-out"* in prose and move on. That is
 - **Naming an easing or preset from memory** instead of `get_capabilities`.
 - Deciding the motion (your job) but then **describing it in prose** instead of authoring it through the tool and showing the render — stopping at a description is the failure, not the deciding.
 - Proceeding as if you had real data when the tool was never called — or when it wasn't available: then **say so and stop**, don't self-substitute.
-- **Asking permission before a free call** — "the render needs your go-ahead", "say go and I'll run it", or any type-a-keyword-to-continue prompt. Free previews and validations run unasked; the designer approves the *shown result*, not the tool call.
+- **Asking permission before a free call** — "the render needs your go-ahead", "say go and I'll run it", or any type-a-keyword-to-continue request. Free previews and validations run unasked; the designer approves the *shown result*, not the tool call.

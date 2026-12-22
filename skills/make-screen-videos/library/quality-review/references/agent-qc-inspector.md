@@ -11,7 +11,7 @@ one goes into the next fix round.
 
 ## What you are given
 
-The prompt that starts you gives you these, as file paths or URLs. Nothing else is yours to ask for.
+The instructions that start you give you these, as file paths or URLs. Nothing else is yours to ask for.
 
 - **The render**: the exported draft, and its version name.
 - **The render's transcript**: every spoken word with its time, transcribed from the render

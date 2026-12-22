@@ -68,7 +68,7 @@ return math.deg(math.atan(d.y, d.x)) + value
 ```
 
 This is the preferred auto-orientation authoring pattern for any path-following object, not a
-cursor-specific feature. Keep the expression when replacing the position track; do not regenerate
+cursor-specific feature. Keep the expression when replacing the position track; do not rebuild
 independent rotation keys or add a convenience flag with a second set of semantics. Use a separate
 heading track only for intentional art direction that differs from travel. There is no
 auto-orientation flag. Mutable scalar/vector properties expose `propertyVelocity()` in units/second;

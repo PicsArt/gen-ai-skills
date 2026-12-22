@@ -154,8 +154,8 @@ outside its range, or a count over a limit.
 The GLB carries a Principled BSDF's **base color, metallic, roughness, emission** and image
 textures. Get variation from geometry or from separate materials.
 
-A real image (a photo, a decal, a label, a generated texture) goes in as `textures`: names to public
-https PNG, JPEG or WebP URLs, such as Drive or generation results:
+A real image (a photo, a decal, a label, or any other image you have a public URL for) goes in as `textures`: names to public
+https PNG, JPEG or WebP URLs, such as Drive files or URLs you upload:
 `"textures": {"concrete": "https://…/concrete.jpg"}`. A material uses one by its name with
 `material(texture="concrete", texture_scale=2)`; the GLB embeds it. A name is 1 to 64 of
 `a-z`, `0-9`, `_` and `-`.

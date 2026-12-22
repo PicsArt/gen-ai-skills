@@ -26,7 +26,7 @@ Decide, per beat, whether the moving thing is **one object** or **many**:
   must share **one** scale/position clock. Stagger the *fade* if you want a build.
 
 Staggering a rigid object's geometry makes its parts drift out of register mid-flight: a card's
-title visibly overflows its panel while both are still animating. Where you can run code, pin it in the generator:
+title visibly overflows its panel while both are still animating. Where you can run code, pin it in the script:
 
 ```python
 geom_t0 = {l["animations"]["scale"]["keyframes"][0]["time"] for l in parts}
@@ -133,7 +133,7 @@ measurement artefact rather than a stuck glyph.
 **Do not judge position from a downscaled contact sheet.** It reliably suggests errors that
 measurement disproves; two such false alarms in one build is normal. Compare at full resolution.
 
-Where you run a generator and one of its asserts fires after you extend the timeline, check whether the *assert* is stale before
+Where you run a script and one of its asserts fires after you extend the timeline, check whether the *assert* is stale before
 "fixing" the scene: keyframe lists grow as later beats are appended, so an assert that reads
 `keyframes[-1]` starts inspecting the wrong beat. Look the keyframe up by its time instead:
 

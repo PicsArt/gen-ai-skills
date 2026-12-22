@@ -76,7 +76,7 @@ trade-offs), then ASK with the board's own choices. The gate still holds; only t
 ## The critics and the challenger
 
 This host runs no agents. Run each critic and the challenger as its own isolated worker where you
-can, its prompt the whole text of its brief in the quality-review skill (`references/agent-<name>.md`)
+can, its instructions the whole text of its brief in the quality-review skill (`references/agent-<name>.md`)
 and the "Looking at an image" section above:
 the six critics all at once, each returning only its JSON note. Inline otherwise, as the quality-review
 skill says.

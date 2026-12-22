@@ -17,7 +17,7 @@ are request shapes, not complete standalone scenes; `scene` is the assembled doc
 
 | Family | Discover with capability sections | Parameter edit | Deeper instance edit |
 |---|---|---|---|
-| Looks | `picsart_scene_looks` (`facetsOnly:true` first), then `look:<id>` | `picsart_scene_apply_preset` with `look:<id>`; retune an existing entry's params with `picsart_scene_patch` | `picsart_scene_resolve_looks` for one host, then inspect/patch its generated scene assets |
+| Looks | `picsart_scene_looks` (`facetsOnly:true` first), then `look:<id>` | `picsart_scene_apply_preset` with `look:<id>`; retune an existing entry's params with `picsart_scene_patch` | `picsart_scene_resolve_looks` for one host, then inspect/patch its resulting scene assets |
 | Motion presets | `motionPresets` | `picsart_scene_apply_preset` with `motionPreset:<id>` | Edit the emitted animations, transforms, effects or looks |
 | Text animations | `textAnimations`, `textAnimation:<name>`, `textAnimationAuthoring` | Named `content.animations[]` entry; entrance baking via `picsart_scene_apply_preset` with `textAnimation:<name>` | Edit baked entrance entries, or declare a unique local text-animation definition |
 | Transitions | `transitions`, `transition:<id>` | One track `content.transitions[]` entry | Author a unique local `type:"transition"` asset and retarget that seam |
@@ -56,7 +56,7 @@ of its `looks[]` entry. Applying another look is not a synonym for replacing one
 For deeper editing of an already-styled host, call
 `picsart_scene_resolve_looks({scene,layerId})`. This detaches that host's look chain into editable
 scene assets while leaving other hosts referenced. Inspect the returned structure before
-patching; do not guess generated asset IDs. A repeated host ID across scopes is ambiguous,
+patching; do not guess asset IDs. A repeated host ID across scopes is ambiguous,
 not authorization to detach every match. A `look:` preset with `mode:"expand"` also supports
 eager baking when initially applying a look; do not reapply a referenced look just to detach it.
 
@@ -155,7 +155,7 @@ artwork. Follow the row schema: do not paste visual-layer `assetId`, `fit` or `b
 Use `preset` OR `content`, not both. Retarget only the intended row; do not mutate a shared
 decoration definition to customize one caption.
 
-Validate the assembled captions and query actual generated IDs, not hard-coded suffixes.
+Validate the assembled captions and query actual asset IDs, not hard-coded suffixes.
 Check padding/containment and wrap collisions numerically. Inspect word boundaries, line
 wrap changes, highlighted-target movement and first/last visible words in cropped frames.
 A measured box cannot prove highlight paint or synchronization; inspect playback when claiming it.

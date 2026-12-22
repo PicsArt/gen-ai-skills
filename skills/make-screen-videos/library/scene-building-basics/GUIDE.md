@@ -98,7 +98,7 @@ for later calls. Do not make an unchanged edit just to obtain a URL.
 
 A scene that stays small stays editable. Prefer, in this order:
 
-- **Draw a set or prop as one SVG import** (`picsart_scene_import_svg_path` with `svg`, or `svgUrl` for a generated or uploaded SVG you cannot read), not many hand-made shapes: every `<path>` comes in with
+- **Draw a set or prop as one SVG import** (`picsart_scene_import_svg_path` with `svg`, or `svgUrl` for an SVG you cannot read), not many hand-made shapes: every `<path>` comes in with
   its own paint, and a later SVG shape paints on top (the importer orders the items). Ids in the markup are not carried over; name layers yourself.
 - **Computed motion is a live `expression`**, not sampled keys: see the `computing-values` recipe (`picsart_scene_recipe`).
 - **The same motion on several layers**: `picsart_scene_patch` `copyAnimation` from one layer to the others, not a copy of each track.

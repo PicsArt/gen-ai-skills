@@ -12,7 +12,7 @@ A storyboard is a series of static 1920×1080 frames. Your job is to produce one
 timeline moves between them. Most of the motion is **already in the design** — recover it rather
 than invent it.
 
-> **Can't run code?** Everywhere this recipe says "author a generator script", build the scene
+> **Can't run code?** Everywhere this recipe says "author a build script", build the scene
 > through `picsart_scene_patch` instead and pin the same invariants with
 > `picsart_scene_query_layout` after each change (see Commands below). The method is identical — only the
 > execution surface differs.
@@ -28,9 +28,9 @@ than invent it.
    conversion is not exposed here. Use an image only for an unsupported treatment or a genuinely
    unlayered source; see [extraction](references/figma-extraction.md).
 4. **Build the scene from the geometry, and pin every rule.** Where you can run code, author a
-   generator script (not hand-written JSON) so each rule becomes an `assert`; where you can't,
-   build it through `picsart_scene_patch` and pin the same invariants with
-   `picsart_scene_query_layout`. Geometry comes from the metadata, never from eyeballing.
+    build script (not hand-written JSON) so each rule becomes an `assert`; where you can't,
+    build it through `picsart_scene_patch` and pin the same invariants with
+    `picsart_scene_query_layout`. Geometry comes from the metadata, never from eyeballing.
 5. **Verify numerically**, then export.
 
 Steps 3–5 run **once per scene**, in order — that loop is the method.
@@ -91,9 +91,9 @@ Start at the first frame and walk forward. Per scene:
    normally share one placement owner. Add child-local motion only for a deliberate state change.
    Stillness is useful hierarchy and reading time, not a defect. For grouping, panel growth and
    reflow use linked-element-motion (fetch with `picsart_scene_recipe`, name `linked-element-motion`).
-2. **Author its motion by adding to what is already built** — appending to the generator where you
-   can run code, patching the same scene where you can't. Never start over: every earlier beat's
-   constants and checks stay, so a new beat cannot silently break a settled one.
+2. **Author its motion by adding to what is already built** — appending to the script where you
+    can run code, patching the same scene where you can't. Never start over: every earlier beat's
+    constants and checks stay, so a new beat cannot silently break a settled one.
 3. **Render that beat and show it as video** over its own window. Motion cannot be reviewed in a
    still or a contact sheet.
 4. **Take direction and re-render.** Expect several passes on one beat. Direction arrives as
@@ -200,14 +200,14 @@ errors that measurement disproves. Compare frames at full resolution, or measure
   whether the content decodes.
 - To find gaps where nothing is on canvas, look at the suspect times with `picsart_scene_contact_sheet` with `times: [t1, t2, …]` and `resolution` set to the scene's `composition.width` and `composition.height`.
   A frame holding only a small logo can look empty at a glance — check it before calling it a gap.
-- Where you can run code, put the invariants in the **generator** as asserts (solved pivots agreeing, travel long enough,
+- Where you can run code, put the invariants in the **script** as asserts (solved pivots agreeing, travel long enough,
   one selection at a time, bounds sane). They catch regressions that a still frame hides.
 
 ## Commands
 
-Where you can run code, maintain the same generator and self-checks. Otherwise use bounded `picsart_scene_patch` edits. Validate with `picsart_scene_validate`, query event geometry with `picsart_scene_query_layout`, and inspect full-resolution stills using `picsart_scene_contact_sheet` with `times: [t1, t2]` (at most 8 times per call) and `resolution` set to the scene's `composition.width` and `composition.height`. Inspect continuous exported video for motion claims.
+Where you can run code, maintain the same script and self-checks. Otherwise use bounded `picsart_scene_patch` edits. Validate with `picsart_scene_validate`, query event geometry with `picsart_scene_query_layout`, and inspect full-resolution stills using `picsart_scene_contact_sheet` with `times: [t1, t2]` (at most 8 times per call) and `resolution` set to the scene's `composition.width` and `composition.height`. Inspect continuous exported video for motion claims.
 
-Without the generator you lose its `assert`s, so pin each invariant explicitly with `picsart_scene_query_layout`
+Without the script you lose its `assert`s, so pin each invariant explicitly with `picsart_scene_query_layout`
 after every `picsart_scene_patch` — solved pivots agreeing, entry travel long enough, one selection at a
 time, bounds sane.
 

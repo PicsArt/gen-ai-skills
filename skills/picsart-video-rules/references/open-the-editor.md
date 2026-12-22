@@ -18,5 +18,5 @@ marked stretches; `comments: "timeline"` keeps the marked stretches only, `"canv
 
 Add shot answers with `plannedShots` in the reply: each is an empty slot in the user's scene, with
 a `description` of what should happen in it and its length. Make that shot the way the use case
-makes its other shots (a built scene in an animated film, a generated video in a cut of footage),
+makes its other shots (a built scene in an animated film, or a video built from a cut of footage),
 put it in its slot, and open the editor again.

@@ -4,7 +4,7 @@ The full skin for Thanksgiving and Friendsgiving reels. The skins table in style
 for each; this file is what to apply when the occasion read from the media or the user's words is
 Thanksgiving or Friendsgiving: a family or friends' dinner, a roast or pies on a table, autumn table
 decorations, a late-November date. The style keeps its structure; the skin changes the words, colours,
-fonts, grade and the few marks on top. Everything here is free: no generation, no paid tool.
+fonts, grade and the few marks on top. Everything here is free: no paid tool.
 
 ## Words
 

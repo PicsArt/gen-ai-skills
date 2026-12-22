@@ -22,7 +22,7 @@ The spring vocabulary and ranges are shared across both hosts; each host keeps i
 | `gravity`, `wind` | literal [x,y], each -100000..100000 / [0,0] | Layer world acceleration in px/s²; +y down; affects position and angular pendulums; no tracks |
 | `follow` | parameter/weight list / required for parameter host | Rig controls that drive parameter sway |
 | `amount` | -10..10 / 1 | Parameter swing multiplier |
-| `segments` | integer ≥1 / 1 | Number of generated parameter followers |
+| `segments` | integer ≥1 / 1 | Number of created parameter followers |
 
 Rotation bounds belong on the driven animation track's `min`/`max`, using the existing bounded
 path. Vector position and scale tracks currently remain unbounded;

@@ -20,7 +20,7 @@ missing (the problem needs it and the video does not have it). If the stated goa
 problem, say so: a feature the viewer does not feel is not a problem.
 
 **Check that the claim matches what it shows.** Read the words against the frames and against each
-other. A video that says "5 words fixed it" and then "you don't prompt it" contradicts itself.
+other. A video that says "5 words fixed it" and then "you don't ask for it" contradicts itself.
 Several critics found exactly that in a live run. A claim the frames do not show, or the source
 does not support, is a problem.
 
@@ -44,7 +44,7 @@ Your `critic` id is `roots`. Beside `problems`, your note also has:
 
 ## What you are given
 
-The prompt that starts you gives you these, as file paths or URLs. Nothing else is yours to ask for.
+The instructions that start you give you these, as file paths or URLs. Nothing else is yours to ask for.
 
 1. **The draft's contact sheets**: frames every 0.5 s, each with its time.
 2. **The source stills**: the real app UI or footage the video depicts, at its key moments. They

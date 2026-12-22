@@ -95,7 +95,7 @@ character window; the glyph transform's `x`/`y` displaces selected letters in
 the tangent/normal frame. A glyph's local `x` displacement is not a new
 arc-length sample on the curve. To add a coordinated rotation or color wave,
 append concrete `rotation` or `color` entries with the same selector. Keep one
-authoritative selector definition when generating those entries.
+authoritative selector definition when creating those entries.
 
 Compare against the same scene with `content.animations` removed. That isolates
 the character animation from baseline travel. Inspect selected and unselected

@@ -82,7 +82,7 @@ A made-up recording: a light-mode slide-deck app, 1440×900, 142 s, five request
   proposed step in the moments. To build a step the proposal split or merged wrongly, give
   `events` (the event indices it plays) and `result` (the event it pushes onto) instead of `step`.
 - `prompt`: the request, re-typed large above the recording while the step plays. A step with a
-  prompt opens as the reply arrives: the bubble already carries the request, so the typing and
+  typed request opens as the reply arrives: the bubble already carries the request, so the typing and
   the send are left out.
 - `label`: for a step with no typed request, a feature line in the bubble instead, so the viewer
   has something to read (see [The words](#the-words)). A step has a `prompt` or a `label`, never
@@ -197,7 +197,7 @@ a chapter the recording does not show. Every word is in `language`.
 | Words | Rule |
 |---|---|
 | **Hook** | The supplied words are fully readable on frame 0; entrance animations apply only to later titles. One or two short lines, at most eight words in all, said the way a creator talks, as the retention-hooks skill's hook rules say: "my notes were a mess." "so I asked for a deck" not a slogan ("Rough notes in. A pitch deck out.") and never a greeting ("Hi, today I'll show you…"). `[]` when the picture carries the hook alone |
-| **Prompt lines** | The request as the viewer should read it: the user's own words cut to the request, typos fixed, nothing private such as a name, an email or a key. About 30 characters to a line, at most three lines. Only a request the recording shows being typed |
+| **Request lines** | The request as the viewer should read it: the user's own words cut to the request, typos fixed, nothing private such as a name, an email or a key. About 30 characters to a line, at most three lines. Only a request the recording shows being typed |
 | **Feature lines** | For a step with no typed request: what the step shows, as a claim its stills prove ("Scan your pantry with the camera"), never dressed up as a request someone typed. About 30 characters to a line, at most two lines |
 | **Chapter words** | One word each, naming what its stages show, in the order the work happened |
 | **Call to action** | One, in at most five words |
@@ -217,12 +217,12 @@ The build checks the English lines and returns a `warning` for each it catches: 
 `words_greeting` (a hook that opens with a greeting or "in this video"), `label_clicks` (a feature
 line that narrates the clicks: "Click Export, then choose PDF"; write what the step gets done
 instead), `words_and_then` and `words_long` (a hook over eight words, a call to action over five).
-It never checks a prompt line: those are the user's own words.
+It never checks a request line: those are the user's own words.
 
 **Loops.** Write the hook and the step lines as the retention-hooks skill says. Steps stay in
 recording order: the loops are in the words, never a reason to reorder the recording.
 
-**How many steps.** A prompted step plays in about 4 s, because its waits are cut, so a 20 s
+**How many steps.** A typed-request step plays in about 4 s, because its waits are cut, so a 20 s
 promo holds about four and a 30 s one about six. When the build comes back well short of the
 target, add back a step the spec left out, or tell the user it is shorter than asked, and why.
 More than six steps: keep the steps that sell the product, and say which you dropped. A video that
