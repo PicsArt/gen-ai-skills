@@ -18,7 +18,7 @@ Start from this preset: an upscale with picsart_image_enhance at scaleFactor 4 u
 
 Relight your video: a new light, time of day or weather. The user gives: [your video, and a look if you have one in mind]
 
-Start from this preset: a relight of the user's own video: ask for the video first, then open picsart_media_choose_video_effect so the user picks the look themselves, a ready-made light, time of day or weather, or their own custom lighting. Quote it and get the go-ahead as the use case's SPEND says, then give the relit video as a new copy, the original kept.
+Start from this preset: a relight of the user's own video: ask for the video first, then let the user pick the look themselves as the use case says: a ready-made light, time of day or weather, or their own custom lighting if you have picsart_media_choose_video_effect, which opens the looks board. Quote it and get the go-ahead as the use case's SPEND says, then give the relit video as a new copy, the original kept.
 
 ## /camera-move
 
