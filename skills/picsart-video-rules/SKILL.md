@@ -224,7 +224,7 @@ user makes it. Build 2–6 candidates and ASK with `picsart_scene_picker`: one e
 candidate, with its document as `scene` (or the URL it is hosted at) and, when you have one, a
 rendered `previewUrl`. Give each a `label` in the user's terms ("warm
 sunset", "bold title, fast cut"), never an id, a preset name or a tool word. Never choose for
-them, and never describe the options in text instead. Offer 2–6 candidates you build. For a catalogue board, `source` fills the cards. For explicit style tiles, offer every row with its `previewUrl` and the `category` chip named in the use case’s index column (else `Other styles`). Mark 4 to 6 cards `recommended` and keep chip-table order, `Other styles` last. A board with no `recommended` card opens on its first category; there is no "All" chip.
+them, and never describe the options in text instead. For a catalogue board, `source` fills the cards. For explicit style tiles, offer every row with its `previewUrl` and the `category` chip named in the use case’s index column (else `Other styles`). Mark 4 to 6 cards `recommended` and keep chip-table order, `Other styles` last. A board with no `recommended` card opens on its first category; there is no "All" chip.
 
 The reply's `selected` lists the cards they kept, by the `id` you gave (or `scene-<n>`) and its
 `label`. Continue from exactly those, with the documents you passed in, and tell the user in one
@@ -240,17 +240,19 @@ credits. Use that contract for every call; skills do not override a tool's billi
 analysis required by the step, applying the same pricing rule. Before a charged call:
 
 1. Quote it:
-   For a model or transcript, validate and get the estimate with `picsart_preflight`.
+   Validate and price a model or transcript with `picsart_preflight`.
    Never quote a number from memory.
    **Read the balance only when asked or after a credit refusal:** each `picsart_balance` call shows a card.
    **A balance the user disputes** is the signed-in account's: say so, and that other accounts'
    credits are not visible here. Never guess a cause, not even as a possibility.
+   **When a known balance is below the quote**, lead with a version that fits (lower settings, a cheaper
+   or free catalog model), quoted beside the original.
 2. **One quote and one ask per stage** (the cast, the takes, the matte; rule 3), never the whole job up front.
    **The question carries the quote**: its own text says the amount in the unit the quote gives (credits, or US dollars for an API balance) ("About 40 credits. Go ahead?"),
    or, with no quote, that it charges and the amount is not known in advance.
 3. **A request with no spend limit is not a yes; a stated spend limit covers spends within it.**
    - **Without a spend limit**, call only after an explicit yes. A yes covers what was quoted, once.
-     Running it again, or anything new, needs a new yes.
+     A re-run, or anything new, needs a new yes.
    - **A spend limit is only explicit words about spending**: N credits, an amount of money, or an
      explicit no-limit ("as much as needed", "no limit on credits"). "Go ahead", "make it great",
      "sure", "do it", or a yes to one quote never set one. Never infer a spend limit.
@@ -258,7 +260,7 @@ analysis required by the step, applying the same pricing rule. Before a charged 
      amount of money is asked once, to restate it in credits. Never guess a rate.
    - **A spoken number you cannot read cleanly is not a spend limit.** Say back what you heard and
      ask.
-   - **Within the limit, nothing is asked.** Every call it covers runs without a question, re-runs
+   - **Within the limit, nothing is asked.** Covered calls run without a question, re-runs
      and extra takes included. Still quote it in one line ("About 8 credits; 12 of 20 left after
      this"), call it, then say what it spent and what remains. Keep a running total, failed and
      re-rolled calls included.
@@ -283,18 +285,18 @@ analysis required by the step, applying the same pricing rule. Before a charged 
    field, a URL under `unsavedUrls`, or a job you followed with `picsart_job_status`) goes into that folder with
    one `picsart_drive_upload` (`folderUid`, a set as `files`, up to 10 a call); use the `url` it returns. Saving
    into a folder the user named for this work is part of it: do it, don't ask.
-5. **Prove the idea before you pay for quality.** A picture or video whose idea the user has not seen yet is
-   made first at the cheapest setting that answers the open question: a picture at its lowest setting, or a video
+5. **Prove the idea before you pay for quality.** An idea the user has not seen is made first
+   at the cheapest setting that answers the open question: a picture at its lowest, or a video
    as one take at the lowest resolution and shortest duration that `picsart_model_params` offers (the model's
    draft setting where it has one). SHOW it. The final resolution and extra takes are a new SPEND, asked only
    after the user approves the idea. A raster character or cast sheet is the exception, made once at the model's highest resolution (film-cast-design): made again, it is another face.
    **An approved draft may be the delivery.** Never assume the final resolution: ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) whether the
-   draft is good enough for where it goes, or should be made again at final resolution, the final
+   draft is good enough for where it goes, or should be remade at final resolution, the final
    priced beside it. Keeping the draft costs nothing more.
-6. **The quote names the draft beside the final**, each priced with `picsart_preflight`, and
+6. **The quote names the draft beside the final**, both priced, and
    recommends the draft while the idea is unseen.
-7. **A reference smaller than the output frame is said, never hidden.** It caps how sharp and how
-   faithful the result can be. Say so in the quote, and never upscale it silently to pass a check.
+7. **A reference smaller than the output frame is said, never hidden.** It caps sharpness
+   and fidelity. Say so in the quote, and never upscale it silently to pass a check.
 8. **Generated footage drafts as video; key frames only with an animatic.** Up to 30 s planned (the one video or episode), rule 5's draft is the video itself:
    no key frames, storyboard, scene pictures or animatic unless the user asks. Over 30 s, when an animatic (film-animatic) pays off (many scenes, timed dialogue, a high spend),
    ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) once per film or series and record the answer: "Animatic first (recommended)", with one line on why and its price, or "Straight to video"; the user decides.

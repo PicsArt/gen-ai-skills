@@ -183,8 +183,8 @@ the same of it.
 
 Never read `picsart_balance` before a charged call: it shows a balance card each time. When a call
 is refused for credits, read it once, say by how much the balance is short, and offer what
-costs less: fewer outputs (`count`), a lower resolution or a shorter length, or a cheaper model.
-When the result carries a link to top up, give it exactly as returned.
+costs less: fewer outputs (`count`), a lower resolution or a shorter length, or a model that costs less or
+nothing. When the result carries a link to top up, give it exactly as returned.
 
 ## 5. Run it
 
