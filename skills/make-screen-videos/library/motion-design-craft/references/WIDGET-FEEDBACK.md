@@ -46,7 +46,7 @@ the pair-review surface; **we always open it on a scene document — by `sceneUr
   its `start`/`end` seconds. Fold each into the motion via `patch_scene` — the designer's words,
   don't restate before acting.
 - **Both comment sets absent on `needs_changes`** = they edited the scene without saying anything
-  more (Submit needs an edit or a comment) → their document is the answer. Absent on `approved` is
+  more ("Send edits and notes" needs an edit or a comment) → their document is the answer. Absent on `approved` is
   normal.
 - **What a hand edit looks like** (`edited: true`): the designer moved or resized elements with the
   editor's Transform tool, or added an image. A move or resize is written for the moment the
