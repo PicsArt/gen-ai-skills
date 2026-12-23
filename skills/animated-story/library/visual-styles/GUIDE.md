@@ -16,6 +16,10 @@ reference and keep to it; mixing two styles in one scene reads as a mistake. Whe
 standalone preview, follow **Build the film shot** for the whole story or explainer. The standalone study
 documents the tile. A hosted shot with a module can pass validation and still lose that layer in the editor.
 
+The references describe rendered examples. For a media brief, use the supplied photos and clips as
+editable layers. Apply the palette to the graphics around them and keep the subject in the crop as
+the mask moves. Character checks apply when the design calls for a character.
+
 Structure adapted from cth9191/animate (MIT); the content is our own.
 
 | id | Reach for it when | Reference |
@@ -151,12 +155,64 @@ Structure adapted from cth9191/animate (MIT); the content is our own.
 | `pencil-sketch` | Draw a moving design in a sketchbook | [pencil-sketch](references/pencil-sketch.md) |
 | `dithered` | Animate a two-colour computer display | [dithered](references/dithered.md) |
 | `ink-and-toon` | Give an everyday action a comic reaction | [ink-and-toon](references/ink-and-toon.md) |
+| `iris-bloom` | teal petals open around a photo or logo above a steady wordmark | [iris-bloom](references/iris-bloom.md) |
+| `bento-slide` | a wide panel slides over a pair of product photos or clips as the rows trade places | [bento-slide](references/bento-slide.md) |
+| `station-flip` | a travel shot pans above a departure board that flips one letter at a time | [station-flip](references/station-flip.md) |
+| `sunlit-still-life` | a product shot pushes closer inside an oval as sunlight crosses the frame | [sunlit-still-life](references/sunlit-still-life.md) |
+| `race-lanes` | a lime runner circles a product shot inside a red track | [race-lanes](references/race-lanes.md) |
+| `silk-orbit` | lilac rings twist into a ribbon behind a portrait or performance clip | [silk-orbit](references/silk-orbit.md) |
+| `gallery-focus` | photos or clips lift out of an editorial grid one by one and settle back into place | [gallery-focus](references/gallery-focus.md) |
+| `contact-strip` | a perforated filmstrip advances one shot at a time under a fixed pointer | [contact-strip](references/contact-strip.md) |
+| `tidal-type` | moving footage fills a bold word between two outlines, then one letter opens to the full shot | [tidal-type](references/tidal-type.md) |
+| `dance-delay` | three crops of one performance play a beat apart, then the centre takes over | [dance-delay](references/dance-delay.md) |
+| `freeze-print` | the action freezes as a tilted monochrome print and a pen circles the key detail | [freeze-print](references/freeze-print.md) |
+| `postcard-tear` | a handwritten postcard opens along a torn paper edge to reveal a second place | [postcard-tear](references/postcard-tear.md) |
+| `prism-shift` | angled strips magnify and tint the incoming clip as they sweep across the cut | [prism-shift](references/prism-shift.md) |
+| `crema-flow` | a double rim of rounded drops follows a pour into the next shot | [crema-flow](references/crema-flow.md) |
+| `runway-cut` | a colour seam travels over a monochrome portrait before three panels reveal a second look | [runway-cut](references/runway-cut.md) |
+| `summit-scan` | a rotating compass opens onto a landscape and a scan line brings in the next view | [summit-scan](references/summit-scan.md) |
+| `summer-splice` | two stacked views open into one shot before a warm film burn reveals the next memory | [summer-splice](references/summer-splice.md) |
+| `proof-column` | a contact sheet moves aside and becomes a scrolling index beside three close-ups | [proof-column](references/proof-column.md) |
+| `tile-editorial` | a type poster breaks into twenty tiles and two looks trade places on the grid | [tile-editorial](references/tile-editorial.md) |
+| `type-parade` | vertical type makes room for pairs of clips and one full-height portrait | [type-parade](references/type-parade.md) |
+| `cobalt-scroll` | a strip of framed clips accelerates between two lines of counter-scrolling type | [cobalt-scroll](references/cobalt-scroll.md) |
+| `corner-cast` | four portraits take turns opening from the corners around a fixed title | [corner-cast](references/corner-cast.md) |
+| `pivot-posters` | one framed shot tips out as the next catches its place and grows to full bleed | [pivot-posters](references/pivot-posters.md) |
+| `ink-tide` | two rolling paper edges trade scenery above and below a circular title | [ink-tide](references/ink-tide.md) |
+| `accordion-views` | three live strips hand the wide view from left to right, then return to thirds | [accordion-views](references/accordion-views.md) |
+| `eightfold-atlas` | eight bordered squares settle into a grid and a single shot opens into a cover | [eightfold-atlas](references/eightfold-atlas.md) |
+| `apricot-stack` | four rounded postcards slip past each other and part for a headline | [apricot-stack](references/apricot-stack.md) |
+| `cross-current` | two columns slide in opposite directions to leave a corner for type | [cross-current](references/cross-current.md) |
+| `night-carousel` | a horizontal strip of moving squares brings one after another into focus | [night-carousel](references/night-carousel.md) |
+| `search-window` | a search bar types the brief and opens a stack of four results above a closing line | [search-window](references/search-window.md) |
+| `social-frame` | a sharp post lifts from a blurred copy of the same photo and settles onto a solid background | [social-frame](references/social-frame.md) |
+| `burst-offer` | a soft starburst lifts the photo out of frame and expands behind a two-line offer | [burst-offer](references/burst-offer.md) |
+| `headline-pairs` | top and bottom word slots roll in sync with four framed pictures | [headline-pairs](references/headline-pairs.md) |
+| `scalloped-cards` | a graph-paper question slides up into a stack of scalloped photo cards and a hand-lettered tab | [scalloped-cards](references/scalloped-cards.md) |
+| `contour-window` | concentric wavy borders change colour while three pictures take turns inside one cutout | [contour-window](references/contour-window.md) |
+| `colour-lens` | a moving phone frame reveals the original colour inside a soft monochrome photo | [colour-lens](references/colour-lens.md) |
+| `mirror-tunnel` | one photo recedes through nested copies, snaps close and returns through a scribble | [mirror-tunnel](references/mirror-tunnel.md) |
+| `zigzag-split` | a white zigzag cuts a photo into two pieces that pull apart to reveal the next shot | [zigzag-split](references/zigzag-split.md) |
+| `sticker-remix` | tape, stars and cut-paper details swap around a tilted print as the photo switches to monochrome | [sticker-remix](references/sticker-remix.md) |
+| `signal-shutters` | short white shutters and coloured scan lines slice across two photos before the image clears | [signal-shutters](references/signal-shutters.md) |
+| `inset-swap` | a photo and a clip trade halves while small square windows show the opposite view | [inset-swap](references/inset-swap.md) |
+| `living-centre` | two stills meet on a horizon and a square of live footage bridges the join | [living-centre](references/living-centre.md) |
+| `grid-takeover` | a moving panorama breaks into nine photos one cell at a time, then rejoins as a new clip | [grid-takeover](references/grid-takeover.md) |
+| `hidden-doorways` | a clip plays through a small opening in a wall, then fills a doorway and a circular window | [hidden-doorways](references/hidden-doorways.md) |
+| `charge-meter` | a battery fills across five clips as the colour shifts from low red to green | [charge-meter](references/charge-meter.md) |
+| `pivot-comparison` | a fine vertical seam divides two products, then turns halfway around to exchange sides | [pivot-comparison](references/pivot-comparison.md) |
+| `price-quadrants` | four dark panels clear in order and each product name and price builds letter by letter | [price-quadrants](references/price-quadrants.md) |
+| `scribble-burst` | eight coral strokes close around a shrinking photo and spring apart around the next one | [scribble-burst](references/scribble-burst.md) |
+| `capsule-collage` | offset rounded strips grow from the lower right into a single full-frame picture | [capsule-collage](references/capsule-collage.md) |
+| `digicam-roll` | a compact camera fills the frame as its LCD blinks through snapshots and clips | [digicam-roll](references/digicam-roll.md) |
+| `cross-tear` | two ragged paper edges part vertically, then the next split opens across the picture | [cross-tear](references/cross-tear.md) |
+| `keepsake-album` | a punched notebook, a taped print and a filmstrip move over a softly moving photo | [keepsake-album](references/keepsake-album.md) |
 
 Fetch a reference with `picsart_scene_recipe` (`name: "visual-styles"`, `reference: "references/<id>.md"`). Also here:
 
 - [shapes character](references/shapes-character.md): how a `cast: shapes` style builds, saves and talks with its figure.
 - [animated-story styles](references/animated-story-styles.md) gives just the ids, labels and notes to rank when the story is known. With no story, open `picsart_scene_picker` immediately with `source: { catalog: "animated-story-styles" }` and `selection: "one"`. With a story, add the 4 to 6 best ids to `order` and `recommended`. The picker fills every film card. After selection read the chosen recipe.
-- [the style index](references/style-index.md) holds the previews, category chips and planning fields for each style.
+- [the style index](references/style-index.md) holds the previews, optional scene links, category chips and planning fields. For Animate Design, check the chosen row’s `previewUrl` and any `sceneUrl` after the pick, as described in animate-design.
 - [FRAME.md](references/FRAME.md): the checklist every shot passes, whatever the style;
 - [the film flow](references/animated-story-flow.md): intake and story, style columns, picker, rough cut, shots, score;
 - [the recipe template](references/recipe-template.md): the sections a recipe has, to write a new one or bring one up to date.
@@ -266,6 +322,7 @@ Other graphic styles (Swiss, pictogram and others) are not offered until they ar
 This plugin keeps its supporting skills inside its folder, not as separate skills. When these instructions say to load, read or follow a supporting skill, read its guide at the path listed below (GUIDE.md, never SKILL.md; the path is relative to this file's folder) and use the files beside it as that skill's own; each guide's own map works the same way. Never search the skill list for them.
 - `app-ui-animation`: `../../../animate-design/library/app-ui-animation/GUIDE.md`
 - `character-rigging`: `../character-rigging/GUIDE.md`
+- `custom-transitions`: `../../../animate-design/library/custom-transitions/GUIDE.md`
 - `motion-pattern-library`: `../../../animate-design/library/motion-pattern-library/GUIDE.md`
 - `quality-review`: `../../../edit-footage/library/quality-review/GUIDE.md`
 - `reference-fragment-matching`: `../../../recreate-video/library/reference-fragment-matching/GUIDE.md`

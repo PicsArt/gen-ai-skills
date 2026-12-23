@@ -92,4 +92,4 @@ colours, so they never count.
 This plugin keeps its supporting skills inside its folder, not as separate skills. When these instructions say to load, read or follow a supporting skill, read its guide at the path listed below (GUIDE.md, never SKILL.md; the path is relative to this file's folder) and use the files beside it as that skill's own; each guide's own map works the same way. Never search the skill list for them.
 - `retention-hooks`: `../retention-hooks/GUIDE.md`
 - `screen-recording-zoom`: `../screen-recording-zoom/GUIDE.md`
-- `visual-styles`: `../../../animated-explainer/library/visual-styles/GUIDE.md`
+- `visual-styles`: `../../../animate-design/library/visual-styles/GUIDE.md`

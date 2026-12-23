@@ -524,4 +524,4 @@ When a request fits one of these supporting skills and no use case, read its gui
 - `social-posting`: `../make-character/library/social-posting/GUIDE.md`
 - `speech-aware-cutting`: `../edit-footage/library/speech-aware-cutting/GUIDE.md`
 - `visual-style`: `../animated-story/library/visual-style/GUIDE.md`
-- `visual-styles`: `../animated-explainer/library/visual-styles/GUIDE.md`
+- `visual-styles`: `../animate-design/library/visual-styles/GUIDE.md`

@@ -17,6 +17,28 @@ asset. This is what the definition has to say, and what goes wrong.
 and parameters; if one of them does what you need, apply it by id and stop
 here. Authoring is for the case where none of them does.
 
+For a sequence of photos or clips, these inline presets are ready to reuse.
+
+- [Gallery lift](references/gallery-lift.md) pauses on a tilted print, then straightens it.
+- [Film advance](references/film-advance.md) steps left through perforated film.
+- [Postcard rip](references/postcard-rip.md) lifts a jagged paper edge to reveal the next place.
+- [Cream drip](references/cream-drip.md) carries a pour downward with a two-colour rim.
+- [Sun splice](references/sun-splice.md) crosses the frame with two angled bands of amber light.
+- [Pivot drop](references/pivot-drop.md) turns the outgoing picture and drops it past the lower edge.
+- [Relay halves](references/relay-halves.md) brings two halves of a shot together from opposite directions.
+- [Accordion gate](references/accordion-gate.md) opens a centre slit, then two side shutters.
+- [Ink swell](references/ink-swell.md) draws an irregular wave with a narrow painted rim.
+
+- [Pivot comparison](references/pivot-comparison.md) — a fine vertical seam divides two products, then turns halfway around to exchange sides.
+- [Scribble burst](references/scribble-burst.md) — eight coral strokes close around a shrinking photo and spring apart around the next one.
+- [Capsule collage](references/capsule-collage.md) — offset rounded strips grow from the lower right into a single full-frame picture.
+- [Cross tear](references/cross-tear.md) — two ragged paper edges part vertically, then the next split opens across the picture.
+
+For an inline preset, include the selected asset in the scene before using its id. If the catalogue already offers the same transition on the target player, use that definition directly.
+
+Each clip needs at least `(incoming duration + outgoing duration) / 2` seconds. Count a missing transition as zero.
+Use track transitions for stills or a deliberate hold. To keep a clip playing through a change, overlap media layers and animate their masks.
+
 ## Incoming continuity contract
 
 This skill defines an already-decided seam; it does not decide what two beats should mean together.
