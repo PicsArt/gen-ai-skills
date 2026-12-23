@@ -233,6 +233,16 @@ every `picsart_generate` and `picsart_job_status` call of the film, and the proj
 picsart-video-rules's SPEND rule 4 says: save every finished picture and take into its folder before you
 show it. Never call a filed file permanent.
 
+**One folder per scene.** In the same step, `picsart_drive_create_folder` again with
+`path: "Picsart Plugin/<film-slug>/Shots"` and `children` naming the approved scenes in story order,
+`"01 - The garage"`, `"02 - The roof"` (12 a call), and keep their uids in the record. The user opens
+the film in Assets and sees its scenes, each with its own takes. Assets reads
+each scene's title and place from its folder's name, and a folder cannot be renamed. So when a scene is
+added, renamed or moved, every scene whose number or title changed gets a new folder:
+`picsart_drive_create_folder` with `name` and the Shots `folderUid`, never `path`, which can hand back the
+old folder. Move its takes there with `picsart_drive_move`, put the empty old folder in the trash with
+`picsart_drive_delete`, never `permanent`, and write the new uid in the record.
+
 Then film-cast-design's conveyor, in one pass:
 
 1. Only when the plan has a character, draft every descriptor as film-cast-design says, then offer the cast board once

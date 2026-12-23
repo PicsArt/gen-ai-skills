@@ -20,7 +20,8 @@ remembered: "locked" is true when the asset's row says so, not when you recall s
     "people": { "@cal": "owes, and hides it", "@tobin": "holds the deed, keeps working" },
     "decisions": [{ "what": "hard cuts only", "why": "the film is about abruptness" }]
   },
-  "drive": { "project": "<uid>", "library": "<uid>", "assets": "<uid>", "shots": "<uid>", "exports": "<uid>" },
+  "drive": { "project": "<uid>", "library": "<uid>", "assets": "<uid>", "shots": "<uid>", "exports": "<uid>",
+    "scenes": { "sc01": "<uid>", "sc02": "<uid>" } },
   "look": {
     "stylePrefix": "<verbatim from film_setup_feedback>",
     "selections": { "genre": "drama", "tone": "auto", "palette": "auto", "ratio": "169", "duration": "90", "camera": "35mm", "lens": "ana" },
