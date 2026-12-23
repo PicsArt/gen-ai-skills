@@ -50,3 +50,12 @@
 | `screen-face` | Screen Face | A drawn face acts on a moving 3D head. A butterfly landing on the antenna changes the expression. |
 | `wild-stride` | Wild Stride | A hand-drawn runner crosses a moving 3D course. The gait compresses, clears an obstacle and resumes. |
 | `wish-party` | Wish Party | A rigged 3D guest acts between illustrated decorations and a foreground cake. The candle flames respond to the performance. |
+| `soft-clay` | Soft Clay | A yellow ball squashes into a smiling face. Nine coral pellets hop in and flatten into petals with thumb dents. |
+| `threadwork` | Threadwork | A satin-stitched moth beats its wings as a needle traces a golden border through a wreath. |
+| `deep-glow` | Deep Glow | A jellyfish pulses through the dark as ribbons and points of light travel out from its bell. |
+| `painted` | Painted | A warm breeze travels through poppies and wheat to a turning windmill in a painted landscape. |
+| `voxel` | Voxel | Rain falls on a cutaway garden. Sunflowers bloom and a striped bee arrives. |
+| `faceted-world` | Faceted World | A faceted landscape with a moving traveler, warm light and small signs of life. |
+| `inflated-pop` | Inflated Pop | Glossy inflated shapes flex in a wave under soft studio reflections. |
+| `paper-kingdom` | Pop-Up Storybook | As one printed leaf turns, the castle folds against its front and a ship opens from its back. |
+| `ink-and-toon` | Ink and Toon | A turquoise kettle pours into a smiling cup with splashes, ink outlines and halftone shadows. |

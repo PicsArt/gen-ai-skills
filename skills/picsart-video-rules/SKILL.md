@@ -240,7 +240,7 @@ credits. Use that contract for every call; skills do not override a tool's billi
 analysis required by the step, applying the same pricing rule. Before a charged call:
 
 1. Quote it:
-   For a model, validate the parameters and get the estimate with `picsart_preflight`.
+   For a model or transcript, validate and get the estimate with `picsart_preflight`.
    Never quote a number from memory.
    **Read the balance only when asked or after a credit refusal:** each `picsart_balance` call shows a card.
    **A balance the user disputes** is the signed-in account's: say so, and that other accounts'
