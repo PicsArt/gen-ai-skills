@@ -236,6 +236,9 @@ prompt.
   `folderUid` again; never submit it again. Once it is COMPLETED, save the take into the Shots
   folder with `picsart_drive_upload`: polling never files it. A Seedance draft is the one
   exception: its render already saved it into `folderUid`, so it is never uploaded again.
+- **Where Shots has a folder per scene, every take ends in its scene's folder**: upload it there, named for
+  its shots (`1A-1B.mp4`, a later take `1A-1B take 2.mp4`). Any take already saved into Shots, a draft or a
+  finished one, is moved there with `picsart_drive_move`, never uploaded again. A run that spans two scenes goes to the one it starts in.
 - A job still running at the end of a turn: say what is running and that you will pick it up. A
   batch that lands is checked and judged in that turn (`references/takes.md`); the user reviews the
   takes inside the cut, when the use case says.

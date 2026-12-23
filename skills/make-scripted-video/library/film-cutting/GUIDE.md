@@ -48,6 +48,11 @@ Probe every distinct file with `picsart_media_probe` for its real size and durat
 Then change the scene with `picsart_scene_patch`, as scene-building-basics says. Never set the
 composition's duration: it comes from the track. The result is reviewed as the scene object.
 
+**Scenes.** A film with scenes carries them in the cut: patch the document's root `metadata.scenes`, one
+entry per scene in story order, `{ "title": "The garage", "clips": ["<clip id>", …] }`, with the clip ids
+as the document holds them. A clip that spans two scenes is listed once, in the one it starts in. The editor
+draws the scenes on its timeline. A new or replaced clip joins its scene's list in the same patch.
+
 **Sound.** Dialogue and ambience or music on **separate audio layers**, so a J or L cut is possible
 and a bed can carry across picture cuts. A bed does not repair a changed or invented line.
 
