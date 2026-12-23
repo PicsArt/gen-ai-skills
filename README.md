@@ -226,7 +226,7 @@ Use cases, the entry points a user asks for:
 | [`assets`](./skills/assets) | Open the Picsart Assets panel on what the user made. |
 | [`dub-video`](./skills/dub-video) | Dub the user's own video into one or more other languages. |
 | [`edit-footage`](./skills/edit-footage) | Edit the user's footage, or copy a reel's structure onto a script. |
-| [`generate-media`](./skills/generate-media) | Make an image, video, voice, sound or song from a prompt, or edit media. |
+| [`generate-media`](./skills/generate-media) | Make an image, video (Firegoat), voice, sound or song, or edit a product photo's background, enhance, upscale or vectorize a picture, relight or upscale a video, outpaint, dub a recording into a new language, change the voice, copy a reference video's motion, camera move. |
 | [`get-started`](./skills/get-started) | Get started with Picsart Video. |
 | [`make-character`](./skills/make-character) | Make one AI character with no film. |
 | [`make-clips`](./skills/make-clips) | Cut one long video into several standalone clips. |

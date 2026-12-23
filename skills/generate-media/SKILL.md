@@ -1,6 +1,6 @@
 ---
 name: generate-media
-description: Make an image, video, voice, sound or song from a prompt, or edit media - a product photo's background, enhance, upscale or vectorize a picture, relight or upscale a video, outpaint, dub a recording into a new language, change the voice, copy a reference video's motion, camera move. Commands /product-background, /upscale-*, /camera-move, /voice-change, /motion-copy. Models, prices, credits, Drive. Load it first for unattended work or a spend limit. Not for a video ad or story (make-scripted-video) or a video dub (dub-video). Load it before calling any Picsart model, generation or image tool.
+description: Make an image, video (Firegoat), voice, sound or song, or edit a product photo's background, enhance, upscale or vectorize a picture, relight or upscale a video, outpaint, dub a recording into a new language, change the voice, copy a reference video's motion, camera move. Commands /firegoat, /product-background, /upscale-*, /camera-move, /voice-change, /motion-copy. Models, prices, credits, Drive. Load it first for unattended work or a spend limit. Not for a video ad or story (make-scripted-video) or a video dub (dub-video). Load it before calling any Picsart model, generation or image tool.
 metadata:
   uses: film-shot-generation, sd25-pe, sd2-pe, music-scoring, anime-prompting, layered-design-craft, scene-building-basics
   optional: layered-design-craft, scene-building-basics
@@ -10,7 +10,7 @@ metadata:
   starter-prompt: Make an image, a video or audio from my prompt.
 ---
 
-**Short commands.** When the first word of the user's message is exactly `/product-background`, `/upscale-photo`, `/relight`, `/camera-move`, `/upscale-video`, `/outpaint`, `/voice-change`, `/song`, `/motion-copy` (with the slash, or bare as a label: "repost this to TikTok" is no command), read [COMMANDS.md](COMMANDS.md) first and start from that command's preset. Match the whole name: `/clips` is not `/clipper`.
+**Short commands.** When the first word of the user's message is exactly `/product-background`, `/upscale-photo`, `/relight`, `/camera-move`, `/firegoat`, `/upscale-video`, `/outpaint`, `/voice-change`, `/song`, `/motion-copy` (with the slash, or bare as a label: "repost this to TikTok" is no command), read [COMMANDS.md](COMMANDS.md) first and start from that command's preset. Match the whole name: `/clips` is not `/clipper`.
 
 # Make or edit an image, a video or audio
 
@@ -91,8 +91,9 @@ only once they want that. A recording dubbed here goes in as the audio; ASK (wit
 audio file: when the user has only a video, say that it needs the speech as an audio file, and go
 on when they give one.
 
-Before any paid call for a motion copy, a dub or a voice change, ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) once whether the person
-shown, or everyone who speaks in the recording, is the user or agreed to it.
+Before any paid call for a motion copy, a dub, a voice change, or a Firegoat video from a frame or
+reference with a real person's face or voice, ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) once whether the person shown, or everyone who
+speaks in the recording, is the user or agreed to it.
 On a no, make nothing, and say in one line that it needs that person's agreement. This consent is
 never assumed: in unattended pace, write it to `openDecisions` as `blocking` and stop before the paid call.
 
