@@ -101,5 +101,5 @@ This plugin keeps its supporting skills inside its folder, not as separate skill
 - `motion-review`: `../motion-review/GUIDE.md`
 - `scene-animation-reference`: `../scene-animation-reference/GUIDE.md`
 - `scene-building-basics`: `../../../animated-explainer/library/scene-building-basics/GUIDE.md`
-- `visual-styles`: `../../../animated-explainer/library/visual-styles/GUIDE.md`
+- `visual-styles`: `../visual-styles/GUIDE.md`
 - `voice-over-generation`: `../../../animated-explainer/library/voice-over-generation/GUIDE.md`
