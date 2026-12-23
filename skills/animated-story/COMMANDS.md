@@ -283,3 +283,57 @@ Start from this preset: one animated story in the `wild-stride` style of visual-
 Wish Party — make a personalized character greeting. The user gives: [who is in it and what happens]
 
 Start from this preset: one animated story in the `wish-party` style of visual-styles (Wish Party), taken as asked with no style picker. Ask who is involved and what happens only if missing.
+
+## /animated-story-soft-clay
+
+Soft Clay — make an animated story in this style. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `soft-clay` style of visual-styles (Soft Clay), taken as asked with no style picker. Ask who is in it and what happens when the user has not said.
+
+## /animated-story-threadwork
+
+Threadwork — make an animated story in this style. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `threadwork` style of visual-styles (Threadwork), taken as asked with no style picker. Ask who is in it and what happens when the user has not said.
+
+## /animated-story-deep-glow
+
+Deep Glow — make an animated story in this style. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `deep-glow` style of visual-styles (Deep Glow), taken as asked with no style picker. Ask who is in it and what happens when the user has not said.
+
+## /animated-story-painted
+
+Painted — make an animated story in this style. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `painted` style of visual-styles (Painted), taken as asked with no style picker. Ask who is in it and what happens when the user has not said.
+
+## /animated-story-voxel
+
+Voxel — make an animated story in this style. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `voxel` style of visual-styles (Voxel), taken as asked with no style picker. Ask who is in it and what happens when the user has not said.
+
+## /animated-story-faceted-world
+
+Faceted World — follow a journey through a miniature landscape. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `faceted-world` style of visual-styles (Faceted World), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-inflated-pop
+
+Inflated Pop — make an animated story in this style. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `inflated-pop` style of visual-styles (Inflated Pop), taken as asked with no style picker. Ask who is in it and what happens when the user has not said.
+
+## /animated-story-paper-kingdom
+
+Pop-Up Storybook — turn the page from a castle to a moonlit voyage. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `paper-kingdom` style of visual-styles (Pop-Up Storybook), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
+## /animated-story-ink-and-toon
+
+Ink and Toon — make an animated story in this style. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `ink-and-toon` style of visual-styles (Ink and Toon), taken as asked with no style picker. Ask who is in it and what happens when the user has not said.

@@ -137,27 +137,27 @@ may appear. Draw every character the story asks for the same way.
 | `wild-stride` | Wild Stride | Cartoon & TV | film | none | shots | shapes | last | A hand-drawn runner crosses a moving 3D course. The gait compresses, clears an obstacle and resumes. | https://pcdn.picsart.com/templates-cdn/bc441eba-e4ca-4d84-a3b2-cd3264dab294.mp4 |  |
 | `wish-party` | Wish Party | Cartoon & TV | film | none | shots | rig | last | A rigged 3D guest acts between illustrated decorations and a foreground cake. The candle flames respond to the performance. | https://pcdn.picsart.com/templates-cdn/d13518ab-f42e-4305-9ef4-eb483bdd3580.mp4 |  |
 | `flavor-drop` | Flavor Drop | Pop & Print | graphic |  |  |  |  | An illustrated citrus can turns among leaves and slices. A passing slice reveals each new label. | https://pcdn.picsart.com/templates-cdn/d9cb1d32-8e4d-479e-8611-133dd16434f9.mp4 |  |
-| `soft-clay` | Soft Clay | Paper, Clay & Craft | explainer |  |  |  |  | A yellow ball squashes into a smiling face. Nine coral pellets hop in and flatten into petals with thumb dents. | https://pcdn.picsart.com/templates-cdn/e9506f23-00c3-4f6d-8cea-1ce32cd895c0.mp4 |  |
+| `soft-clay` | Soft Clay | Paper, Clay & Craft | film | voice-over, captions | shots | shapes | last | A yellow ball squashes into a smiling face. Nine coral pellets hop in and flatten into petals with thumb dents. | https://pcdn.picsart.com/templates-cdn/e9506f23-00c3-4f6d-8cea-1ce32cd895c0.mp4 |  |
 | `sleeve-spin` | Sleeve Spin | Pop & Print | graphic |  |  |  |  | An illustrated cat blinks on a printed sleeve as a vinyl record turns and the tonearm travels across it. | https://pcdn.picsart.com/templates-cdn/46753860-9dc1-4455-a3c7-83bc73b3d500.mp4 |  |
 | `living-layers` | Living Layers | Explainers & Data | explainer |  |  |  |  | A miniature landscape receives rain. Moving blue paths lead into a cutaway of soil and saturated ground. | https://pcdn.picsart.com/templates-cdn/ad7b4c00-64c6-4868-8e46-c1016a2f0931.mp4 |  |
-| `threadwork` | Threadwork | Paper, Clay & Craft | explainer |  |  |  |  | A satin-stitched moth beats its wings as a needle traces a golden border through a wreath. | https://pcdn.picsart.com/templates-cdn/6d777e05-bdc4-4f1a-b34b-d519c290c85b.mp4 |  |
+| `threadwork` | Threadwork | Paper, Clay & Craft | film | voice-over, captions | shots | shapes | last | A satin-stitched moth beats its wings as a needle traces a golden border through a wreath. | https://pcdn.picsart.com/templates-cdn/6d777e05-bdc4-4f1a-b34b-d519c290c85b.mp4 |  |
 | `split-flap` | Split-Flap | Screen & Broadcast | graphic |  |  |  |  | Mechanical flaps turn three illustrated postcards into a travel board with matching place names. | https://pcdn.picsart.com/templates-cdn/fe080b6c-eddb-4d5d-b3dc-7883257c07f5.mp4 |  |
-| `deep-glow` | Deep Glow | Explainers & Data | explainer |  |  |  |  | A jellyfish pulses through the dark as ribbons and points of light travel out from its bell. | https://pcdn.picsart.com/templates-cdn/9d8ddfb7-f612-4842-93eb-36fbbcd154f8.mp4 |  |
+| `deep-glow` | Deep Glow | Retro & Neon | film | voice-over, captions | shots | shapes | last | A jellyfish pulses through the dark as ribbons and points of light travel out from its bell. | https://pcdn.picsart.com/templates-cdn/9d8ddfb7-f612-4842-93eb-36fbbcd154f8.mp4 |  |
 | `pin-wall` | Pin Wall | Toy, 3D & Technical | explainer |  |  |  |  | A field of 12,638 metal pins lifts a volcanic island out of the sea in four pulses. | https://pcdn.picsart.com/templates-cdn/32adc1f3-9e27-43eb-bb32-6dcda1acd77a.mp4 |  |
-| `painted` | Painted | Toy, 3D & Technical | explainer |  |  |  |  | A warm breeze travels through poppies and wheat to a turning windmill in a painted landscape. | https://pcdn.picsart.com/templates-cdn/da78029e-39c1-4ad9-8c96-561d71e70b4b.mp4 |  |
+| `painted` | Painted | Paper, Clay & Craft | film | voice-over, captions | shots | shapes | last | A warm breeze travels through poppies and wheat to a turning windmill in a painted landscape. | https://pcdn.picsart.com/templates-cdn/da78029e-39c1-4ad9-8c96-561d71e70b4b.mp4 |  |
 | `marble-run` | Marble Run | Toy, 3D & Technical | explainer |  |  |  |  | Timed brass gates sort six glass marbles into three cups with live counters. | https://pcdn.picsart.com/templates-cdn/e843f181-af79-4e07-8e2f-7933324edad0.mp4 |  |
 | `circuit-city` | Circuit City | Toy, 3D & Technical | explainer |  |  |  |  | A moving pulse lights memory, processor cores and the output on a miniature circuit board. | https://pcdn.picsart.com/templates-cdn/bfb1781a-66a1-4b31-807b-ce705091ab5e.mp4 |  |
-| `voxel` | Voxel | Toy, 3D & Technical | explainer |  |  |  |  | Rain falls on a cutaway garden. Sunflowers bloom and a striped bee arrives. | https://pcdn.picsart.com/templates-cdn/0041ab64-50d1-485f-92fd-0dd3326cd837.mp4 |  |
+| `voxel` | Voxel | Toy, 3D & Technical | film | voice-over, captions | shots | shapes | last | Rain falls on a cutaway garden. Sunflowers bloom and a striped bee arrives. | https://pcdn.picsart.com/templates-cdn/0041ab64-50d1-485f-92fd-0dd3326cd837.mp4 |  |
 | `glass-pour` | Glass Pour | Toy, 3D & Technical | explainer |  |  |  |  | A stream fills a graduated glass over berry syrup, with ripples, bubbles and citrus. | https://pcdn.picsart.com/templates-cdn/37fc72e4-f1bf-4d0b-9838-d83bb6bb262b.mp4 |  |
-| `faceted-world` | Faceted World | Toy, 3D & Technical | explainer |  |  |  |  | A faceted landscape with a moving traveler, warm light and small signs of life. | https://pcdn.picsart.com/templates-cdn/d55ded09-ea91-4f01-98aa-294d1e082468.mp4 |  |
-| `inflated-pop` | Inflated Pop | Toy, 3D & Technical | graphic |  |  |  |  | Glossy inflated shapes flex in a wave under soft studio reflections. | https://pcdn.picsart.com/templates-cdn/9ca10e02-59e7-4c88-98b6-2488309b70cd.mp4 |  |
+| `faceted-world` | Faceted World | Toy, 3D & Technical | film | voice-over, captions | shots | shapes | last | A faceted landscape with a moving traveler, warm light and small signs of life. | https://pcdn.picsart.com/templates-cdn/d55ded09-ea91-4f01-98aa-294d1e082468.mp4 |  |
+| `inflated-pop` | Inflated Pop | Toy, 3D & Technical | film | voice-over, captions | shots | shapes | last | Glossy inflated shapes flex in a wave under soft studio reflections. | https://pcdn.picsart.com/templates-cdn/9ca10e02-59e7-4c88-98b6-2488309b70cd.mp4 |  |
 | `kinetic-model` | Kinetic Model | Toy, 3D & Technical | explainer |  |  |  |  | A painted tabletop mechanism with one driver, a moving link and a responsive dial. | https://pcdn.picsart.com/templates-cdn/e4ac13bc-97da-40f0-ae3c-c36b354fe737.mp4 |  |
-| `paper-kingdom` | Pop-Up Storybook | Paper, Clay & Craft | explainer |  |  |  |  | As one printed leaf turns, the castle folds against its front and a ship opens from its back. | https://pcdn.picsart.com/templates-cdn/db33b436-c5d7-47ba-a7f5-1c83274e4722.mp4 |  |
+| `paper-kingdom` | Pop-Up Storybook | Paper, Clay & Craft | film | voice-over, captions | shots | shapes | last | As one printed leaf turns, the castle folds against its front and a ship opens from its back. | https://pcdn.picsart.com/templates-cdn/db33b436-c5d7-47ba-a7f5-1c83274e4722.mp4 |  |
 | `blueprint-build` | Blueprint Build | Toy, 3D & Technical | explainer |  |  |  |  | A desk lamp rises off its working drawing, takes on colour and tilts at the hinge. | https://pcdn.picsart.com/templates-cdn/8b06c67d-c1a3-430e-b733-46e83dac7d38.mp4 |  |
 | `product-teardown` | Product Teardown | Toy, 3D & Technical | explainer |  |  |  |  | An orange camera opens along its lens axis, labels its parts and reassembles. | https://pcdn.picsart.com/templates-cdn/bb84fcf4-b22f-4916-be25-24ac105ccd4f.mp4 |  |
 | `pencil-sketch` | Pencil Sketch | Ink & Sketch | explainer |  |  |  |  | The marks of a working bicycle build from faint guides into graphite shading and a red frame. | https://pcdn.picsart.com/templates-cdn/a8418eb8-fd2e-41bd-b780-55076282472b.mp4 |  |
 | `dithered` | Dithered | Retro & Neon | explainer |  |  |  |  | A satellite banks past a ringed planet in a retro window with a changing signal meter. | https://pcdn.picsart.com/templates-cdn/43c5e521-ee5c-4a49-97d3-8aa2e84f9297.mp4 |  |
-| `ink-and-toon` | Ink and Toon | Pop & Print | explainer |  |  |  |  | A turquoise kettle pours into a smiling cup with splashes, ink outlines and halftone shadows. | https://pcdn.picsart.com/templates-cdn/6f2e44d5-7955-4c68-9755-bff203586090.mp4 |  |
+| `ink-and-toon` | Ink and Toon | Pop & Print | film | voice-over, captions | shots | shapes | last | A turquoise kettle pours into a smiling cup with splashes, ink outlines and halftone shadows. | https://pcdn.picsart.com/templates-cdn/6f2e44d5-7955-4c68-9755-bff203586090.mp4 |  |
 | `iris-bloom` | Iris bloom | Pop & Print | graphic |  |  |  |  | teal petals open around a photo or logo above a steady wordmark | https://pcdn.picsart.com/templates-cdn/c43ff466-63a5-4e16-96c8-9a73a516ae51.mp4 |  |
 | `bento-slide` | Bento slide | Screen & Broadcast | graphic |  |  |  |  | a wide panel slides over a pair of product photos or clips as the rows trade places | https://pcdn.picsart.com/templates-cdn/3e7bdb42-3571-4a59-881e-efc299097b9c.mp4 |  |
 | `station-flip` | Station flip | Retro & Neon | graphic |  |  |  |  | a travel shot pans above a departure board that flips one letter at a time | https://pcdn.picsart.com/templates-cdn/656a4f29-547c-4249-b609-330a381bf9df.mp4 |  |
@@ -217,9 +217,22 @@ The picker starts on `Recommended` and ends with `Other styles`. Filter by `use`
 or offering a text fallback. Use the same filter for all three.
 
 - `animated-story` offers the `film` rows.
-- `animate-design` offers `graphic` and `design` rows. The latter focus on the user's photos and clips.
-- `animated-explainer` offers `graphic` and `explainer` rows, plus the three film choices its style step names
-  (`stick-explainer`, `line-boil-sketch`, `one-line`).
+- `animate-design` offers `graphic` and `design` rows, plus the shared film style `inflated-pop`. Design rows focus on the user's photos and clips.
+- `animated-explainer` offers `graphic` and `explainer` rows, plus the twelve film choices its style step names
+  (`stick-explainer`, `line-boil-sketch`, `one-line`, `faceted-world`, `paper-kingdom`, `soft-clay`, `threadwork`,
+  `deep-glow`, `painted`, `voxel`, `inflated-pop`, `ink-and-toon`).
+
+A reusable setting, character performance or material transformation can carry an animated story.
+A product reveal, labelled study, announcement board or working diagram keeps its graphic treatment.
+The visual category describes the look, while `use` controls which picker offers it.
+
+Faceted World, Pop-Up Storybook, Soft Clay, Threadwork, Deep Glow, Painted, Voxel, Inflated Pop and Ink and Toon
+support stories and explainers. Their `film` rows make them available to Animated Story, and the explainer's
+film selections keep them available there too. Painted belongs with the handmade painting styles. Deep Glow
+belongs with luminous illustration under Retro & Neon. Pop & Print shares the Cartoon & Anime chip on the
+story board, where Ink and Toon is a comic performance.
+
+Inflated Pop also remains available for Animate Design.
 
 - **The table.** A cell holds the chip NAME a category takes on that use case's board; a blank cell means
   `Other styles`. Categories that share a chip name merge into one chip. This table is the one place the pairs live.
@@ -239,10 +252,10 @@ or offering a text fallback. Use the same filter for all three.
 | Anime & Manga | Cartoon & Anime |  |  |
 | Paper, Clay & Craft | Paper, Clay & Craft | Drawn & Handmade | Pop & Print |
 | Ink & Sketch | Ink & Sketch | Drawn & Handmade |  |
-| Pop & Print |  | Pop & Print | Pop & Print |
+| Pop & Print | Cartoon & Anime | Pop & Print | Pop & Print |
 | Retro & Neon |  | Retro & Neon | Retro & Neon |
 | Explainers & Data |  | Explainers & Data |  |
-| Toy, 3D & Technical |  | Toy, 3D & Technical | Toy, 3D & Technical |
+| Toy, 3D & Technical | Toy, 3D & Technical | Toy, 3D & Technical | Toy, 3D & Technical |
 | Screen & Broadcast |  | Screen & Broadcast | Screen & Broadcast |
 | Lookbooks |  |  | Lookbooks |
 | Travel & Albums |  |  | Travel & Albums |
@@ -250,10 +263,10 @@ or offering a text fallback. Use the same filter for all three.
 | Photo Effects |  |  | Photo Effects |
 | Video Collage |  |  | Video Collage |
 
-Boards today include all choices, including the explainer's three film styles.
+Boards today include all choices, including the explainer's twelve shared film styles and the design board's shared Inflated Pop style.
 
-- The story board (48 rows) has Cartoon & Anime 24, Paper, Clay & Craft 12, Ink & Sketch 6 and Other styles 6.
-- The explainer board (100 rows) has Pop & Print 22, Toy, 3D & Technical 19, Explainers & Data 16, Drawn & Handmade 16, Screen & Broadcast 14, Retro & Neon 13 and no Other styles.
+- The story board (57 rows) has Cartoon & Anime 25, Paper, Clay & Craft 16, Ink & Sketch 6, Toy, 3D & Technical 7 and Other styles 3.
+- The explainer board (100 rows) has Pop & Print 22, Toy, 3D & Technical 18, Explainers & Data 15, Drawn & Handmade 17, Screen & Broadcast 14, Retro & Neon 14 and no Other styles.
 - The design board (83 rows) has Pop & Print 22, Screen & Broadcast 11, Retro & Neon 10, Travel & Albums 9, Shop & Promo 8, Photo Effects 8, Toy, 3D & Technical 6, Lookbooks 5, Video Collage 4 and no Other styles.
 
 Offer a new style only after checking its rendered preview.

@@ -141,8 +141,8 @@ A reply it cannot read is asked again in the next round, once; a second one is n
 
 A cold watch is three calls a piece and three at the end: 3 × pieces + 3, so 36 calls for a
 30-second draft (`cold_watch.py`'s `packets` are the pieces; on paper, its rows). Before the
-transcript and round 1, quote the transcript of a rendered draft (credits per started minute) and, with
-`picsart_preflight`, the viewer calls, each model they use. The watch runs without asking only
+transcript and round 1, quote the transcript of a rendered draft (credits per started minute) as
+picsart-video-rules's SPEND says, and, with `picsart_preflight`, the viewer calls, each model they use. The watch runs without asking only
 when the preflight shows an explicit price of 0 credits for every planned call. Every other
 answer is a price to ask about, a null or missing price included: no price means the price is
 unknown, never that the call is free. Say calls × price, or "price unavailable, about N calls" with

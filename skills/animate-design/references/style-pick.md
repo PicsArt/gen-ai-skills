@@ -17,7 +17,7 @@ Keep the style of an existing edit when adding motion inside it.
 ## The board
 
 Open `picsart_scene_picker` with `source: { catalog: "motion-design-styles", order, recommended }` and
-`selection: "one"`. Use only `graphic` and `design` rows from the style index, including 3D styles. Rank 4 to 6 fits for the brief and give them in `recommended` and `order`. Your top-ranked one is
+`selection: "one"`. Use the `graphic` and `design` rows from the style index, including 3D styles, plus the shared film style `inflated-pop`. Rank 4 to 6 fits for the brief and give them in `recommended` and `order`. Your top-ranked one is
 the default on a skip. Use these examples to start ranking.
 
 - an ad or promo — `kinetic-type`, `studio-reel`, `memphis-pop`, `device-mockup`, `sunlit-still-life`, `race-lanes`
@@ -56,7 +56,7 @@ Read `scene_picker_feedback` on the next turn.
 
 ## After the pick
 
-Before planning concepts, match the selected label to a `graphic` or `design` row in visual-styles'
+Before planning concepts, match the selected label to a `graphic` or `design` row, or the shared film row `inflated-pop`, in visual-styles'
 `references/style-index.md`. On a skip use the assumed row. Read only its `references/<id>.md` recipe.
 Check the references for that row only, including when the user picked from a text list.
 
