@@ -224,8 +224,9 @@ All of these are free. Answer in a few lines; never paste a whole list or table.
 - **Their Drive:** `picsart_drive_list` with no `folderUid` lists the top level. To open a folder,
   read its `uid` from `folders` in that result and pass it as `folderUid`, with `type` to keep one
   kind of file: `folderUid` takes a uid, never a folder name.
-- **A file they name:** `picsart_drive_find` finds it and shows nothing; open the Drive browser
-  (`picsart_drive_list`) only when they ask to browse.
+- **A file or folder they name:** `picsart_drive_find` finds it and shows nothing, and reads what
+  a folder holds with its `uid` as `folderUid`; open the Drive browser (`picsart_drive_list`) only
+  when they ask to browse.
 
 ## When a call fails
 
