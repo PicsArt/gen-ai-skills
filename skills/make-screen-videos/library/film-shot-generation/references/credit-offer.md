@@ -136,7 +136,7 @@ When the upscale is not at least about 30% cheaper, offer full quality alone.
 
 ## When the balance is short
 
-Only when the balance is known: the user asked for it, or a call was refused for credits. Two cases, two different lines. In both, the choice that fits and still leaves room for one redo
+Only when the balance is known: the user said it or asked for it, or a call was refused for credits. Two cases, two different lines. In both, the choice that fits and still leaves room for one redo
 goes first; the default is still named with its price.
 
 - **Under 150 credits** (whether or not the project fits): open with "I see you're running low, so
