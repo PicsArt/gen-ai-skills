@@ -19,7 +19,10 @@ with an audio track (`hasAudio` from `picsart_media_probe`) and say which in one
 ## The transcript
 
 1. **Probe before you transcribe.** Check `hasAudio` from `picsart_media_probe` first, and
-   skip only when it reports `hasAudio: false`, as the footage-analysis skill says.
+   skip only when it reports `hasAudio: false`, as the footage-analysis skill says. Do this before
+   any price question: with no sound in any clip, ask for no credits, say the video has no sound
+   and offer captions written by hand, which are free. When only some clips have sound, quote and
+   transcribe just those.
 2. Transcribe with `picsart_media_transcribe`:
    - generated voice-over: **each generated voice line**; for a generated presenter take,
      transcribe the take whose audio actually plays, so captions follow that take's timing.
