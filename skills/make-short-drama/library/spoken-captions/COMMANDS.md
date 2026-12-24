@@ -127,3 +127,117 @@ Start from this preset: word-timed captions on the user's own video in the `molt
 Dust captions: words gather out of blown sand and scatter on the wind. The user gives: [your video and the language]
 
 Start from this preset: word-timed captions on the user's own video in the `dust` caption look (Dust), taken as asked with no look picker, marked from how each line was said: ask for the video first, then the language, and show a caption preview so the wording and timing can be checked before the final export.
+
+## /captions-animated
+
+Animated captions: spoken words lit up as you say them, 8 styles. The user gives: [your video, the style and the language]
+
+Start from this preset: captions on the user's own video in an Animated caption style ("Caption styles", group `animated`), taken as asked when they name one, else ask which of the group's: ask for the video first, then the style and the language, and show a caption preview so the wording and timing can be checked before the final export.
+
+## /captions-creator
+
+Creator captions: big outlined creator capitals, 4 styles. The user gives: [your video, the style and the language]
+
+Start from this preset: captions on the user's own video in a Creator caption style ("Caption styles", group `creator`), taken as asked when they name one, else ask which of the group's: ask for the video first, then the style and the language, and show a caption preview so the wording and timing can be checked before the final export.
+
+## /captions-podcast
+
+Podcast captions: calm, warm lines for talk, 5 styles. The user gives: [your video, the style and the language]
+
+Start from this preset: captions on the user's own video in a Podcast caption style ("Caption styles", group `podcast`), taken as asked when they name one, else ask which of the group's: ask for the video first, then the style and the language, and show a caption preview so the wording and timing can be checked before the final export.
+
+## /captions-cinematic
+
+Cinematic captions: film-title gold, ivory and noir, 6 styles. The user gives: [your video, the style and the language]
+
+Start from this preset: captions on the user's own video in a Cinematic caption style ("Caption styles", group `cinematic`), taken as asked when they name one, else ask which of the group's: ask for the video first, then the style and the language, and show a caption preview so the wording and timing can be checked before the final export.
+
+## /captions-meme
+
+Meme captions: comic and cartoon capitals, 7 styles. The user gives: [your video, the style and the language]
+
+Start from this preset: captions on the user's own video in a Meme caption style ("Caption styles", group `meme`), taken as asked when they name one, else ask which of the group's: ask for the video first, then the style and the language, and show a caption preview so the wording and timing can be checked before the final export.
+
+## /captions-luxury
+
+Luxury captions: gold, pearl and platinum lettering, 6 styles. The user gives: [your video, the style and the language]
+
+Start from this preset: captions on the user's own video in a Luxury caption style ("Caption styles", group `luxury`), taken as asked when they name one, else ask which of the group's: ask for the video first, then the style and the language, and show a caption preview so the wording and timing can be checked before the final export.
+
+## /captions-saas
+
+SaaS captions: clean, plain product-video text, 4 styles. The user gives: [your video, the style and the language]
+
+Start from this preset: captions on the user's own video in a SaaS caption style ("Caption styles", group `saas`), taken as asked when they name one, else ask which of the group's: ask for the video first, then the style and the language, and show a caption preview so the wording and timing can be checked before the final export.
+
+## /captions-educational
+
+Educational captions: clear, friendly lesson text, 5 styles. The user gives: [your video, the style and the language]
+
+Start from this preset: captions on the user's own video in an Educational caption style ("Caption styles", group `educational`), taken as asked when they name one, else ask which of the group's: ask for the video first, then the style and the language, and show a caption preview so the wording and timing can be checked before the final export.
+
+## /captions-gaming
+
+Gaming captions: glowing arcade capitals, 5 styles. The user gives: [your video, the style and the language]
+
+Start from this preset: captions on the user's own video in a Gaming caption style ("Caption styles", group `gaming`), taken as asked when they name one, else ask which of the group's: ask for the video first, then the style and the language, and show a caption preview so the wording and timing can be checked before the final export.
+
+## /captions-fashion
+
+Fashion captions: chrome, champagne and blush lettering, 6 styles. The user gives: [your video, the style and the language]
+
+Start from this preset: captions on the user's own video in a Fashion caption style ("Caption styles", group `fashion`), taken as asked when they name one, else ask which of the group's: ask for the video first, then the style and the language, and show a caption preview so the wording and timing can be checked before the final export.
+
+## /captions-fitness
+
+Fitness captions: heavy gym-poster capitals, 4 styles. The user gives: [your video, the style and the language]
+
+Start from this preset: captions on the user's own video in a Fitness caption style ("Caption styles", group `fitness`), taken as asked when they name one, else ask which of the group's: ask for the video first, then the style and the language, and show a caption preview so the wording and timing can be checked before the final export.
+
+## /captions-documentary
+
+Documentary captions: field-note and archive lettering, 5 styles. The user gives: [your video, the style and the language]
+
+Start from this preset: captions on the user's own video in a Documentary caption style ("Caption styles", group `documentary`), taken as asked when they name one, else ask which of the group's: ask for the video first, then the style and the language, and show a caption preview so the wording and timing can be checked before the final export.
+
+## /captions-experimental
+
+Experimental captions: glitch, acid and vapor colours, 7 styles. The user gives: [your video, the style and the language]
+
+Start from this preset: captions on the user's own video in an Experimental caption style ("Caption styles", group `experimental`), taken as asked when they name one, else ask which of the group's: ask for the video first, then the style and the language, and show a caption preview so the wording and timing can be checked before the final export.
+
+## /captions-handwritten
+
+Handwritten captions: crayon, pen and marker writing, 6 styles. The user gives: [your video, the style and the language]
+
+Start from this preset: captions on the user's own video in a Handwritten caption style ("Caption styles", group `handwritten`), taken as asked when they name one, else ask which of the group's: ask for the video first, then the style and the language, and show a caption preview so the wording and timing can be checked before the final export.
+
+## /captions-retro
+
+Retro captions: 80s neon, typewriter and vintage posters, 8 styles. The user gives: [your video, the style and the language]
+
+Start from this preset: captions on the user's own video in a Retro caption style ("Caption styles", group `retro`), taken as asked when they name one, else ask which of the group's: ask for the video first, then the style and the language, and show a caption preview so the wording and timing can be checked before the final export.
+
+## /captions-neon-signs
+
+Neon captions: glowing neon-sign capitals, 5 styles. The user gives: [your video, the style and the language]
+
+Start from this preset: captions on the user's own video in a Neon caption style ("Caption styles", group `neon`), taken as asked when they name one, else ask which of the group's: ask for the video first, then the style and the language, and show a caption preview so the wording and timing can be checked before the final export.
+
+## /captions-minimal
+
+Minimal captions: quiet white text, little else, 6 styles. The user gives: [your video, the style and the language]
+
+Start from this preset: captions on the user's own video in a Minimal caption style ("Caption styles", group `minimal`), taken as asked when they name one, else ask which of the group's: ask for the video first, then the style and the language, and show a caption preview so the wording and timing can be checked before the final export.
+
+## /captions-bold
+
+Bold captions: the tallest, loudest capitals, 5 styles. The user gives: [your video, the style and the language]
+
+Start from this preset: captions on the user's own video in a Bold caption style ("Caption styles", group `bold`), taken as asked when they name one, else ask which of the group's: ask for the video first, then the style and the language, and show a caption preview so the wording and timing can be checked before the final export.
+
+## /captions-vlog
+
+Vlog captions: journal, felt-tip and doodle writing, 7 styles. The user gives: [your video, the style and the language]
+
+Start from this preset: captions on the user's own video in a Vlog caption style ("Caption styles", group `vlog`), taken as asked when they name one, else ask which of the group's: ask for the video first, then the style and the language, and show a caption preview so the wording and timing can be checked before the final export.
