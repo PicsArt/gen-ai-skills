@@ -12,7 +12,9 @@ only guides them.
 The effects job keeps no project record: it runs intake, build, check, review and deliver in one go,
 and delivers the draft the user approved.
 
-1. **Intake.** Probe the video and transcribe any speech, as the footage-analysis skill says: for a
+1. **Intake.** Probe the video, and transcribe its speech only when an effect's place or text depends
+   on the words, or it must avoid speech, as slow motion does, since that charges credits, as the
+   footage-analysis skill says: for a
    delivered reel's scene, its rendered export, while the build uses the scene. A video on this
    computer goes up as a proxy, as the edit-on-your-computer skill says, and only on the user's yes
    its full-resolution copy, swapped in for the export as that skill's export says; never a conform,
