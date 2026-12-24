@@ -70,7 +70,7 @@ Read these before you need them:
 | Footage to cut together | Not this use case. Say it is not built yet here |
 | A story the user wants as a film or a movie: scenes, people who recur, dialogue | This use case, from stage 1 |
 | A film or a movie: what the user asks for is itself one, short or long, with or without a story yet | This use case, from stage 1: `picsart_film_setup` is its first call, never a look question in chat |
-| A film already under way (a project record) | Resume: read the record, say where the film stands, continue at its stage. A record with `mode: "ad"` resumes in make-scripted-video |
+| A film already under way (a project record, or a film the user names that this chat did not make) | Resume as Continuing a film says: read the record first, say where the film stands, continue at its stage. A record with `mode: "ad"` resumes in make-scripted-video |
 | An ad (a "video ad", promo or commercial), or a short video that tells a story or follows a script and that the user does not call a film or a movie, whatever its genre or style. A movie trailer, a movie character or a film style asks for a trailer, a character or a style, not a film | Not this use case: start make-scripted-video. The look console (`picsart_film_setup`) is only for a film or a movie |
 
 **Pace** as picsart-video-rules says. In express pace the user comes in only for the
@@ -92,17 +92,72 @@ Talk and ask as picsart-video-rules says. Here that means:
 
 ## The project record
 
-The film's state is one record, and it outranks your memory of it. Where the host gives you
-files, keep it as `film.json` in the working folder; otherwise keep it in the conversation and
-give it to the user once, at the end of a working session, to paste back next time. Never print it
-mid-flow. Update it whole at every milestone: a gate passed, an asset locked, a batch dispatched or
-landed, a review round, picture lock, the export. Its shape and the migration of older ten-stage records are in `references/project-record.md`.
+The film's state is one record, and it outranks your memory of it. Update it whole at every
+milestone: a gate passed, an asset locked, a batch dispatched or landed, a review round, picture
+lock, the export. Never print it mid-flow. Its shape and the migration of older ten-stage records are in
+`references/project-record.md`. Before the project folder exists (stages 1 to 4), where the host gives you no files,
+give the record to the user once, when a working session ends, to bring to the next chat; after the first Drive save, never.
+
+**The record is kept in the film's own Drive project**, on every host, from the moment the project
+folder exists (stage 5), so a chat that ends takes nothing with it. Save it with
+`picsart_drive_upload`: `scene` a one-layer scene document whose root `metadata.film` is the whole
+record, as `references/project-record.md` shows, `name: "film.json"`, `folderUid` the project
+folder. The save draws nothing and costs nothing. Save it again, whole, at each of these:
+
+- the project folder and its scene folders made, with the look, the story, the model and the shot list;
+- the cast, places and props locked;
+- a batch dispatched: before anything else in that turn, so its job handles outlive the chat;
+- the takes landed and filed, each run with the file it was filed as and every scene it covers;
+- the cut opened, and every change to it after (a review reply, the finish re-assembly, the colour, the music), with the cut saved again first (7);
+- the export.
+
+Each save is a new `film.json`; the newest is the record and the older ones stay where they are. Right before a save, read the folder's newest `film.json` again: one this chat neither read nor wrote is another chat's and is now the record, so write into it every change this chat has not yet saved to Drive, and save that.
+Every URL in the record is one a Drive save returned, so the record's save copies nothing: file a
+picture or a take first, then write the `url` that save gave. A save that fails gets one retry;
+then say in one line that the film's state is not saved yet, and save at the next milestone. Where
+the host gives you files, `film.json` in the working folder is a working copy of the same record,
+written at the same moments with the same `revision`. On resume read both, the working copy only when its `film` and
+`drive.project` are this film's: the higher `revision` is the record, whichever chat or app wrote it, with every `spend[]`
+entry and job handle only the other copy holds carried into it. Then each copy that differs from that record is rewritten: Drive as the next revision, and never when it already holds it.
 
 Beside the facts it keeps the **brief**: the logline, the world in three sentences, the people as
 people, and the standing decisions with their reasons ("hard cuts only: the film is about
 abruptness"). On resume, read it before saying where things stand. With no record at hand, take
 what the user says about the film as its state and carry on; ask for the record only when the step
 needs a fact they have not given.
+
+### Continuing a film
+
+A chat that did not make the film ("continue my film the-old-kite") knows nothing about it. Read its state before you say a word about progress, and spend nothing on the way:
+
+1. **Find the project silently.** `picsart_drive_find` with the film's name as `query`: its `folders`
+   names the project under "Picsart Plugin". Read that folder with `folderUid`. Every lookup here is
+   `picsart_drive_find`, which shows the user nothing; open the Drive browser or the Assets panel
+   only when the user asks to browse.
+2. **Read the record.** The Drive copy is read on every host, a working folder's `film.json` or
+   not: the film may have moved on in another chat or app. The first `film.json` that listing names is the newest. Read it with
+   `picsart_scene_inspect`: `scene` its `url`, `mode: "read"`, `path: "metadata/film"`. When that
+   answer is refused as too large, read it a part at a time: `metadata/film/runs`, then `scenes`,
+   `assets`, `spend`, `cut`, and the rest.
+3. **Say where the film stands from the record, never from the folders.** A scene is shot when every
+   run whose `scenes` lists it has a take, wherever that take's file is filed: a run that covers two
+   scenes is one file, in the folder of the scene it starts in, and the other scene's folder stays
+   empty. The cut exists when `cut.sceneUrl` is set; open that document, never a new assembly. A
+   job in `spend[]` with no take yet is followed on its handle with `picsart_job_status` until it
+   ends, as film-shot-generation says, then filed; it is never bought again.
+4. **Continue at the record's stage**, loading that stage's skills.
+
+**A film with no `film.json`** was made before the record was kept in Drive, or its save failed. Folders then say where files are, never what is done:
+
+- Read `Shots`, each scene folder and `Exports` with `picsart_drive_find`, and the cast with
+  `picsart_asset_list`. Probe each take with `picsart_media_probe` for its length.
+- Report what exists: each take with its seconds and its folder, the cast, any `cut.json` or export.
+- **An empty scene folder is never a scene still to shoot**: its scene may be inside a take filed
+  elsewhere. A take's length does not say which scenes it holds either. Say that this is not recorded.
+- ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) once which it is, the answers being what the files suggest: "The film is shot: open
+  the cut", "Scene 2 is still to shoot", "Let me look at the takes first". Never quote, offer or
+  buy a generation for a scene on the strength of an empty folder.
+- Write a record from what the user confirms and save it as above, so the next chat reads it.
 
 ## Gates
 
@@ -224,7 +279,7 @@ with one long shot or buy a bridge for every boundary.
 
 **The project folder first**, before anything is generated. `picsart_drive_create_folder` with
 `path: "Picsart Plugin/<film-slug>"` and
-`children: ["Library", "Assets", "Shots", "Exports"]`. Keep every uid it returns in the record.
+`children: ["Library", "Assets", "Shots", "Exports"]`. Keep every uid it returns in the record, saved there once the scene folders exist.
 Say it once, plainly: "Created Picsart Plugin/the-garage in your Picsart Drive, with Library,
 Assets, Shots and Exports inside. Everything this film makes is filed there." Never say it again,
 and never list the whole Drive: no `list` without a `folderUid`. Pass the right `folderUid` on
@@ -361,7 +416,8 @@ scheme gets one short ASK (with the question tool `references/HOST.md` puts firs
 2. **Shoot every run as a draft, in one batch**, as film-shot-generation says: the model's draft
    setting or its lowest resolution, and no test run first. Every independent run is compiled,
    verified and sent together, one call per run: one quote for the batch with the finish priced
-   beside it as an estimate, one yes, one monitor. The yes buys the drafts only. A run that waits for an earlier take (its frames
+   beside it as an estimate, one yes, one monitor. The yes buys the drafts only. Save the record
+   with every job handle as soon as the batch is out, and again when the takes are filed. A run that waits for an earlier take (its frames
    are the references) is its own SPEND once that take lands and passes your check.
 3. **No film so far.** While takes run, never assemble, cut, open or show the film so far: a landed
    take waits for the others. As each take lands, find its actual cuts and judge it as
@@ -375,7 +431,8 @@ scheme gets one short ASK (with the question tool `references/HOST.md` puts firs
    script by a tool.
 
 Shooting is done when every take has landed and passed your check, with its actual cuts, prompt,
-quote and handle in the record. No take is accepted yet.
+quote and handle in the record, and beside them the file it was filed as and every scene it
+covers (`runs[].file`, `runs[].scenes`). No take is accepted yet.
 
 ## 7. The cut
 
@@ -393,6 +450,12 @@ like the takes: a yes to a run is not a yes to its repair. A note on a seam is n
 join repair diagnoses first. A bridge between two runs is its own SPEND too, reviewed as
 film-cutting's join repair says. Apply what the user points at, re-cut once and open it again, until
 they call it final. After that, change no picture unless they ask.
+
+**The cut is kept in Drive too.** When the cut is first opened, and after every change to it, in
+finishing (8) too, save its document with `picsart_drive_upload`: `scene` the cut's URL (the editor reply's
+`documentUrl` once there is one), `name: "cut.json"`, `folderUid` the Exports folder. Its clips are
+the takes' Drive URLs, so nothing is copied. Write the `url` that save returns to the record's
+`cut.sceneUrl`, with `cut.final`, and save the record. A new chat opens the cut from there.
 
 ## 8. Finishing
 

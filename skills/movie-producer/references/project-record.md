@@ -6,6 +6,7 @@ remembered: "locked" is true when the asset's row says so, not when you recall s
 ## Contents
 
 - The record (below)
+- Where the record is kept
 - Why the awkward fields
 - Resuming older films
 
@@ -13,6 +14,7 @@ remembered: "locked" is true when the asset's row says so, not when you recall s
 {
   "film": "the-garage",
   "workflowVersion": 2,
+  "revision": 7,
   "stage": 6,
   "brief": {
     "logline": "Two brothers split over a garage neither can afford to lose.",
@@ -70,6 +72,7 @@ remembered: "locked" is true when the asset's row says so, not when you recall s
       "refs": ["<url>", "<url>"], "refRoles": ["START FRAME", "IDENTITY @cal"],
       "promptVersion": "v3", "promptToken": "<from the compiler>",
       "takes": [{ "job": { "workflow": "…", "id": "…" }, "url": "<url>", "verdict": "accepted" }],
+      "file": { "uid": "<Drive uid>", "name": "1A-1B.mp4", "folder": "sc01" },
       "pieces": [{ "url": "<url>", "from": 0, "to": 28, "call": "run" }] }
   ],
   "spend": [{ "what": "r1 take 1", "quoted": 0, "yes": true, "job": { "workflow": "…", "id": "…" } }],
@@ -81,10 +84,38 @@ remembered: "locked" is true when the asset's row says so, not when you recall s
   "mode": "film",
   "animaticChoice": null,
   "requestedPreview": null,
-  "cut": { "scene": "<the last scene document the user approved>", "final": false },
+  "cut": { "sceneUrl": "<the url the save of cut.json returned>", "final": false },
   "disclosure": null
 }
 ```
+
+## Where the record is kept
+
+In the film's Drive project, as the newest `film.json` in the project folder. Drive keeps a scene
+document, so the record rides in one: a one-layer scene whose root `metadata.film` is the record.
+
+```json
+{
+  "version": "1.0",
+  "composition": { "width": 16, "height": 16, "fps": 1, "duration": 1 },
+  "layers": [{ "id": "record", "start": 0, "duration": 1, "content": { "kind": "color", "color": "#000000ff" } }],
+  "metadata": { "film": { "film": "the-garage", "revision": 7, "stage": 6 } }
+}
+```
+
+- Save it with `picsart_drive_upload`: `scene` this document, `name: "film.json"`, `folderUid` the
+  project folder (`drive.project`). Add 1 to `revision` on every save.
+- Right before every save, read the project folder's newest `film.json` again with `picsart_drive_find`. One this
+  chat neither read nor wrote was saved by another chat meanwhile, and it is now the record: read it, write into it
+  every change this chat has not yet saved to Drive (this milestone's, and any earlier one whose save failed), and
+  save that as the revision one above it. What the other chat saved (a paid
+  job, an approved cut) is then never dropped.
+- Read it with `picsart_scene_inspect`: `scene` the file's `url` from `picsart_drive_find`,
+  `mode: "read"`, `path: "metadata/film"`, or one part of it (`metadata/film/runs`) when the whole is
+  refused as too large. This document is never opened in the editor, exported or shown.
+- Every URL in it is one a Drive save returned. A URL that is not filed yet stays out until its
+  file is saved: the record's own save would otherwise copy that file into the project folder.
+- The cut is its own document, `cut.json` in Exports, named by `cut.sceneUrl`.
 
 ## Why the awkward fields
 
@@ -115,6 +146,19 @@ remembered: "locked" is true when the asset's row says so, not when you recall s
   explicit user split. A prior grouping alone is not proof that the model capacity was used. `cutTimes` are the plan; `cutTimesActual` are
   where the take really cut: a check, never an edit point. `refs` are the ordered `imageUrls`,
   `refRoles` what the prompt called each one, and each shot's `refs` are indices into them.
+- `runs[].scenes` lists **every** scene the run covers, and `runs[].file` the Drive file its take
+  was filed as: its uid, its name and the scene whose folder holds it (the one the run starts in).
+  This pair, never a folder's contents, says which scenes are shot: the folder of a run's second
+  scene stays empty.
+- `cut.sceneUrl` is the cut as last saved to Drive; `cut.final` turns true on the user's word.
+- `revision` counts the saves to Drive; among several `film.json`, the highest is the record. A
+  working folder's copy carries the same number, and counts only when its `film` and `drive.project`
+  are the film's own: when it and the Drive copy differ, the higher one is the record and the other is brought up to it.
+  Two chats can save from the same revision, so first carry over every `spend[]` entry and job handle that only the
+  lower copy holds: a paid job is never lost to a higher number. Then each copy that
+  differs from the settled record is rewritten. Drive is saved, as the next revision, when the working copy was newer
+  (a save that failed earlier) or something was carried over, and never when it already holds the settled record: a
+  resume that adds nothing uploads nothing, so it cannot put an older state on top.
 - `pieces[]` are the files a run's picture comes from: the take, then any edit or extend that
   replaced or added seconds. A shot's `trim` is in its piece's seconds.
 - `trimSource` is `user` or absent. Nothing automatic writes a trim.

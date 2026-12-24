@@ -68,6 +68,10 @@ the clip in its scene's `clips`, or every scene's seconds as the new cut has the
 **Sound.** Dialogue and ambience or music on **separate audio layers**, so a J or L cut is possible
 and a bed can carry across picture cuts. A bed does not repair a changed or invented line.
 
+**The film's project.** A film with a project folder names it in the cut: patch the document's root
+`metadata.projectUid` with the project folder's own uid, never a subfolder's, when the cut is first built.
+The editor's Assets then opens on this film. A cut of no project carries none.
+
 **Seams.** A hard cut, within a scene and between scenes. A transition only when the user asks for
 one, never to hide a discontinuity, and chosen as scene-building-basics says.
 
