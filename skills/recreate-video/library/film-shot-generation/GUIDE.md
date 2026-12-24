@@ -239,6 +239,11 @@ prompt.
 - **Where Shots has a folder per scene, every take ends in its scene's folder**: upload it there, named for
   its shots (`1A-1B.mp4`, a later take `1A-1B take 2.mp4`). Any take already saved into Shots, a draft or a
   finished one, is moved there with `picsart_drive_move`, never uploaded again. A run that spans two scenes goes to the one it starts in.
+- **A take that covers several scenes says so.** One file holds them all and is filed once, never copied into the
+  other scenes' folders: a copy would count as a second take. Name it for its first and last shot, so both scene
+  numbers show (`1A-2B.mp4` holds scenes 1 and 2). A take that was saved under another name keeps that name. Either
+  way the use case's record lists every scene the run covers beside the file it was filed as, and that record,
+  never a scene folder that is empty, says whether a scene is shot.
 - A job still running at the end of a turn: say what is running and that you will pick it up. A
   batch that lands is checked and judged in that turn (`references/takes.md`); the user reviews the
   takes inside the cut, when the use case says.

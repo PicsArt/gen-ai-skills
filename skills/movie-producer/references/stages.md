@@ -73,6 +73,7 @@ board and never shown as text.
 **Goal:** every person and prop approved as a picture and locked; every place has approved location references.
 
 - [ ] The project folder exists and its uids are in the record.
+- [ ] The record is saved as `film.json` in the project folder, and saved again with the locked assets.
 - [ ] Every generated picture was compiled, verified, quoted and bought on a yes.
 - [ ] Every picture was looked at before anything used it.
 - [ ] Every generated person and prop passed your check, with no approval board, and its
@@ -119,6 +120,8 @@ Traps.
 - [ ] Every take that landed had the cuts it actually made checked; the film so far was never
       assembled or shown while takes ran.
 - [ ] Every run has one prompt version and your check's notes logged.
+- [ ] The record was saved to the project folder when the batch went out, with every job handle, and
+      again when the takes were filed: each run lists every scene it covers and the file it was filed as.
 
 Common mistakes: dispatching on the forecast; a test run first; the first batch at the finish
 settings; a review per take. The shooting
@@ -134,6 +137,7 @@ traps are film-shot-generation'.
 - [ ] The user reviewed the whole cut and called it final; that accepted every take in it, and
       every shot is `final`.
 - [ ] Every trim the user made is recorded as theirs.
+- [ ] The cut is saved as `cut.json` in Exports, its `url` is the record's `cut.sceneUrl`, and the record is saved.
 
 Common mistakes: cutting or showing the film before the last take lands;
 buying footage for a seam before the pair was diagnosed; a separate review per clip.
@@ -147,6 +151,7 @@ buying footage for a seam before the pair was diagnosed; a separate review per c
       each draft's `finalizeDraft` handle where it had one, otherwise an upscale or a fresh roll called
       so) and re-assembled at the finish size with the user's trims, or the drafts kept at the user's word.
 - [ ] Neighbouring shots match within each scene; the chosen look is applied.
+- [ ] After each change here the cut was saved again as `cut.json`, and the record's `cut.sceneUrl` names that save.
 - [ ] Music was offered once, after the cut was final, and the answer recorded; a bed was
       reviewed under the dialogue before it stayed.
 
@@ -161,4 +166,5 @@ film-finishing's, and the music traps background-music's.
 - [ ] The final cut exported once; saved to Drive only if the result carried a `driveUid`.
 - [ ] Any further master was confirmed with one ASK before the first was exported.
 - [ ] The disclosure text given to the user and recorded: every model used, per stage.
-- [ ] The record holds the final prompts, the asset rows, the shot list, the cut and every take.
+- [ ] The record holds the final prompts, the asset rows, the shot list, the cut and every take, and
+      its last save to the project folder is this one.
