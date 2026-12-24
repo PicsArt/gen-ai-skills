@@ -1,0 +1,21 @@
+{
+  "animated": ["Spotlight", "Read Along", "Build Up", "Soft Pill", "Margin Note", "Afterglow", "Punch", "Transcript"],
+  "bold": ["Money Talks", "Lime Lightout", "Cash Flow", "Red Alert", "Tall Shout"],
+  "cinematic": ["Golden Hour", "Festival Ivory", "Criterion Lines", "Nightfall Noir", "Opening Credit", "Midnight Serif"],
+  "creator": ["Creator Pop", "Viral Hook", "Underline Hook", "Fat Cartoon"],
+  "documentary": ["Field Notes", "Broadcast Lower", "Archive Reel", "Interview Quiet", "Expedition Mark"],
+  "educational": ["Friendly Tutor", "Lecture Notes", "Chalkboard Clear", "Explainer Clean", "Workshop Walkthrough"],
+  "experimental": ["Glitch Static", "Sunset Melt", "Acid Bounce", "Neon Circuit", "Vapor Grid", "Ink Shock", "Tape Skip"],
+  "fashion": ["Chrome Runway", "Champagne Editorial", "Rose Blush Maison", "Amber Couturier", "Blush Vows", "Soft Script Soiree"],
+  "fitness": ["No Excuses", "Beast Mode", "Gym Bro Shout", "Sweat Equity"],
+  "gaming": ["Acid Arcade", "Magenta Overdrive", "Hot Pink Frag", "Respawn Blue", "Victory Royale"],
+  "handwritten": ["Crayon Diary", "Love Letter", "Midnight Journal", "Thank You Note", "Morning Pages", "Scrapbook Marker"],
+  "luxury": ["Gold Foil Couture", "Pearl Atelier", "Bronze Heritage", "Noir Decadence", "Platinum Gala", "Ivory Monogram"],
+  "meme": ["Comic Pow", "Impact Classic", "Saturday Cartoon", "Yellow Zinger", "Kapow Gradient", "Bubblegum Bounce", "Retro Toon"],
+  "minimal": ["Linear Whisper", "Notion Note", "Quiet Light", "Indigo Minimal", "Calm Caps", "Classic"],
+  "neon": ["Neon Noir", "Cyber Pulse", "Violet Glitch", "Laser Grid", "Ghost Signal"],
+  "podcast": ["Studio Confidant", "Fireside Talk", "Deep Dive", "Quiet Interview", "Late Night Mic"],
+  "retro": ["Miami Outrun", "Neon Arcade", "Sunset Boulevard", "Typewriter Memoir", "Chrome Dream", "Groovy Tangerine", "Vintage Poster", "Retro Malt Shop"],
+  "saas": ["Soft Keynote", "Studio Cyan", "Platform Clean", "Dashboard Mute"],
+  "vlog": ["Morning Mono", "Evening Journal", "Sunday Coffee", "Felt Tip Friday", "Polaroid Caption", "Doodle Day", "Golden Hour Notes"]
+}

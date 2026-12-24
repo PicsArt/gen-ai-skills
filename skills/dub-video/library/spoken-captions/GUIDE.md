@@ -3,7 +3,7 @@ name: spoken-captions
 description: Put spoken words on screen from the transcript - word-timed captions on the user's own talking footage, and on a cut reel, captions per clip and a few highlight phrases timed to the words they call out, placed with scripts/reel_text.py. Use when a video is watched muted and its speech must be read, or when a short's key lines should land on screen. Commands /captions-*.
 ---
 
-**Short commands.** When the first word of the user's message is exactly `/captions`, `/captions-directors-cut`, `/captions-pop`, `/captions-depth`, `/captions-tape-97`, `/captions-neon`, `/captions-red-pen`, `/captions-comic`, `/captions-silent-film`, `/captions-label-maker`, `/captions-ink`, `/captions-board`, `/captions-editorial`, `/captions-breath`, `/captions-orbit`, `/captions-swiss-stack`, `/captions-decode`, `/captions-ransom`, `/captions-glass`, `/captions-molten`, `/captions-dust` (with the slash, or bare as a label: "repost this to TikTok" is no command), read [COMMANDS.md](COMMANDS.md) first and start from that command's preset. Match the whole name: `/clips` is not `/clipper`.
+**Short commands.** When the first word of the user's message is exactly `/captions`, `/captions-directors-cut`, `/captions-pop`, `/captions-depth`, `/captions-tape-97`, `/captions-neon`, `/captions-red-pen`, `/captions-comic`, `/captions-silent-film`, `/captions-label-maker`, `/captions-ink`, `/captions-board`, `/captions-editorial`, `/captions-breath`, `/captions-orbit`, `/captions-swiss-stack`, `/captions-decode`, `/captions-ransom`, `/captions-glass`, `/captions-molten`, `/captions-dust`, `/captions-animated`, `/captions-creator`, `/captions-podcast`, `/captions-cinematic`, `/captions-meme`, `/captions-luxury`, `/captions-saas`, `/captions-educational`, `/captions-gaming`, `/captions-fashion`, `/captions-fitness`, `/captions-documentary`, `/captions-experimental`, `/captions-handwritten`, `/captions-retro`, `/captions-neon-signs`, `/captions-minimal`, `/captions-bold`, `/captions-vlog` (with the slash, or bare as a label: "repost this to TikTok" is no command), read [COMMANDS.md](COMMANDS.md) first and start from that command's preset. Match the whole name: `/clips` is not `/clipper`.
 
 # Captions
 
@@ -99,6 +99,27 @@ Then place it:
    timeOffset}` as in "Captions on a voice-over": the look draws without the voice's marks, and
    `orbit` stands behind the person only in the Apple apps (say so). Not `depth` or `breath`: they
    need the script, so offer another look.
+
+## Caption styles
+
+A style is a font, colour and placement for plain captions; it is not a `stylePreset`. When
+the user names one or wants a mood no look has, `python3 scripts/caption_styles.py --list` prints
+all 109 by group (add a group for its own): `animated` (the spoken word lights up), `creator`,
+`podcast`, `cinematic`, `meme`, `luxury`, `saas`, `educational`, `gaming`, `fashion`, `fitness`,
+`documentary`, `experimental`, `handwritten`, `retro`, `neon`, `minimal`, `bold`, `vlog`. ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says)
+which: at most four options, the ones that suit the video best, each with its description; the
+question names the group's others, to type.
+
+Then `python3 scripts/caption_styles.py style.json`, with
+`{"style": "miami-outrun", "transcript": "transcript.json", "width": 1080, "height": 1920}` (the
+scene's size), prints `layers`: add them with `picsart_scene_patch`. No loudness is needed.
+
+Where you cannot run commands, read only the group's `data/caption-styles/<group>.json`
+(`data/caption-style-names.json` has the group of a style named alone) and place the layer as in
+"Captions on a voice-over", the style's `style` as `content.style`. Regroup the words not by 2–4 but
+into captions of at most 44 characters and 5 s, a new one after a 0.6 s pause: a segment left long
+fills the frame with text. On a frame other than 1080x1920, sizes, offsets, blurs and stroke widths
+go times height / 1920, `wrapWidth` times width / 1080.
 
 ## Words on a cut reel
 
