@@ -1,4 +1,4 @@
 interface:
   display_name: "Make a Google or Facebook ad"
-  short_description: "A Google and a Facebook ad with every field filled in"
-  default_prompt: "Make an ad for my product, for Google and for Facebook and Instagram."
+  short_description: "A Google ad, a Facebook ad or both, with every field filled in"
+  default_prompt: "Make an ad for my product."
