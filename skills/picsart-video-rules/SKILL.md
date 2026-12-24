@@ -274,7 +274,9 @@ analysis required by the step, applying the same pricing rule. Before a charged 
      whose acceptance is ambiguous, ask again whatever the limit.
 4. **A batch is one quote and one yes.** Several generations on one model (a cast's sheets,
    a set of shots, a script's voice lines) are one `picsart_generate` call with one `items`
-   entry each, sharing `model`, `resolution` and `folderUid`. Several candidates of ONE prompt are `count` on
+   entry each, sharing `model`, `resolution` and `folderUid`. Generations on different models go in one
+   such call only where the tool's schema lists `model` on an `items` entry: each entry then names its own, with
+   its own settings. Otherwise send one call per model. Several candidates of ONE prompt are `count` on
    one call, never a call per candidate. Give the call a `title` (pick one: "<thing> — N versions"; several: add ", keep the K you prefer"; ask nothing where its card shows) and each entry a `label` that names it (a shot id, an asset tag). The call's own card
    reports `render_monitor_feedback` when all finish, silently off Claude; never ask anyone to wait or check back. The exception is a call whose every entry is `technical: true`:
    its card shows the user a progress line and never the result, and off Claude its report waits for their next
