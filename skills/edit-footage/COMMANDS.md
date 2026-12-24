@@ -199,3 +199,39 @@ Start from this preset: a music player card with the song's cover, title, artist
 A breaking-news ticker with your headline runs under you. The user gives: [your video and the headline]
 
 Start from this preset: a TV news ticker runs across the lower frame: a LIVE label, the person's headline and short lines scrolling under it. The effect is added to the user's video, kept whole, as the effects job says; a reel or any editing asked for too is a cut, with the effect added at its build. Built from `scene://news-ticker` drawn at its own size (`fit: "none"`), `panelWidth` the frame's width less about 80 px, within 640 to 1824 (the overlay scaled down on a frame under 720 wide), `messageWidth` about 520: its panel is centred at (960, 930) in the template, so that point is its `anchor`, placed about 70% down the frame, under the chin; the headline and lines the user's, else short ones from what the person says.
+
+## /effects-month-labels
+
+"A random day in January" and on, one month label per shot. The user gives: [your video or clips, and the months]
+
+Start from this preset: a small line of text names the month of each shot ("a random day in january") and changes on the cut. The effect is added to the user's video, kept whole, as the effects job says; a reel or any editing asked for too is a cut, with the effect added at its build. Built as one text layer per shot (`picsart_media_segment_shots` finds the cuts), white with a thin black stroke, about 7% of the frame's width in size, on two lines in clear space, never over the face, in the same place throughout; the months and any other wording the user's, or the recordings' own dates, never invented. Several clips to join first are a cut.
+
+## /effects-photo-in-photo
+
+Zoom through your photos, each one inside the last. The user gives: [your video, the photos and when]
+
+Start from this preset: the picture zooms into a photo inside it, then into the next photo inside that one, and lands back on the video. The effect is added to the user's video, kept whole, as the effects job says; a reel or any editing asked for too is a cut, with the effect added at its build. Built full frame over the video, its sound playing on, about 1.25 s a photo: a still of the video (`speed: 0`), the user's 2 to 4 photos, or stills of the video when none are given, and last a still of the video at the time the effect ends, so it cuts back unseen. Each picture sits in the one before at scale `r` (about 0.26) as a white-bordered print centred at `h` in clear space, never over the face. For each zoom, with `c` the frame's centre and one easing on every layer, the outer picture's `scale` goes 1 to 1/r and its `position` c to c+(c-h)/r, while the inner's go r to 1 and h to c, and the picture after it, already showing, r² to r and h+r(h-c) to h; key times count from the scene's start, not the layer's.
+
+## /effects-lights-up
+
+The shot opens dark, then the light comes up on you. The user gives: [your video, and the cue if not the start]
+
+Start from this preset: the shot starts dark and faded and the light comes up on the person over 3 to 4 s, from the start or on the user's cue. The effect is added to the user's video, kept whole, as the effects job says; a reel or any editing asked for too is a cut, with the effect added at its build. Built from an `adjust` effect on the video keyed from exposure -2, brightness -0.2 and saturation -0.6 to 0, never darker, so the person stays visible, eased, the end on a beat when there is music; on a cue later in the video, down to dark in two frames first.
+
+## /effects-slow-motion
+
+One moment drops into slow motion, then catches up. The user gives: [your video and the moment]
+
+Start from this preset: one moment plays in slow motion, then speeds up to catch the video again, while the sound plays on. The effect is added to the user's video, kept whole, as the effects job says; a reel or any editing asked for too is a cut, with the effect added at its build. Built as muted copies of the video over the moment: at `speed` 0.5 for 2 s, then at 2 for 1 s, each `trim` going on where the last ended, so the 3 s cover 3 s of the video and it rejoins in sync; when the shot ends sooner, both parts shorten, the slow one always twice as long as the fast; never slower than 0.5 unless the video is 50 fps or more, since the motion turns choppy. On an action, a turn or a look with no speech under it, since lips would leave the voice, and never across a shot change.
+
+## /effects-then-and-now
+
+Your old photo with its year, then you today. The user gives: [your video, the old photo and both years]
+
+Start from this preset: the user's old photo fills the frame with its year, then cuts to the video with this year's. The effect is added to the user's video, kept whole, as the effects job says; a reel or any editing asked for too is a cut, with the effect added at its build. Built as the photo full frame over the video's first 2 s, at most half of a short video, a little faded (`adjust` saturation about -0.35, temperature 0.25) and pushing in from 1 to 1.06, then a hard cut, on a beat when there is music, to the video with its year for 2 s; both years big, white with a black stroke, in the same place, never over the face, while the sound plays on. The photo and its year are the user's, never invented.
+
+## /effects-day-counter
+
+Opens on a big DAY 24 card that ticks over. The user gives: [your video and the day number]
+
+Start from this preset: the video opens on a plain full-frame card, DAY over a very big number that ticks from the day before to today's. The effect is added to the user's video, kept whole, as the effects job says; a reel or any editing asked for too is a cut, with the effect added at its build. Built as a flat colour layer over the video's first 1.5 s, its sound playing on, with two text layers in one heavy condensed font (`anton`), the number about half the frame's width: the day before for 0.5 s, then today's popping from 1.15 to 1 in 0.25 s, only the number changing; key times count from the scene's start. The day number is the user's, never invented; day 1 shows alone.
