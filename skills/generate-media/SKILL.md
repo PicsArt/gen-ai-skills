@@ -188,8 +188,9 @@ nothing. When the result carries a link to top up, give it exactly as returned.
 
 ## 5. Run it
 
-- Several outputs of one prompt are `count` on one call; several different prompts on one model
-  are `items` on one call (picsart-video-rules's SPEND, rule 4). Never loop calls: each call draws its own
+- Several outputs of one prompt are `count` on one call; several different prompts
+  are `items` on one call, on different models too where an entry takes its own `model`
+  (picsart-video-rules's SPEND, rule 4). Never loop calls: each call draws its own
   progress card.
 - A generation answers with a job. Follow it with `picsart_job_status`, passing the job and the
   `model`, and wait on it as picsart-video-rules's Tools says. With `count` or `items` the top-level `job` is only the first: pass
