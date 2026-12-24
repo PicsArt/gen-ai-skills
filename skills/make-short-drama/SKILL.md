@@ -168,6 +168,8 @@ Create one series project with `picsart_drive_create_folder`,
 `path: "Picsart Plugin/<series-slug>"`, `children: ["Library", "Assets", "Shots", "Exports"]`.
 Record all returned uids and say once where files go. Scope any listing to its folder. Pass the
 proper `folderUid` on every generation and job-status call, and `projectFolderUid` on asset calls.
+Pass the project folder's own uid, never a subfolder's, as `projectUid` on every `picsart_scene_editor`
+opening, so its Assets opens on the series.
 Save finished pictures and takes before showing them. A filed file is not promised permanent.
 
 Use film-cast-design to design and lock the WHOLE series inventory once: people, sets and props.
