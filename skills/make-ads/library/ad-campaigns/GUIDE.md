@@ -63,8 +63,9 @@ where the tool differs, both are named.
      currency and that the network may spend more on a single day. The card now offers the
      create button; end the turn.
    - `dryRun: "skipped"`: name each line of `issues` and what fixes it. A picture named for its
-     weight or shape is yours to fix, also when the user presses Fix the pictures: make a JPEG
-     copy under 5 MB, or the picture recomposed to the shape named, then preview again.
+     weight or shape is yours to fix, also when the user presses Fix the pictures: pass it with
+     its slot to `picsart_ads_fit_images` and use the link it returns, or make it again larger
+     when that says it is too small, then preview again.
    - **Edit** pressed on the preview: open the form again with the draft it sent, at once; the
      user changes it there, so ask nothing first.
    - `dryRun: "failed"`: the network refused it. Say each line of `networkIssues` in plain words;

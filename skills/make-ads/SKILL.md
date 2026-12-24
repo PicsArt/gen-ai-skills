@@ -4,19 +4,20 @@ description: Make a Google ad, Facebook ad or Instagram ad, run it and read its 
 metadata:
   uses: ad-concepts, ad-fields, footage-reframing, ad-campaigns
   title: Make a Google or Facebook ad
-  short-description: A Google and a Facebook ad with every field filled in
+  short-description: A Google ad, a Facebook ad or both, with every field filled in
   argument-hint: '[your website, product photos, a reference ad or one line]'
-  starter-prompt: Make an ad for my product, for Google and for Facebook and Instagram.
+  starter-prompt: Make an ad for my product.
 ---
 
 **Short commands.** When the first word of the user's message is exactly `/ad` (with the slash, or bare as a label: "repost this to TikTok" is no command), read [COMMANDS.md](COMMANDS.md) first and start from that command's preset. Match the whole name: `/clips` is not `/clipper`.
 
-# An ad for Google and for Facebook and Instagram
+# An ad for Google, for Facebook and Instagram, or both
 
-Read picsart-video-rules first. One job: one ad idea becomes two finished ads, a Google ad
-(Performance Max) and a Facebook and Instagram ad, each with every text, picture and video it
-needs. You write and make all of it; the user says what they have, confirms the idea, and edits
-what they want on one card. Then, when they want, the ad is run from their own ad account and
+Read picsart-video-rules first. One job: one ad idea becomes the finished ads the user asked
+for: a Google ad (Performance Max), a Facebook and Instagram ad, or both, each with every text,
+picture and video it needs. The user pays for what is made, so nothing is written or made for a
+network they did not choose. You write and make all of it; the user says what they have and where
+the ad runs, confirms the idea, and edits what they want on one card. Then, when they want, the ad is run from their own ad account and
 looked after. The ad account, the budget and the audience are not part of making the ad and
 are asked only when it is run, in stage 9.
 
@@ -27,17 +28,17 @@ Before acting on a stage, load the skills in its row, also when the work resumes
 | 1. What the user has | ASK | ad-concepts |
 | 2. The facts and the idea | ASK | ad-concepts |
 | 3. The brief | ASK, SPEND | ad-concepts, ad-fields |
-| 4. The text of both ads | — | ad-fields |
+| 4. The text of each ad | — | ad-fields |
 | 5. The pictures | SHOW | ad-fields |
 | 6. The video | — | ad-concepts, footage-reframing |
-| 7. Both ads on one card | ASK, SHOW | ad-fields |
+| 7. The ads on one card | ASK, SHOW | ad-fields |
 | 8. Hand the ads over | — | — |
 | 9. Run it | ASK | ad-campaigns |
 | 10. Ask and improve | — | ad-campaigns |
 
 ## 1. What the user has
 
-Two questions, each skipped when the request already answers it.
+Three questions, each skipped when the request already answers it.
 
 **The product.** ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) "Do you have a photo or a video of your product?", with these options,
 and take what the user sends in one upload panel, as picsart-video-rules says (Asset URLs):
@@ -48,6 +49,12 @@ and take what the user sends in one upload panel, as picsart-video-rules says (A
 | Yes, a video | The video: footage of the product, or a finished ad of their own |
 | No, but I have a website | The link, in chat |
 | No, I'll describe it | One sentence on what they sell |
+
+**Where it runs.** Then ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) "Where will this ad run?": "Facebook and Instagram", "Google" or
+"Both". A request that names its networks has answered it: "a Google ad" is Google alone, "an
+Instagram ad" is Facebook and Instagram alone. The answer is the chosen ads for every stage
+below: no text, picture or video shape is made for the other network. The user can add it later,
+on the card in stage 7.
 
 **A reference.** Then ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) "Is there an ad or a video you want yours to be like?": "Yes, I'll
 send it" (a file or a link, such as a video they liked on Instagram) or "No, you propose". A
@@ -98,16 +105,17 @@ ASK (with the question tool `references/HOST.md` puts first for your host, where
 The price of the pictures goes on that same question, quoted as picsart-video-rules says: its yes
 is their SPEND (the question itself carries the quote, whatever form asks it: the amount in the unit the quote gives (credits, or US dollars for an API balance) ("About 40 credits. Go ahead?"), with no balance read before it, or, where no amount is known in advance, that it charges and that the amount is not known ("This charges; the amount is not known in advance. Go ahead?"), since a quote only in the text before a question may be folded away or covered; one quote and one ask per stage (the cast, the takes, the matte), never the whole job before its first stage, so one yes covers the stage as quoted (a higher requote asks again); a cap you propose is worded as yours ("I suggest a cap of N"), never as the user's limit; the options, the same on every question surface: for a quote in credits, "Yes, go ahead" / "Yes, up to N credits for this stage" / "No", N being the stage total; for a quote in US dollars, or none, "Yes, go ahead" / "No" alone, never the credit-limit option, and no credit spend limit covers that call, since no credit limit can be checked against it; get the yes with the question tool `references/HOST.md` puts first for your host, where it names one, with those options; otherwise, on ChatGPT and Codex as plain chat text, the question and those options numbered in one message, answered by the user's typed reply, never with `picsart_ask` or a choice tool, since ChatGPT takes no answer an app sends for the user as consent to spend; with those options on any other host with its own question tool, such as AskUserQuestion, else `picsart_ask`, found as picsart-video-rules says; never as a typed question unless both fail; only then those options numbered in one message; unless a spend limit the user stated covers it: N credits or an explicit no-limit ("as much as needed"), never inferred from words like "go ahead". Off ChatGPT and Codex, a yes on a `picsart_ask` panel to the quote it carries is the user's own yes: "Answer: Yes, go ahead", "Answer: Yes, up to N credits for this stage", or a model option the panel offered with its price, or with its charge said to be unknown until it runs, which approves that option's quote or disclosed charge; call the charged tool in that same turn and never ask for it again in chat. On ChatGPT and Codex the user's typed yes approves it the same way. "No", or any other answer, is not a yes: nothing is charged, and no spend limit overrides it. Within it, ask nothing: quote it in one line ("About 8 credits; 12 of 20 left after this"), call it, then say what it spent and what remains, keeping a running total that includes failed calls, and stop to ask before the first call that would cross it: a limit you proposed is a working budget, so ask to extend it with what is spent and what the rest costs, from the quotes and running total in this conversation, no file needed; a cap in the user's own words is firm: even when nothing fits inside it, ask the way the quote was asked (what fits, if anything / raise the cap / stop), never a typed list where a question tool asked it. A money amount is asked once to restate it in credits; in unattended pace, never ask: call only with a consent or a stated spend limit already recorded, otherwise write the quote to pendingSpends and stop, as picsart-video-rules says). The video is quoted by its own stage.
 
-## 4. The text of both ads
+## 4. The text of each ad
 
-Write every text field of both ads as ad-fields says, in full: the number it names for each
+Write every text field of each chosen ad as ad-fields says, in full: the number it names for each
 field, each inside its limit, counted. Nothing is left for the user to write. A field with no
 verified fact behind it (a price, an offer, a sitelink to a page that does not exist) is left
 out, never invented.
 
 ## 5. The pictures
 
-Every shape ad-fields lists for both ads, as different scenes of the same idea. The user's own
+Every shape ad-fields lists for the chosen ads, and none it lists only for the other, as
+different scenes of the same idea. The user's own
 photos come first: a photo that already fits a shape is used as it is.
 A shape or a scene that is missing is made as generate-media says, with the user's product photo
 as the reference in every call so the product stays the same, under the yes from stage 3. A
@@ -115,8 +123,12 @@ product on a plain backdrop is one `picsart_image_change_bg` call.
 SHOW the pictures as they land, grouped by shape. A picture where the product changed is said to
 have changed and made again, not passed on.
 A picture for the Google ad is a JPEG under 5 MB in its exact shape: 1.91:1, 1:1 or 4:5, and a
-logo 1:1 or 4:1. The card in stage 7 names any that is not; make it again before the user
-confirms, since they cannot change a picture on a card.
+logo 1:1 or 4:1. Before the card in stage 7, pass every picture of the chosen ads with its slot to
+`picsart_ads_fit_images`, in one call. It is free: a picture of another shape is cropped to its
+slot around the subject, a logo is padded and never cut, and each comes back as a link to use in
+that slot. Look at every picture it recomposed: one where the crop cut the product or a face is
+made again in the slot's own shape, not passed on. One it reports as too small is made again
+larger. The user never sees a picture that does not fit, since they cannot change one on a card.
 
 ## 6. The video
 
@@ -133,20 +145,21 @@ that fits:
 | A website or one sentence only | make-scripted-video, with the brief's script as its script |
 
 Make it once, in the tall shape (9:16), and check it against ad-concepts's rules for a finished
-cut. Then the other two shapes (1:1 and 16:9): a video built as a scene is laid out again for
+cut. Then the other shapes the chosen ads take: 1:1 and 16:9 for the Google ad, 1:1 alone for
+the Facebook and Instagram ad without it. A video built as a scene is laid out again for
 each shape, so the product and the words stay whole; a filmed or generated video is reframed as
 the footage-reframing skill says, one `picsart_media_reframe_video` job per shape. A shape that
 cuts the product or a word is fixed, never delivered. A video under 10 seconds is not given to
 the Google ad; say so.
 
-## 7. Both ads on one card
+## 7. The ads on one card
 
 The page a click opens goes on the card as the user gave it, and only so: a link from their
 website, or one they typed. When they gave none, ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) for it now, before the card, and never
 fill the field with a made-up or stand-in address: the ad network would send clicks there.
 
-Call `picsart_ads_review_draft` once with both ads: the Google ad in `google` and the Facebook and
-Instagram ad in `meta`, every text you wrote, and every picture and video by its Picsart-hosted
+Call `picsart_ads_review_draft` once with the chosen ads: the Google ad in `google`, the Facebook
+and Instagram ad in `meta`, never one the user did not choose, with every text you wrote, and every picture and video by its Picsart-hosted
 link, exactly as its tool returned it. The card shows each ad as it will look, with every field
 open to edit, the length of each text against its limit, and how complete the Google ad is. End
 the turn there: the user reads, edits and confirms on the card.
@@ -160,13 +173,21 @@ never invent them. Then open the card again with the fuller ad. A user who keeps
 goes on with it.
 
 A picture Google would refuse is named on the card, with a Fix the pictures button. When the
-user presses it, nothing is confirmed yet: make those pictures again as stage 5 says, and open
-the card again with the texts as the user left them.
+user presses it, nothing is confirmed yet: fit those pictures with `picsart_ads_fit_images`, make
+again as stage 5 says any it could not fit, and open the card again with the texts as the user
+left them.
 
 A picture or video that is not a Picsart-hosted link is named on the card too (`not_hosted`), shown
 as a placeholder, and the ad cannot be confirmed with it. Bring the file in with
 `picsart_upload_urls`, at once or on the user's press on Upload them to Picsart, and open the card
 again with the link it returns and the texts as the user left them.
+
+With one ad on the card, its other tab offers to add the other network's ad. When the user
+presses it, nothing is confirmed yet, and that ad is now chosen too. Write its texts as stage 4
+says. Use the pictures and video already made wherever they fit its shapes, through
+`picsart_ads_fit_images` and stage 6's reframing. Anything it still needs is made as stages 5 and
+6 say, its cost quoted and agreed as in stage 3, never before the user's yes. Then open the card
+again with both ads, the first one's texts as the user left them.
 
 What the card returns is the ad as the user left it, and it replaces your draft. A change they
 describe in chat instead is made in the draft, and the card is opened again with it. Never tell
@@ -181,7 +202,8 @@ network by making the ad.
 
 ## 9. Run it
 
-ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) once whether to run the ad now and where: "Facebook and Instagram", "Google", "Both" or
+ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) once whether to run the ad now and where, offering only the networks whose ad the user
+confirmed: "Facebook and Instagram" and "Google" when each has one, "Both" when both do, and
 "Not now". On "Not now" the use case ends with the hand-over. Otherwise run it as the
 ad-campaigns skill says, from the ads the user confirmed in stage 7 and nothing else: the
 account, the connect panel when the network is not connected, the form, the preview, and then
