@@ -486,6 +486,9 @@ This plugin keeps its supporting skills inside its folder, not as separate skill
 
 ### Every other supporting skill
 When a request fits one of these supporting skills and no use case, read its guide at the path below (relative to this file's folder) and follow it; never guess another folder.
+- `ad-campaigns`: `../make-ads/library/ad-campaigns/GUIDE.md`
+- `ad-concepts`: `../make-ads/library/ad-concepts/GUIDE.md`
+- `ad-fields`: `../make-ads/library/ad-fields/GUIDE.md`
 - `anime-prompting`: `../generate-media/library/anime-prompting/GUIDE.md`
 - `app-ui-animation`: `../animate-design/library/app-ui-animation/GUIDE.md`
 - `asset-audit`: `../animate-design/library/asset-audit/GUIDE.md`
