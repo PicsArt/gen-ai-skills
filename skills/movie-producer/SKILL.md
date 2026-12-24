@@ -229,7 +229,8 @@ Say it once, plainly: "Created Picsart Plugin/the-garage in your Picsart Drive, 
 Assets, Shots and Exports inside. Everything this film makes is filed there." Never say it again,
 and never list the whole Drive: no `list` without a `folderUid`. Pass the right `folderUid` on
 every `picsart_generate` and `picsart_job_status` call of the film, and the project folder as
-`projectFolderUid` on every asset call. A finished job is filed only when you save it, as
+`projectFolderUid` on every asset call. Pass the project folder's own uid, never a
+subfolder's, as `projectUid` on every `picsart_scene_editor` opening too, so its Assets opens on the film. A finished job is filed only when you save it, as
 picsart-video-rules's SPEND rule 4 says: save every finished picture and take into its folder before you
 show it. Never call a filed file permanent.
 
