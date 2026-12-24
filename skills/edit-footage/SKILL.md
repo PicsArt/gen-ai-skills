@@ -59,6 +59,7 @@ steps are its own; never run another job's steps.
 | `references/reel-interview.md` | ask a reel job's interview questions |
 | `references/reel-platforms.md` | place words on a reel job's frame, or deliver it |
 | `references/reel-record.md` | write a reel job's own keys into the record |
+| `references/effects-by-hand.md` | add a label's arrow, an editing timeline, chat bubbles or a checklist where scripts cannot run |
 | `references/film-look.md` | choose an edit job's look, at the look stage, and before any grade |
 
 ## The flow

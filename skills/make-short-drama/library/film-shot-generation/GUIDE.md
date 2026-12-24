@@ -133,7 +133,8 @@ generated opening: it goes through these steps like a run.
      her"), never as a negation ("not angry", "no tears"): the model renders the word it reads;
      the shot's own `speech`, beside `performances` rather than inside one (`name`, `line`,
      `delivery`); and the pair's cut rule in its `extra`;
-   - anything more in `extra` or `filmConstraints`, in your own words.
+   - the shot's sounds and any music in its `audio`; anything more in `extra` or
+     `filmConstraints`, in your own words.
    - `model`: the id the run will generate with, so a prompt longer than that model takes is
      refused here, before the plan, not when it runs. The draft and the finish share it: a draft is
      the same model at its draft setting, and a finish sends the model either no prompt (a draft's
