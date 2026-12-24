@@ -48,10 +48,22 @@ Probe every distinct file with `picsart_media_probe` for its real size and durat
 Then change the scene with `picsart_scene_patch`, as scene-building-basics says. Never set the
 composition's duration: it comes from the track. The result is reviewed as the scene object.
 
-**Scenes.** A film with scenes carries them in the cut: patch the document's root `metadata.scenes`, one
-entry per scene in story order, `{ "title": "The garage", "clips": ["<clip id>", …] }`, with the clip ids
-as the document holds them. A clip that spans two scenes is listed once, in the one it starts in. The editor
-draws the scenes on its timeline. A new or replaced clip joins its scene's list in the same patch.
+**Scenes.** A film with scenes always carries them in the cut: right after the bootstrap, patch the
+document's root `metadata.scenes`, one entry per scene in story order. The editor draws the scenes on its
+timeline from this list alone, so a cut of one clip needs it as much as a cut of ten: never skip the patch
+because there was nothing to join.
+
+- **Every clip lies inside one scene:** `{ "title": "The garage", "clips": ["<clip id>", …] }`, with the
+  clip ids as the document holds them.
+- **A clip holds more than one scene** (one take that plays the garage and then the road): write every
+  scene of the film by time instead, `{ "title": "The garage", "start": 0, "end": 10 }`, in seconds of the
+  film. The first scene starts at 0, each next one starts where the one before ends, and the last ends at
+  the film's duration. A scene changes inside a clip at the clip's start in the cut plus the lengths of
+  the shots before the change: use the cut times found when the take was checked, else the planned shot
+  lengths, and keep them inside the clip's probed duration. Never list such a clip under one scene only.
+
+When a later patch adds, replaces, removes or reorders a clip, write the list again in the same patch:
+the clip in its scene's `clips`, or every scene's seconds as the new cut has them.
 
 **Sound.** Dialogue and ambience or music on **separate audio layers**, so a J or L cut is possible
 and a bed can carry across picture cuts. A bed does not repair a changed or invented line.
