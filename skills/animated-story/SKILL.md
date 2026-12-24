@@ -78,7 +78,7 @@ from `picsart_scene_capabilities`, not from memory: a beat it does not list is r
 
 - `projectFolderUid` on every `picsart_scene_library_save` made for it: each new character (all its views), place and prop, and the cartoon itself in stage 7;
 - `folderUid` on every `picsart_generate` and `picsart_job_status` (the voice, the music, any picture): Assets;
-- `technical: true` on every `picsart_generate` (a character's sheet, a place, a prop, the voice, the music), and asynchronously: its card then shows nothing unless a take fails. The user sees and hears them only in the scene, in `picsart_scene_editor`; never show one on its own. The one exception is a take the user is asked to pick from or approve, such as candidate sheets they asked to choose between: draw it without `technical`, so its card shows it;
+- `technical: true` on every `picsart_generate` (a character's sheet, a place, a prop, the voice, the music), and asynchronously: its card then shows a progress line and never the take, unless a take fails. The user sees and hears them only in the scene, in `picsart_scene_editor`; never show one on its own. The one exception is a take the user is asked to pick from or approve, such as candidate sheets they asked to choose between: draw it without `technical`, so its card shows it;
 - `folderUid` on every `picsart_scene_export`: Shots for a draft or a preview, Exports for the final. A result card files a finished export there itself. Only where the conversation draws no result cards, an export that finishes with no `driveUid` is saved into that folder with `picsart_drive_upload`, once, before you deliver it;
 - `projectUid` on every `picsart_scene_editor` opening, so its Assets opens on the cartoon.
 
