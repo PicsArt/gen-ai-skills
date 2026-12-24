@@ -1,6 +1,6 @@
 ---
 name: make-clips
-description: Cut one long video into several standalone clips - podcast clips, split-screen podcast shorts, or channel clips in the look of a short you bring - each one moment, cut on the words, the speaker in frame, captions on. Use for "clip this podcast" or "make shorts from this episode". Commands /channel-clips, /split-clips, /clipper. Not for one video from the footage (edit-footage), nor for a screen recording.
+description: Cut one long video into several standalone clips - podcast clips, split-screen podcast shorts, or channel clips in the look of a short you bring - each one moment, cut on the words. Use for "clip this podcast" or "make shorts from this episode". Commands /channel-clips, /split-clips, /clipper. Not for one video from the footage (edit-footage), nor for a screen recording.
 metadata:
   uses: edit-pipeline, reel-structure, footage-analysis, footage-reframing, speech-aware-cutting, retention-hooks, scene-building-basics, spoken-captions, quality-review, edit-on-your-computer, screen-recording-layouts, caption-decorations, social-posting
   optional: spoken-captions, edit-on-your-computer, caption-decorations, social-posting

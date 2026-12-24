@@ -228,6 +228,7 @@ Use cases, the entry points a user asks for:
 | [`edit-footage`](./skills/edit-footage) | Edit the user's footage, or copy a reel's structure onto a script. |
 | [`generate-media`](./skills/generate-media) | Make an image, video (Firegoat), voice, sound or song, or edit a product photo's background, enhance, upscale or vectorize a picture, relight or upscale a video, outpaint, dub a recording into a new language, change the voice, copy a reference video's motion, camera move. |
 | [`get-started`](./skills/get-started) | Get started with Picsart Video. |
+| [`make-ads`](./skills/make-ads) | Make a Google ad, Facebook ad or Instagram ad, run it and read its results. |
 | [`make-character`](./skills/make-character) | Make one AI character with no film. |
 | [`make-clips`](./skills/make-clips) | Cut one long video into several standalone clips. |
 | [`make-comics`](./skills/make-comics) | Turn a photo into a ComicMe creation. |

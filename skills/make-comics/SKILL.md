@@ -1,6 +1,6 @@
 ---
 name: make-comics
-description: Turn a photo into a ComicMe creation - a comic, an illustrated tale, a video comic, a short reel, a quote video or an anime series - with the person in the photo as its hero, in a genre and art style they pick. Use when the user wants a comic made from a photo or asks what they would look like as a comic hero.
+description: Turn a photo into a ComicMe creation - a comic, an illustrated tale, a video comic, a short reel, a quote video or an anime series - with the person in the photo as its hero, in a genre and art style they pick. Use for a comic from a photo, or the user as a comic hero.
 metadata:
   title: Make comics
   short-description: Turn a photo into a comic, tale, video, reel or anime series

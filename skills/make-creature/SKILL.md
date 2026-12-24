@@ -1,6 +1,6 @@
 ---
 name: make-creature
-description: Design an original creature or monster, epic or cute, and show it being made - an 8 to 10 second loop from a clay sculpt to the finished creature moving in a real place, with its roar or call. Creature design or a creature creator. Use when the user wants to make a monster or a creature. Not for a person or a character to save and reuse (make-character), one picture of a monster (generate-media), or a film with a creature in its cast (movie-producer).
+description: Design an original creature or monster, epic or cute, and show it being made - an 8 to 10 second loop from a clay sculpt to the finished creature moving in a real place, with its roar or call. Creature design or a creature creator. Use to make a monster or a creature. Not for a person or a character to save and reuse (make-character), one picture of a monster (generate-media), or a film with a creature in its cast (movie-producer).
 metadata:
   uses: film-shot-generation, quick-merge-and-export, film-cast-design
   optional: film-cast-design
