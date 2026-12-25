@@ -201,8 +201,9 @@ nothing. When the result carries a link to top up, give it exactly as returned.
   look in their Drive first.
 - A result belongs to their Drive only when it says so (`drive`). With `folderUid`, a sync result
   is filed there before it returns (`drive.uid`); an async one is filed there by its card, which
-  reports each `driveUrl`. Only one you followed with `picsart_job_status` yourself is saved there
-  with `picsart_drive_upload` once it completes.
+  reports each `driveUrl`. Without a card, check each completed job: `drive.filed: true` means it
+  is already saved; otherwise save only outputs absent from `drive.filedOutputs` with
+  `picsart_drive_upload`. Check each `batch` row the same way.
 
 ## 6. Show it
 
