@@ -1,9 +1,9 @@
 ---
-description: "Opens on a big DAY 24 card that ticks over"
+description: "A big DAY 24 card rolls over, then shrinks to a badge"
 argument-hint: "[your video and the day number]"
 ---
 
-Load the `edit-footage` skill first and run its use case, starting from this preset: the video opens on a plain full-frame card, DAY over a very big number that ticks from the day before to today's. The effect is added to the user's video, kept whole, as the effects job says; a reel or any editing asked for too is a cut, with the effect added at its build. Built as a flat colour layer over the video's first 1.5 s, its sound playing on, with two text layers in one heavy condensed font (`anton`), the number about half the frame's width: the day before for 0.5 s, then today's popping from 1.15 to 1 in 0.25 s, only the number changing; key times count from the scene's start. The day number is the user's, never invented; day 1 shows alone.
+Load the `edit-footage` skill first and run its use case, starting from this preset: the video opens on a full-frame card, DAY over a very big number that rolls from the day before to today's, then the card shrinks to a small badge that stays. The effect is added to the user's video, kept whole, as the effects job says; a reel or any editing asked for too is a cut, with the effect added at its build. Built over the video, its sound playing on, as a flat rounded rect, in the colour the user names or else a bright one from their video, and, above it, one nested composition of near-black `anton` text, each digit its own layer, the number over half the frame's width. From 0.5 to 0.75 s only the digits that change roll up, old out and new in, each under a still `mask` just taller than a digit, clear of DAY. From 1.5 to 1.9 s, on one easing, the rect goes from the full frame to about 20% of its width with round corners and the words scale with it, to a top corner in clear space, below the app's top controls, never over the face; key times count from the scene's start. The day number is the user's, never invented; day 1 shows alone.
 
 Anything the user says below wins over the preset. Ask only for what is still missing.
 

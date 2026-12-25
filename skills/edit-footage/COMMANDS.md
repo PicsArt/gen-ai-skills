@@ -202,9 +202,9 @@ Start from this preset: a TV news ticker runs across the lower frame: a LIVE lab
 
 ## /effects-month-labels
 
-"A random day in January" and on, one month label per shot. The user gives: [your video or clips, and the months]
+A calendar card names the month of each shot. The user gives: [your video or clips, and the months]
 
-Start from this preset: a small line of text names the month of each shot ("a random day in january") and changes on the cut. The effect is added to the user's video, kept whole, as the effects job says; a reel or any editing asked for too is a cut, with the effect added at its build. Built as one text layer per shot (`picsart_media_segment_shots` finds the cuts), white with a thin black stroke, about 7% of the frame's width in size, on two lines in clear space, never over the face, in the same place throughout; the months and any other wording the user's, or the recordings' own dates, never invented. Several clips to join first are a cut.
+Start from this preset: a small tear-off calendar card names the month of each shot ("a random day in" over JANUARY) and changes on the cut. The effect is added to the user's video, kept whole, as the effects job says; a reel or any editing asked for too is a cut, with the effect added at its build. Built as one rounded card half the frame's width, red or the colour the user names, with two short dark rings on its top edge and a cream panel under a red header, still in one place throughout, in clear space, never over the face; the small line white in the header (`inter-tight-700`), the month in near-black `anton` capitals filling the panel, one text layer per shot (`picsart_media_segment_shots` finds the cuts); the months and any other wording the user's, or the recordings' own dates, never invented. Several clips to join first are a cut.
 
 ## /effects-photo-in-photo
 
@@ -232,6 +232,24 @@ Start from this preset: the user's old photo fills the frame with its year, then
 
 ## /effects-day-counter
 
-Opens on a big DAY 24 card that ticks over. The user gives: [your video and the day number]
+A big DAY 24 card rolls over, then shrinks to a badge. The user gives: [your video and the day number]
 
-Start from this preset: the video opens on a plain full-frame card, DAY over a very big number that ticks from the day before to today's. The effect is added to the user's video, kept whole, as the effects job says; a reel or any editing asked for too is a cut, with the effect added at its build. Built as a flat colour layer over the video's first 1.5 s, its sound playing on, with two text layers in one heavy condensed font (`anton`), the number about half the frame's width: the day before for 0.5 s, then today's popping from 1.15 to 1 in 0.25 s, only the number changing; key times count from the scene's start. The day number is the user's, never invented; day 1 shows alone.
+Start from this preset: the video opens on a full-frame card, DAY over a very big number that rolls from the day before to today's, then the card shrinks to a small badge that stays. The effect is added to the user's video, kept whole, as the effects job says; a reel or any editing asked for too is a cut, with the effect added at its build. Built over the video, its sound playing on, as a flat rounded rect, in the colour the user names or else a bright one from their video, and, above it, one nested composition of near-black `anton` text, each digit its own layer, the number over half the frame's width. From 0.5 to 0.75 s only the digits that change roll up, old out and new in, each under a still `mask` just taller than a digit, clear of DAY. From 1.5 to 1.9 s, on one easing, the rect goes from the full frame to about 20% of its width with round corners and the words scale with it, to a top corner in clear space, below the app's top controls, never over the face; key times count from the scene's start. The day number is the user's, never invented; day 1 shows alone.
+
+## /effects-corner-photo
+
+A photo sits in the corner while you talk. The user gives: [your video, the photo and when]
+
+Start from this preset: a photo pops up in a top corner while the person keeps talking, then goes. The effect is added to the user's video, kept whole, as the effects job says; a reel or any editing asked for too is a cut, with the effect added at its build. Built as a white-bordered print, a flat colour layer with the photo on top, `fit` cover, about 30% of the frame's width and tilted 3 to 5 degrees, in the top corner with more clear space, below the app's top controls, never over the face; both layers pop together from 0.6 to 1.06 to 1 in 0.3 s and stay while the words are about it, about 4 s when no moment is given; key times count from the scene's start, not the layer's. Several photos take turns in the same place. The photo is the user's, never invented.
+
+## /effects-beat-showcase
+
+A question, then your products flash by on the beat. The user gives: [your video, the question and the photos]
+
+Start from this preset: a question sits on the video, then the user's photos fill the frame one after another, one per beat, and it cuts back to the video. The effect is added to the user's video, kept whole, as the effects job says; a reel or any editing asked for too is a cut, with the effect added at its build. Built over the video, its sound playing on: the question for about 2 s, big and white with a black stroke, never over the face, then each photo full frame, `fit` cover, from one beat to the next, `scale` 1.08 to 1 in its first 0.25 s; key times count from the scene's start, not the layer's. Beats come from `picsart_media_analyze_audio`, every second one when they are under 0.4 s apart; 0.5 s a photo only when no beat is found; fewer photos when the video is short, so it ends on the video. The question and the photos are the user's, never invented.
+
+## /effects-look-switch
+
+Your outfit changes on the beat, same pose. The user gives: [your video, a second take in the new look, and when]
+
+Start from this preset: the person's outfit changes on a beat in one hard cut, the pose and framing the same. The effect is added to the user's video, kept whole, as the effects job says; a reel or any editing asked for too is a cut, with the effect added at its build. Built as the user's second take, or a photo of the new look, muted and full frame over the video from the beat to the end, the video's sound playing on; a take that is too short ends sooner, back on the video. Line the two up from a contact sheet: `scale` and `position` on the second put the face at the same place and size, never showing an edge. The switch is on a strong beat (`picsart_media_analyze_audio`), else on a move, with no speech after it, since lips would leave the voice. The second look is the user's, never invented.
