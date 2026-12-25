@@ -86,3 +86,24 @@ skill says.
 If the user says they cannot see the upload, ask for a link to the file, the name of a file in
 their Picsart Drive, or an @-mention of it, and bring it in as picsart-video-rules's Asset URLs say. A file
 that is only on their computer can come in only through the upload; say so plainly.
+
+## A task on a schedule
+
+For a step that sets something to run once a day or every few hours. What a run may do is in that step; this is
+how ChatGPT runs it.
+
+- The user can ask in a conversation for a scheduled task; on the web their tasks are also
+  under Scheduled. Create it when the step says to, with the step's instructions as the task.
+- A task can use the apps connected to the account, where the app is supported in scheduled
+  tasks.
+- An action that changes external data may need the user's approval, and the task then pauses
+  until they review it. So say once, before you create the task, that a run which changes
+  something may wait for their OK.
+- On the Free plan a task runs once a day at most; on paid plans up to once an hour. When the
+  step's interval is closer than the plan allows, say so and ask, as the step says.
+- Active tasks are limited by plan: 3 on Free and Go, 5 on Plus, 10 on Business and Edu, 15 on
+  Pro and Enterprise. Say so when that limit keeps a task from being added.
+- To change or stop a task, change or remove that task. Never create a second one for the same
+  job.
+- Where no scheduled task is offered, this app cannot run a task on a schedule: say so, as the
+  step says.

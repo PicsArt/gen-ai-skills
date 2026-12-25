@@ -1,6 +1,6 @@
 ---
 name: make-ads
-description: Make a Google ad, Facebook ad or Instagram ad, run it and read its results. Commands /ad.
+description: Make, run or review a Google ad, Facebook ad or Instagram ad, with regular checks. Commands /ad.
 metadata:
   uses: ad-concepts, ad-fields, footage-reframing, ad-campaigns
   title: Make a Google or Facebook ad
@@ -19,7 +19,8 @@ picture and video it needs. The user pays for what is made, so nothing is writte
 network they did not choose. You write and make all of it; the user says what they have and where
 the ad runs, confirms the idea, and edits what they want on one card. Then, when they want, the ad is run from their own ad account and
 looked after. The ad account, the budget and the audience are not part of making the ad and
-are asked only when it is run, in stage 9.
+are asked only when it is run, in stage 9. A user who already runs ads can start at stage 10:
+their ads are reviewed first, and nothing is made until they ask for a new version.
 
 Before acting on a stage, load the skills in its row, also when the work resumes there.
 
@@ -34,9 +35,15 @@ Before acting on a stage, load the skills in its row, also when the work resumes
 | 7. The ads on one card | ASK, SHOW | ad-fields |
 | 8. Hand the ads over | — | — |
 | 9. Run it | ASK | ad-campaigns |
-| 10. Ask and improve | — | ad-campaigns |
+| 10. Ask and improve | ASK | ad-campaigns |
 
 ## 1. What the user has
+
+**Ads the user already runs.** A request to review or improve ads the user already runs, or to
+check them regularly ("how are my ads doing", "review my Facebook ads", "what should I change
+in the ads I run"), makes nothing: go straight to stage 10 and start with the ad check-up
+there, with none of the questions below. A new version of one of those ads is then made from
+stage 3 on, with the check-up's findings as its brief.
 
 Three questions, each skipped when the request already answers it.
 
@@ -221,12 +228,39 @@ A request that starts here ("run my ad", "connect my ad account") with no ad mad
 runs the same stage with the ad the user brings: its texts, its link and its Picsart-hosted
 picture or video.
 
+Once the campaign is live, offer the automatic check of stage 10 once, in one line: it looks at the
+running ad once a day, or more often, and pauses it when it breaks a limit the user sets. When the ad account
+holds other campaigns, offer in the same line to review them with the ad check-up. Make each
+offer only where the ad-campaigns skill says it can be made, and never a second time in this
+chat. Nothing is opened, run or scheduled on the offer alone.
+
 ## 10. Ask and improve
 
-When the user comes back and asks how their ads are doing, or wants one paused or changed, do it
-as the ad-campaigns skill says: read the campaigns, say what the numbers show and what they do
-not yet show, suggest at most three changes, and make a change only through its card. A new
-picture, video or text is a new ad: make it from stage 3 on, and run it beside the old one.
+When the user comes back and asks how their ads are doing, wants the ads they already run
+reviewed or improved, wants one paused or changed, or wants their ads checked automatically, do it
+as the ad-campaigns skill says. This stage is the same for a Google ad and a Facebook and
+Instagram ad, also for ones made outside Picsart.
+
+- **One campaign.** Read it, say what the numbers show and what they do not yet show, suggest
+  at most three changes, and make a change only through its card.
+- **The ad check-up.** Every campaign of the ad account at once: read the account, open the
+  check-up, say what it found with its numbers and suggest at most three changes. Pause, Change
+  budget and Make a new version are the card's buttons: never pause on your own judgment, and
+  never call an ad a winner or a loser. "Too early to tell" is a result.
+- **A new version.** A new picture, video or text is a new ad: make it from stage 3 on, and run
+  it beside the old one. The check-up's findings are its brief and the running ad's own words
+  and page are its facts; it changes one thing, so the next check-up can tell whether that
+  helped. A Google ad's running words come back with the check-up of that one campaign. A
+  Facebook and Instagram ad's do not: when this chat did not make the ad, ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) the user to
+  paste its text or show the ad before you rewrite it. The old ad is paused only when the user
+  says so.
+- **The automatic check.** A rule the user sets on a card: once a day, or every 12 or 6 hours, the running ads are read and
+  each one that breaks the rule is paused. It only pauses; it never takes an ad live, changes a
+  budget or makes an ad. Its card opens with only what the user said, never a limit of your
+  own. The user's press on Start the automatic check runs it once with exactly the values sent;
+  then the same check is set to run as often as the user chose where the app can run a task on a schedule, and
+  where it cannot you say so in one line. Nothing is scheduled before the user has seen what the
+  rule does today: on the card before that press, or in a first run's report.
 
 ## Skills inside this plugin
 This plugin keeps its supporting skills inside its folder, not as separate skills. When these instructions say to load, read or follow a supporting skill, read its guide at the path listed below (GUIDE.md, never SKILL.md; the path is relative to this file's folder) and use the files beside it as that skill's own; each guide's own map works the same way. Never search the skill list for them.

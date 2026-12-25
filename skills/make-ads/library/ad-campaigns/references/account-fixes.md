@@ -1,7 +1,9 @@
-# When Meta refuses: what is wrong and who fixes it
+# When the network refuses or an ad is not shown: what is wrong and who fixes it
 
-Read when the ad accounts list is empty, a call says the account must be connected again, or a
-preview's `networkIssues` names the account, the Page, a role or a payment method.
+Read when the ad accounts list is empty, a call says the account must be connected again, a
+preview's `networkIssues` names the account, the Page, a role or a payment method, or an ad
+check-up suggests `fix` for a campaign. The numbered refusals below are Meta's; "When a check-up
+says fix" at the end serves both networks.
 
 Meta's refusals come with a number. Match the number first, the words second. Give the user one
 message per problem: what is wrong in one line naming the account or Page, who can fix it, the
@@ -50,3 +52,20 @@ A temporary block (`1404078`, `2859015`), a rate limit (`#17`, `#613`, `#80004`)
 error: say Meta is not answering and try the same read once later. "This feature is not enabled"
 (`#3`) is not the user's problem and no setting fixes it: say ads are not available for this
 account right now.
+
+## When a check-up says fix
+
+The ad is not being shown, or the network refused it. None of it is yours to change: say what
+is wrong in one line naming the campaign, who fixes it and where, and "tell me when it is done
+and I will check again". Then run the check-up again.
+
+| Finding | What is wrong | Where the user looks |
+|---|---|---|
+| `rejected` | The network refused the ad in review | Meta: Account Quality shows the policy and offers a review request. Google: the Policy manager in Google Ads shows the refused part and the policy, and offers an appeal. Words or a picture that broke a policy are replaced by a new version, since a published ad's content is not changed here |
+| `has_problem` | The network reports an error on the campaign | The campaign's own row in the network's ads manager names it. A payment method that is missing or owes money is the usual cause: on Meta, the billing link above |
+| `not_shown` | Shown before, switched on now, and not shown once in these dates | Taken live again in the last day: give it that day first. Otherwise still in review, no working payment method, a daily budget under the network's minimum, or an audience too small. For a Google campaign, the check-up of that one campaign says whether its ad is under review or disapproved |
+| `not_shown_yet` | Switched on, and not shown in the last 90 days, as far back as the check-up reads | Nothing in the first day after going live, or live again. After that, the same places as `not_shown` |
+| `under_delivering` | It spends under half its daily budget | It was paused for part of these dates, a small audience for the budget, or an ad just edited that is still learning. Judge nothing else about it until it spends. Countries and ages are changed in the network's own ads manager; here only the budget and the name change |
+
+When the same finding is still there on the next check-up after the user's fix, say so and stop:
+the network's own support is the next step, not another try from here.
