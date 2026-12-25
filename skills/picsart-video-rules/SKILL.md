@@ -281,15 +281,13 @@ analysis required by the step, applying the same pricing rule. Before a charged 
    reports `render_monitor_feedback` when all finish, silently off Claude; never ask anyone to wait or check back. The exception is a call whose every entry is `technical: true`:
    its card shows the user a progress line and never the result, and off Claude its report waits for their next
    message, so never end the turn on it. Check each of its jobs with `picsart_job_status` until it finishes, then
-   go on in the same turn; where the call's card shows, it still files them, so upload only those of a call
-   that showed no card, and a report of those takes that arrives later asks nothing new. A row under its `unchecked` is a job the card could not check, so it may
-   have finished: call `picsart_job_status` once for it with its `job` and `model`, file what that
-   returns, and never regenerate it for this. One call takes at most 10 `items` × `count`: a bigger batch is quoted once and sent as calls of at most 10, under the same yes.
+   go on in the same turn; where the call's card shows, it still files them. Without one, save only what is
+   missing, as below; a later report asks nothing new. A row under its `unchecked` may have finished: call `picsart_job_status` once with its `job` and `model`, file what is missing, and never regenerate it. A bigger batch is quoted once, then sent as calls of at most 10 `items` × `count`, under the same yes.
    **The card files what it follows.** With `folderUid` set, the card saves the finished results into that
    folder; its `render_monitor_feedback` names it in `filedIn`, with each take's `driveUrl` (`driveUrls` for
-   several outputs): use those and never save them again. Only an output it did not file (a take with neither
-   field, a URL under `unsavedUrls`, or a job you followed with `picsart_job_status`) goes into that folder with
-   one `picsart_drive_upload` (`folderUid`, a set as `files`, up to 10 a call); use the `url` it returns. Saving
+   several outputs): use those and never save them again. Else, for an unchecked job, a `batch` row or a card-less call:
+   `drive.filed: true` means all are saved; with `drive.filedOutputs`, save those not listed; with no `drive`, save all. For card feedback, save only outputs it did not file (a take with neither
+   field, or a URL under `unsavedUrls`). Upload with `picsart_drive_upload` (`folderUid`, a set as `files`, up to 10 a call) and use its `url`. Saving
    into a folder the user named for this work is part of it: do it, don't ask.
 5. **Prove the idea before you pay for quality.** An idea the user has not seen is made first
    at the cheapest setting that answers the open question: a picture at its lowest, or a video

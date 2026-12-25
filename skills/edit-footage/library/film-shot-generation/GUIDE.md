@@ -234,11 +234,11 @@ prompt.
   entry with the run's shots.
 - **A dropped or timed-out call is not a failed generation.** The job is usually still running and
   charging. Check it with `picsart_job_status` on its handle as picsart-video-rules says, passing the
-  `folderUid` again; never submit it again. Once it is COMPLETED, save the take into the Shots
-  folder with `picsart_drive_upload`: polling never files it. A Seedance draft is the one
-  exception: its render already saved it into `folderUid`, so it is never uploaded again.
+  `folderUid` again; never submit it again. Once COMPLETED, `drive.filed: true` means the outputs are
+  already saved. Otherwise, without a card, save only outputs absent from `drive.filedOutputs` into
+  Shots with `picsart_drive_upload`; a card saves the missing outputs itself. Check each `batch` row the same way.
 - **Where Shots has a folder per scene, every take ends in its scene's folder**: upload it there, named for
-  its shots (`1A-1B.mp4`, a later take `1A-1B take 2.mp4`). Any take already saved into Shots, a draft or a
+  its shots (`1A-1B.mp4`, a later take `1A-1B take 2.mp4`) if it is missing. Any take already saved into Shots, a draft or a
   finished one, is moved there with `picsart_drive_move`, never uploaded again. A run that spans two scenes goes to the one it starts in.
 - **A take that covers several scenes says so.** One file holds them all and is filed once, never copied into the
   other scenes' folders: a copy would count as a second take. Name it for its first and last shot, so both scene
