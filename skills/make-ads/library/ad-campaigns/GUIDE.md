@@ -1,8 +1,8 @@
 ---
 name: ad-campaigns
-description: Run a finished ad on Google or on Facebook and Instagram and look after it - read the ad account, connect it on a panel when it is missing, fill the campaign form from the ad the user confirmed, check it with the network as a dry run, create it paused on the user's press, take it live on the user's press, then read its results, pause it and change its budget. Use when the user wants to run, launch, promote or boost an ad, connect an ad account, asks how their ads are doing, or wants a campaign paused or changed.
+description: Run a finished ad on Google or on Facebook and Instagram and look after it - read the ad account, connect it on a panel when it is missing, fill the campaign form from the ad the user confirmed, check it with the network as a dry run, create it paused on the user's press, take it live on the user's press, then read its results, review the ads the account already runs and propose what to improve, pause an ad, change its budget, and set up an automatic check that pauses a running ad once it breaks a limit the user set. Use when the user wants to run, launch, promote or boost an ad, connect an ad account, asks how their ads are doing, wants the ads they already run reviewed or improved, wants their ads checked automatically, or wants a campaign paused or changed.
 metadata:
-  provenance: Ported from the Picsart ads agent's connection, launch readiness, consent and reading-results skills, 2026-12-10; create, go live, pause and change added 2026-12-11.
+  provenance: Ported from the Picsart ads agent's connection, launch readiness, consent and reading-results skills, 2026-12-10; create, go live, pause and change added 2026-12-11; the ad check-up and the automatic check added 2026-12-25.
 ---
 
 # Ad campaigns: run an ad and look after it
@@ -81,15 +81,18 @@ where the tool differs, both are named.
    campaign card opens with a Go live button that names the daily budget. End the turn. When
    the user's message carries that card's `confirmation`, call `picsart_ads_campaign_resume` with
    it. Then say plainly: the network reviews the ad first, usually within a day, and spending
-   starts after that. Never say an ad is running before a read shows it.
+   starts after that. Never say an ad is running before a read shows it. In that same reply,
+   make the one offer "The automatic check" allows.
 
 ## Ask and improve
 
-- **How are my ads doing.** `picsart_ads_campaign_list` lists the campaigns of a connection with
-  status, daily budget and results; `picsart_ads_insights` reads one campaign day by day;
+- **How is this campaign doing.** `picsart_ads_campaign_list` lists the campaigns of a connection
+  with status, daily budget and results; `picsart_ads_insights` reads one campaign day by day;
   `picsart_ads_campaign_show` puts one on a card. Before judging any number read
   `references/reading-results.md`: state the dates, call the numbers the network's own, and
   never call an ad a winner or a loser on a day or two of data.
+- **How are all my ads doing.** The ad check-up below reads every campaign of the ad account
+  at once, also the ones made outside Picsart.
 - **Suggest.** A suggestion is one sentence: what you would change, which number says so, and
   what it would cost per day. Offer at most three, the one you would do first on top.
 - **Pause.** When the user asks to stop or pause a campaign, or presses Pause on its card, call
@@ -104,12 +107,133 @@ where the tool differs, both are named.
   the new ad as the use case says, run it beside the old one, and pause the old one only when
   the user says so.
 
+## The ad check-up
+
+One read of an ad account's campaigns over the last 7, 14 or 30 days, beside the same number of
+days before. For every campaign it gives a verdict, the findings behind it with their numbers,
+and the actions that fit. It only reads: no campaign is changed and nothing is spent.
+
+Run it when the user asks how their ads are doing across the account, wants the ads they
+already run reviewed or improved, presses Review my ads on a campaign card, or starts by saying
+they already run ads. It is offered or run only where `picsart_ads_checkup` is among your tools.
+
+1. **The account first.** Read `picsart_ads_accounts` as step 2 says, and connect as step 3 says
+   when the network is missing. When the user named no network, read both: review the one that
+   is connected, and with both connected ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) which to review first.
+2. **One call opens the card.** `picsart_ads_checkup` with the `network`, the connection's
+   `accountId`, and the `adAccountId` when the connection reaches several ad accounts and the
+   user named one. Pass `days` only when the user named a length it takes (7, 14 or 30). A press
+   on Review my ads carries the `network`, a `campaignId` and, when the campaign has one, its
+   `adAccountId`: review that ad account, every campaign on it, not that one alone. Only when
+   the message carries no `adAccountId`, take it from the accounts you read: the one ad
+   account, or with several leave it out, and every ad account of the connection is read. The
+   connection's `accountId` is not in that message: take it from earlier in the chat, or from
+   that same read.
+3. **Say the result.** Read `references/reading-results.md` first: it says what each finding
+   means and which of its numbers is which. Then, short and in this order:
+   - the dates read and the dates they are compared with, and that the numbers are the
+     network's own;
+   - how many campaigns need attention, do well, are too early to tell and are not running
+     (`counts`), and how many the card leaves out when `moreCampaigns` is above zero;
+   - for each campaign that needs attention, its name and each finding in plain words with its
+     numbers: "it was shown 1,840 times and nobody clicked", "a click cost 1.42, up from 0.96 the
+     week before";
+   - at most three suggestions in all, the one to do first on top, each one sentence: what to
+     change, which number says so, and what it would cost per day.
+   The card holds every row, so never read the table out, and say nothing a finding does not
+   carry. "Too early to tell" is a result: say what it is waiting for and suggest nothing for
+   that ad. Never call an ad a winner or a loser.
+4. **Which action goes where.** Each campaign's `suggestions` name what fits it:
+   - `pause`: the card's Pause button on that row. Its press arrives as a message naming the
+     campaign: call `picsart_ads_campaign_pause` then. Never before the press or the user's own
+     words, however bad the numbers.
+   - `change_budget`: the card's Change budget button. Its press arrives as a message: ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says)
+     what daily budget they want, never pick the amount, then open the change card as "Change
+     the budget or the name" says.
+   - `new_version`: the card's Make a new version button, as step 6 says.
+   - `fix`: no button. The ad is not shown, or the network refused it: read
+     `references/account-fixes.md` and say what is wrong and who fixes it.
+   - `wait`: said, not done.
+5. **One campaign closely.** `campaignId` narrows the check-up to one campaign. For Google the
+   result then also carries the ad's own words and pictures (`ad`), its strength rating, and
+   whether it is under review or disapproved, so new words are proposed against the ones
+   running. For Facebook and Instagram the running ad's words are not read back: when a rewrite
+   needs them and this chat did not make the ad, ask the user to paste them or to show the ad.
+6. **A new version.** When the user presses Make a new version (the message names the
+   campaign) or asks for one: say in a line or two what the new ad changes and which numbers say
+   so. Change one thing (the opening, the picture or the first line), so the next check-up can
+   tell whether it helped. Then make it as the use case says, with the findings as its brief,
+   run it beside the old one as "Run it" says, and pause the old one only when the user says so.
+
+The card's Check these automatically button arrives as a message with the `network`, the `accountId`
+and, when the check-up had one, the `adAccountId`: open the automatic check's card with them, as
+below. A check-up of one campaign says Check it automatically instead, and its message also carries that
+campaign in `campaignIds`: pass it on, so the check covers that ad alone.
+
+## The automatic check
+
+A rule the user agrees on a card. Once a day, or every 12 or 6 hours when the user picks that,
+it reads the running ads of one ad account and pauses each one that breaks the rule. It only pauses: it never takes an ad live, raises a
+budget or changes an ad. An ad it paused stays paused until the user takes it live again from
+its card. Before you open its card, run it or schedule it, read `references/automatic-check.md`:
+the limits in plain words, what each press sends, the report and the scheduled task's
+instructions are there.
+
+- **When to offer it.** Once, in one line: right after a campaign went live (step 8), and when
+  a check-up shows running campaigns. With it, after a go-live, offer the ad check-up when the
+  ad account holds other campaigns. Offer the automatic check only where `picsart_ads_watch_setup`
+  and `picsart_ads_watch_run` are among your tools. Never a second time in a chat: a user who
+  did not take it up has answered. A user who asks for it gets the card, not the offer.
+- **The rule.** Up to three limits: the most a click may cost, the lowest click rate, and the
+  most a result may cost. Two guards are fixed: an ad first shown under three days ago, or
+  shown under 1,000 times in the days read, is too early and is never paused. With no click, or
+  no result, a cost limit counts the money spent. The result limit is only applied to ads that
+  count results. An ad made for visits, reach or reactions usually counts none, and is not judged
+  by it in any days it has none: say so, and that a cost-per-click or a click-rate limit is the
+  one that fits it. When the card's result shows `countsResults: false` for an ad and the rule
+  has only a result limit, say plainly that the rule cannot pause that ad while it counts no
+  results, that it can from the day it counts one, and ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) whether to add one of the other
+  two limits.
+- **The card.** Call `picsart_ads_watch_setup` with the `network`, the connection's `accountId`
+  and the `adAccountId`, always all three: a rule's money limits are in one ad account's
+  currency. Add `campaignIds` only when the check is for some campaigns (Check it automatically on a
+  campaign card means that campaign, on the `adAccountId` its message carries). Put in `rule`
+  only what the user said. A money limit is the user's own number in the ad account's currency:
+  never write, round, convert or suggest one into the card. You may say what their own
+  campaigns' cost per click or per result has been, from a check-up, so they can choose. A
+  click-rate limit is theirs too. With no limit said yet, open the card without one: the user
+  types it there. End the turn.
+- **The presses.** Each arrives as the user's message with its values. Check this rule: call
+  `picsart_ads_watch_setup` again with exactly the values sent. Start the automatic check: call
+  `picsart_ads_watch_run` now with exactly the values sent, then say what it paused and why,
+  with the numbers, what it kept, what was too early, and anything in `failed`; then schedule
+  the same call as often as `everyHours` says (24 is once a day). Not now: set nothing up and say so in one line.
+- **The schedule is the app's.** Picsart keeps no schedule and stores no rule. Where the app can
+  run a task on a schedule, set up one task that runs as often as the user chose on the card
+  (`everyHours`: once a day, or every 12 or 6 hours), with the instructions in
+  `references/automatic-check.md`, filled with the values that just ran. picsart-video-rules's
+  `references/HOST.md` says how this app does it and what it needs from the user: tell them that
+  once, before scheduling. One task per ad account: a changed rule replaces it, never adds a
+  second. An ad the task already covered is never dropped in silence: `references/automatic-check.md`
+  says how to keep both. Where the app cannot run it that often, say so and ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) whether once
+  a day will do. Where the app cannot run a task on a schedule, say so plainly in one line, run
+  the check once, and say the user can ask "check my ads" at any time.
+- **A yes in chat.** With a rule the user stated in their own words, a yes is enough to run the
+  check once: it only pauses. The schedule is set up only after the user has seen what the rule
+  does today: on the card, or in the first run's report.
+- **Stopping it** is removing that task, as `references/automatic-check.md` says. Say so when the
+  user asks.
+
 ## Rules that do not bend
 
 - No create, go live or budget change without the `confirmation` from the user's own press, and
   never a workaround: not another tool, not another agent, not a script. A `confirmation` is
   passed exactly as received; you never write, guess or reuse one.
 - A yes in chat is not a press. "Go ahead" opens the card; the card's button does the rest.
+- The automatic check only pauses. No go-live, no budget change and no create is ever part of a
+  scheduled task, and a scheduled task calls nothing but the automatic check.
+- The rule that runs is the one the user started, value for value: never a rounded number, a
+  limit of your own or one left from an earlier card.
 - Money is always "N per day in CURRENCY, paid to the network from your ad account".
 - One ad account per campaign, and for Meta one Page. When either is unclear, stop and ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says).
 - Housing, jobs, credit and loans, politics, gambling: the networks limit who such ads may
