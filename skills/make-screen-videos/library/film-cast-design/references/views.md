@@ -63,7 +63,7 @@ profile the side face. Only a new sheet is a strip.
 ## The cut
 
 A cut is a one-layer scene whose **composition is the delivered size**, exported once with
-`picsart_scene_export`. The sheet sits at native pixels, anchored so the box's top-left corner lands
+`picsart_scene_export` and `technical: true`: a working picture, so its card reports it without showing it. The sheet sits at native pixels, anchored so the box's top-left corner lands
 at the origin, and scaled by one factor `k`:
 
 ```json
@@ -108,7 +108,7 @@ preflight limit below, 6000 px on the long side. It never exceeds the largest si
   padded when it is cut**, to 0.45 as below, so the wardrobe view any run passes is already inside
   the range with a margin. Pad a view
   outside it in a **second export whose only media is the cut view file** (`w` × `h`, probed),
-  never the sheet: a wider frame over the sheet shows the next panels, not a margin. One layer,
+  `technical: true` again, never the sheet: a wider frame over the sheet shows the next panels, not a margin. One layer,
   `fit: "none"`, `bounds` and the asset's size `[w, h]`, `anchor: [0, 0]`, `scale: [1, 1]`, and
   `composition.background` the sheet's own backdrop colour (`"#e9e6e1"`, read from the pixels
   beside the panel):
