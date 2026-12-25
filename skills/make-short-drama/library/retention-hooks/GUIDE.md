@@ -1,6 +1,6 @@
 ---
 name: retention-hooks
-description: Keep a short video watched to the end with open loops - a hook that opens a question in the first seconds, an intensifier, a rehook at the middle and a payoff that closes them, whether the lines come from the user's footage or are written for a voice or the screen. Use when ordering the moments of a short cut from talking footage, or writing the lines a short puts on screen or in a voice.
+description: Keep a short watched to the end with open loops - a hook in the first seconds, a rehook at the middle and a payoff. Use when ordering a short's moments or writing its on-screen or spoken lines.
 ---
 
 # Story loops

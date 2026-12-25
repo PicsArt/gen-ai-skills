@@ -1,6 +1,6 @@
 ---
 name: asset-audit
-description: Audit media assets BEFORE they enter scene cards, boxes or looks - alpha padding, dimensions, aspect, video properties, URL-reuse hazards, and whether a photo in a reference is a masked view of a larger one. Use before authoring scenes with new assets or when a styled card renders with mysterious edges or misalignment.
+description: Audit media before it enters a scene - padding, size, aspect, video properties, and whether a photo in a reference is a cropped view of a larger one. Use before authoring with new assets, or when a card renders with odd edges or misalignment.
 metadata:
   category: workflow
   version: '1'

@@ -1,6 +1,6 @@
 ---
 name: face-hiding
-description: Hide the faces in a video or photo by blurring or pixelating them. A face-masked gaussian_blur or pixelate follows every face frame by frame and leaves the rest of the picture sharp. Use when asked to hide, blur, pixelate, censor, anonymize or cover someone's face, to blur faces for privacy, or to hide who is in a video. Hiding a face is an effect, not a look.
+description: Blur or pixelate the faces in a video or photo, following each face frame by frame. Use when asked to hide, blur, pixelate, censor or anonymize someone's face, or hide who is in a video.
 metadata:
   category: authoring
   version: '1'

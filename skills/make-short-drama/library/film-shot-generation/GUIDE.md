@@ -1,6 +1,6 @@
 ---
 name: film-shot-generation
-description: Shoot a film's shots as runs - narrowing the video models a film can use, packing shot cards into multi-shot generations, drafting key frames for a long film's animatic, compiling and verifying every prompt, following the jobs, and routing notes to an edit, an extend or a re-roll. Use when a film's video models are narrowed, or its shots are planned into runs, pictured, generated, checked or repaired. A film the user makes step by step here is carried on by its own use case, which loads this skill when a step needs it.
+description: Plan, generate, check and repair a film's shots - video models narrowed, shots packed into runs, key frames drafted, every prompt compiled and verified, notes routed to an edit, an extend or a re-roll. Use when a film's shots are planned, generated, checked or repaired.
 ---
 
 # Film shots

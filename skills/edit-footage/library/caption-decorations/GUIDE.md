@@ -1,6 +1,6 @@
 ---
 name: caption-decorations
-description: Author and validate scene caption decorations, choosing between measured procedural decoration presets and arbitrary scene artwork. Use when adding caption highlights, boxes, stickers, animated artwork, custom decoration assets, a box sized to any text (chat bubbles, tags, badges, not only spoken captions), or debugging why a caption decorator is missing or timed incorrectly.
+description: Author scene caption decorations - highlights, boxes, stickers and animated artwork. Use when adding them, or when a decoration is missing or timed wrong.
 metadata:
   category: authoring
   version: '1.1'

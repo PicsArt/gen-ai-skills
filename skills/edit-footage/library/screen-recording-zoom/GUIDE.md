@@ -1,6 +1,6 @@
 ---
 name: screen-recording-zoom
-description: The house zoom for screen footage in a panel - its scale, ramp and timing as scene keyframes, focus clamping, the readability rule, and a planner that decides which clicks of a long recording get a push. Use when timing and keyframing zooms on a screen recording shown in a panel.
+description: Zoom into screen footage shown in a panel - scale, ramp, timing, and which clicks get a push. Use when keyframing zooms on a screen recording.
 metadata:
   imports: screen-recording-layouts
 ---

@@ -1,6 +1,6 @@
 ---
 name: edit-on-your-computer
-description: Edit footage on the user's own computer - proxies uploaded instead of the originals, a project folder, and a full-resolution conform with ffmpeg. Use only when the footage is a folder on this machine and you can run commands.
+description: Edit footage on the user's computer - proxies uploaded, a project folder, a full-resolution conform. Use only when the footage is a folder on this machine and you can run commands.
 ---
 
 # Edit on your computer

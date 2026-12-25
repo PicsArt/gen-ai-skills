@@ -1,6 +1,6 @@
 ---
 name: motion-tracking-from-video
-description: Measure what objects visibly do in a video - where each one moves, turns and grows, frame by frame - with picsart_media_track_motion, work out each move's easing (curve, overshoot, bounce) and turn it into scene keyframes; then measure your render the same way and compare them with picsart_media_track_motion_diff. Covers targets, estimators, tolerances, reading results, and placing tracked motion on a layer. Use when a scene must reproduce a reference video's motion, or a render's motion must be checked against one.
+description: Measure how objects move in a reference video, turn each move and its easing into scene keyframes, then compare your render's motion with it. Use when a scene must reproduce a reference's motion, or a render's motion must be checked against one.
 metadata:
   ported-from: motion-extraction unversioned at 55.75.0
 ---

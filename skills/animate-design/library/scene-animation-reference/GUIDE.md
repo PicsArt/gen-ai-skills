@@ -1,6 +1,6 @@
 ---
 name: scene-animation-reference
-description: How a scene expresses motion — preset catalogs, layer animations and transform stacks, easing and spatial tangents, Lua expressions, shared path phase, text on a curved or closed path, named actions mixed on a placed scene, depth and the composition camera (2.5D, cards that flip or fan out in depth under an orbit, a 2D film camera's pan, push-in and parallax), motion blur, held drawings (animation on twos), transition firing, and parameter drivers that keep a character alive on their own (eyes looking around, blinks, breathing, hair and ears that follow through, a tail that settles, whiskers that wiggle), with a pointer to the walk, wave and jump cycles of a cartoon rig. Use when motion needs authoring or validation, a character or object should glance, blink, breathe or sway by itself, objects need editable path offsets, text must follow a baseline, a scene validates but renders wrong, or a preset is rejected for the content kind.
+description: How a scene expresses motion - presets, keyframes and easing, Lua expressions, text on a path, depth and the camera (push-in, pan, parallax, cards that flip), motion blur, held drawings (animation on twos), and drivers that keep a character alive (blinks, breathing, swaying, glances, hair that follows, a tail that wiggles). Use when motion needs authoring or validation, or a scene validates but renders wrong.
 metadata:
   category: authoring
   version: '1.19'

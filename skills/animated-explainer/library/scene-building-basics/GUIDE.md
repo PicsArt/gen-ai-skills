@@ -1,6 +1,6 @@
 ---
 name: scene-building-basics
-description: Build and edit a scene with the scene tools - declaring media, audio and fonts as assets, layer trims, audio layers and transitions, reading the schema once before patching. Use whenever a use case composes or changes a scene document.
+description: Build and edit a scene with the scene tools - media, audio and fonts as assets, trims and transitions. Use whenever a use case composes or changes a scene.
 ---
 
 # Composing a scene

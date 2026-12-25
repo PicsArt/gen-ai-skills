@@ -1,6 +1,6 @@
 ---
 name: ai-presenter
-description: Put a generated presenter on screen and keep them honest - lip-sync (the face on screen says the audio that plays), one take on the whole step narration, the head bubble and the head-and-screen split, the inputs for the avatar take (the voice is the voice-over-generation skill's), and the presenter's portrait - how to write it and how to check it before a take. Use when a video needs an on-camera presenter made from a portrait photo and a voice.
+description: Put a generated presenter on screen from a portrait and a voice, lip-synced, alone, in a head bubble or in a head-and-screen split. Use when a video needs an on-camera presenter.
 ---
 
 # Talking head

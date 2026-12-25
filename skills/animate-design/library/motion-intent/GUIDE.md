@@ -1,6 +1,6 @@
 ---
 name: motion-intent
-description: Choose and diagnose scene motion from communication intent before selecting presets or keyframes. Use when a user says “make this motion feel…”, asks to choreograph a scene, choose timing/easing/stagger, establish motion hierarchy, or explain why an animation feels flat, noisy, robotic, sluggish, or unfinished.
+description: Choose and diagnose scene motion from what it must communicate - timing, easing, stagger and hierarchy. Use when asked to choreograph a scene or make motion feel a certain way, or an animation feels flat, robotic, noisy, sluggish or unfinished.
 metadata:
   category: authoring
   version: '1.2'

@@ -1,6 +1,6 @@
 ---
 name: visual-styles
-description: Film and graphic styles for animation, from classic cartoon (default), cel anime and cut paper to carved toys, working models and mixed 2D/3D scenes. Each recipe covers colour, form, motion and frame checks. Includes the picker index and styled-film flow. Use when choosing a style or matching a requested look or era.
+description: Film and graphic styles for animation - classic cartoon, cel anime, rubber hose, cut paper, stick figure, carved toys, working models, mixed 2D/3D and more - each with colour, form and motion rules. Use when a request names a look or era, or a film or scene needs a style.
 metadata:
   standalone: 'read as a recipe: the animated-story Style step opens the film board or reads its compact list with picsart_scene_recipe visual-styles, and no step loads it as a skill'
   category: authoring

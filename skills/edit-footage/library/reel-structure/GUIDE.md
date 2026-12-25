@@ -1,6 +1,6 @@
 ---
 name: reel-structure
-description: Read a reference reel's structure and format, never its content - its beats, shots, caption pattern, pace and bed into a structure sheet (or parse a written breakdown for free), its layout, captions, hook and end card into the record's format, with what the footage can match; fit the user's script to the beats, and report each beat as matched, changed, dropped or added, with the content rules checked. Use when a short should be built the way a reference reel is built or looks, including the user's own channel.
+description: Read a reference reel's structure and format - beats, shots, captions, pace, hook and end card - never its content, and fit the user's script to it. Use when a short should follow a reference reel or a written breakdown of one, including the user's own channel.
 metadata:
   source: channel team breakdowns and tools/reuse_guard.py, commit 3f064f0
   local-scripts: pick_style.py, style_check.py, build_index.py

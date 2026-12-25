@@ -1,6 +1,6 @@
 ---
 name: scene-3d-authoring
-description: Build a 3D scene (a composition whose space is 3d) - models (imported, ready-made or built from your own Blender script), camera, lighting presets, floor, groups and parenting, model parameters, 3D motion presets (drop_in, fly_in_arc, snap_settle, bounce, idle_bob, wiggle, turntable; camera orbit, dolly, push_in, crane, whip_pan) - then render and measure it. Use when making a product or toy showcase, a build-up sequence of parts, an object that builds itself and then moves (drives, walks, unfolds), a turntable, a 3D title or any 3D document, or when 3D motion lands wrong, sinks into the floor or fails to evaluate. Not for a 2D cartoon character, face or mascot (shapes and the cartoon rig templates, in the character-rigging skill when it is among your skills), nor for flat layers in depth (photo cards that flip, a camera orbiting cards or panels) - that is a 2D scene with layer depth and the composition camera, in scene-animation-reference.
+description: Build and render a 3D scene - models, camera, lighting, floor and 3D motion presets. Use for a product or toy showcase, a turntable, a 3D title, an object that builds itself and then walks or drives, or 3D motion that lands wrong or sinks into the floor. Not for a 2D character or flat cards in depth (scene-animation-reference).
 metadata:
   category: authoring
   version: '1.1'
@@ -350,5 +350,4 @@ Where a node or point lands under parenting and the camera, or an orbit or dolly
 
 ## Skills inside this plugin
 This plugin keeps its supporting skills inside its folder, not as separate skills. When these instructions say to load, read or follow a supporting skill, read its guide at the path listed below (GUIDE.md, never SKILL.md; the path is relative to this file's folder) and use the files beside it as that skill's own; each guide's own map works the same way. Never search the skill list for them.
-- `character-rigging`: `../character-rigging/GUIDE.md`
 - `scene-animation-reference`: `../scene-animation-reference/GUIDE.md`

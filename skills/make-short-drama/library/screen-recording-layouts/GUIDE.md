@@ -1,6 +1,6 @@
 ---
 name: screen-recording-layouts
-description: Lay a screen recording out in a 1080x1920 vertical frame or a 1920x1080 landscape one - the layout catalog (full frame, prompt over result, head and screen, screen with head bubble, results grid), recording panels, whether a moment's UI will read in its panel, and each destination's safe zone. Use when composing a vertical or a 16:9 video from screen footage, landscape, portrait or square.
+description: Lay a screen recording out in a vertical or landscape frame - full frame, head and screen, head bubble, prompt over result, results grid - inside each destination's safe zone. Use when composing a video from screen footage, or checking that a screen can be read on a phone.
 ---
 
 # Layouts for a vertical frame

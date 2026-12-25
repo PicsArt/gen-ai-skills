@@ -1,6 +1,6 @@
 ---
 name: footage-analysis
-description: Watch the user's own talking footage and turn it into facts you can build on - its moments worth keeping, who is on screen, and a transcript whose sentences set every cut - read every source at once and follow the job receipts. Use when a use case needs to know what happens in an interview, podcast, vlog, talk or any footage of people speaking, and when. A screen recording's pictures are read by the screen-recording-analysis skill; only its spoken narration is transcribed here.
+description: Turn the user's talking footage into facts to build on - the moments worth keeping, who is on screen, and a transcript whose sentences set every cut. Use when a use case needs to know what happens in footage of people speaking, and when, or to transcribe the narration of a screen recording.
 ---
 
 # Media analysis

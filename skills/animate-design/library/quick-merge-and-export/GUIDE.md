@@ -1,6 +1,6 @@
 ---
 name: quick-merge-and-export
-description: The shortest path from media URLs to a rendered file - merge or concatenate several videos into one with the montage template, sample frames from a scene into a contact sheet, and export any valid scene to a file. Use when asked to merge, join or concatenate clips, to preview a scene as frames, or to render a scene, and no other skill covers the job.
+description: The shortest path from media URLs to a file - merge or join clips into one, export a scene, or preview it as still images. Use when asked to merge clips, render a scene, or see a contact sheet or grid of its frames, and no other skill covers it.
 metadata:
   category: authoring
   version: '1'

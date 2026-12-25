@@ -1,6 +1,6 @@
 ---
 name: screen-recording-analysis
-description: Read a screen recording from its pixels - its shape, cuts and sound, when and where the screen changes, how long the waits are, the steps with their results, every action of a click-through with scripts/actions.py, the stages of a long working session, the shots of an already edited video - then look only at small still sheets of the moments that matter, and find private data in the text read from them with scripts/private_text.py. Use when a use case needs to know what happens in a screen recording, and when, without a model watching the video.
+description: Read a screen recording from its pixels - cuts, waits, steps, clicks and private text - looking only at stills of the moments that matter. Use when a use case needs to know what happens in a screen recording, and when.
 metadata:
   imports: screen-recording-zoom
 ---

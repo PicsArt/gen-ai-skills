@@ -1,6 +1,6 @@
 ---
 name: social-posting
-description: Offer once to post a final video or image the user approved to their own TikTok, Instagram, YouTube or other connected accounts, and on a yes post it through the app's post preview - the connected accounts read first, a connect panel only for an account that is missing, then one preview per post whose own buttons post or schedule it. Use after any use case delivered a final video or image the user approved, when the app you are in draws the post preview, and whenever the user says to post, publish or schedule a delivered video or image; never before delivery.
+description: Offer once to post a final video or image the user approved to their TikTok, Instagram, YouTube or other connected accounts, and on a yes open the app's post preview. Use after such a delivery, or when the user asks to post, publish or schedule it; never before delivery.
 ---
 
 # Posting to social accounts

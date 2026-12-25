@@ -1,6 +1,6 @@
 ---
 name: open-picsart-app
-description: Open Picsart beside the conversation - the user's recent files, their Picsart Drive, the AI tools, and where to start a film or a motion design video - on a yes to one closed question, or straight away when a use case says so. Use when a use case opens Picsart or offers to open it, such as during setup.
+description: Open Picsart beside the conversation - recent files, Drive, AI tools and where to start. Use when a use case opens Picsart or offers to.
 ---
 
 # Open Picsart

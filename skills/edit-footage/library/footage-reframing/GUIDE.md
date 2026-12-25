@@ -1,6 +1,6 @@
 ---
 name: footage-reframing
-description: Put the user's own footage in a frame of another shape - landscape to a vertical reel, say - with the camera on the right person - measured once per source, checked and corrected by hand where the tool fails (a subject cut off, the wrong speaker, a late or jittery camera), then cut into a reel with scripts/reel_cut.py, so any re-cut is free. Use whenever footage is reframed or a reframe is checked - a reel or short from the user's own videos and photos, a landscape video reposted as a vertical one - or when a reframe or vertical crop misframes the subject. Commands /repost.
+description: Reframe the user's footage to another shape - landscape reposted as a vertical reel - with the camera on the right person, checked and fixed by hand where needed. Use when footage is reframed, or the crop follows the wrong speaker, cuts the subject off, lags or jumps around. Commands /repost.
 ---
 
 **Short commands.** When the first word of the user's message is exactly `/repost` (with the slash, or bare as a label: "repost this to TikTok" is no command), read [COMMANDS.md](COMMANDS.md) first and start from that command's preset. Match the whole name: `/clips` is not `/clipper`.

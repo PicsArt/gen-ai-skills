@@ -1,6 +1,6 @@
 ---
 name: app-ui-animation
-description: Build a phone or web UI in a scene with scrolling, carousels, button feedback, cursor paths and clicks, context menus, drag-and-drop, synchronized controls, bottom sheets, frosted-glass panels and boxes that fit their text (chat bubbles, tags, badges). Use when animating an app mockup, UI walkthrough, slider or onboarding flow, frosted glass or glassmorphism cards, or when a mock renders correctly but reads as a picture rather than an app somebody is using.
+description: Build a phone or web UI in a scene that reads as an app in use - scrolling, carousels, cursor clicks, sliders, buttons that react, drag-and-drop, controls that move together, context menus, bottom sheets, frosted glass (glassmorphism) cards. Use when animating an app mockup, UI walkthrough or onboarding flow.
 metadata:
   category: authoring
   version: '1.12'

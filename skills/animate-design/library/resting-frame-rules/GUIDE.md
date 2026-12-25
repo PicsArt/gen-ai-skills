@@ -1,6 +1,6 @@
 ---
 name: resting-frame-rules
-description: Keep every element whole or gone whenever motion stops - when an animation finishes, when an element appears without moving, and on the last frame, each photo, card or title sits fully inside its frame or fully outside it, never cut by the edge. How to build entrances, exits, scrolls and zooms so they land clean, and how to check a scene with the layout tool. Use when animating photos, cards, screenshots or text in a scene, and before a scene with motion goes to REVIEW.
+description: 'Keep every element whole or gone whenever motion stops: each photo, card or title rests fully inside the frame or fully outside it. Use when animating photos, cards, screenshots or text, when one is cut off as an entrance, scroll or zoom stops, and before a scene with motion goes to REVIEW.'
 ---
 
 # Rest framing
