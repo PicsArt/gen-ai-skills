@@ -200,6 +200,11 @@ prompt.
 
 - The film keeps the sound its takes are born with. Native audio is on for any run with a line or a
   sound the scene names (effects, ambience); off only for a run meant to be silent or under music alone.
+- **A run with lines is never shot silent to add the voice later.** On a model that lists
+  `generateAudio`, `false` leaves the take with no sound track, and a voice laid on afterwards drifts off
+  the lips; a model without that setting ignores it and may still make sound. Its lines are written as spoken,
+  never as mouthed. A run with lines has the model's sound off only for a restyle that keeps its source's
+  voice, a dub, the user's own recording, or a silent video the user asked for.
 - Every speaking block carries the speaker's saved voice line verbatim, repairs and extends
   included. Emotion and loudness go in the delivery.
 - Every line has a beat of silence after it inside its shot. A line running into the cut fails.
