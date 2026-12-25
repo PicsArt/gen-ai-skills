@@ -142,7 +142,7 @@ about 3.0 megapixels (1728 px square), 1 layer about 6.5; a larger one is refuse
 
 **A mask in a cloud session.** A cloud session cannot upload a file it made on disk, so a mask PNG drawn there never
 reaches the tool. Give the layer a `polygon`, or build the mask as a scene the picture's size (a black background, a
-white shape over the area) and export it with `picsart_scene_export` `mediaType: "png"` and `startTime: 0`; pass the
+white shape over the area) and export it with `picsart_scene_export` `mediaType: "png"`, `startTime: 0` and `technical: true` (the user is not shown it); pass the
 returned URL as the `mask`. The same goes for a depth map or any other picture you make for a cut.
 
 **A depth map instead of masks.** `bands.depthMap` is an 8-bit grey PNG you made, the picture's size, bright = near (a colour map is

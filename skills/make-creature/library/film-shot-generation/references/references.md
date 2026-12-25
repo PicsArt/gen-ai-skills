@@ -58,5 +58,5 @@ that view for every run after it (film-cast-design).
 ## Frames from a take
 
 A frame used as a reference is exported at the take's native size with `picsart_scene_export`
-(`mediaType: "png"`, `startTime`) and probed. A contact-sheet thumbnail is for choosing a frame,
+(`mediaType: "png"`, `startTime`, `technical: true`) and probed. A contact-sheet thumbnail is for choosing a frame,
 never for sending one.

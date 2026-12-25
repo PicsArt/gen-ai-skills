@@ -26,7 +26,7 @@ day; a scene that moves to another room is another chain of pictures.
    and the same locked `look`, including `look.camera`, as the video. Keep its camera texture,
    colour and detail in the wide; the opening crop inherits them.
 2. **With an animatic, the scene picture is cut from the wide**, around the opening composition at the film's ratio,
-   with `picsart_scene_export` (as film-cast-design cuts views). It is free, not another generation. If the
+   with `picsart_scene_export` (as film-cast-design cuts views, but without `technical`: the user approves this one). It is free, not another generation. If the
    cut's short side falls below the video's resolution, the wide itself opens the run.
 3. **A room map, for a place in 2 or more runs or a scene that cuts between walls**: generated from the wide
    (`kind: "map"`), top-down, square, empty of people, keeping the place's colour, with its sides
