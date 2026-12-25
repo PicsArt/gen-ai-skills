@@ -1,6 +1,6 @@
 ---
 name: film-cast-design
-description: Make a film's people, props and places consistent on pictures - line-keyed descriptors, one sheet per person and one plate per prop compiled by Picsart, reading the user's notes on a picture, cutting each panel into its own view, locking the approved asset, and the user's own photos kept as they came. Use when a film needs its cast, props or places designed, pictured, locked or repaired.
+description: Design a film's people, props and places consistently - one sheet per person, one plate per prop, locked once approved, corrected from the notes the user marks on it. Use when a film's cast, props or places are designed, pictured, locked or repaired.
 ---
 
 # Film cast

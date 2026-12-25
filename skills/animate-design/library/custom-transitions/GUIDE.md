@@ -1,6 +1,6 @@
 ---
 name: custom-transitions
-description: How to write a new scene transition as an inline JSON definition — the slot contract, the token vocabulary a definition may read, the four mechanisms a transition can be built from, and the frictions that make a plausible-looking definition render wrong. Every rule here was rendered, and the numbers are what was drawn. Use when authoring or reviewing a transition definition, or when a transition renders at the wrong speed, cuts, or is refused by the validator.
+description: Write a new scene transition as an inline JSON definition. Use when authoring or reviewing one, or when a transition renders at the wrong speed, cuts, or is refused by the validator.
 metadata:
   category: authoring
   version: '1.0'

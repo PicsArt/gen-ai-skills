@@ -1,6 +1,6 @@
 ---
 name: motion-pattern-library
-description: Worked scene motion patterns for entrances, exits, stagger, directional nudges, emphasis, ambient life, springs, arcs, layered beats, parenting, parallax, focus, wipes, text or any layer behind the person, drawn strokes, cartoon fast motion (smears, multiples, speed lines), slapstick props (a thrown or bounced prop landing on a socket, stars circling a head), and text that counts or swaps words (a price or score counter, a countdown, a timecode). Use when the motion intent is known and you need supported scene properties and keyframe structures to adapt, or when a prop, lid, ball or character drops, falls, bounces and lands with a thud (the `toss` preset); values are starting points, not universal timing rules.
+description: Worked scene motion patterns - entrances, exits, stagger, emphasis, springs, parallax, wipes, drawn strokes, speed lines and smears, a ball that bounces or lands with a thud, stars circling a head, text behind the person, counters, countdowns, timecodes, and swapping one word for another in a sentence. Use when the motion intent is known and you need keyframes to adapt.
 metadata:
   category: authoring
   version: '1.9'

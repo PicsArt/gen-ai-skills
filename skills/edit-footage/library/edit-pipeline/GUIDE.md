@@ -1,6 +1,6 @@
 ---
 name: edit-pipeline
-description: Run an edit of the user's footage as fixed stages, with a project record (standing decisions, approvals, the pace, a locked meaning map, every version), resume from the first stage not done, and the gate rules every check follows. Use when a use case cuts footage in stages, resumes an edit, or checks a draft against what was agreed.
+description: Run an edit of the user's footage in fixed stages with a project record, resume from the first stage not done, and check drafts against what was agreed. Use when a use case cuts footage in stages, or an edit continues where it stopped.
 metadata:
   imports: reel-structure
 ---

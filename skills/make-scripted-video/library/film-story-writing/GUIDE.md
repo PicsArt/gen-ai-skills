@@ -1,6 +1,6 @@
 ---
 name: film-story-writing
-description: Write a short film's story and break it down - pre-setting the look from the idea, the ten-line story and every scene as what the viewer sees and hears, dialogue that performs action, one light per scene with its dark side and a colour kept back, and the shot cards and asset tags that come out of it. Use when a film needs its look suggested, its story written or rewritten, or its story turned into shots and assets.
+description: Write a short film's story and break it into scenes, dialogue, light, shot cards and asset tags. Use when a film needs its look suggested, its story written or rewritten, or its story turned into shots.
 ---
 
 # Film story

@@ -1,6 +1,6 @@
 ---
 name: motion-scene-continuity
-description: Plan and diagnose continuity across scene beats and scene boundaries—semantic handoffs, dominant direction, shared visual carriers, causal action/reaction, intentional resets, and seam verification. Use when consecutive scenes feel like separate slides, a transition breaks momentum, a shared element must persist, or a multi-scene sequence needs a continuity review.
+description: Plan and check continuity across scene beats and boundaries - handoffs, direction, shared elements and seams. Use when consecutive scenes feel like separate slides, a transition breaks momentum, or an object must stay visible from one scene to the next.
 metadata:
   category: authoring
   version: '1.1'

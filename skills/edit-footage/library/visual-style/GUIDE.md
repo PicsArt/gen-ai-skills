@@ -1,6 +1,6 @@
 ---
 name: visual-style
-description: A video's style, chosen by eye and kept - eight named styles as colour roles and text entrances, a brand's colours mapped onto one, the defaults that make a video look machine-made, and a check that a built scene keeps to its style. Use when choosing or applying the look of a built video (screen videos, promos, tutorials), or checking that one does not look generic. Not for an animation film's drawing style (the `visual-styles` recipe).
+description: A built video's style, chosen by eye and kept - named styles, a brand's colours mapped onto one, and the defaults that look machine-made. Use when choosing or checking the look of a screen video, promo or tutorial. Not for an animation film's drawing style (the `visual-styles` recipe).
 ---
 
 # Art direction

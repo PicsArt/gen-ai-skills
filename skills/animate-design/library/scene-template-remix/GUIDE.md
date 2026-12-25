@@ -1,6 +1,6 @@
 ---
 name: scene-template-remix
-description: Select, reuse and customize scene catalog items. Use when remixing scene templates, looks, motion presets, text animations, transitions, effects or caption decorations, replacing placeholder content with media, or joining an outside object to a template.
+description: Select, reuse and customize scene catalog items - templates, looks, presets, text animations, caption decorations, transitions and effects. Use when remixing a template or replacing its placeholder content, or reusing one of these on the user's own text.
 metadata:
   category: workflow
   version: '1.7'

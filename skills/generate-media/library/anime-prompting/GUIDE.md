@@ -1,6 +1,6 @@
 ---
 name: anime-prompting
-description: Prompt image and video models for an anime look - a style key frame approved first and reused, the style named as a drawing treatment (never a studio or an artist), a fixed character line, the route for a person talking to camera (restyle the footage, or animate the key frame on its voice), and every generated frame kept free of text, captions, signs and logos. Use when the user asks for an anime image or video, or to turn their photo or footage into anime.
+description: Prompt image and video models for an anime look - a style key frame approved first and reused, a fixed character line, every frame free of text. Use when the user asks for an anime image or video, or to turn a photo or footage into anime.
 metadata:
   category: authoring
   version: '1.0'

@@ -1,6 +1,6 @@
 ---
 name: large-scene-assembly
-description: Build large editable scenes by decomposing a timeline into bounded scenes and reusable components, defining timing and asset contracts, then assembling and safely consolidating them. Use when authoring long videos, many scenes or layers, scene-by-scene designs, oversized JSON, fragile whole-document edits, reusable modules, or an editable handoff.
+description: Build long or large editable scenes from bounded scenes and reusable parts, with timing and asset contracts. Use for long videos, many scenes or layers, fragile whole-document edits, splitting a huge scene into modules, or an editable project to hand over.
 metadata:
   category: workflow
   version: '1.1'

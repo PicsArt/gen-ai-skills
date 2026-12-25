@@ -1,6 +1,6 @@
 ---
 name: quality-review
-description: Check work before the user sees it - a scene validated, linted and looked at in contact-sheet frames, then fixed and checked again; a draft reviewed by critics, after a cold watch against its viewer track when one runs; the brief graded; an export checked against its scene. Use after a script is written and before it is built or paid for, after building or changing a scene, before REVIEW or an export, before handing over an export, and at each decision a use case names. Also scores a short video the user brings (score my video, will it go viral) as a hook and retention read from the growth critic alone - a judgement, never a view count. Commands /score-video.
+description: Check work before the user sees it - a scene validated and looked at frame by frame, a draft reviewed by critics, an export checked. Use after a script is written, after building or changing a scene, and before REVIEW or an export. Also scores a short the user brings (score my video, will it go viral) for its hook and retention. Commands /score-video.
 metadata:
   imports: screen-recording-layouts
 ---

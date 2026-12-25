@@ -1,6 +1,6 @@
 ---
 name: music-scoring
-description: Score a video whose music leads it - an ad, a promo, a montage, a slideshow, a motion piece or a recreated reel - with the feel asked in a few words before anything is spent, hit points read off the cut, a model chosen by how it holds a length, a timeline prompt, one track at a time steered by ear, its beats, drop and ending measured with scripts/music_fit.py, and the track slid or the cuts nudged until the drop, the cuts and the ending line up, a weak drop accented with a sound effect. Use when music sets or follows the cut of a video with little or no speech, when a track's drop or ending misses the picture, or when the user brings a song to cut to. A bed under speech is the background-music skill.
+description: Score a video whose music leads it - an ad, promo, montage or slideshow - one track steered by ear, its drop and ending lined up with the cuts, a weak drop accented with a sound effect. Use when music sets or follows the cut with little speech, the user brings a song to cut to, or the drop or ending misses the picture. A bed under speech is background-music.
 ---
 
 # Music that leads the cut

@@ -1,6 +1,6 @@
 ---
 name: screen-ui-redesign
-description: Recreate the screens of a recording as designed motion UI - the app's own screens, layout, colours and words, redrawn larger and cleaner for 9:16 and built only from what the recording shows. Use when screen footage will not read at the destination, or when the UI is only the means and a designed version tells the step better.
+description: Redraw a recording's screens as designed motion UI, larger and cleaner for 9:16, from only what the recording shows. Use when screen footage will not read at the destination, or a polished animated version tells it better.
 ---
 
 # Designed UI

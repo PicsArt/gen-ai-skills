@@ -1,6 +1,6 @@
 ---
 name: motion-review
-description: Review an existing scene for motion that is confusing, mistimed, distracting, broken at a seam, or unnecessarily expensive. Use when asked to critique or improve a finished animation, audit a multi-beat scene, prioritize motion fixes, or decide whether a static element should move, and before reporting that your own render, character, rig or acceptance video works.
+description: Review a scene's motion for what is confusing, mistimed, distracting or broken at a seam. Use when critiquing or improving an animation, choosing what to fix first, deciding whether an element should move or stay static, and before reporting that your own render or rig works.
 metadata:
   category: workflow
   version: '1.0'

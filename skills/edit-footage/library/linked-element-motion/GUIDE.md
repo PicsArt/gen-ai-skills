@@ -1,6 +1,6 @@
 ---
 name: linked-element-motion
-description: Keep related scene elements aligned and moving together, including container resizing, shared fades, content reveals and sibling reflow. Use when labels detach, companions fade separately, panels fail to grow, a box must fit its text, content overflows, or an outside object must join a template at a particular time and remain attached.
+description: Keep related scene elements aligned and moving together - a box that fits its text, shared fades, panels that grow and push the others along, an object joined to a template. Use when labels detach, content overflows, or a box must fit its text (chat bubbles, tags, badges).
 metadata:
   category: authoring
   version: '1.8'

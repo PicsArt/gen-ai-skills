@@ -1,6 +1,6 @@
 ---
 name: photo-slideshow
-description: Build a photo promo or slideshow in a scene — probe the photos, sequence them as a track of clips with transitions, fill off-aspect photos with a blurred copy, add an animated title that stays readable over any photo, choose a font, and verify with a sweep of preview frames. Use when asked for a photo slideshow, photo montage, photo reel, promo video from photos, Reels/Shorts/TikTok from pictures, or a titled sequence of images.
+description: Build a photo slideshow or promo in a scene - photos sequenced with transitions, off-aspect photos filled, a title that stays readable. Use when asked for a photo slideshow, montage or reel, pictures shown one after another with a title, or Reels, Shorts or TikTok from pictures.
 metadata:
   category: authoring
   version: '1'

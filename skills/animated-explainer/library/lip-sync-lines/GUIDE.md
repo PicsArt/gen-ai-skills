@@ -1,6 +1,6 @@
 ---
 name: lip-sync-lines
-description: Make a rigged character's mouth move on its spoken lines - word timings for each line from the voice, one combined transcript per character per scene, one viseme lip-sync preset on that character's rig layer, and a rig without the viseme mouth set named to the user. Use when a character in a scene speaks on screen, in a story or an explainer with a host.
+description: Make a rigged character's mouth move on its spoken lines, from the voice's word timings. Use when a character in a scene speaks on screen.
 ---
 
 # Lip-sync a character's lines

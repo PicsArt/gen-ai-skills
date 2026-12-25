@@ -1,6 +1,6 @@
 ---
 name: character-rigging
-description: Build and animate a 2D cartoon character with rig-humanoid, rig-face, walk_cycle, acting, rig controls and drivers, two-bone IK, draw order, tapered ink lines, lip sync, a cut-out puppet built from named SVG parts, sockets, reach, held props and shape morphing. Covers twist-free outlines, outline keyframes vs morph targets or per-vertex tracks, blend-target hygiene, timing, volume-keeping squash, face visemes and blinks, scene-to-scene morph transitions, bending a picture over an art mesh, and explicit skin weights. Use when making a cartoon, cartoon film or character rig, especially when a mascot walks, waves, presents a product, points or talks. Also use for smiles, blinks, lip sync, mouth shapes, squash and stretch, bounces, wobble, breathing, morphing one drawing into another, hiding cuts with morphs or bending an image, text or composition.
+description: Rig and animate a 2D cartoon character in a scene - a humanoid or cut-out puppet rig, walk cycles, IK, held props, lip sync, smiles and blinks - and morph one drawing into another (also to hide a cut), squash and stretch it, or bend a picture or text over a mesh. Use when a cartoon character or mascot walks, waves, points, talks or presents a product, or a logo, shape or text wobbles, morphs, squashes or bends.
 metadata:
   category: authoring
   version: '1.10'
