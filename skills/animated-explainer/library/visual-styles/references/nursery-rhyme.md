@@ -32,7 +32,8 @@ always reads as the word being sung.
   caption sits at 72-80% down, and the top fifth is open sky with the sun, moon or a cloud.
 - **SVG art, imported as paths.** Every animal and place is one SVG drawn by `picsart_generate` with
   `gpt-image-2.6-sunburst`, `extra` `{"outputFormat": "svg", "complexity": "medium"}` (1:1 for an animal, 9:16
-  for a place; an opaque background, since a transparent one is refused for SVG). Bring it in with
+  for a place; an opaque background, since a transparent one is refused for SVG). Tell the user before
+  generating that SVG output can cost more than the quoted price. Bring it in with
   `picsart_scene_import_svg_path`: `svg` with the markup when you can read the file, else `svgUrl` with the
   generation's URL. Every path keeps its own fill and stroke in paint order, as editable shapes, so the animal can
   be saved as a character; never place the SVG as a picture. Ask for each moving part as its own `<g id>` and, with

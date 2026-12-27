@@ -47,7 +47,8 @@ One request draws the front, three-quarter and side views of the same character 
 proportions, colours and line weight; it beat views generated one at a time. Generate it with `picsart_generate`, model
 `gpt-image-2.6-sunburst`, aspect ratio 3:2, `extra` `{"outputFormat": "svg", "complexity": "medium"}`, a `label` naming the
 character ("Mia's turnaround sheet", so the card does not show the prompt's first words), with the frozen
-template below and only the character description filled in; the result is an SVG file. The old long
+template below and only the character description filled in; the result is an SVG file. Tell the user
+before generating that SVG output can cost more than the quoted price. The old long
 rule-by-rule block is retired: a long prompt failed, and the rules it carried belong to the builder.
 The sheet has front, three-quarter and side views of the same character in one SVG, sharing proportions, colours and line weight.
 
@@ -259,7 +260,8 @@ from the checked body picture and blended by the rig per action. Use the approve
 A dog, cat or other four-legged animal is one side view in one SVG, built with `picsart_scene_build_model` `character: {svg, family: "quadruped"}`
 (the biped template above does not apply: it draws an upright figure). Generate it the same way (`picsart_generate`, model
 `gpt-image-2.6-sunburst`, aspect ratio 3:2, `extra` `{"outputFormat": "svg", "complexity": "medium"}`) and fill only the
-animal description. Run `character: {svg, family: "quadruped", check: true}` before building: it names the failed check.
+animal description. Tell the user before generating that SVG output can cost more than the quoted price.
+Run `character: {svg, family: "quadruped", check: true}` before building: it names the failed check.
 
 ```text
 Draw a model sheet of ONE {animal description} in a single SVG, viewBox 0 0 1536 1024, white page, ONE full-body side view in a strict relaxed profile facing right, standing on all four legs, in a group id="view_side" (every part below is a group inside it, id prefixed "s_"). Flat solid colours only (no gradients, no opacity), round-joined strokes, no clip-path, mask, filter, use or transform. Complete overlapping parts, each one closed shape, never cut by the part in front. The legs are straight columns, the front legs hanging from under the CHEST (the front third of the body) and the hind legs from under the HIP (the rear third), never from the middle of the belly. Groups, in paint order: s_tail, s_earFar, s_hindUpperFar, s_hindLowerFar, s_hindFootFar, s_foreUpperFar, s_foreLowerFar, s_foreFootFar (the far legs: the same drawing, a step away from the near ones), s_body (torso and neck, no head), s_hindUpperNear, s_hindLowerNear, s_hindFootNear, s_foreUpperNear, s_foreLowerNear, s_foreFootNear, s_head (the skull and muzzle, with the groups s_eye, s_pupil, s_brow, s_mouth (a neutral closed mouth), s_nose inside it), s_earNear last. Each leg's upper, lower and foot overlap a little at their joints; a leg is one colour, never a ring or cap at a joint. Then eight one-circle marker groups, each a small circle centred on the joint it names: jointNeck (where the head meets the body), jointTailBase, jointForeShoulder (the top of the front leg, under the chest), jointForeElbow, jointForeWrist, jointHindHip (the top of the hind leg, under the hip), jointHindKnee, jointHindAnkle. Every marker sits inside the parts it joins.
