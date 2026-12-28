@@ -236,6 +236,12 @@ A Flat ink cast cartoon: one thick black line, muted fills, a red accent. The us
 
 Start from this preset: one animated story in the `flat-ink-cast` style of visual-styles (Flat ink cast), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
 
+## /animated-story-quiet-ink
+
+A Quiet ink cartoon: uneven inked line, hatching, muted colour, few words. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `quiet-ink` style of visual-styles (Quiet ink), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
 ## /animated-story-pixel
 
 A pixel art cartoon: whole-pixel steps and a fixed palette. The user gives: [who is in it and what happens]
