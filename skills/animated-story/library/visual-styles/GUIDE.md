@@ -79,6 +79,7 @@ Structure adapted from cth9191/animate (MIT); the content is our own.
 | `layered-lightbox` | paper sheets lit from behind, darker toward the front, soft cast shadows, warm windows, a dolly that separates the sheets | [layered-lightbox](references/layered-lightbox.md) |
 | `paper-playhouse` | a snowy-night paper theatre: curtains part, flats slide in from the wings, a puppet on a rod crosses the stage in a warm pool of light, soft shadows, a slow push | [paper-playhouse](references/paper-playhouse.md) |
 | `watercolour-storybook` | a dusk landscape painted in soft washes with a wobbling ink line, a paper boat, flapping birds and a sung lyric that fills word by word | [watercolour-storybook](references/watercolour-storybook.md) |
+| `misty-watercolour` | a quiet misty coast in thin washes slipping off a fine brown ink line, drifting sea mist, one slow push-in as the light goes from dawn to lamp-lit night | [misty-watercolour](references/misty-watercolour.md) |
 | `paper-fold` | a square card whose four hinged flaps unfold in turn under a perspective camera | [paper-fold](references/paper-fold.md) |
 | `kinetic-type` | one word per beat on flashing grounds with a punch zoom and a final lockup | [kinetic-type](references/kinetic-type.md) |
 | `space-explainer` | a flat ringed planet and stars with a rocket that launches and spirals into orbit, nose along its path | [space-explainer](references/space-explainer.md) |

@@ -98,6 +98,12 @@ A watercolour storybook cartoon with words on the music's beat. The user gives: 
 
 Start from this preset: one animated story in the `watercolour-storybook` style of visual-styles (Watercolour storybook), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
 
+## /animated-story-misty-watercolour
+
+A misty watercolour cartoon: soft washes, drifting mist and changing light. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `misty-watercolour` style of visual-styles (Misty watercolour), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
 ## /animated-story-shadow-puppet
 
 A shadow puppet cartoon: black silhouettes on a warm lit screen. The user gives: [who is in it and what happens]
