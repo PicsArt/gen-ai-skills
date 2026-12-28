@@ -117,6 +117,7 @@ Structure adapted from cth9191/animate (MIT); the content is our own.
 | `flat-explainer` | a calm business explainer: a flat person walks up to a UI card whose chart builds itself while icons pop in | [flat-explainer](references/flat-explainer.md) |
 | `grain-editorial` | a quiet painted-paper explainer: a deadpan person points at one hand-lettered chalk word that writes itself, under paper grain, no outlines | [grain-editorial](references/grain-editorial.md) |
 | `flat-ink-cast` | calm held acting on twos: flat muted people and animals in one thick even black line, a loud red accent, serif title cards, dot-grid and morph cuts | [flat-ink-cast](references/flat-ink-cast.md) |
+| `quiet-ink` | uneven hand-inked outline with hatching, flat muted colour on paper grain, one quiet figure or place a shot, a few hand-lettered words | [quiet-ink](references/quiet-ink.md) |
 | `pixel-hop` | a pixel-art character hopping through a four-green era and a sixteen-colour era joined by an iris | [pixel-hop](references/pixel-hop.md) |
 | `documentary-collage` | a history on a cream desk: tilted sepia prints, sticker cut-outs, a red disc with a year, a dashed route and a stamp, under film grain | [documentary-collage](references/documentary-collage.md) |
 | `dark-tech-explainer` | a near-black explainer: dot field, one glowing hero, a rail of step capsules with an amber focus, captions in their own band | [dark-tech-explainer](references/dark-tech-explainer.md) |

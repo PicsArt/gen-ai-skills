@@ -63,6 +63,7 @@ may appear. Draw every character the story asks for the same way.
 | `stick-explainer` | Whiteboard explainer | Explainers & Data | film |  |  | shapes |  | stick figure, idea bulb, arrow and chart drawn on | https://pcdn.picsart.com/templates-cdn/577f59b2-36d5-40be-9c66-cfd4f88fd9b0.mp4 |  |
 | `woodcut` | Woodcut | Ink & Sketch | film |  |  | shapes |  | black ink block with tapered white gouge marks, carved in by steps | https://pcdn.picsart.com/templates-cdn/79f7d04e-c029-4b14-9178-49d22b5775c1.mp4 |  |
 | `line-boil-sketch` | Line-boil sketch | Ink & Sketch | film |  |  |  |  | pencil outlines that wobble each frame, drawn stroke by stroke | https://pcdn.picsart.com/templates-cdn/36297a22-6eb7-488a-86a3-262a45ad905f.mp4 |  |
+| `quiet-ink` | Quiet ink | Ink & Sketch | film |  |  | shapes |  | uneven hand-inked outline with hatching, flat muted colour on paper grain, one quiet figure or place a shot, a few hand-lettered words | https://pcdn.picsart.com/templates-cdn/10165680-a439-49e4-a830-a36d88c64f4a.mp4 |  |
 | `brick-toy` | Brick stop-motion | Toy, 3D & Technical | film |  | shots | shapes |  | glossy studded bricks on a wooden desk, macro focus, figures on twos (3D) | https://pcdn.picsart.com/templates-cdn/65c9c269-e431-484a-bc40-f19768dc24aa.mp4 |  |
 | `blocky-world` | Blocky world | Toy, 3D & Technical | film |  | shots | shapes |  | a world of 1 m blocks with crisp 8×8 texels: teal turf, orange soil, hard sun shadows, a slow camera over stepped terrain, with walking blocky figures (3D) | https://pcdn.picsart.com/templates-cdn/ea563ba0-83e8-4f4d-a2c9-1c1ced1dc2cb.mp4 |  |
 | `picture-cutout` | Picture cut-out | Paper, Clay & Craft | film |  |  | pictures |  | paper-craft pictures (the tile's look; storybook only on request) cut along their own edges, puppets on joints, a set that drifts and sways | https://pcdn.picsart.com/templates-cdn/82345a09-639b-4600-8519-b673beb1b390.mp4 |  |
@@ -267,7 +268,7 @@ Inflated Pop also remains available for Animate Design.
 
 Boards today include all choices, including the explainer's twelve shared film styles and the design board's shared Inflated Pop style.
 
-- The story board (59 rows) has Cartoon & Anime 25, Paper, Clay & Craft 18, Ink & Sketch 6, Toy, 3D & Technical 7 and Other styles 3.
+- The story board (60 rows) has Cartoon & Anime 25, Paper, Clay & Craft 18, Ink & Sketch 7, Toy, 3D & Technical 7 and Other styles 3.
 - The explainer board (100 rows) has Pop & Print 22, Toy, 3D & Technical 18, Explainers & Data 15, Drawn & Handmade 17, Screen & Broadcast 14, Retro & Neon 14 and no Other styles.
 - The design board (83 rows) has Pop & Print 22, Screen & Broadcast 11, Retro & Neon 10, Travel & Albums 9, Shop & Promo 8, Photo Effects 8, Toy, 3D & Technical 6, Lookbooks 5, Video Collage 4 and no Other styles.
 
