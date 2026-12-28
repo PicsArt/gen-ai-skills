@@ -56,6 +56,12 @@ An action anime cartoon: bold lines, speed lines, impact frames. The user gives:
 
 Start from this preset: one animated story in the `action-anime` style of visual-styles (Action anime), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
 
+## /animated-story-hand-drawn-film
+
+A hand-drawn film: tall figures, thin line, flat colour, painted sets. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `hand-drawn-film` style of visual-styles (Hand-drawn film), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
 ## /animated-story-chibi
 
 A chibi anime cartoon: tiny big-headed characters, snappy motion. The user gives: [who is in it and what happens]
