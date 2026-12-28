@@ -218,6 +218,12 @@ A Line-boil sketch cartoon: wobbling pencil lines, stroke by stroke. The user gi
 
 Start from this preset: one animated story in the `line-boil-sketch` style of visual-styles (Line-boil sketch), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
 
+## /animated-story-pen-and-pencil
+
+A Pen and Pencil cartoon: loose pen line, coloured pencil, empty paper. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `pen-and-pencil` style of visual-styles (Pen and Pencil), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
 ## /animated-story-clay-3d
 
 A 3D claymation: hand-sculpted plasticine figures in a clay world. The user gives: [who is in it and what happens]
