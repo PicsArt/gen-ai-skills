@@ -1,6 +1,6 @@
 ---
 name: assets
-description: Open the Picsart Assets panel on what the user made - videos, images, audio, characters and places from films and cartoons, saved cartoon scenes, film props and projects, newest first. Use for "show my assets", "my film characters" or the assets panel. Not for Drive folders or choosing a film's references.
+description: Open the Picsart Assets panel on what the user made - videos, images, audio, characters and places from films and cartoons, saved cartoon scenes, film props and projects. Use for "show my assets", "my film characters" or the assets panel. Not for Drive folders or choosing a film's references.
 metadata:
   title: Browse assets
   short-description: See your videos, images, audio, characters and films
