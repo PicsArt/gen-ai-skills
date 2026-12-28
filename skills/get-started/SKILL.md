@@ -1,6 +1,6 @@
 ---
 name: get-started
-description: Get started with Picsart Video - check the Picsart account and its credits, open Picsart beside the conversation where the host can, and see what it can make. Use when the user has just installed Picsart or Picsart Video, asks to set it up, or asks what it can do.
+description: Get started with Picsart Video - check account and credits, open Picsart. Use when the user has just installed Picsart or Picsart Video, asks to set it up, or asks what it can do.
 metadata:
   uses: open-picsart-app
   optional: open-picsart-app
