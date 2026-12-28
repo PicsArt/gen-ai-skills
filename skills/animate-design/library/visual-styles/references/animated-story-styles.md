@@ -36,6 +36,7 @@
 | `stained-glass` | Stained glass | jewel panes between lead, lit from the centre, beams and glare |
 | `woodblock-print` | Woodblock print | graded sky, red sun, flat blues, scale-wave sea |
 | `ink-wash` | Ink wash | grey washed hills with one heavy brush edge on warm paper, drifting mist, a red sun, a boat bobbing, a swallow, willows swaying |
+| `painted-in` | Painted In | broad brush strokes paint a sunset sky onto cream paper, leaves fall only inside the paint |
 | `woodblock-cartoon` | Woodblock cartoon | a cartoon as a series of Japanese colour woodblock prints: still printed poses swapped and held, a walk of a few drawings with planted feet, flat colour in a bold line, cloth patterns, graded skies, one red |
 | `stick-explainer` | Whiteboard explainer | stick figure, idea bulb, arrow and chart drawn on |
 | `woodcut` | Woodcut | black ink block with tapered white gouge marks, carved in by steps |
