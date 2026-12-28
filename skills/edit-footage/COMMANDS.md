@@ -253,3 +253,21 @@ Start from this preset: a question sits on the video, then the user's photos fil
 Your outfit changes on the beat, same pose. The user gives: [your video, a second take in the new look, and when]
 
 Start from this preset: the person's outfit changes on a beat in one hard cut, the pose and framing the same. The effect is added to the user's video, kept whole, as the effects job says; a reel or any editing asked for too is a cut, with the effect added at its build. Built as the user's second take, or a photo of the new look, muted and full frame over the video from the beat to the end, the video's sound playing on; a take that is too short ends sooner, back on the video. Line the two up from a contact sheet: `scale` and `position` on the second put the face at the same place and size, never showing an edge. The switch is on a strong beat (`picsart_media_analyze_audio`), else on a move, with no speech after it, since lips would leave the voice. The second look is the user's, never invented.
+
+## /effects-outline
+
+A hand-drawn line lights up around you or an object. The user gives: [your video, who or what to outline, and when]
+
+Start from this preset: a thick hand-drawn line appears round a person or an object and wobbles, then goes. The effect is added to the user's video, kept whole, as the effects job says; a reel or any editing asked for too is a cut, with the effect added at its build. Built as three copies of its cut-out, made as the motion-pattern-library skill's "Anything behind the person" reference says under "A look on the cut-out"; where that cut-out is a paid generation (`picsart_generate`), quote it first. From the bottom: one with a 30 px `stroke` in the colour the user names, else a bright one that stands out from the background, one with a 16 px white `stroke`, and a clean one on top. The two lines wobble with `turbulent_displace` (`amount` 24 and 12, `size` 90, `complexity` 2), `evolution` the expression `return math.floor(time*8)*70`, plus 40 on the white one.
+
+## /effects-paper-cutout
+
+You turn into a black-and-white paper cut-out. The user gives: [your video and when]
+
+Start from this preset: the person turns into a black-and-white paper cut-out with a torn white edge while the background stays in colour, then turns back. The effect is added to the user's video, kept whole, as the effects job says; a reel or any editing asked for too is a cut, with the effect added at its build. Built as two copies of their cut-out, made as the motion-pattern-library skill's "Anything behind the person" reference says under "A look on the cut-out"; where that cut-out is a paid generation (`picsart_generate`), quote it first. The lower one is the paper: a 34 px white `stroke`, `fill` `#f7f4ee`, `roughen_edges` (`border` 22, `scale` 40, `complexity` 4) and a soft `drop_shadow`. The upper one is the person: `adjust` `saturation` -1, `contrast` 0.25, with a little `exposure` when the footage is dark.
+
+## /effects-cartoon
+
+You or an object turn into a drawing, the rest stays real. The user gives: [your video, who or what to draw, and when]
+
+Start from this preset: a person or an object turns into a comic drawing with a white sticker edge while the rest stays real, then turns back. The effect is added to the user's video, kept whole, as the effects job says; a reel or any editing asked for too is a cut, with the effect added at its build. Built as two copies of its cut-out, made as the motion-pattern-library skill's "Anything behind the person" reference says under "A look on the cut-out"; where that cut-out is a paid generation (`picsart_generate`), quote it first. The lower one is the edge: a 22 px white `stroke` and a soft `drop_shadow`. The upper one is the drawing: `watercolor` (`lines` 80, `brightness` 85, `contrast` 60), after an `adjust` `exposure` of about 0.7 when the footage is dark. Never a generated redraw, which would change the face.

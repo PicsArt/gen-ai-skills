@@ -15,5 +15,12 @@ clip-on mic can drop out of it and leave a hole. One cut-out serves every layer 
 **Placement.** The layer crosses behind the head or shoulders, most of it on the background. Over the
 body it is hidden: the cut-out covers it.
 
+**A look on the cut-out.** An outline, a paper edge or a drawing on one person or object needs no layer
+behind it: copies of its cut-out sit over the footage, each with its own effects. Cut out only the
+seconds the look lasts, 2 to 3 unless the user says: export them as a clip, a scene of the footage alone
+as it plays there, and generate from it. The clip already holds the trim, speed, crop and framing, so the
+copies take none of them: they start where the look starts, at normal speed, filling the frame. The prompt names the subject and whatever it holds or stands behind ("person, microphone"): a part left out
+is a hole, and the edge is drawn round it too. Sizes are for a 1080 px wide frame; scale them to the video's.
+
 **Check.** Look at contact-sheet frames where the person moves most: the cut-out's edge sits on the
 person's edge, the trim matches, and the words still read.

@@ -177,8 +177,9 @@ tool's own schema.
   as the schema's `characterImages` allows: `picsart_comic_create_series`, with `storyIdea`,
   `characterImages` and `totalEpisodes`; charged
   per finished episode, and the job runs a long time; its result carries `result.episodes`,
-  `result.fullVideoUrl` when there is one, and `result.seriesId`. Say the length and the per-episode
-  charge before the quote.
+  `result.fullVideoUrl` when there is one, and `result.seriesId`. Each episode is a fixed 15 seconds:
+  there is no duration input, so a different episode length cannot be made — tell the user before
+  starting if they asked for one, and say the length and the per-episode charge before the quote.
   Episode by episode instead, when the user wants to see one before the next: the same call with
   `firstEpisodeOnly: true` plans the arc and makes episode 1 alone, charged as one episode; then each
   **next episode** is `picsart_comic_continue_series` with `seriesId` and, when they said what happens,
