@@ -19,6 +19,7 @@
 | `paper-playhouse` | Paper playhouse | a snowy-night paper theatre: curtains part, flats slide in from the wings, a puppet fox on a rod crosses the stage in a warm pool of light, soft shadows and a slow push |
 | `watercolour-storybook` | Watercolour storybook | dusk washes with soft bleeding edges, a wobbling ink line, added window light, lyric words filling on the beat |
 | `misty-watercolour` | Misty watercolour | thin washes slipping off a fine brown ink line, drifting sea mist, one slow push-in as the light goes from dawn to lamp-lit night |
+| `night-forest` | Night Forest | a dense mottled forest at night in mossy greens, dark leaves framing the corners, one warm glow travelling with a big-eyed animal, short talk in paper balloons |
 | `shadow-puppet` | Shadow puppet | black silhouettes against a warm lit screen |
 | `manga-panels` | Manga panels | black-and-white panels, screentone, speed lines, sound effects |
 | `midcentury-toon` | Mid-century toon | angular figures, flat retro shapes, mustard and teal |
