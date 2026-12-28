@@ -45,6 +45,14 @@ in the ads I run"), makes nothing: go straight to stage 10 and start with the ad
 there, with none of the questions below. A new version of one of those ads is then made from
 stage 3 on, with the check-up's findings as its brief.
 
+**An ad already made in this chat.** When the ad's video or pictures were just made here, by this or
+another use case, that content is the ad: skip the questions on the product and the reference,
+and stages 2 and 3, and make nothing new in stages 5 and 6. Ask only where it runs, when the
+request did not say, write the texts (stage 4) from the facts already in the chat, fit the
+pictures with `picsart_ads_fit_images` as stage 5 says, and open the card (stage 7) with what
+there is. A shape the network still lacks is offered in the same reply as the card, its cost
+quoted as in stage 3.
+
 Three questions, each skipped when the request already answers it.
 
 **The product.** ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) "Do you have a photo or a video of your product?", with these options,
@@ -70,7 +78,7 @@ reference gives the structure only, as ad-concepts says: never its brand, people
 A request that already holds photos, a video, a link or a reference has answered that question:
 never ask it again. A website link is welcome at any point, with or without photos. A missing
 photo or logo never blocks the ad: a stand-in is used and named, as ad-concepts says. The page a
-click opens is never a stand-in: stage 7 asks for the real one.
+click opens is never a stand-in: the user types the real one on the card in stage 7.
 
 ## 2. The facts and the idea
 
@@ -159,14 +167,20 @@ the footage-reframing skill says, one `picsart_media_reframe_video` job per shap
 cuts the product or a word is fixed, never delivered. A video under 10 seconds is not given to
 the Google ad; say so.
 
+The video's own use case ends at the finished video: its closing offers are not made here. As soon
+as the last picture and video of the chosen ads are ready, go on to stage 7 in the same turn,
+without asking whether to: finished content is never left in chat without the card.
+
 ## 7. The ads on one card
 
 The page a click opens goes on the card as the user gave it, and only so: a link from their
-website, or one they typed. When they gave none, ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) for it now, before the card, and never
-fill the field with a made-up or stand-in address: the ad network would send clicks there.
+website, or one they typed. When they gave none, open the card all the same with that field an
+empty string, and say in one line that the page is theirs to type there: the ad cannot be
+confirmed without it. Never fill the field with a made-up or stand-in address: the ad network
+would send clicks there.
 
-Call `picsart_ads_review_draft` once with the chosen ads: the Google ad in `google`, the Facebook
-and Instagram ad in `meta`, never one the user did not choose, with every text you wrote, and every picture and video by its Picsart-hosted
+Open the card yourself, without being asked: call `picsart_ads_review_draft` once with the chosen
+ads: the Google ad in `google`, the Facebook and Instagram ad in `meta`, never one the user did not choose, with every text you wrote, and every picture and video by its Picsart-hosted
 link, exactly as its tool returned it. The card shows each ad as it will look, with every field
 open to edit, the length of each text against its limit, and how complete the Google ad is. End
 the turn there: the user reads, edits and confirms on the card.
@@ -209,13 +223,21 @@ network by making the ad.
 
 ## 9. Run it
 
-ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) once whether to run the ad now and where, offering only the networks whose ad the user
-confirmed: "Facebook and Instagram" and "Google" when each has one, "Both" when both do, and
-"Not now". On "Not now" the use case ends with the hand-over. Otherwise run it as the
-ad-campaigns skill says, from the ads the user confirmed in stage 7 and nothing else: the
-account, the connect panel when the network is not connected, the form, the preview, and then
-the two presses that are the user's own, create and go live. The campaign is created paused,
-and it spends only after the user's press on Go live.
+This stage starts by itself, in the same turn as the hand-over. Read the ad account of each
+network whose ad the user confirmed, as the ad-campaigns skill says:
+
+- **A network is not connected:** open its connect panel at once, without asking first. Opening it
+  only reads; the sign-in starts on the user's press. One panel a turn: with both networks missing,
+  Facebook and Instagram first, then Google once the user is back from the first or passes on it.
+  A user who passes on connecting keeps the hand-over, and that panel is not opened again unasked.
+- **Every confirmed network is connected or passed on:** ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) once whether to run the ad now and
+  where, offering only the connected networks whose ad the user confirmed: "Facebook and Instagram"
+  and "Google" when each is one, "Both" when both are, and "Not now". With none connected, ask
+  nothing. On "Not now" the use case ends with the hand-over.
+
+Then run it as the ad-campaigns skill says, from the ads the user confirmed in stage 7 and nothing
+else: the form, the preview, and then the two presses that are the user's own, create and go live.
+The campaign is created paused, and it spends only after the user's press on Go live.
 
 A Google campaign run from here does not carry everything the confirmed Google ad holds, and
 the review card lists what it leaves out. Say it again in one line before the Google form: the

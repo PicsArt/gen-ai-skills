@@ -29,9 +29,9 @@ where the tool differs, both are named.
    one line which ad account the ad runs on, with its currency, and for Meta which Page it is
    shown as. Several ad accounts: ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) which one, by name. An empty `adAccounts` list means
    the sign-in reaches no ad account: read `references/account-fixes.md` and say what to change.
-3. **Connecting.** Call `picsart_ads_connect` with the `network` once: a Connect panel opens.
-   End the turn. The user signs in there (for Meta they also choose the Facebook Page their ads
-   are shown as), and their next message says it is done. Then read the accounts again. Never
+3. **Connecting.** Call `picsart_ads_connect` with the `network` once, in the same turn as the
+   read and without asking first: a Connect panel opens. End the turn. The user signs in there
+   (for Meta they also choose the Facebook Page their ads are shown as), and their next message says it is done. Then read the accounts again. Never
    build or quote a sign-in link, and never ask for a token, an account id or a password.
    Opening the panel only reads; the sign-in starts on the user's press. Where an app cannot
    start it from the panel, that press arrives as a message asking you to: call
