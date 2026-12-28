@@ -31,6 +31,7 @@ may appear. Draw every character the story asks for the same way.
 | `simple-shapes` | Simple shapes | Cartoon & TV | film |  |  | shapes |  | primitive shapes under one even slate line, flat colour, the shape-built rig acting | https://pcdn.picsart.com/templates-cdn/751654e5-6009-4edb-8183-3a5f407f91a0.mp4 |  |
 | `lofi-room` | Lofi room | Cartoon & TV | film |  |  | shapes |  | a lamp-lit night room: a reader in an armchair, rain on the window, a steaming cup, swaying plants, a seamless slow loop | https://pcdn.picsart.com/templates-cdn/5a75dc5b-e962-49f0-848b-b16c60fb26c0.mp4 |  |
 | `kid-show` | Kid show | Cartoon & TV | film |  |  | pictures |  | a cartoon for young children cut from pictures: thin coloured lines, soft cel shading, big friendly eyes, bright clear colour | https://pcdn.picsart.com/templates-cdn/6c9624e0-9171-4bd5-b630-11e10887cf39.mp4 |  |
+| `hand-drawn-film` | Hand-drawn film | Cartoon & TV | film |  |  | poses |  | a hand-drawn 2D feature film, not anime: tall elegant figures, thin dark line, flat muted colour, painted sets, light film grain, quick comic timing and quiet close shots | https://pcdn.picsart.com/templates-cdn/a2c2526e-7899-491e-924d-a6db5fa2418e.mp4 |  |
 | `cel-anime` | Cel anime | Anime & Manga | film |  |  |  |  | flat summer skies, two-tone clouds, wind in the grass | https://pcdn.picsart.com/templates-cdn/c890ad7b-5d8d-4908-9ca5-940e67c9e7ae.mp4 |  |
 | `painted-anime` | Painted anime | Anime & Manga | film |  |  |  |  | hand-painted film backgrounds in depth, cel-shaded characters walking through them | https://pcdn.picsart.com/templates-cdn/a2b8e08c-9086-4a8d-83dd-69ba1063f6dd.mp4 |  |
 | `retro-anime` | Retro 90s anime | Anime & Manga | film |  |  | pictures |  | hand-painted cels shot on film: muted warm colour, soft lines, glowing highlights, grain, a weaving 4:3 picture | https://pcdn.picsart.com/templates-cdn/6a7618bd-4935-4bcd-82d1-dade4fe9d4f8.mp4 |  |
@@ -269,7 +270,7 @@ Inflated Pop also remains available for Animate Design.
 
 Boards today include all choices, including the explainer's twelve shared film styles and the design board's shared Inflated Pop style.
 
-- The story board (61 rows) has Cartoon & Anime 25, Paper, Clay & Craft 19, Ink & Sketch 7, Toy, 3D & Technical 7 and Other styles 3.
+- The story board (62 rows) has Cartoon & Anime 26, Paper, Clay & Craft 19, Ink & Sketch 7, Toy, 3D & Technical 7 and Other styles 3.
 - The explainer board (100 rows) has Pop & Print 22, Toy, 3D & Technical 18, Explainers & Data 15, Drawn & Handmade 17, Screen & Broadcast 14, Retro & Neon 14 and no Other styles.
 - The design board (83 rows) has Pop & Print 22, Screen & Broadcast 11, Retro & Neon 10, Travel & Albums 9, Shop & Promo 8, Photo Effects 8, Toy, 3D & Technical 6, Lookbooks 5, Video Collage 4 and no Other styles.
 

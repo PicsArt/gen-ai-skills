@@ -6,6 +6,7 @@
 | `simple-shapes` | Simple shapes | primitive shapes under one even slate line, flat colour, the shape-built rig acting |
 | `lofi-room` | Lofi room | a lamp-lit night room: a reader in an armchair, rain on the window, a steaming cup, swaying plants, a seamless slow loop |
 | `kid-show` | Kid show | a cartoon for young children cut from pictures: thin coloured lines, soft cel shading, big friendly eyes, bright clear colour |
+| `hand-drawn-film` | Hand-drawn film | a hand-drawn 2D feature film, not anime: tall elegant figures, thin dark line, flat muted colour, painted sets, light film grain, quick comic timing and quiet close shots |
 | `cel-anime` | Cel anime | flat summer skies, two-tone clouds, wind in the grass |
 | `painted-anime` | Painted anime | hand-painted film backgrounds in depth, cel-shaded characters walking through them |
 | `retro-anime` | Retro 90s anime | hand-painted cels shot on film: muted warm colour, soft lines, glowing highlights, grain, a weaving 4:3 picture |
