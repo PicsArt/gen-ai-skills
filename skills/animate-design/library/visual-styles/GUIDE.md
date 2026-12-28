@@ -119,6 +119,7 @@ Structure adapted from cth9191/animate (MIT); the content is our own.
 | `math-explainer` | a dark board where axes and a curve draw on, an equation transforms term by term and a result lights up | [math-explainer](references/math-explainer.md) |
 | `flat-explainer` | a calm business explainer: a flat person walks up to a UI card whose chart builds itself while icons pop in | [flat-explainer](references/flat-explainer.md) |
 | `grain-editorial` | a quiet painted-paper explainer: a deadpan person points at one hand-lettered chalk word that writes itself, under paper grain, no outlines | [grain-editorial](references/grain-editorial.md) |
+| `gouache-grid` | a numbered how-to in gouache: one wall colour per step under a wobbly tile grid, navy ink, blue-skinned people with big eyes, props that do the step, sideways slides | [gouache-grid](references/gouache-grid.md) |
 | `flat-ink-cast` | calm held acting on twos: flat muted people and animals in one thick even black line, a loud red accent, serif title cards, dot-grid and morph cuts | [flat-ink-cast](references/flat-ink-cast.md) |
 | `quiet-ink` | uneven hand-inked outline with hatching, flat muted colour on paper grain, one quiet figure or place a shot, a few hand-lettered words | [quiet-ink](references/quiet-ink.md) |
 | `pixel-hop` | a pixel-art character hopping through a four-green era and a sixteen-colour era joined by an iris | [pixel-hop](references/pixel-hop.md) |
@@ -144,6 +145,7 @@ Structure adapted from cth9191/animate (MIT); the content is our own.
 | `soft-clay` | Press clay pellets into a character | [soft-clay](references/soft-clay.md) |
 | `sleeve-spin` | Announce a record, playlist or podcast | [sleeve-spin](references/sleeve-spin.md) |
 | `living-layers` | Explain what happens below the surface | [living-layers](references/living-layers.md) |
+| `torn-collage` | Tell a journey or a natural wonder in torn paper | [torn-collage](references/torn-collage.md) |
 | `threadwork` | Sew a crest, invitation or animated emblem | [threadwork](references/threadwork.md) |
 | `split-flap` | Flip through destinations, scores or headlines | [split-flap](references/split-flap.md) |
 | `deep-glow` | Animate translucent life, light or flowing signals | [deep-glow](references/deep-glow.md) |

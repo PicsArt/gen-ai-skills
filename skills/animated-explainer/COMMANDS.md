@@ -56,6 +56,12 @@ Living Layers — explain what happens below the surface. The user gives: [what 
 
 Start from this preset: one animated explainer in the `living-layers` style of visual-styles (Living Layers), taken as asked with no style picker. Ask what to show and who it is for only if missing.
 
+## /animated-explainer-torn-collage
+
+Torn Collage — tell a journey or a natural wonder in torn paper. The user gives: [what to show or explain]
+
+Start from this preset: one animated explainer in the `torn-collage` style of visual-styles (Torn Collage), taken as asked with no style picker. Ask what to show and who it is for only if missing.
+
 ## /animated-explainer-threadwork
 
 Threadwork — sew a crest, invitation or animated emblem. The user gives: [what to show or explain]
@@ -163,3 +169,9 @@ Start from this preset: one animated explainer in the `dithered` style of visual
 Ink and Toon — give an everyday action a comic reaction. The user gives: [what to show or explain]
 
 Start from this preset: one animated explainer in the `ink-and-toon` style of visual-styles (Ink and Toon), taken as asked with no style picker. Ask what to show and who it is for only if missing.
+
+## /animated-explainer-gouache-grid
+
+Gouache Grid — numbered painted steps on a tiled wall. The user gives: [what to show or explain]
+
+Start from this preset: one animated explainer in the `gouache-grid` style of visual-styles (Gouache Grid), taken as asked with no style picker. Ask what to show and who it is for only if missing.
