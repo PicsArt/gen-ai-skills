@@ -49,6 +49,7 @@ may appear. Draw every character the story asks for the same way.
 | `silhouette-rhythm` | Silhouette rhythm | Paper, Clay & Craft | film | captions | drawing | shapes | first | black shapes on bold colour fields that switch with the beat | https://pcdn.picsart.com/templates-cdn/d543fba6-7887-4b87-97ba-1afc761b023c.mp4 |  |
 | `retro-future-toon` | Retro-futurism | Cartoon & TV | film |  |  | shapes |  | dusk planet, atom-sign house, saucer and rocket in ink and flat colour | https://pcdn.picsart.com/templates-cdn/8cfb26e6-6588-4830-a28a-fcfc8afb2209.mp4 |  |
 | `pop-up-book` | Pop-up book | Paper, Clay & Craft | film |  |  |  |  | paper scenery folds up off an open book, camera sways | https://pcdn.picsart.com/templates-cdn/0937d1b5-bc8f-4546-826c-681e6f50b8f0.mp4 |  |
+| `origami-world` | Origami world | Paper, Clay & Craft | film |  |  |  |  | hills and buildings fold up out of flat paper, panel by panel | https://pcdn.picsart.com/templates-cdn/c5e55269-bc31-4ac4-9a4b-46c0f68123e2.mp4 |  |
 | `clay-on-twos` | Clay animation | Paper, Clay & Craft | film |  |  | shapes |  | soft plasticine lumps, trembling outline, held every second frame | https://pcdn.picsart.com/templates-cdn/2848eae5-e1a9-4b51-a346-77967d915bd1.mp4 |  |
 | `clay-3d` | 3D claymation | Paper, Clay & Craft | film |  | shots | shapes |  | hand-sculpted plasticine figures with fingerprints and dents, matte clay world, 12 fps on ones, close-ups (3D) | https://pcdn.picsart.com/templates-cdn/0990665e-6a12-4efe-9aa1-74a279874b22.mp4 |  |
 | `silent-reel` | Silent film | Cartoon & TV | film | intertitles |  | shapes |  | grey slapstick with iris, intertitle, flicker and scratches | https://pcdn.picsart.com/templates-cdn/278be1ad-dbe3-4141-9412-47c10ab3cac1.mp4 |  |
@@ -265,7 +266,7 @@ Inflated Pop also remains available for Animate Design.
 
 Boards today include all choices, including the explainer's twelve shared film styles and the design board's shared Inflated Pop style.
 
-- The story board (57 rows) has Cartoon & Anime 25, Paper, Clay & Craft 16, Ink & Sketch 6, Toy, 3D & Technical 7 and Other styles 3.
+- The story board (58 rows) has Cartoon & Anime 25, Paper, Clay & Craft 17, Ink & Sketch 6, Toy, 3D & Technical 7 and Other styles 3.
 - The explainer board (100 rows) has Pop & Print 22, Toy, 3D & Technical 18, Explainers & Data 15, Drawn & Handmade 17, Screen & Broadcast 14, Retro & Neon 14 and no Other styles.
 - The design board (83 rows) has Pop & Print 22, Screen & Broadcast 11, Retro & Neon 10, Travel & Albums 9, Shop & Promo 8, Photo Effects 8, Toy, 3D & Technical 6, Lookbooks 5, Video Collage 4 and no Other styles.
 
