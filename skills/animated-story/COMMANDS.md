@@ -134,6 +134,12 @@ A pop-up book cartoon: paper scenery folds up off an open book. The user gives: 
 
 Start from this preset: one animated story in the `pop-up-book` style of visual-styles (Pop-up book), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
 
+## /animated-story-origami-world
+
+An origami world cartoon: hills and buildings fold up out of flat paper. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `origami-world` style of visual-styles (Origami world), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
 ## /animated-story-clay
 
 A clay animation cartoon: soft plasticine, trembling outlines. The user gives: [who is in it and what happens]
