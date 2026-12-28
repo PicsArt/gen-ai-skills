@@ -3,6 +3,24 @@
 A quiet coastal tale in thin watercolour washes with a fine brown ink line. Mist drifts between pale layers, the
 camera pushes in slowly, and the light travels from dawn to lamp-lit night inside one shot.
 
+## Look at the demo first
+
+Before drawing anything, open the demo with `picsart_media_video_stills`, `times` 0.5, 2.5, 4.5, 6.5, 8.5, 10.5:
+`https://pcdn.picsart.com/templates-cdn/83d038fe-d8ba-47e5-ad77-bb03e718ef37.mp4`. Write down six facts:
+figure height as a share of the frame, view (front, three-quarter or profile), line weight, face detail, how much of
+the frame is empty, and the paper texture. Draw to them. Take the look, never its house, cast or story.
+
+## The picture
+
+These hold wherever the story is set, and override the general rules on figure size and view:
+
+- **Framing:** figures about 20% of the frame height, in profile, on a small island of ground. The rest is mist, with
+  no ink line on hills or ground.
+- **One small group:** place and figures together, off centre, about a third of the frame wide, the ground dissolving
+  into the mist.
+- **Behind them:** big flat clouds with soft edges, a pale sun disc, two or three faint silhouettes.
+- **Paper shows everywhere:** the mottled blotches are visible on sky, mist and figures.
+
 ## Finish
 
 `analog_film_finish` over the whole picture: grain 0.18, grainSize 1.4, paper 0.28, vignette 0.12, dust 0.
@@ -34,8 +52,9 @@ Mist takes the light: `#c3b1b4`, `#f3ebd8`, `#f3c797`, `#514a66`. Local colours 
 
 ## The character
 
-Drawn from shapes with no rig: small, simple bodies, dot eyes, a pink nose and cheeks (`#d8705f`), one coat or shawl
-as the accent. Each part is its own layer with its pivot at the joint. Acting is small: a turn, a raised lamp, a tail.
+Drawn from shapes with no rig: small, simple bodies about three heads tall, dot eyes, a pink nose and cheeks
+(`#d8705f`), one coat or shawl as the accent. Each part is its own layer with its pivot at the joint. Acting is small:
+a turn, a raised lamp, a tail.
 
 ## Motion habits
 
@@ -53,15 +72,18 @@ font when the script needs one.
 
 ## Frame checklist (on top of [FRAME.md](FRAME.md))
 
-1. The wash sits slightly off its line, and pigment pools in one corner.
-2. At least three depths, each paler than the one in front, with mist between them.
-3. Each light stage is clearly different, and faces read in all of them.
-4. At night the lamp and windows are the only warm light.
+1. **Style match:** one frame of yours beside one still of the demo. Compare the six facts and redraw what differs
+   before showing the user.
+2. The wash sits slightly off its line, and pigment pools in one corner.
+3. At least three depths, each paler than the one in front, with mist between them.
+4. Each light stage is clearly different, and faces read in all of them.
+5. At night the lamp and windows are the only warm light, and their glow tints what stands near them.
 
 ## Build with the tools
 
 Build one scene with `picsart_scene_patch`: skies, far shapes, mist, place, figures, near mist, blotches. Place it as a
-`scene_ref` that carries the finish and the push-in. Check one still per light stage, then a contact sheet.
+`scene_ref` that carries the finish and the push-in. Check one still per light stage against the demo's, then
+a contact sheet.
 
 ## Do / don't
 
