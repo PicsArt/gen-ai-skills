@@ -43,6 +43,7 @@ may appear. Draw every character the story asks for the same way.
 | `cut-paper` | Cut paper | Paper, Clay & Craft | film |  |  | shapes |  | textured paper layers, stop-motion bounce | https://pcdn.picsart.com/templates-cdn/1c87d882-6d46-431b-a304-32b81806d2c7.mp4 |  |
 | `paper-playhouse` | Paper playhouse | Paper, Clay & Craft | film |  |  | shapes |  | a snowy-night paper theatre: curtains part, flats slide in from the wings, a puppet fox on a rod crosses the stage in a warm pool of light, soft shadows and a slow push | https://pcdn.picsart.com/templates-cdn/f00abe4a-a854-4143-96c2-51d890f9b49c.mp4 |  |
 | `watercolour-storybook` | Watercolour storybook | Paper, Clay & Craft | film | captions |  |  | first | dusk washes with soft bleeding edges, a wobbling ink line, added window light, lyric words filling on the beat | https://pcdn.picsart.com/templates-cdn/8b49356c-f3f9-4182-8bfa-7ea2e3e3a445.mp4 |  |
+| `misty-watercolour` | Misty watercolour | Paper, Clay & Craft | film |  |  | shapes |  | thin washes slipping off a fine brown ink line, drifting sea mist, one slow push-in as the light goes from dawn to lamp-lit night | https://pcdn.picsart.com/templates-cdn/83d038fe-d8ba-47e5-ad77-bb03e718ef37.mp4 |  |
 | `shadow-puppet` | Shadow puppet | Paper, Clay & Craft | film |  |  | shapes |  | black silhouettes against a warm lit screen | https://pcdn.picsart.com/templates-cdn/95c3089e-cd01-4ccf-9a03-6aac5b61a44d.mp4 |  |
 | `manga-panels` | Manga panels | Anime & Manga | film | captions, sound-words | panels |  |  | black-and-white panels, screentone, speed lines, sound effects | https://pcdn.picsart.com/templates-cdn/e73a5447-9081-4091-89e2-fe3c2b292530.mp4 |  |
 | `midcentury-toon` | Mid-century toon | Cartoon & TV | film |  |  | shapes |  | angular figures, flat retro shapes, mustard and teal | https://pcdn.picsart.com/templates-cdn/d6161282-641d-4359-bb56-efd3c5da20bb.mp4 |  |
@@ -266,7 +267,7 @@ Inflated Pop also remains available for Animate Design.
 
 Boards today include all choices, including the explainer's twelve shared film styles and the design board's shared Inflated Pop style.
 
-- The story board (58 rows) has Cartoon & Anime 25, Paper, Clay & Craft 17, Ink & Sketch 6, Toy, 3D & Technical 7 and Other styles 3.
+- The story board (59 rows) has Cartoon & Anime 25, Paper, Clay & Craft 18, Ink & Sketch 6, Toy, 3D & Technical 7 and Other styles 3.
 - The explainer board (100 rows) has Pop & Print 22, Toy, 3D & Technical 18, Explainers & Data 15, Drawn & Handmade 17, Screen & Broadcast 14, Retro & Neon 14 and no Other styles.
 - The design board (83 rows) has Pop & Print 22, Screen & Broadcast 11, Retro & Neon 10, Travel & Albums 9, Shop & Promo 8, Photo Effects 8, Toy, 3D & Technical 6, Lookbooks 5, Video Collage 4 and no Other styles.
 
