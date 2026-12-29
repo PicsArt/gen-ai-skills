@@ -41,6 +41,7 @@
 | `ink-wash` | Ink wash | grey washed hills with one heavy brush edge on warm paper, drifting mist, a red sun, a boat bobbing, a swallow, willows swaying |
 | `pen-and-wash` | Pen and Wash | loose black pen lines that overshoot, dry watercolour slipping off them, a mostly empty paper wall, one brick-red hero, comic poses on twos |
 | `painted-in` | Painted In | broad brush strokes paint a sunset sky onto cream paper, leaves fall only inside the paint |
+| `repainted-world` | Repainted World | a small inked figure stays put while brush strokes pour out of the story, cover the frame and sweep away to show the next place, loud flat skies in dry strokes |
 | `woodblock-cartoon` | Woodblock cartoon | a cartoon as a series of Japanese colour woodblock prints: still printed poses swapped and held, a walk of a few drawings with planted feet, flat colour in a bold line, cloth patterns, graded skies, one red |
 | `stick-explainer` | Whiteboard explainer | stick figure, idea bulb, arrow and chart drawn on |
 | `woodcut` | Woodcut | black ink block with tapered white gouge marks, carved in by steps |

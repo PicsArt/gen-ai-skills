@@ -53,6 +53,7 @@ Structure adapted from cth9191/animate (MIT); the content is our own.
 | `ink-wash` | an ink-wash landscape: grey washed hills with heavy brush edges, mist bands, a red sun, a boat, a swallow and willows on warm paper, all moving slowly | [ink-wash](references/ink-wash.md) |
 | `pen-and-wash` | a small comic tale in loose black pen lines that overshoot, dry watercolour slipping off them, a mostly empty paper wall, one brick-red hero, comic poses on twos | [pen-and-wash](references/pen-and-wash.md) |
 | `painted-in` | broad brush strokes painting a sky onto bare paper, weather only inside the paint | [painted-in](references/painted-in.md) |
+| `repainted-world` | a small inked figure stays put while brush strokes pour out of the story, cover the frame and sweep away to show the next place, loud flat skies in dry strokes | [repainted-world](references/repainted-world.md) |
 | `stick-explainer` | a stick figure, an idea and a chart that draw themselves on | [stick-explainer](references/stick-explainer.md) |
 | `woodcut` | black ink block with tapered white gouge marks carved in by steps | [woodcut](references/woodcut.md) |
 | `line-boil-sketch` | pencil outlines that wobble every frame, drawn on stroke by stroke | [line-boil-sketch](references/line-boil-sketch.md) |

@@ -212,6 +212,12 @@ A Painted In cartoon: brush strokes paint a glowing sky onto bare paper. The use
 
 Start from this preset: one animated story in the `painted-in` style of visual-styles (Painted In), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
 
+## /animated-story-repainted-world
+
+A Repainted World cartoon: brush strokes sweep in and paint each new place. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `repainted-world` style of visual-styles (Repainted World), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
 ## /animated-story-woodblock
 
 A Woodblock cartoon: Japanese colour woodblock prints, poses held. The user gives: [who is in it and what happens]
