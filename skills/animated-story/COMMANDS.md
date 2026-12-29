@@ -200,6 +200,12 @@ An ink wash cartoon: grey washed hills, drifting mist, a red sun. The user gives
 
 Start from this preset: one animated story in the `ink-wash` style of visual-styles (Ink wash), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
 
+## /animated-story-pen-and-wash
+
+A pen and wash cartoon: loose ink lines, dry watercolour on white paper. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `pen-and-wash` style of visual-styles (Pen and Wash), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
 ## /animated-story-painted-in
 
 A Painted In cartoon: brush strokes paint a glowing sky onto bare paper. The user gives: [who is in it and what happens]

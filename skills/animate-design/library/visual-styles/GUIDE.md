@@ -50,6 +50,7 @@ Structure adapted from cth9191/animate (MIT); the content is our own.
 | `stained-glass` | a round window of jewel panes between lead, lit from the centre out | [stained-glass](references/stained-glass.md) |
 | `woodblock-print` | graded sky, red sun, flat blues, a scale-wave sea, a lined coast | [woodblock-print](references/woodblock-print.md) |
 | `ink-wash` | an ink-wash landscape: grey washed hills with heavy brush edges, mist bands, a red sun, a boat, a swallow and willows on warm paper, all moving slowly | [ink-wash](references/ink-wash.md) |
+| `pen-and-wash` | a small comic tale in loose black pen lines that overshoot, dry watercolour slipping off them, a mostly empty paper wall, one brick-red hero, comic poses on twos | [pen-and-wash](references/pen-and-wash.md) |
 | `painted-in` | broad brush strokes painting a sky onto bare paper, weather only inside the paint | [painted-in](references/painted-in.md) |
 | `stick-explainer` | a stick figure, an idea and a chart that draw themselves on | [stick-explainer](references/stick-explainer.md) |
 | `woodcut` | black ink block with tapered white gouge marks carved in by steps | [woodcut](references/woodcut.md) |
