@@ -123,6 +123,7 @@ Structure adapted from cth9191/animate (MIT); the content is our own.
 | `gouache-grid` | a numbered how-to in gouache: one wall colour per step under a wobbly tile grid, navy ink, blue-skinned people with big eyes, props that do the step, sideways slides | [gouache-grid](references/gouache-grid.md) |
 | `flat-ink-cast` | calm held acting on twos: flat muted people and animals in one thick even black line, a loud red accent, serif title cards, dot-grid and morph cuts | [flat-ink-cast](references/flat-ink-cast.md) |
 | `quiet-ink` | uneven hand-inked outline with hatching, flat muted colour on paper grain, one quiet figure or place a shot, a few hand-lettered words | [quiet-ink](references/quiet-ink.md) |
+| `wistful-portrait` | one big-eyed, wistful figure in matte brushwork with no outline, a small companion, a cream and pale-blue wash fading into white paper, one orange accent, a few handwritten words, one held shot | [wistful-portrait](references/wistful-portrait.md) |
 | `pixel-hop` | a pixel-art character hopping through a four-green era and a sixteen-colour era joined by an iris | [pixel-hop](references/pixel-hop.md) |
 | `documentary-collage` | a history on a cream desk: tilted sepia prints, sticker cut-outs, a red disc with a year, a dashed route and a stamp, under film grain | [documentary-collage](references/documentary-collage.md) |
 | `dark-tech-explainer` | a near-black explainer: dot field, one glowing hero, a rail of step capsules with an amber focus, captions in their own band | [dark-tech-explainer](references/dark-tech-explainer.md) |

@@ -272,6 +272,12 @@ A Quiet ink cartoon: uneven inked line, hatching, muted colour, few words. The u
 
 Start from this preset: one animated story in the `quiet-ink` style of visual-styles (Quiet ink), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
 
+## /animated-story-wistful-portrait
+
+A Wistful portrait cartoon: big sad eyes, soft brushwork, one accent. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `wistful-portrait` style of visual-styles (Wistful portrait), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
 ## /animated-story-pixel
 
 A pixel art cartoon: whole-pixel steps and a fixed palette. The user gives: [who is in it and what happens]
