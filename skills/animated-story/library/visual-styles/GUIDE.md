@@ -84,6 +84,7 @@ Structure adapted from cth9191/animate (MIT); the content is our own.
 | `watercolour-storybook` | a dusk landscape painted in soft washes with a wobbling ink line, a paper boat, flapping birds and a sung lyric that fills word by word | [watercolour-storybook](references/watercolour-storybook.md) |
 | `misty-watercolour` | a quiet misty coast in thin washes slipping off a fine brown ink line, drifting sea mist, one slow push-in as the light goes from dawn to lamp-lit night | [misty-watercolour](references/misty-watercolour.md) |
 | `night-forest` | a dense mottled forest at night in mossy greens, dark leaves framing the corners, one warm glow travelling with a big-eyed animal, short talk in paper balloons | [night-forest](references/night-forest.md) |
+| `chalky-gouache` | dry gouache and crayon landscapes with ragged edges and no outlines, violet and blue with coral accents, tiny people, a few hand-lettered words | [chalky-gouache](references/chalky-gouache.md) |
 | `paper-fold` | a square card whose four hinged flaps unfold in turn under a perspective camera | [paper-fold](references/paper-fold.md) |
 | `kinetic-type` | one word per beat on flashing grounds with a punch zoom and a final lockup | [kinetic-type](references/kinetic-type.md) |
 | `space-explainer` | a flat ringed planet and stars with a rocket that launches and spirals into orbit, nose along its path | [space-explainer](references/space-explainer.md) |
