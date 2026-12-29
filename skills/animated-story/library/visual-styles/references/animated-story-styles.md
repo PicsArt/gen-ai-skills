@@ -50,6 +50,7 @@
 | `woodcut` | Woodcut | black ink block with tapered white gouge marks, carved in by steps |
 | `line-boil-sketch` | Line-boil sketch | pencil outlines that wobble each frame, drawn stroke by stroke |
 | `pen-and-pencil` | Pen and Pencil | a loose brown pen line over coloured-pencil fills with the strokes showing, flyaway hair, a big quiet face and a tiny figure on mostly empty warm paper, no words |
+| `crayon-morning` | Crayon Morning | a cosy sunlit cartoon in crayon and brown ink, a round-headed character with huge shiny eyes in a fully drawn room, window light, quick cuts and a small funny mishap, no words |
 | `quiet-ink` | Quiet ink | uneven hand-inked outline with hatching, flat muted colour on paper grain, one quiet figure or place a shot, a few hand-lettered words |
 | `brick-toy` | Brick stop-motion | glossy studded bricks on a wooden desk, macro focus, figures on twos (3D) |
 | `blocky-world` | Blocky world | a world of 1 m blocks with crisp 8×8 texels: teal turf, orange soil, hard sun shadows, a slow camera over stepped terrain, with walking blocky figures (3D) |
