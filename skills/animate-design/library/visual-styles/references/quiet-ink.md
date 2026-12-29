@@ -10,6 +10,16 @@ Ink `#15191b`; cream `#f0e3c6` for the lettering and light; night teals `#1d3f46
 `#3b4932`; rust `#b5492b`; wood `#80593a`. **Ochre `#d9982f` is the one accent**, kept for one thing the eye should
 find (a scarf, a lit lamp). Every fill is flat and muted; no gradient.
 
+**Daylight version**, when the story is outdoors by day or the user asks for it lighter. Same ink, cream and ochre:
+
+- **Colours:** sky in flat bands, `#567f8c` to `#94aea3`; cloud `#ece0c4` shaded `#9fb0ac`; far hills `#5d7f7c`; grass
+  `#6f7a3a` to `#4f5e30`, blades `#36432a` to `#a39a50`; cloth `#efe5cb`, `#b5492b`; skirt or coat `#4d5b3f`.
+- **Line:** thinner on a wide view, 2 to 3.6 px at 1080 wide; 4 to 4.6 px on a close subject.
+- **Shade:** a darker flat shape first, then the hatching over it, and a flat shadow on the ground.
+- **Texture:** grass is hundreds of tapered blades, small and pale far off, tall and dark in front. Cloth is stripes or
+  checks that bend with its folds.
+- **Views:** a wide shot with a small figure under a big sky, then a close view from above.
+
 ## The medium
 
 - **The line is a filled shape, not a stroke:** a thin polygon along the contour whose width wanders and tapers to
@@ -36,6 +46,8 @@ Build with [shapes-character](shapes-character.md).
 
 - Shots hold for about 4 s with one small action each: a blink, a tilt, a scarf in the wind, a boat leaving.
 - The camera pushes in slowly and evenly, scale 1.03 plus 0.012 a second, and starts again at each cut.
+- By day, wind does the work: cloth and skirt redrawn 6 times a second, clouds drifting about 5 px a second, a shadow
+  sliding over the close view.
 - Weather is a few slow dots or lines, kept clear of the words and the face.
 
 ## Type
@@ -75,6 +87,7 @@ Draw your own person, place and words. Never copy an illustrator's character, a 
 ## Proven on
 
 An 8 s, two-shot story at 1080x1350: a person from behind on a snowy night pier as a boat leaves, then the same person
-close up with a steaming cup, at ease, resting the eyes and tilting the head.
+close up with a steaming cup, at ease, resting the eyes and tilting the head. The daylight version on an 8 s, two-shot
+story at 800x1000: a woman hanging washing on a windy hill, then a hen settled in the washing basket, seen from above.
 
-**Not proven:** walking, talking, two people in a shot, daylight colours, other frame shapes.
+**Not proven:** walking, talking, two people in a shot, other frame shapes.
