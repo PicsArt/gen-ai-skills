@@ -25,6 +25,7 @@
 | `night-forest` | Night Forest | a dense mottled forest at night in mossy greens, dark leaves framing the corners, one warm glow travelling with a big-eyed animal, short talk in paper balloons |
 | `chalky-gouache` | Chalky Gouache | dry gouache and crayon landscapes with ragged edges and no outlines, violet and blue with coral accents, tiny people, a few hand-lettered words |
 | `storybook-dusk` | Storybook Dusk | opaque, softly shaded gouache at dusk, one small character in side view on a high place, big peach clouds, a hazy lit valley, white hand-lettered words in the open sky |
+| `snowy-street` | Snowy Street | picture-book winter streets in soft shaded gouache, brick houses with rows of lit windows, thick snow on every ledge, a huge decorated tree, rosy-cheeked people in bobble hats and scarves |
 | `crayon-night` | Crayon Night | a rainy night in thick wax crayon with loose near-black outlines, navy and lavender around windows glowing coral and amber, small calm people, falling rain, short lower-case lyric lines |
 | `shadow-puppet` | Shadow puppet | black silhouettes against a warm lit screen |
 | `manga-panels` | Manga panels | black-and-white panels, screentone, speed lines, sound effects |

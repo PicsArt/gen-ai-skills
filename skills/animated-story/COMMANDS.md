@@ -122,6 +122,12 @@ A night forest cartoon: painted trees, a warm glow and talking animals. The user
 
 Start from this preset: one animated story in the `night-forest` style of visual-styles (Night Forest), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
 
+## /animated-story-snowy-street
+
+A snowy street cartoon: a painted winter city, lit windows and a big tree. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `snowy-street` style of visual-styles (Snowy Street), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
 ## /animated-story-storybook-dusk
 
 A storybook dusk cartoon: soft shaded paint, peach clouds and a quiet moment. The user gives: [who is in it and what happens]

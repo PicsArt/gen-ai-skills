@@ -90,6 +90,7 @@ Structure adapted from cth9191/animate (MIT); the content is our own.
 | `night-forest` | a dense mottled forest at night in mossy greens, dark leaves framing the corners, one warm glow travelling with a big-eyed animal, short talk in paper balloons | [night-forest](references/night-forest.md) |
 | `chalky-gouache` | dry gouache and crayon landscapes with ragged edges and no outlines, violet and blue with coral accents, tiny people, a few hand-lettered words | [chalky-gouache](references/chalky-gouache.md) |
 | `storybook-dusk` | opaque, softly shaded gouache at dusk, one small character in side view on a high place, big peach clouds, a hazy lit valley, white hand-lettered words in the open sky | [storybook-dusk](references/storybook-dusk.md) |
+| `snowy-street` | picture-book winter streets in soft shaded gouache, brick houses with rows of lit windows, thick snow on every ledge, a huge decorated tree, rosy-cheeked people in bobble hats and scarves | [snowy-street](references/snowy-street.md) |
 | `crayon-night` | a rainy night in thick wax crayon with loose near-black outlines, navy and lavender around windows glowing coral and amber, small calm people, falling rain, short lower-case lyric lines | [crayon-night](references/crayon-night.md) |
 | `paper-fold` | a square card whose four hinged flaps unfold in turn under a perspective camera | [paper-fold](references/paper-fold.md) |
 | `kinetic-type` | one word per beat on flashing grounds with a punch zoom and a final lockup | [kinetic-type](references/kinetic-type.md) |
