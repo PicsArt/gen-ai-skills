@@ -110,6 +110,12 @@ A misty watercolour cartoon: soft washes, drifting mist and changing light. The 
 
 Start from this preset: one animated story in the `misty-watercolour` style of visual-styles (Misty watercolour), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
 
+## /animated-story-growing-watercolour
+
+A growing watercolour cartoon: paintings that spread across bare paper. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `growing-watercolour` style of visual-styles (Growing watercolour), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
 ## /animated-story-night-forest
 
 A night forest cartoon: painted trees, a warm glow and talking animals. The user gives: [who is in it and what happens]
