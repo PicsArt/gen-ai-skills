@@ -20,6 +20,7 @@
 | `paper-playhouse` | Paper playhouse | a snowy-night paper theatre: curtains part, flats slide in from the wings, a puppet fox on a rod crosses the stage in a warm pool of light, soft shadows and a slow push |
 | `watercolour-storybook` | Watercolour storybook | dusk washes with soft bleeding edges, a wobbling ink line, added window light, lyric words filling on the beat |
 | `misty-watercolour` | Misty watercolour | thin washes slipping off a fine brown ink line, drifting sea mist, one slow push-in as the light goes from dawn to lamp-lit night |
+| `growing-watercolour` | Growing watercolour | fine watercolour with no ink lines, whole paintings that grow across bare cream paper in wet ragged washes, small everyday people, soft sway |
 | `wistful-portrait` | Wistful portrait | one big-eyed, wistful figure in matte brushwork with no outline, a small companion, a cream and pale-blue wash fading into white paper, one orange accent, a few handwritten words, one held shot |
 | `night-forest` | Night Forest | a dense mottled forest at night in mossy greens, dark leaves framing the corners, one warm glow travelling with a big-eyed animal, short talk in paper balloons |
 | `chalky-gouache` | Chalky Gouache | dry gouache and crayon landscapes with ragged edges and no outlines, violet and blue with coral accents, tiny people, a few hand-lettered words |
