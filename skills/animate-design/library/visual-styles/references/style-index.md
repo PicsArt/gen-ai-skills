@@ -57,6 +57,7 @@ may appear. Draw every character the story asks for the same way.
 | `origami-world` | Origami world | Paper, Clay & Craft | film |  |  |  |  | hills and buildings fold up out of flat paper, panel by panel | https://pcdn.picsart.com/templates-cdn/c5e55269-bc31-4ac4-9a4b-46c0f68123e2.mp4 |  |
 | `clay-on-twos` | Clay animation | Paper, Clay & Craft | film |  |  | shapes |  | soft plasticine lumps, trembling outline, held every second frame | https://pcdn.picsart.com/templates-cdn/2848eae5-e1a9-4b51-a346-77967d915bd1.mp4 |  |
 | `clay-3d` | 3D claymation | Paper, Clay & Craft | film |  | shots | shapes |  | hand-sculpted plasticine figures with fingerprints and dents, matte clay world, 12 fps on ones, close-ups (3D) | https://pcdn.picsart.com/templates-cdn/0990665e-6a12-4efe-9aa1-74a279874b22.mp4 |  |
+| `movie-3d` | 3D animated movie | Toy, 3D & Technical | film | voice-over, captions | shots | shapes |  | a 3D feature-film look: a big-eyed character with soft skin, sculpted hair and knitwear acting in close-up, warm key and rim light on a cool blurred ground (3D) | https://pcdn.picsart.com/templates-cdn/dc404f38-4a87-45dd-b6b5-9a3cbd302272.mp4 |  |
 | `silent-reel` | Silent film | Cartoon & TV | film | intertitles |  | shapes |  | grey slapstick with iris, intertitle, flicker and scratches | https://pcdn.picsart.com/templates-cdn/278be1ad-dbe3-4141-9412-47c10ab3cac1.mp4 |  |
 | `one-line` | Continuous line | Ink & Sketch | film |  |  | shapes |  | a single unbroken ink line draws the picture and erases itself | https://pcdn.picsart.com/templates-cdn/7db45122-e998-43df-b08b-e0b17e9230ac.mp4 |  |
 | `stick-figure` | Stick figure | Cartoon & TV | film |  |  | shapes |  | stroke-only figures, round heads, plain coloured ground, slapstick action | https://pcdn.picsart.com/templates-cdn/d1eeade9-7e14-4fa8-9c25-1b65510c3063.mp4 |  |
@@ -279,7 +280,7 @@ Inflated Pop also remains available for Animate Design.
 
 Boards today include all choices, including the explainer's twelve shared film styles and the design board's shared Inflated Pop style.
 
-- The story board (69 rows) has Cartoon & Anime 27, Paper, Clay & Craft 22, Ink & Sketch 10, Toy, 3D & Technical 7 and Other styles 3.
+- The story board (70 rows) has Cartoon & Anime 27, Paper, Clay & Craft 22, Ink & Sketch 10, Toy, 3D & Technical 8 and Other styles 3.
 - The explainer board (102 rows) has Pop & Print 22, Toy, 3D & Technical 18, Explainers & Data 15, Drawn & Handmade 19, Screen & Broadcast 14, Retro & Neon 14 and no Other styles.
 - The design board (83 rows) has Pop & Print 22, Screen & Broadcast 11, Retro & Neon 10, Travel & Albums 9, Shop & Promo 8, Photo Effects 8, Toy, 3D & Technical 6, Lookbooks 5, Video Collage 4 and no Other styles.
 

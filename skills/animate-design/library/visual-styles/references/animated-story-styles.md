@@ -32,6 +32,7 @@
 | `origami-world` | Origami world | hills and buildings fold up out of flat paper, panel by panel |
 | `clay-on-twos` | Clay animation | soft plasticine lumps, trembling outline, held every second frame |
 | `clay-3d` | 3D claymation | hand-sculpted plasticine figures with fingerprints and dents, matte clay world, 12 fps on ones, close-ups (3D) |
+| `movie-3d` | 3D animated movie | a 3D feature-film look: a big-eyed character with soft skin, sculpted hair and knitwear acting in close-up, warm key and rim light on a cool blurred ground (3D) |
 | `silent-reel` | Silent film | grey slapstick with iris, intertitle, flicker and scratches |
 | `one-line` | Continuous line | a single unbroken ink line draws the picture and erases itself |
 | `stick-figure` | Stick figure | stroke-only figures, round heads, plain coloured ground, slapstick action |
