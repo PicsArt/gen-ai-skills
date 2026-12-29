@@ -240,7 +240,8 @@ credits. Use that contract for every call; skills do not override a tool's billi
 analysis required by the step, applying the same pricing rule. Before a charged call:
 
 1. Quote it:
-   Validate and price a model or transcript with `picsart_preflight`.
+   Validate and price a model or transcript with `picsart_preflight`: leave out a file you
+   do not have, never invent a link.
    Never quote a number from memory.
    **Read the balance only when asked or after a credit refusal:** each `picsart_balance` call shows a card.
    **A balance the user disputes** is the signed-in account's: say so, and that other accounts'
@@ -411,7 +412,7 @@ that reads the record later. Nothing in it removes a safeguard; it changes where
 - **A file you made on this machine goes up through `picsart_upload_local_files`, never a raw upload.**
   A scene document built in a script (`type: "scene"`), a model script (`type: "script"`) or an SVG or
   picture are each passed by name and size; run the command it returns and use the `url` it prints,
-  as `scene`, `sceneUrl`, `scriptUrl` or an asset's `uri`. Never write your own multipart upload (curl, Python requests, fetch) to an upload host, whatever its address: no tool accepts what you put there as
+  as `scene`, `sceneUrl`, `scriptUrl` or an asset's `uri` (never `request.url`). Never write your own multipart upload (curl, Python requests, fetch) to an upload host, whatever its address: no tool accepts what you put there as
   yours, and the host is not yours to name. Small documents may instead be passed inline as `scene`.
 - A scene opened in REVIEW plays only Picsart-hosted media. The user's own file comes in with
   `picsart_drive_upload_ask` (no filesystem access or CLI needed on your side; `detected_files` only labels its dropzone, may be wrong, and never filters what the user drops). Ask for every file the
