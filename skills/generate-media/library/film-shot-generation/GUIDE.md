@@ -257,8 +257,22 @@ prompt.
   middle and its last second (`picsart_media_video_stills`, free), every person on them counted
   against the shot card's `visible` (a crowd tag as its planned number; a take with no card against
   its planned people). A take that fails is not shown as done: say what broke and
-  where, and offer the one re-roll of its run, quoted, with the go-ahead the use case asks for a
-  repair; never re-roll silently (`references/takes.md`).
+  where, and look for a free fix (the next rule). When there is none, or it falls short,
+  offer the one re-roll of its run, quoted, with the go-ahead the use case asks for a repair; never
+  re-roll silently (`references/takes.md`).
+- **Look for a free fix before you quote a paid repair** (an edit, an extend or a re-roll), whether
+  your check or the user found the defect. Go through the footage the user already paid for: the
+  earlier takes and drafts of this film, and the rest of this take. Look at the frames, and see
+  whether another take, a cutaway, a crop, a small shift in time or a colour change in the scene
+  fixes it.
+  - **It fixes it and nothing is lost:** make it, and say what you changed.
+  - **It fixes only part of it, or something is lost:** offer both in one message, the free fix with what it
+    leaves out and the paid repair with its price.
+  - **It cannot fix it:** say in one line what you looked at and why it does not work, then quote.
+
+  When the defect comes from your own choice (the model, the method, the prompt), say so and
+  recommend the free fix first. Something new the user asked for is priced apart from the repair, so
+  they see what each one costs.
 
 ## Traps
 

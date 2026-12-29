@@ -31,9 +31,10 @@ continues from), take one sheet of it with `picsart_media_video_stills` (free; `
 
 **A take that fails is not shown as done**, not cut in, and not continued from. Say what broke,
 with the still's time and the card ("at 13.8 s a third person stands behind Mara and Teo; the card
-has two"), name the clause that likely let it in (`references/repairs.md`), and offer the one
-re-roll of that run, quoted, with the go-ahead the use case asks for a repair. Never re-roll
-silently.
+has two") and look for a free fix first, as `SKILL.md` says under Dispatch and follow. When there
+is none, or it falls short, name the clause that likely let the fault in (`references/repairs.md`) and
+offer the one re-roll of that run, quoted, with the go-ahead the use case asks for a repair. Never
+re-roll silently.
 
 ## Judge it before the user does
 
