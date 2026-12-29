@@ -61,6 +61,7 @@ may appear. Draw every character the story asks for the same way.
 | `stained-glass` | Stained glass | Paper, Clay & Craft | film |  |  | shapes |  | jewel panes between lead, lit from the centre, beams and glare | https://pcdn.picsart.com/templates-cdn/faffcd06-aaa2-497b-9bc8-feb4d9394f33.mp4 |  |
 | `woodblock-print` | Woodblock print | Ink & Sketch | film |  |  | shapes |  | graded sky, red sun, flat blues, scale-wave sea | https://pcdn.picsart.com/templates-cdn/ff11c927-c4a0-4057-b8ec-12fb68bb87db.mp4 |  |
 | `ink-wash` | Ink wash | Ink & Sketch | film |  |  | shapes |  | grey washed hills with one heavy brush edge on warm paper, drifting mist, a red sun, a boat bobbing, a swallow, willows swaying | https://pcdn.picsart.com/templates-cdn/77a22c73-43f6-4336-887a-9c2f7d9dfa09.mp4 |  |
+| `pen-and-wash` | Pen and Wash | Ink & Sketch | film |  |  | shapes |  | loose black pen lines that overshoot, dry watercolour slipping off them, a mostly empty paper wall, one brick-red hero, comic poses on twos | https://pcdn.picsart.com/templates-cdn/2d75354e-1e57-4ca1-a162-57ba4031139c.mp4 |  |
 | `painted-in` | Painted In | Ink & Sketch | film |  |  | shapes |  | broad brush strokes paint a sunset sky onto cream paper, leaves fall only inside the paint | https://pcdn.picsart.com/templates-cdn/287b51c5-d5c4-4033-bae3-92985c71d8d7.mp4 |  |
 | `woodblock-cartoon` | Woodblock cartoon | Ink & Sketch | film |  |  | pictures |  | a cartoon as a series of Japanese colour woodblock prints: still printed poses swapped and held, a walk of a few drawings with planted feet, flat colour in a bold line, cloth patterns, graded skies, one red | https://pcdn.picsart.com/templates-cdn/1123d039-f058-4409-92c4-bf703fd1fb35.mp4 |  |
 | `stick-explainer` | Whiteboard explainer | Explainers & Data | film |  |  | shapes |  | stick figure, idea bulb, arrow and chart drawn on | https://pcdn.picsart.com/templates-cdn/577f59b2-36d5-40be-9c66-cfd4f88fd9b0.mp4 |  |
@@ -276,7 +277,7 @@ Inflated Pop also remains available for Animate Design.
 
 Boards today include all choices, including the explainer's twelve shared film styles and the design board's shared Inflated Pop style.
 
-- The story board (66 rows) has Cartoon & Anime 27, Paper, Clay & Craft 20, Ink & Sketch 9, Toy, 3D & Technical 7 and Other styles 3.
+- The story board (67 rows) has Cartoon & Anime 27, Paper, Clay & Craft 20, Ink & Sketch 10, Toy, 3D & Technical 7 and Other styles 3.
 - The explainer board (102 rows) has Pop & Print 22, Toy, 3D & Technical 18, Explainers & Data 15, Drawn & Handmade 19, Screen & Broadcast 14, Retro & Neon 14 and no Other styles.
 - The design board (83 rows) has Pop & Print 22, Screen & Broadcast 11, Retro & Neon 10, Travel & Albums 9, Shop & Promo 8, Photo Effects 8, Toy, 3D & Technical 6, Lookbooks 5, Video Collage 4 and no Other styles.
 
