@@ -1,6 +1,7 @@
 # When the network refuses or an ad is not shown: what is wrong and who fixes it
 
 Read when the ad accounts list is empty, a call says the account must be connected again, a
+sign-in ends on a page saying the ad account is already connected to another Picsart account, a
 preview's `networkIssues` names the account, the Page, a role or a payment method, or an ad
 check-up suggests `fix` for a campaign. The numbered refusals below are Meta's; "When a check-up
 says fix" at the end serves both networks.
@@ -15,6 +16,22 @@ clicks from the link, and "tell me when it is done and I will check again". Afte
 | What Meta says | What to do |
 |---|---|
 | The sign-in expired, was revoked or lost a permission (code 190; `#200`, `#10`) | Open `picsart_ads_connect` once. The panel still shows the account as connected, with a Sign in again button: the user presses it and signs in. Their message that they signed in again means go back to the call that was refused; the accounts list cannot show the renewal. Repeat that call, unless it was a go-live or a change: a failed one has used up the user's press, so open its card again (`picsart_ads_campaign_show` for a go-live, `picsart_ads_campaign_edit_preview` for a change) and wait for the press. If the same refusal returns after that, stop and say so: a second reconnect will not help |
+
+## An ad account another Picsart account holds
+
+The sign-in page says the ad account "is already connected to another Picsart account". This is
+either network's. Signing in again with that ad account ends the same way, and nothing in this
+chat can free it: only the Picsart account that holds it can disconnect it. Say so in one line,
+then the ways on:
+
+- keep using it from that Picsart account;
+- to use it here: in a chat signed in to that Picsart account, ask to disconnect the network,
+  then connect again here. That may not work right away after a disconnect, so a refusal just
+  after one is a reason to wait and try once more later, not to change anything;
+- a different ad account connects here as usual, from the Connect panel.
+
+Never disconnect anything in this chat for it: `picsart_ads_disconnect` removes only a connection
+this Picsart account holds, and the one in the way is not among them.
 
 ## Fixed by the user, in Meta's own pages
 

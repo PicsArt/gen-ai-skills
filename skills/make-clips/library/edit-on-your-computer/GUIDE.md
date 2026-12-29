@@ -74,8 +74,8 @@ the conform turns it.
 Write one row per source into `proxy/manifest.csv`: copy, original, fps, frames, start, turn. The cut list and the conform point back to the originals through it. In the record, a
 source gets its `file` (the original) and its `proxy`.
 
-Upload the proxies, never the originals, with `picsart_upload_local_files`, and use the URLs it
-returns in every tool after. Then go on with the log as the use case says.
+Upload the proxies, never the originals, with `picsart_upload_local_files`, and use the URLs its
+commands print in every tool after. Then go on with the log as the use case says.
 
 ## Log footage, read before the proxies
 

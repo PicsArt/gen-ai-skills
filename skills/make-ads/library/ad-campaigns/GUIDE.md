@@ -107,6 +107,46 @@ where the tool differs, both are named.
   the new ad as the use case says, run it beside the old one, and pause the old one only when
   the user says so.
 
+## Disconnect an ad account
+
+`picsart_ads_disconnect` removes one sign-in to a network from the user's Picsart account. It
+pauses, changes and deletes no campaign: one that is running is not paused by it. After it you
+can no longer read the ad accounts that sign-in reached, or pause or change their campaigns,
+until the user connects them again. Other sign-ins to the same network stay connected.
+
+- **Only when asked.** Call it when the user asks to disconnect an ad account, or when a press
+  on the Connect panel's Disconnect button arrives as a message asking you to. Never on your
+  own: not to fix a refused sign-in (that is Sign in again, step 3), not to change ad accounts,
+  not after an error.
+- **Asked in chat.** Read `picsart_ads_accounts` for the connection's `accountId`; an
+  `adAccountId` is refused. Say in one line that running campaigns are not paused by a
+  disconnect and that Picsart can no longer pause or change them after it, then ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) whether
+  to disconnect now or to pause campaigns first. Pause only the ones the user names, and
+  disconnect only once each of those pauses has answered that the campaign is paused. When a
+  pause fails, do not disconnect: say which campaign is still running, then ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) whether to
+  try the pause again or to disconnect with it running. Then call `picsart_ads_disconnect` with
+  the `network` and that `accountId`.
+- **Pressed on the panel.** The user confirmed it there, with the same sentence: call
+  `picsart_ads_disconnect` with the `network` and the `accountId` the message carries, without
+  asking again. When it disconnected, open `picsart_ads_connect` so they see what is still
+  connected.
+- **Done on the panel.** A message that says a sign-in is disconnected, and carries
+  `disconnected: true` with the `network` and the `accountId`, means the panel made the call
+  itself. Do not call the tool for it and do not open the panel again: go on as "After it" says.
+- **After it, only when it disconnected.** The call's answer carries `disconnected: true`, or
+  the panel's message does. Say in one line that the sign-in is disconnected, and that
+  connecting the same ad account to another Picsart account may not work right away. The
+  answer's `connections` are the sign-ins the network still has: when any is left, say the
+  network is still connected through them. An automatic check scheduled through the sign-in
+  that went (its task's instructions hold the same `network` and `accountId`) has nothing left
+  to read: remove its task as `references/automatic-check.md` says, and say so.
+- **When the call fails.** Nothing is known to be disconnected. Say so with the reason, announce
+  no disconnect and remove no task: the sign-in may still be connected and its campaigns still
+  running, and the automatic check is what pauses them.
+- **Held by another Picsart account.** A sign-in page that says the ad account is already
+  connected to another Picsart account is not fixed from this chat:
+  `references/account-fixes.md` says what the user does.
+
 ## The ad check-up
 
 One read of an ad account's campaigns over the last 7, 14 or 30 days, beside the same number of
@@ -230,6 +270,8 @@ instructions are there.
   never a workaround: not another tool, not another agent, not a script. A `confirmation` is
   passed exactly as received; you never write, guess or reuse one.
 - A yes in chat is not a press. "Go ahead" opens the card; the card's button does the rest.
+- No disconnect without the user's own words or their press on the Connect panel, and never as
+  a fix for something else.
 - The automatic check only pauses. No go-live, no budget change and no create is ever part of a
   scheduled task, and a scheduled task calls nothing but the automatic check.
 - The rule that runs is the one the user started, value for value: never a rounded number, a
