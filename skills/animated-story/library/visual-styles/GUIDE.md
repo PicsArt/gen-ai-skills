@@ -58,6 +58,7 @@ Structure adapted from cth9191/animate (MIT); the content is our own.
 | `woodcut` | black ink block with tapered white gouge marks carved in by steps | [woodcut](references/woodcut.md) |
 | `line-boil-sketch` | pencil outlines that wobble every frame, drawn on stroke by stroke | [line-boil-sketch](references/line-boil-sketch.md) |
 | `pen-and-pencil` | a wordless storybook drawing: loose brown pen line, visible coloured-pencil strokes, big quiet faces and tiny figures on empty warm paper | [pen-and-pencil](references/pen-and-pencil.md) |
+| `crayon-morning` | a cosy sunlit cartoon in crayon and brown ink, a round-headed character with huge shiny eyes in a fully drawn room, window light, quick cuts and a small funny mishap, no words | [crayon-morning](references/crayon-morning.md) |
 | `brick-toy` | toy bricks on a desk, filmed close: glossy studs, dark seams, shallow focus, figures on twos (3D) | [brick-toy](references/brick-toy.md) |
 | `blocky-world` | a blocky voxel world of 1 m blocks with 8×8 texels: teal turf, orange soil, warm grey stone, hard sun shadows, a slow camera, stepped terrain, walking blocky figures: the ready-made Tilo and Boro, or new ones built from part models (3D) | [blocky-world](references/blocky-world.md) |
 | `swiss-grid` | a typographic poster on a visible grid: one red circle, a bar, a huge headline | [swiss-grid](references/swiss-grid.md) |

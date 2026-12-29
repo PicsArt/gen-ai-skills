@@ -75,6 +75,7 @@ may appear. Draw every character the story asks for the same way.
 | `woodcut` | Woodcut | Ink & Sketch | film |  |  | shapes |  | black ink block with tapered white gouge marks, carved in by steps | https://pcdn.picsart.com/templates-cdn/79f7d04e-c029-4b14-9178-49d22b5775c1.mp4 |  |
 | `line-boil-sketch` | Line-boil sketch | Ink & Sketch | film |  |  |  |  | pencil outlines that wobble each frame, drawn stroke by stroke | https://pcdn.picsart.com/templates-cdn/36297a22-6eb7-488a-86a3-262a45ad905f.mp4 |  |
 | `pen-and-pencil` | Pen and Pencil | Ink & Sketch | film | none |  | shapes |  | a loose brown pen line over coloured-pencil fills with the strokes showing, flyaway hair, a big quiet face and a tiny figure on mostly empty warm paper, no words | https://pcdn.picsart.com/templates-cdn/8b7dd39a-5d22-431a-aca9-01f5a11d7beb.mp4 |  |
+| `crayon-morning` | Crayon Morning | Ink & Sketch | film | none |  | shapes |  | a cosy sunlit cartoon in crayon and brown ink, a round-headed character with huge shiny eyes in a fully drawn room, window light, quick cuts and a small funny mishap, no words | https://pcdn.picsart.com/templates-cdn/d812d7a2-ed1f-4248-9a81-c0ca62c948b6.mp4 |  |
 | `quiet-ink` | Quiet ink | Ink & Sketch | film |  |  | shapes |  | uneven hand-inked outline with hatching, flat muted colour on paper grain, one quiet figure or place a shot, a few hand-lettered words | https://pcdn.picsart.com/templates-cdn/10165680-a439-49e4-a830-a36d88c64f4a.mp4 |  |
 | `brick-toy` | Brick stop-motion | Toy, 3D & Technical | film |  | shots | shapes |  | glossy studded bricks on a wooden desk, macro focus, figures on twos (3D) | https://pcdn.picsart.com/templates-cdn/65c9c269-e431-484a-bc40-f19768dc24aa.mp4 |  |
 | `blocky-world` | Blocky world | Toy, 3D & Technical | film |  | shots | shapes |  | a world of 1 m blocks with crisp 8×8 texels: teal turf, orange soil, hard sun shadows, a slow camera over stepped terrain, with walking blocky figures (3D) | https://pcdn.picsart.com/templates-cdn/ea563ba0-83e8-4f4d-a2c9-1c1ced1dc2cb.mp4 |  |
@@ -284,7 +285,7 @@ Inflated Pop also remains available for Animate Design.
 
 Boards today include all choices, including the explainer's twelve shared film styles and the design board's shared Inflated Pop style.
 
-- The story board (74 rows) has Cartoon & Anime 27, Paper, Clay & Craft 25, Ink & Sketch 11, Toy, 3D & Technical 8 and Other styles 3.
+- The story board (75 rows) has Cartoon & Anime 27, Paper, Clay & Craft 25, Ink & Sketch 12, Toy, 3D & Technical 8 and Other styles 3.
 - The explainer board (102 rows) has Pop & Print 22, Toy, 3D & Technical 18, Explainers & Data 15, Drawn & Handmade 19, Screen & Broadcast 14, Retro & Neon 14 and no Other styles.
 - The design board (83 rows) has Pop & Print 22, Screen & Broadcast 11, Retro & Neon 10, Travel & Albums 9, Shop & Promo 8, Photo Effects 8, Toy, 3D & Technical 6, Lookbooks 5, Video Collage 4 and no Other styles.
 

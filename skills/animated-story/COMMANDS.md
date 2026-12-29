@@ -260,6 +260,12 @@ A Pen and Pencil cartoon: loose pen line, coloured pencil, empty paper. The user
 
 Start from this preset: one animated story in the `pen-and-pencil` style of visual-styles (Pen and Pencil), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
 
+## /animated-story-crayon-morning
+
+A crayon morning cartoon: warm crayon texture, big shiny eyes and a sunny room. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `crayon-morning` style of visual-styles (Crayon Morning), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
 ## /animated-story-clay-3d
 
 A 3D claymation: hand-sculpted plasticine figures in a clay world. The user gives: [who is in it and what happens]
