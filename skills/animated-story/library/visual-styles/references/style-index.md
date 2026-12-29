@@ -167,6 +167,8 @@ may appear. Draw every character the story asks for the same way.
 | `pencil-sketch` | Pencil Sketch | Ink & Sketch | explainer |  |  |  |  | The marks of a working bicycle build from faint guides into graphite shading and a red frame. | https://pcdn.picsart.com/templates-cdn/a8418eb8-fd2e-41bd-b780-55076282472b.mp4 |  |
 | `dithered` | Dithered | Retro & Neon | explainer |  |  |  |  | A satellite banks past a ringed planet in a retro window with a changing signal meter. | https://pcdn.picsart.com/templates-cdn/43c5e521-ee5c-4a49-97d3-8aa2e84f9297.mp4 |  |
 | `ink-and-toon` | Ink and Toon | Pop & Print | film | voice-over, captions | shots | shapes | last | A turquoise kettle pours into a smiling cup with splashes, ink outlines and halftone shadows. | https://pcdn.picsart.com/templates-cdn/6f2e44d5-7955-4c68-9755-bff203586090.mp4 |  |
+| `newsprint` | Newsprint | Pop & Print | film | voice-over, captions | shots | shapes | last | Halftone scraps with torn white edges pop up over a newspaper page, with one red accent. | https://pcdn.picsart.com/templates-cdn/79c31aeb-17a0-46ac-a893-d64fb158915d.mp4 |  |
+| `cardboard` | Cardboard | Paper, Clay & Craft | film | voice-over, captions | shots | shapes | last | A penguin rocks in a boat of painted corrugated card between sliding waves and hung clouds. | https://pcdn.picsart.com/templates-cdn/0c692666-2476-4dca-b9ad-75d55d7e4f56.mp4 |  |
 | `iris-bloom` | Iris bloom | Pop & Print | graphic |  |  |  |  | teal petals open around a photo or logo above a steady wordmark | https://pcdn.picsart.com/templates-cdn/c43ff466-63a5-4e16-96c8-9a73a516ae51.mp4 |  |
 | `bento-slide` | Bento slide | Screen & Broadcast | graphic |  |  |  |  | a wide panel slides over a pair of product photos or clips as the rows trade places | https://pcdn.picsart.com/templates-cdn/3e7bdb42-3571-4a59-881e-efc299097b9c.mp4 |  |
 | `station-flip` | Station flip | Retro & Neon | graphic |  |  |  |  | a travel shot pans above a departure board that flips one letter at a time | https://pcdn.picsart.com/templates-cdn/656a4f29-547c-4249-b609-330a381bf9df.mp4 |  |
@@ -274,7 +276,7 @@ Inflated Pop also remains available for Animate Design.
 
 Boards today include all choices, including the explainer's twelve shared film styles and the design board's shared Inflated Pop style.
 
-- The story board (64 rows) has Cartoon & Anime 26, Paper, Clay & Craft 19, Ink & Sketch 9, Toy, 3D & Technical 7 and Other styles 3.
+- The story board (66 rows) has Cartoon & Anime 27, Paper, Clay & Craft 20, Ink & Sketch 9, Toy, 3D & Technical 7 and Other styles 3.
 - The explainer board (102 rows) has Pop & Print 22, Toy, 3D & Technical 18, Explainers & Data 15, Drawn & Handmade 19, Screen & Broadcast 14, Retro & Neon 14 and no Other styles.
 - The design board (83 rows) has Pop & Print 22, Screen & Broadcast 11, Retro & Neon 10, Travel & Albums 9, Shop & Promo 8, Photo Effects 8, Toy, 3D & Technical 6, Lookbooks 5, Video Collage 4 and no Other styles.
 

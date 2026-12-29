@@ -164,6 +164,8 @@ Structure adapted from cth9191/animate (MIT); the content is our own.
 | `pencil-sketch` | Draw a moving design in a sketchbook | [pencil-sketch](references/pencil-sketch.md) |
 | `dithered` | Animate a two-colour computer display | [dithered](references/dithered.md) |
 | `ink-and-toon` | Give an everyday action a comic reaction | [ink-and-toon](references/ink-and-toon.md) |
+| `newsprint` | Make grey torn newspaper scraps pop up into a city, a headline or a face with one red accent | [newsprint](references/newsprint.md) |
+| `cardboard` | Build a toy theatre from thick painted boxes with wavy cut edges, strings and stamps | [cardboard](references/cardboard.md) |
 | `iris-bloom` | teal petals open around a photo or logo above a steady wordmark | [iris-bloom](references/iris-bloom.md) |
 | `bento-slide` | a wide panel slides over a pair of product photos or clips as the rows trade places | [bento-slide](references/bento-slide.md) |
 | `station-flip` | a travel shot pans above a departure board that flips one letter at a time | [station-flip](references/station-flip.md) |
