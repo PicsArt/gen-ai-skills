@@ -379,3 +379,15 @@ Start from this preset: one animated story in the `paper-kingdom` style of visua
 Ink and Toon — make an animated story in this style. The user gives: [who is in it and what happens]
 
 Start from this preset: one animated story in the `ink-and-toon` style of visual-styles (Ink and Toon), taken as asked with no style picker. Ask who is in it and what happens when the user has not said.
+
+## /animated-story-newsprint
+
+Newsprint — make an animated story in this style. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `newsprint` style of visual-styles (Newsprint), taken as asked with no style picker. Ask who is in it and what happens when the user has not said.
+
+## /animated-story-cardboard
+
+Cardboard — make an animated story in this style. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `cardboard` style of visual-styles (Cardboard), taken as asked with no style picker. Ask who is in it and what happens when the user has not said.

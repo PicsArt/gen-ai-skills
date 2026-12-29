@@ -66,3 +66,5 @@
 | `inflated-pop` | Inflated Pop | Glossy inflated shapes flex in a wave under soft studio reflections. |
 | `paper-kingdom` | Pop-Up Storybook | As one printed leaf turns, the castle folds against its front and a ship opens from its back. |
 | `ink-and-toon` | Ink and Toon | A turquoise kettle pours into a smiling cup with splashes, ink outlines and halftone shadows. |
+| `newsprint` | Newsprint | Halftone scraps with torn white edges pop up over a newspaper page, with one red accent. |
+| `cardboard` | Cardboard | A penguin rocks in a boat of painted corrugated card between sliding waves and hung clouds. |

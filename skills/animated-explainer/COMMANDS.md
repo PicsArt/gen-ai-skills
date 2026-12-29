@@ -170,6 +170,18 @@ Ink and Toon — give an everyday action a comic reaction. The user gives: [what
 
 Start from this preset: one animated explainer in the `ink-and-toon` style of visual-styles (Ink and Toon), taken as asked with no style picker. Ask what to show and who it is for only if missing.
 
+## /animated-explainer-newsprint
+
+Newsprint — make halftone newspaper scraps pop up into a picture. The user gives: [what to show or explain]
+
+Start from this preset: one animated explainer in the `newsprint` style of visual-styles (Newsprint), taken as asked with no style picker. Ask what to show and who it is for only if missing.
+
+## /animated-explainer-cardboard
+
+Cardboard — build a toy theatre from old boxes. The user gives: [what to show or explain]
+
+Start from this preset: one animated explainer in the `cardboard` style of visual-styles (Cardboard), taken as asked with no style picker. Ask what to show and who it is for only if missing.
+
 ## /animated-explainer-gouache-grid
 
 Gouache Grid — numbered painted steps on a tiled wall. The user gives: [what to show or explain]
