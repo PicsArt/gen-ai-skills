@@ -122,11 +122,14 @@ The whole cut is reviewed once through; never one review per clip.
 
 ## Cleanup
 
-A named glitch (hands, teeth, a melted face, a drifting object, boiling texture, pseudo-text) is
-repaired on its clip with the edit model, naming the defect and its time and keeping the run's
-references. Each fix is offered in the review and bought as its own spend, never applied
-silently. Put the fix back in the cut, whole, and review the **whole affected stretch**: a fix can
-break the light or the continuity. If two edits do not fix it, the run may need a re-roll.
+A named glitch (hands, teeth, a melted face, a drifting object, boiling texture, pseudo-text) first
+gets a look for a free fix in the footage already paid for: another take, a crop, a small shift in
+time. One that loses nothing is made, and you say what you changed. When there is none, or it falls
+short, the glitch is repaired on its clip with the edit model, naming the defect and its time and
+keeping the run's references. Each paid fix is offered in the review, beside the free one and what it
+leaves out if there is one, and bought as its own spend, never applied silently. Put the fix back in
+the cut, whole, and review the **whole affected stretch**: a fix can break the light or the
+continuity. If two edits do not fix it, the run may need a re-roll.
 When a
 shot cannot be made clean, offer the honest fallbacks in the review: a cut around it (a cutaway, a
 tighter trim) the user approves, or their acceptance of the flaw, in words. Never cut around a

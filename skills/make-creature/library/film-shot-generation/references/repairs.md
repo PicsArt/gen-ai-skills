@@ -12,6 +12,9 @@ Route a note by what it means, not by its words.
 A marked stretch is usually an edit; a clip picked for a new event is usually an extend. When the
 note truly supports both, flag it as ambiguous and name the two routes.
 
+All three routes cost credits. Look for a free fix first, as `SKILL.md` says under Dispatch and
+follow, and never open with a price while that check is not done.
+
 ## Diagnose before you route
 
 Most defects in a take are one missing clause. Find it before choosing the route, and fix only it:
