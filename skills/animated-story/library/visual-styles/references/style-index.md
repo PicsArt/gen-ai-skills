@@ -48,6 +48,7 @@ may appear. Draw every character the story asks for the same way.
 | `wistful-portrait` | Wistful portrait | Paper, Clay & Craft | film |  |  | shapes |  | one big-eyed, wistful figure in matte brushwork with no outline, a small companion, a cream and pale-blue wash fading into white paper, one orange accent, a few handwritten words, one held shot | https://pcdn.picsart.com/templates-cdn/60ef95b0-db0c-42b9-a7e8-1a00a0d51077.mp4 |  |
 | `night-forest` | Night Forest | Paper, Clay & Craft | film | captions |  | shapes |  | a dense mottled forest at night in mossy greens, dark leaves framing the corners, one warm glow travelling with a big-eyed animal, short talk in paper balloons | https://pcdn.picsart.com/templates-cdn/bd3ee0bb-3b5e-457d-9150-d4d8adeb3d83.mp4 |  |
 | `chalky-gouache` | Chalky Gouache | Paper, Clay & Craft | film | captions |  | shapes |  | dry gouache and crayon landscapes with ragged edges and no outlines, violet and blue with coral accents, tiny people, a few hand-lettered words | https://pcdn.picsart.com/templates-cdn/1b061dce-6b57-4fb5-b255-965f2c3fbed9.mp4 |  |
+| `storybook-dusk` | Storybook Dusk | Paper, Clay & Craft | film | captions |  | shapes |  | opaque, softly shaded gouache at dusk, one small character in side view on a high place, big peach clouds, a hazy lit valley, white hand-lettered words in the open sky | https://pcdn.picsart.com/templates-cdn/36aa5a90-a3bd-454f-a4a7-48ba531df965.mp4 |  |
 | `shadow-puppet` | Shadow puppet | Paper, Clay & Craft | film |  |  | shapes |  | black silhouettes against a warm lit screen | https://pcdn.picsart.com/templates-cdn/95c3089e-cd01-4ccf-9a03-6aac5b61a44d.mp4 |  |
 | `manga-panels` | Manga panels | Anime & Manga | film | captions, sound-words | panels |  |  | black-and-white panels, screentone, speed lines, sound effects | https://pcdn.picsart.com/templates-cdn/e73a5447-9081-4091-89e2-fe3c2b292530.mp4 |  |
 | `midcentury-toon` | Mid-century toon | Cartoon & TV | film |  |  | shapes |  | angular figures, flat retro shapes, mustard and teal | https://pcdn.picsart.com/templates-cdn/d6161282-641d-4359-bb56-efd3c5da20bb.mp4 |  |
@@ -281,7 +282,7 @@ Inflated Pop also remains available for Animate Design.
 
 Boards today include all choices, including the explainer's twelve shared film styles and the design board's shared Inflated Pop style.
 
-- The story board (71 rows) has Cartoon & Anime 27, Paper, Clay & Craft 22, Ink & Sketch 11, Toy, 3D & Technical 8 and Other styles 3.
+- The story board (72 rows) has Cartoon & Anime 27, Paper, Clay & Craft 23, Ink & Sketch 11, Toy, 3D & Technical 8 and Other styles 3.
 - The explainer board (102 rows) has Pop & Print 22, Toy, 3D & Technical 18, Explainers & Data 15, Drawn & Handmade 19, Screen & Broadcast 14, Retro & Neon 14 and no Other styles.
 - The design board (83 rows) has Pop & Print 22, Screen & Broadcast 11, Retro & Neon 10, Travel & Albums 9, Shop & Promo 8, Photo Effects 8, Toy, 3D & Technical 6, Lookbooks 5, Video Collage 4 and no Other styles.
 

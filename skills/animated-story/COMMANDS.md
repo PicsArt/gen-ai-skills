@@ -116,6 +116,12 @@ A night forest cartoon: painted trees, a warm glow and talking animals. The user
 
 Start from this preset: one animated story in the `night-forest` style of visual-styles (Night Forest), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
 
+## /animated-story-storybook-dusk
+
+A storybook dusk cartoon: soft shaded paint, peach clouds and a quiet moment. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `storybook-dusk` style of visual-styles (Storybook Dusk), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
 ## /animated-story-shadow-puppet
 
 A shadow puppet cartoon: black silhouettes on a warm lit screen. The user gives: [who is in it and what happens]
