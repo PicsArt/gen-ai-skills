@@ -242,6 +242,12 @@ A 3D claymation: hand-sculpted plasticine figures in a clay world. The user give
 
 Start from this preset: one animated story in the `clay-3d` style of visual-styles (3D claymation), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
 
+## /animated-story-movie-3d
+
+A 3D animated movie look: a big-eyed character acting in close-up. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `movie-3d` style of visual-styles (3D animated movie), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
 ## /animated-story-brick
 
 A brick stop-motion cartoon: studded bricks on a desk, in 3D. The user gives: [who is in it and what happens]
