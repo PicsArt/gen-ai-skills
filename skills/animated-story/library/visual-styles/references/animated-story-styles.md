@@ -22,6 +22,7 @@
 | `misty-watercolour` | Misty watercolour | thin washes slipping off a fine brown ink line, drifting sea mist, one slow push-in as the light goes from dawn to lamp-lit night |
 | `wistful-portrait` | Wistful portrait | one big-eyed, wistful figure in matte brushwork with no outline, a small companion, a cream and pale-blue wash fading into white paper, one orange accent, a few handwritten words, one held shot |
 | `night-forest` | Night Forest | a dense mottled forest at night in mossy greens, dark leaves framing the corners, one warm glow travelling with a big-eyed animal, short talk in paper balloons |
+| `chalky-gouache` | Chalky Gouache | dry gouache and crayon landscapes with ragged edges and no outlines, violet and blue with coral accents, tiny people, a few hand-lettered words |
 | `shadow-puppet` | Shadow puppet | black silhouettes against a warm lit screen |
 | `manga-panels` | Manga panels | black-and-white panels, screentone, speed lines, sound effects |
 | `midcentury-toon` | Mid-century toon | angular figures, flat retro shapes, mustard and teal |
