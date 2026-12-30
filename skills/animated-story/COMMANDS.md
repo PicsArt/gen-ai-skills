@@ -272,6 +272,12 @@ A graphite scribble cartoon: soft grey pencil and a tender moment on white paper
 
 Start from this preset: one animated story in the `graphite-scribble` style of visual-styles (Graphite Scribble), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
 
+## /animated-story-soft-wash
+
+A soft wash cartoon: smooth watercolour, broken ink lines, lively bendy acting. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `soft-wash` style of visual-styles (Soft Wash), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
 ## /animated-story-crayon-morning
 
 A crayon morning cartoon: warm crayon texture, big shiny eyes and a sunny room. The user gives: [who is in it and what happens]

@@ -186,6 +186,17 @@ of their own: to price one, preflight the model id you will pass as its `model` 
 pick a different model). If that gives no number, say it charges credits and the amount is not
 known in advance. A relight takes no `model` and gives no quote either: say the same of it.
 
+**Where a credit go-ahead is typed in the chat, never answered on a panel, ask it with
+`picsart_model_confirm_run`** when it is listed and the quote is one `picsart_generate` call with a known price:
+pass its `model` and `params` (every setting, `count` or `items` for several, and `standalone: true` when it is all
+the user asked for). Its Generate button carries the price, so ask nothing in text, add at most one line on a
+warning or on the final's price beside a draft's, and end the turn. The press is the yes and has already started the
+run: on `generate_confirm_feedback` with `status: "started"`, never call `picsart_generate` for it and never ask
+again; the card shows the progress and the result, so skip stage 5 and do not show it again. `submitting` means wait.
+A yes typed in the chat, with no such answer, counts as before: call `picsart_generate` yourself. The card replaces a
+question, never adds one: when a spend limit covers the call, or the user picked a model with its price, call
+`picsart_generate` at once. An edit tool, a price that is not known, or a card that fails to open is asked in chat.
+
 Never read `picsart_balance` before a charged call: it shows a balance card each time. When a call
 is refused for credits, read it once, say by how much the balance is short, and offer what
 costs less: fewer outputs (`count`), a lower resolution or a shorter length, or a model that costs less or
