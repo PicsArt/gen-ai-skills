@@ -43,12 +43,22 @@ def seen(d, body, a, b):
         q = spot(P, (a + (b - a) * i / 12) * d['hz']); v = (q[0] - c['at'][0], q[1] - c['high'], q[2] - c['at'][1]); z = sum(s * t for s, t in zip(u, v)); x = v[0] * math.cos(y) - v[2] * math.sin(y); up = v[1] * math.cos(n) - (v[0] * math.sin(y) + v[2] * math.cos(y)) * math.sin(n)
         if z > 5 and abs(x) < z * k * w / h and abs(up) < z * k: return True
     return False
+def there(m, hz, n, a, b):
+    """From when to when a thing is in sight. The 3D puts what is gone 500 below the floor; between two steps the farther one counts, as in isAway of the board."""
+    L = track(m['at'], n); T = [a + (b - a) * i / 24 for i in range(25)]; away = [any(L[max(0, min(len(L) - 1, k))][1] < -400 for k in (math.floor(t * hz), math.ceil(t * hz))) for t in T]; out = []
+    for i, t in enumerate(T):
+        if away[i]: continue
+        if not i or away[i - 1]: out.append([t, t])
+        out[-1][1] = t
+    return [x for x in out if x[1] > x[0]]
 def alone(d, B, a, b):
     """The things for which the board writes a sentence of its own ("The phone moves away"), as things1 in films.js finds them: { name, t: from, when: it leaves or comes to a hand, who: is beside it or None, does: with it, says: the sentence, small, big: no line can take its place }."""
-    hz, n = d['hz'], d.get('inSteps'); T = [a + (b - 0.05 - a) * i / 24 for i in range(25)]; F = {w: [spot(track(l[0]['at'], n), t * hz) for t in T] for w, l in B.items()}; out = []
+    hz, n = d['hz'], d.get('inSteps'); out = []; things = {}
+    for m in d['moving']:
+        if m['name'] not in B and len(m.get('at') or ()) > 3: things.setdefault(m['name'], m)
     lean = lambda r: math.degrees(math.acos(math.cos(math.radians(r[1])) * math.cos(math.radians(r[2])))); mid = lambda p: p.get('at') or (0, 0, 0)
-    for name in dict.fromkeys(m['name'] for m in d['moving'] if m['name'] not in B and len(m.get('at') or ()) > 3):
-        m = next(m for m in d['moving'] if m['name'] == name and len(m['at']) > 3); low = min(mid(p)[1] - size(p)[1] / 2 for p in m['parts'])
+    for name, m, at, to in [(name, m, *x) for name, m in things.items() for x in there(m, hz, n, a, b - 0.05)]:
+        T = [at + (to - at) * i / 24 for i in range(25)]; F = {w: [spot(track(l[0]['at'], n), t * hz) for t in T] for w, l in B.items()}; low = min(mid(p)[1] - size(p)[1] / 2 for p in m['parts'])
         wide = sorted(max(mid(p)[j] + size(p)[j] / 2 for p in m['parts']) - min(mid(p)[j] - size(p)[j] / 2 for p in m['parts']) for j in range(3))
         W = [spot(track(m['at'], n), t * hz) for t in T]; R = [spot(track(m.get('turn'), n), t * hz) for t in T]; near = {w: [math.dist(p, q) for p, q in zip(W, f)] for w, f in F.items()}; held = 25
         for l in near.values() if wide[2] <= 220 and wide[1] <= 120 else ():   # from when on somebody has it in their hands

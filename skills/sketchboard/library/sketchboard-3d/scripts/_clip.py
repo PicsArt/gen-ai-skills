@@ -51,12 +51,14 @@ def yaw_to(a, b): return math.degrees(math.atan2(b[0] - a[0], b[2] - a[2]))
 
 class Line:
     """A value over time. It starts as `v`, and to(t0, t1, w) brings it to w. Both can be functions of time."""
+    whole = False   # a thing in a hand, an animal somebody rides: 370 degrees are not 10, so every turn of it counts
     def __init__(s, v, yaw=False): s.v, s.c, s.yaw = v, [], yaw
     def to(s, t0, t1, w): s.c.append((t0, t1, w)); return s
+    def over(s, t): return 0 if s.whole or t <= 0 else next((i for i in range(len(s.c), 0, -1) if t >= max(s.c[i - 1][:2])), 0)   # how many changes nothing is left of but the end of the last one. At the first moment all count: how often they went round goes on from there
     def __call__(s, t):
         val = lambda x: x(t) if callable(x) else x
-        v = val(s.v)
-        for t0, t1, w in s.c:
+        i = s.over(t); v = val(s.c[i - 1][2] if i else s.v)   # what came before is not asked for: every turn to a thing they carry later would ask for all the others again
+        for t0, t1, w in s.c[i:]:
             if t < t0: continue
             d = val(w) - v
             if s.yaw: d = V((d[0] + 180) % 360 - 180, d[1], d[2]) if isinstance(d, V) else (d + 180) % 360 - 180
@@ -120,6 +122,7 @@ HIGH = {'crouch': 32, 'floor': 12, 'cross': 12}   # of the hips; who kneels: the
 class Person:
     """One person in blocks. The same colour and shape as in the shots. Arms are drawn only when a hand has something to do.
     Everyone looks at the first other person until told otherwise."""
+    OPEN = []   # the turns and looks that are being worked out: who asks for one from inside of it gets a simpler answer, so it never goes round in a circle
     HAND = {'rest': (9, -61, 4), 'chest': (-9, -27, 31), 'front': (-6, -24, 50), 'ear': (-4, 12, 5), 'mouth': (-13, 4, 19), 'up': (17, 36, 8), 'lap': (-10, -44, 26), 'hips': (6, -48, 4)}
     def __init__(s, clip, name, at, face=0, sit=0, y=0, color=None, can=False, tall=None):
         p = next((p for p in WORLD['people'] if p['key'] == name), None)
@@ -141,7 +144,7 @@ class Person:
         """In or on something that moves, from t0 on: they go where it goes. c.loose('car') is the car of the room, and its put() drives it away. sit=False: they stand, as on a skateboard.
         An animal: they sit on its back from t0 on and go where it goes, until gets_off(t0, t1)."""
         if isinstance(thing, Animal) and s.clip.filmed: raise SystemExit(f'{s.name}.rides({thing.name}) is for clips only. In a filmed shot {s.name} is where the video has them: leave it out, and give {thing.name} the same way')
-        if isinstance(thing, Animal): u = (max(0, t0 - 0.6), t0) if t0 > 0.1 else (0, 0); s.riders = (*s.riders, (thing, *u, [])); s.pos.to(u[1], u[1], thing.pos); s.yaw.to(*u, thing.yaw); return s.gaze(*u, 0)
+        if isinstance(thing, Animal): u = (max(0, t0 - 0.6), t0) if t0 > 0.1 else (0, 0); s.riders = (*s.riders, (thing, *u, [])); s.pos.to(u[1], u[1], thing.pos); s.yaw.to(*u, thing.yaw); thing.yaw.whole = True; return s.gaze(*u, 0)
         s.on = (thing, t0); thing.parts = [y for x in thing.parts for y in (windows(x) if x.get('color') == CABIN and min(x.get('box', [0])) > 6 else [x])]   # a roof and posts are open already
         if sit and s.sits(t0) < 0.5: s.sit(t0 - 0.5, t0) if t0 > 0.6 else setattr(s.sits, 'v', 1)
         return s
@@ -173,24 +176,22 @@ class Person:
     # what they do. Times are in seconds.
     def toward(s, to, was):
         """The degrees to somebody, a thing or a point. What is in their own hand moves with them: for that they stay as they `was`."""
-        busy = []
         def there(t):
-            if busy: return was(t)
-            busy.append(1)
+            if there in s.OPEN: return was(t)
+            s.OPEN.append(there)
             try: return yaw_to(s.pos(t), spot2(to)(t))
-            finally: busy.pop()
+            finally: s.OPEN.pop()
         return there
     def turn(s, t0, t1, to):
         if 'look' in s.held: s.gaze(t0, t1, 0)
         was = Line(s.yaw.v, True); was.c = [*s.yaw.c]; s.yaw.to(t0, t1, to if isinstance(to, (int, float)) or callable(to) and not isinstance(to, (Person, Thing)) else s.toward(to, was)); return s
     def gaze(s, t0, t1, to):
         """Where they look: someone, a thing, a point (x, z), or degrees from straight ahead."""
-        busy = []
         def there(t):
-            if busy: return s.yaw(t)  # something in their own hand moves with them: it is straight ahead
-            busy.append(1)
+            if there in s.OPEN: return s.yaw(t)  # something in their own hand moves with them: it is straight ahead
+            s.OPEN.append(there)
             try: return yaw_to(s.pos(t), spot2(to)(t))
-            finally: busy.pop()
+            finally: s.OPEN.pop()
         if 'nod' in s.held: s.nod(t0, t1, 3)
         s.held = set(); s.look.to(t0, t1, (lambda t: s.yaw(t) + to) if isinstance(to, (int, float)) else there); return s
     held = frozenset()   # how the head was at the end of the clip before: so until this list turns it
@@ -428,7 +429,11 @@ class Person:
     def frame(s, t):
         key = tuple(len(x) for x in (s.pos.c, s.yaw.c, s.sits.c, s.look.c, s.walks, *(l for a, *_ in s.riders for l in (a.pos.c, a.yaw.c))))
         if s.busy_ == 1: return s.rough(t)
-        if not s.busy_ and key != s.key_: s.plan_(); s.key_ = key
+        if not s.busy_ and key != s.key_:
+            open_, s.OPEN[:] = s.OPEN[:], []   # it is kept for whoever asks next: no simpler answers in it
+            try: s.plan_()
+            finally: s.OPEN[:] = open_
+            s.key_ = key
         i = max(0, min(len(s.B_) - 1, round(t * FINE))); B, yaw, k = s.B_, s.Y_[i], s.K_[i]; f, r = way(yaw), side_of(yaw); hop = UP * sum(h * math.sin(math.pi * (t - a) / (b - a)) for a, b, h in s.clip.lift.get(s, []) if a < t < b)
         v = (B[min(len(B) - 1, i + 4)] - B[max(0, i - 4)]).long() * FINE / 8; run = max(0, min(1, (v - 150) / 80)); feet = B[i] + hop; hip = feet + UP * s.H_[i]; extra = sum(e(t) for e in s.extra); bend = 22 * math.sin(math.pi * k)
         if k: hip = hip + (s.S_[i] + UP * (s.high or s.shin) + hop - hip) * k
@@ -661,7 +666,7 @@ class Thing:
         if 'ear' in where:   # along the cheek, like a phone
             at, rot = (lambda t: along(*spot(t), who.frame(t)['head'])[0]), (lambda t: along(*spot(t), who.frame(t)['head'])[1])
         else: at, rot = spot, lambda t: V(who.frame(t)['yaw'], 0, 0)
-        s.by = (who, 0); s.has(t0, (who, where, also.name, 'both') if also else (who, where)); s.rot.yaw = True; slow = 1 if where == 'over' else 0.5
+        s.by = (who, 0); s.has(t0, (who, where, also.name, 'both') if also else (who, where)); s.rot.yaw = s.rot.whole = True; slow = 1 if where == 'over' else 0.5
         if t0 <= 0: s.pos, s.rot = Line(at), Line(rot)
         else: s.pos.to(t0, t0 + slow, at); s.rot.to(t0, t0 + slow, rot)
         return s
@@ -674,7 +679,7 @@ class Thing:
             s.by = (who, 0); s.pos.to(t0, t1 or t0, lambda t: (lambda q: (who.palm(1, t) + who.palm(-1, t)) * 0.5 + q['r'] * off[0] + UP * off[1] + q['f'] * (off[2] + 4))(who.frame(t))); s.rot.to(t0, t1 or t0, lambda t: V(who.frame(t)['yaw'], 0, 0)); return s
         if side not in who.arms: who.hand(side, 0, 0, 'front')
         s.by = (who, side)
-        s.pos.to(t0, t1 or t0, lambda t: (lambda q: who.grip(side, t) + q['r'] * off[0] + UP * off[1] + q['f'] * off[2])(who.frame(t))); s.rot.yaw = True; s.rot.to(t0, t1 or t0 + (0.6 if t0 > 0 else 0), lambda t: V(who.frame(t)['yaw'], 0, 0)); return s
+        s.pos.to(t0, t1 or t0, lambda t: (lambda q: who.grip(side, t) + q['r'] * off[0] + UP * off[1] + q['f'] * off[2])(who.frame(t))); s.rot.yaw = s.rot.whole = True; s.rot.to(t0, t1 or t0 + (0.6 if t0 > 0 else 0), lambda t: V(who.frame(t)['yaw'], 0, 0)); return s
     WORN = {'head': (0, 18, 4), 'eyes': (0, 4, 24), 'back': (0, 6, -34)}
     def wear(s, who, t0=0, t1=0, on='head'):
         """On their head from t1 on, moving with it: headphones, a hat; glasses with on='eyes', a backpack with on='back'. With t0 before t1 they put it on: hold() first, with side 0 for both hands (headphones), and in a clip the hands go along. Without times they wear it all the time."""

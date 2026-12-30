@@ -105,7 +105,7 @@ The 3D has no sound: the words stand over the character's head.
   characters speak one after the other. With something else: `0.4-3 runs up to @ada | runs up to @ada and says "Wait for me!"`.
   What is said stands at the end of its line.
 - "They talk about the water tower", without words: two to four short lines of yours that fit the time, plain, with nothing new for
-  the story, and `note` says that the lines are yours. Nothing about talking: nobody says anything.
+  the story, and `note` says that the lines are yours. The same when somebody reads aloud, sings or tells something: one or two lines. Nothing about talking: nobody says anything.
 - **A line ends before the cut**, about half a second, and the picture shows who speaks. The cuts are `from` of the `cams` in the version that
   plays (`cameras/<id>`); a clip without a version has none. When it can't be so, the text says where the voice is: `is only heard from outside the picture and says
   "Wait!"`. Such a one is a character like the others, in `who`, and in the 3D stands behind the wall or far outside: `camera(without='boy')`
