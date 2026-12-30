@@ -58,6 +58,7 @@ takes exact section names only, and a scene can travel between tools by URL.
 **A tool that replies with a job receipt** has not finished. Give the receipt's `job` verbatim to
 the tool its `tools.jobStatus` names (`picsart_job_status`) with the longest `waitSeconds` it takes, and check again
 until it reports the result, the one `async: false` returns. Each check answers once the job finishes: never sleep or wait between checks.
+`waiting` means it has not started: follow the `note`.
 A `picsart_generate` job is checked the same way, and its check also needs the `model` the job was submitted with.
 Start every job a step needs before you
 follow any, so they run side by side. `async: false` holds its call until the file is ready or the tool's own wait
@@ -273,7 +274,7 @@ analysis required by the step, applying the same pricing rule. Before a charged 
      "No", N being the stage total. The middle one sets that stage's limit. A cap you propose is "I suggest a cap of N", never "your N". Only a quote in credits offers it: a quote in US dollars, or none, is asked with "Yes, go ahead" / "No" alone, and no credit limit covers that call.
    - **A spend limit never reopens a blocked call.** After a credit or storage error, or a call
      whose acceptance is ambiguous, ask again whatever the limit.
-4. **A batch is one quote and one yes.** Several generations on one model (a cast's sheets,
+4. **A step that names `picsart_model_confirm_run`** asks on that card, where it is listed, and nothing in text: its Generate button carries the price, and the press starts the run. **A batch is one quote and one yes.** Several generations on one model (a cast's sheets,
    a set of shots, a script's voice lines) are one `picsart_generate` call with one `items`
    entry each, sharing `model`, `resolution` and `folderUid`. Generations on different models go in one
    such call only where the tool's schema lists `model` on an `items` entry: each entry then names its own, with

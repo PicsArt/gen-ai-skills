@@ -75,8 +75,9 @@ may appear. Draw every character the story asks for the same way.
 | `stick-explainer` | Whiteboard explainer | Explainers & Data | film |  |  | shapes |  | stick figure, idea bulb, arrow and chart drawn on | https://pcdn.picsart.com/templates-cdn/577f59b2-36d5-40be-9c66-cfd4f88fd9b0.mp4 |  |
 | `woodcut` | Woodcut | Ink & Sketch | film |  |  | shapes |  | black ink block with tapered white gouge marks, carved in by steps | https://pcdn.picsart.com/templates-cdn/79f7d04e-c029-4b14-9178-49d22b5775c1.mp4 |  |
 | `line-boil-sketch` | Line-boil sketch | Ink & Sketch | film |  |  |  |  | pencil outlines that wobble each frame, drawn stroke by stroke | https://pcdn.picsart.com/templates-cdn/36297a22-6eb7-488a-86a3-262a45ad905f.mp4 |  |
-| `pen-and-pencil` | Pen and Pencil | Ink & Sketch | film | none |  | shapes |  | a loose brown pen line over coloured-pencil fills with the strokes showing, flyaway hair, a big quiet face and a tiny figure on mostly empty warm paper, no words | https://pcdn.picsart.com/templates-cdn/8b7dd39a-5d22-431a-aca9-01f5a11d7beb.mp4 |  |
+| `pen-and-pencil` | Pen and Pencil | Ink & Sketch | film |  |  | shapes |  | a loose brown pen line over coloured-pencil fills with the strokes showing, flyaway hair, a big quiet face and a tiny figure on mostly empty warm paper, no words; or bright scribbles on white paper with handwritten talk | https://pcdn.picsart.com/templates-cdn/8b7dd39a-5d22-431a-aca9-01f5a11d7beb.mp4 |  |
 | `graphite-scribble` | Graphite Scribble | Ink & Sketch | film | none |  | shapes |  | soft graphite scribble and a few dark pen lines on clean white paper, no colour, tiny tender figures on a mostly empty page, one fully scribbled night lit by bare paper, no words | https://pcdn.picsart.com/templates-cdn/45b4be28-39f7-40c8-896c-db39665bc403.mp4 |  |
+| `soft-wash` | Soft Wash | Ink & Sketch | film | none |  | shapes |  | smooth muted watercolour inside a broken ink line on a bare paper wall, one lively big-haired figure whose arms and legs bend like a hand-drawn film, one still shot at 24 fps | https://pcdn.picsart.com/templates-cdn/c055ecd0-5cef-47ba-8fe1-a19189e536c6.mp4 |  |
 | `crayon-morning` | Crayon Morning | Ink & Sketch | film | none |  | shapes |  | a cosy sunlit cartoon in crayon and brown ink, a round-headed character with huge shiny eyes in a fully drawn room, window light, quick cuts and a small funny mishap, no words | https://pcdn.picsart.com/templates-cdn/d812d7a2-ed1f-4248-9a81-c0ca62c948b6.mp4 |  |
 | `quiet-ink` | Quiet ink | Ink & Sketch | film |  |  | shapes |  | uneven hand-inked outline with hatching, flat muted colour on paper grain, one quiet figure or place a shot, a few hand-lettered words | https://pcdn.picsart.com/templates-cdn/10165680-a439-49e4-a830-a36d88c64f4a.mp4 |  |
 | `brick-toy` | Brick stop-motion | Toy, 3D & Technical | film |  | shots | shapes |  | glossy studded bricks on a wooden desk, macro focus, figures on twos (3D) | https://pcdn.picsart.com/templates-cdn/65c9c269-e431-484a-bc40-f19768dc24aa.mp4 |  |
@@ -287,7 +288,7 @@ Inflated Pop also remains available for Animate Design.
 
 Boards today include all choices, including the explainer's twelve shared film styles and the design board's shared Inflated Pop style.
 
-- The story board (77 rows) has Cartoon & Anime 27, Paper, Clay & Craft 26, Ink & Sketch 13, Toy, 3D & Technical 8 and Other styles 3.
+- The story board (78 rows) has Cartoon & Anime 27, Paper, Clay & Craft 26, Ink & Sketch 14, Toy, 3D & Technical 8 and Other styles 3.
 - The explainer board (102 rows) has Pop & Print 22, Toy, 3D & Technical 18, Explainers & Data 15, Drawn & Handmade 19, Screen & Broadcast 14, Retro & Neon 14 and no Other styles.
 - The design board (83 rows) has Pop & Print 22, Screen & Broadcast 11, Retro & Neon 10, Travel & Albums 9, Shop & Promo 8, Photo Effects 8, Toy, 3D & Technical 6, Lookbooks 5, Video Collage 4 and no Other styles.
 
