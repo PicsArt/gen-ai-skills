@@ -79,6 +79,7 @@ may appear. Draw every character the story asks for the same way.
 | `graphite-scribble` | Graphite Scribble | Ink & Sketch | film | none |  | shapes |  | soft graphite scribble and a few dark pen lines on clean white paper, no colour, tiny tender figures on a mostly empty page, one fully scribbled night lit by bare paper, no words | https://pcdn.picsart.com/templates-cdn/45b4be28-39f7-40c8-896c-db39665bc403.mp4 |  |
 | `soft-wash` | Soft Wash | Ink & Sketch | film | none |  | shapes |  | smooth muted watercolour inside a broken ink line on a bare paper wall, one lively big-haired figure whose arms and legs bend like a hand-drawn film, one still shot at 24 fps | https://pcdn.picsart.com/templates-cdn/c055ecd0-5cef-47ba-8fe1-a19189e536c6.mp4 |  |
 | `crayon-morning` | Crayon Morning | Ink & Sketch | film | none |  | shapes |  | a cosy sunlit cartoon in crayon and brown ink, a round-headed character with huge shiny eyes in a fully drawn room, window light, quick cuts and a small funny mishap, no words | https://pcdn.picsart.com/templates-cdn/d812d7a2-ed1f-4248-9a81-c0ca62c948b6.mp4 |  |
+| `crayon-fable` | Crayon Fable | Ink & Sketch | film | captions |  | shapes |  | a funny fable in scratchy crayon: caricature people with long red noses and boxy coats under a pale sky, thin broken line, and one heavy charcoal word that lands, gets pushed and floats like a real object | https://pcdn.picsart.com/templates-cdn/1b8110c9-6ff7-42f8-b48a-30000ce8523f.mp4 |  |
 | `quiet-ink` | Quiet ink | Ink & Sketch | film |  |  | shapes |  | uneven hand-inked outline with hatching, flat muted colour on paper grain, one quiet figure or place a shot, a few hand-lettered words | https://pcdn.picsart.com/templates-cdn/10165680-a439-49e4-a830-a36d88c64f4a.mp4 |  |
 | `brick-toy` | Brick stop-motion | Toy, 3D & Technical | film |  | shots | shapes |  | glossy studded bricks on a wooden desk, macro focus, figures on twos (3D) | https://pcdn.picsart.com/templates-cdn/65c9c269-e431-484a-bc40-f19768dc24aa.mp4 |  |
 | `blocky-world` | Blocky world | Toy, 3D & Technical | film |  | shots | shapes |  | a world of 1 m blocks with crisp 8×8 texels: teal turf, orange soil, hard sun shadows, a slow camera over stepped terrain, with walking blocky figures (3D) | https://pcdn.picsart.com/templates-cdn/ea563ba0-83e8-4f4d-a2c9-1c1ced1dc2cb.mp4 |  |
@@ -288,7 +289,7 @@ Inflated Pop also remains available for Animate Design.
 
 Boards today include all choices, including the explainer's twelve shared film styles and the design board's shared Inflated Pop style.
 
-- The story board (78 rows) has Cartoon & Anime 27, Paper, Clay & Craft 26, Ink & Sketch 14, Toy, 3D & Technical 8 and Other styles 3.
+- The story board (79 rows) has Cartoon & Anime 27, Paper, Clay & Craft 26, Ink & Sketch 15, Toy, 3D & Technical 8 and Other styles 3.
 - The explainer board (102 rows) has Pop & Print 22, Toy, 3D & Technical 18, Explainers & Data 15, Drawn & Handmade 19, Screen & Broadcast 14, Retro & Neon 14 and no Other styles.
 - The design board (83 rows) has Pop & Print 22, Screen & Broadcast 11, Retro & Neon 10, Travel & Albums 9, Shop & Promo 8, Photo Effects 8, Toy, 3D & Technical 6, Lookbooks 5, Video Collage 4 and no Other styles.
 

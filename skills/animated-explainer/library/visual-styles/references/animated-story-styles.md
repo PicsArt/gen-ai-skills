@@ -54,6 +54,7 @@
 | `graphite-scribble` | Graphite Scribble | soft graphite scribble and a few dark pen lines on clean white paper, no colour, tiny tender figures on a mostly empty page, one fully scribbled night lit by bare paper, no words |
 | `soft-wash` | Soft Wash | smooth muted watercolour inside a broken ink line on a bare paper wall, one lively big-haired figure whose arms and legs bend like a hand-drawn film, one still shot at 24 fps |
 | `crayon-morning` | Crayon Morning | a cosy sunlit cartoon in crayon and brown ink, a round-headed character with huge shiny eyes in a fully drawn room, window light, quick cuts and a small funny mishap, no words |
+| `crayon-fable` | Crayon Fable | a funny fable in scratchy crayon: caricature people with long red noses and boxy coats under a pale sky, thin broken line, and one heavy charcoal word that lands, gets pushed and floats like a real object |
 | `quiet-ink` | Quiet ink | uneven hand-inked outline with hatching, flat muted colour on paper grain, one quiet figure or place a shot, a few hand-lettered words |
 | `brick-toy` | Brick stop-motion | glossy studded bricks on a wooden desk, macro focus, figures on twos (3D) |
 | `blocky-world` | Blocky world | a world of 1 m blocks with crisp 8×8 texels: teal turf, orange soil, hard sun shadows, a slow camera over stepped terrain, with walking blocky figures (3D) |
