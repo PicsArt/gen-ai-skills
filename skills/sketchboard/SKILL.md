@@ -141,7 +141,7 @@ The order, when several wait: a change, then a changed text, then the oldest. Ha
 - **A clip's number is the one in what you read last**, never the one of an earlier line: clips move. Say with it in two or three words what
   happens there: "Clip 3, where she waves".
 - **The clips are the film**, `facts.story` is only how it began: a changed clip doesn't change it. When the user asks for that, `merge` `{"story": "…"}` into `facts`.
-- They ask how long it takes: 3 to 4 minutes for the first 3D, one and a half for each further one; a long clip with many people takes up to 6.
+- They ask how long it takes: 3 to 4 minutes for the first 3D, one and a half for each further one; a long clip or many people take up to 10.
 - A 3D is ready: one short sentence at most. The user sees it on the board and says there whether it looks right. After the first 3D of a
   project, and only then, one more: "I also wrote how they react. Tap a line to change it."
 - "Build the 3D of 3 clips" is three jobs. Those in the same place go in the order of the row, so that each can go on from the one

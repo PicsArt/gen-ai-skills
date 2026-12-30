@@ -49,7 +49,7 @@ goes walks out of it. A walk is about 100 cm a second. Those who talk stand 80 t
 
 | The words | The line |
 |---|---|
-| walks to him, round the table | `her.walk(1.4, 4, [(-60, -60), (-50, 60)], then=him)`: a list of points goes round something; `then` is whom or what they turn to at the end. `face=False`: backwards or sideways, without turning |
+| walks to him, round the table | `her.walk(1.4, 4, [(-60, -60), (-50, 60)], then=him)`: a list of points goes round something; `then` is whom or what they turn to at the end, or degrees as in `face`. `face=False`: backwards or sideways, without turning |
 | sits on the chair | `him.sit_on('chair')`: from the beginning, on any chair, sofa, bench or bed of the room |
 | sits on an edge, the legs hanging down | `her = person('her', at=(0, 190), y=-52, sit=1, face=0)`: `at` is the feet, 20 to 25 cm beyond the edge (here it is at 170), `y` is 52 cm lower than its top, `face` looks out over it |
 | sits down beside him | `her.sit_on('sofa', 0.3, 3.6, beside=him)`: sits from 3.6 on. `near=(-60, 40)`: the place nearest to that point |
@@ -79,7 +79,7 @@ one would say, however many blocks it has: the names go into the words for the A
 | has flowers and gives them to him | `x = thing('flowers', flowers)`, `x.goes(her, 'front')`, `x.goes(him, 'front', 4.5)`: from 4.5 on he has them |
 | where they have it | `'front'`, `'mouth'` (drinks), `'left ear'`, `'right ear'`, `'lap'`, `'over'` (an umbrella) |
 | holds the umbrella over him too | `u.goes(her, 'over', 4, also=him)` |
-| wears a hat, a backpack | `x.wear(her)`, `glasses` with `on='eyes'`, `backpack` with `on='back'` |
+| wears a hat, a backpack | `x.wear(her)`, `glasses` with `on='eyes'`, `backpack` with `on='back'`. Your own thing on a back has its blocks 20 cm behind its middle: `slab(color, (30, 42, 15), (0, 2, -20))` |
 | a red suitcase beside her | `thing('suitcase', suitcase, (40, 0, 20), color='#b0302c')` |
 | takes the cup from the table, puts it down | `x = thing('cup', cup, (0, 80, -60))`, `x.goes(her, 'front', 2.6)`, `x.put(3.2, 3.6, (0, 80, -60), (0, 0, 0))`. The height is the middle of the thing; the last value turns it, and without it a thing somebody held goes on turning with them |
 | gives the dog a bread roll | an animal holds nothing: `x.goes(him, 'front')`, then `x.put(2.3, 2.9, (45, 45, 0), (0, 0, 0))`, right in front of its head: as far before its `at` as four fifths of its `tall`, and as high. It walks on: another `put` in the same seconds, to where its head is then. That it carries or eats it, the words say |
@@ -87,7 +87,7 @@ one would say, however many blocks it has: the names go into the words for the A
 | gets into the car and drives away | `auto = loose('car')`, `tom.walk(1.5, 2.6, (15, -35))`, `tom.rides(auto, 3)`, `auto.put(3.2, 6, (1000, 0, 0))`. `sit=False` stands on it |
 | a bus or a train comes | your own blocks far outside: `bus = thing('bus', […], (1650, 0, 368))`, `bus.put(0.2, 3.8, (640, 0, 368))` |
 | falls over, sinks, is gone | `x.falls_over(2, 3)`, `deg=60` where something stops it, `x.sinks(2, 4)`, `x.gone(3)`; back again at 5 s: `x.gone(3, 5, (0, 80, -60))` |
-| shines (a lit window, a screen, a lamp) | `glow=True` in its `slab(…)`: as bright from every side |
+| shines (a lit window, a screen, a lamp) | `glow=True` in its `slab(…)`: as bright from every side. It goes out at 5 s: the bright part is a thing of its own, `shine.gone(5)` |
 | a thing of the room is not there, in this clip only | `loose('table').gone(0)`. Take nothing out of the room itself: it would be another room |
 | a thing of the room is broken, dark or crooked, in this clip only | `loose('lamp').gone(0)`, and your own in its place: `thing('broken lamp', […], (x, y, z), turn=(0, 0, 20))` |
 

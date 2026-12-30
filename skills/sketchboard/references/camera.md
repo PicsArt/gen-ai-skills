@@ -33,6 +33,7 @@ The line only says how the camera moves: leave out the rest, or do it as scene o
   room. Save it as `scene`, and in the same save the `camera` plan for what comes after ("then pan to the door"), if anything does. It is the camera that
   3D was built with: did the user move clip 3's camera since, look at both and bring yours there with a plan.
 - **What you say after it:** the film shows the new camera only after they opened it. "Open clip 2's camera to see it, "Save version" keeps it."
+  When the clip has a version already, the button is "Update version 2". Somebody who speaks is no longer in the picture: one sentence says so, their words stay.
 - **The camera is right, only its sentence is wrong:** `{"camera": 2, "told": "…"}`, nothing else. The camera stays as it is.
 
 ## The plan
