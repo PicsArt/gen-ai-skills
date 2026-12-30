@@ -147,6 +147,9 @@ The order, when several wait: a change, then a changed text, then the oldest. Ha
 - "Build the 3D of 3 clips" is three jobs. Those in the same place go in the order of the row, so that each can go on from the one
   before; the room is built once.
 - A job you can't do gets `{"state": "failed", "note": "<why, and what would help, one plain sentence>"}`. Never leave one claimed and undone.
+- **You can't run a script here** (no command line, as in many chats on a phone): you can't build a 3D. Don't claim it, save it as `failed`
+  at once, with the `rev` you read as `ifRev` and the `note` "This chat can't build a 3D. Open the film in a chat on a computer and ask for it there." in the user's
+  language, and say the same in the chat. So also for a change that needs a new 3D. The story, the clips, the camera, the texts, the pictures and the AI video go on as always.
 - A wish written in the chat does the same as on the board: change the document, or begin the 3D, as story.md says, and say in one sentence what is new. Anything with
   a button of its own is one sentence: where to tap, by the name on the button: "Update version 2", "Save as new", "Make AI video".
 
