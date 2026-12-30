@@ -284,6 +284,12 @@ A crayon morning cartoon: warm crayon texture, big shiny eyes and a sunny room. 
 
 Start from this preset: one animated story in the `crayon-morning` style of visual-styles (Crayon Morning), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
 
+## /animated-story-lamplit-rooms
+
+A cartoon of lamplit rooms at night: black ink, rich patterns, rain, no people. The user gives: [the place and what is in it]
+
+Start from this preset: one animated story in the `lamplit-rooms` style of visual-styles (Lamplit Rooms), taken as asked with no style picker; ask which place it is and what is in it when the user has not said.
+
 ## /animated-story-crayon-fable
 
 A crayon fable: long red noses, scratchy coats and a word that acts like a prop. The user gives: [who is in it and what happens]

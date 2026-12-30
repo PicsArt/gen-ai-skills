@@ -23,11 +23,10 @@ For copy use a plain bold sans on the sky. Hold for reading time as in [FRAME.md
 
 ## Build the film shot
 
-`scripts/origami.py` in the visual-styles skill folds the paper. Run it; never work out the folds yourself. Write the shot as `shot.json`, pieces from back to front, then run `python3 scripts/origami.py shot.json > scene.json`:
+`picsart_scene_build_place` folds the paper from `origami`; never work out the folds yourself. List the pieces from back to front:
 
 ```json
-{"frame": {"w": 1280, "h": 720}, "fps": 24, "duration": 12,
- "pieces": [
+{"duration": 12, "origami": {"frame": {"w": 1280, "h": 720}, "pieces": [
   {"kind": "sun", "at": [905, 215], "r": 118, "in": 0.2},
   {"kind": "cloud", "at": [250, 190], "size": [250, 62], "in": 0.3},
   {"kind": "hills", "y": 520, "height": 150, "color": "#e9a07c", "in": 0},
@@ -38,13 +37,13 @@ For copy use a plain bold sans on the sky. Hold for reading time as in [FRAME.md
    "tiers": [[150, 105, 44], [104, 84, 38], [66, 64, 66]], "wall": "#fbe3bd", "roof": "#d9573f"},
   {"id": "hall", "kind": "building", "at": [455, 592], "in": 3.3, "out": 8.8,
    "tiers": [[92, 66, 34], [50, 40, 44]], "wall": "#f7cfa6", "roof": "#3f8b8c"},
-  {"kind": "tree", "at": [215, 640], "h": 170, "in": 5, "out": 8.4, "drift": 34}]}
+  {"kind": "tree", "at": [215, 640], "h": 170, "in": 5, "out": 8.4, "drift": 34}]}}
 ```
 
-- The script's opening note explains each field. An error names the piece and what to change.
+- An error names the piece and what to change.
 - Suggest a real landmark by its tiers, roof line and colours. Leave `out` off a place that stays.
 - Nearer pieces get a larger `drift`: that is the slow camera.
-- The scene is megabytes: never read or paste it. Upload the file with `picsart_upload_local_files` (`type: "scene"`) and use its URL.
+- Pass the returned `sceneUrl` on; never read or paste the scene.
 - Add characters as layers with `picsart_scene_patch`: flat faceted shapes in the same light. They walk in once the place stands.
 
 Keep these layers in the shot for review and export. Validate the shot with `picsart_scene_validate`,
