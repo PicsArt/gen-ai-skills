@@ -532,6 +532,7 @@ When a request fits one of these supporting skills and no use case, read its gui
 - `screen-ui-redesign`: `../make-screen-videos/library/screen-ui-redesign/GUIDE.md`
 - `sd2-pe`: `../generate-media/library/sd2-pe/GUIDE.md`
 - `sd25-pe`: `../generate-media/library/sd25-pe/GUIDE.md`
+- `sketchboard-3d`: `../sketchboard/library/sketchboard-3d/GUIDE.md`
 - `social-posting`: `../make-character/library/social-posting/GUIDE.md`
 - `speech-aware-cutting`: `../edit-footage/library/speech-aware-cutting/GUIDE.md`
 - `visual-style`: `../animated-story/library/visual-style/GUIDE.md`
