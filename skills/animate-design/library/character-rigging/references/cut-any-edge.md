@@ -7,9 +7,10 @@ Every look bounds its pieces with something:
 - no line at all, only a change of colour (painted, flat vector).
 
 `picsart_scene_cut_parts` separates pieces along dark lines, with `labels.regions.edge: "light"` along light
-rims, and with `"soft"` a painted figure that fades into its paper. Whatever the edge, it prepares the pictures
-first ([Prepared pictures](#prepared-pictures)). This page is the procedure for cutting any other edge by hand (a short image script), and a light rim the tool
-leaves as one area, worked out on a paper-craft look, and the mistakes made on the way. Pictures come first ([picture-sheets.md](picture-sheets.md)).
+rims, with `"fill"` or `{ "color": [r, g, b] }` along a coloured line, and with `"soft"` a painted figure that fades
+into its paper. Whatever the edge, it prepares the pictures first ([Prepared pictures](#prepared-pictures)). This page
+is the procedure for cutting by hand (a short image script) where there is no line, the seed map leaves the figure as
+one or two areas, or the style's page asks for it, worked out on a paper-craft look, and the mistakes made on the way. Pictures come first ([picture-sheets.md](picture-sheets.md)).
 
 ## Contents
 
@@ -35,7 +36,7 @@ deeper inside:
 - **`change`** when it is no different from the inside;
 - **`soft`** when the paint fades into the paper with no rim at all and a pencil line breaks on purpose
   (watercolour, pastel washes);
-- **its own colour** otherwise.
+- **its own colour** otherwise: try the tool with `"fill"` or that `color` before a hand cut.
 
 Look at a zoomed crop where two pieces meet and agree with the reading before cutting. One look keeps one edge
 for the whole film, so every later character or prop in it is cut the same way.

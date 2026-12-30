@@ -87,6 +87,9 @@ look holds from the first shot to the last.
 
 ## Characters
 
+**Ready-made first.** The cast board's ready-made characters are free and already rigged: all in side view, some
+in front view too. Draw only a character the user wants new.
+
 **The first base** names the style in words. Draw it once, never two to pick from; draw it again only when it fails a check, and quote that redraw first:
 
 > Children's TV cartoon character for 2D cut-out animation, full body, <view and pose, from Views>. <who they
