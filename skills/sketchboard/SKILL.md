@@ -110,6 +110,7 @@ path. **That line only wakes you, and one line may stand for several jobs.**
    `startedAt`, and as `ifRev` the `rev` you read. Then the board can say that you are at work on it.
    `conflict` instead: the user stopped or changed it. Go by the newer document it returns.
 3. Do the work, and save the answer into the same document, with the `rev` your claim returned as `ifRev`.
+   The open board shows a finished 3D and a finished change by itself: don't open it again.
 4. **After every job you finish, read the jobs again**, also in the middle of ten 3Ds: a change and a changed text go before the next clip. And
    once more before you end your turn. While you work, the board only saves a new
    job and sends no line, so nobody else would tell you.
@@ -161,7 +162,7 @@ them. sketchboard-3d's `references/changes.md` has the rules, and what each one 
   **With `act`** it is always a scene: a row the user added to "What happens", or one whose time they changed (changes.md, "An action").
 - **Look:** what the 3D can't show goes into `wishes/<clip>`, for the AI video.
 
-Answer in one sentence that says what is different now, naming the camera: "Camera 2 now starts behind the nurse." When a camera
+The board shows the change by itself, so don't open it again. Answer in one sentence that says what is different now, naming the camera: "Camera 2 now starts behind the nurse." When a camera
 no longer shows somebody, one more sentence says so, and that camera isn't touched. Undo is on the board. It counts once the user
 saves it with "Update version 2" or "Save as new".
 
