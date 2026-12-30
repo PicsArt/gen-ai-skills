@@ -28,8 +28,9 @@ spend), recommend it and ASK (with the question tool `references/HOST.md` puts f
 without asking. A user who asks for a storyboard or an animatic gets it; one who says to shoot has
 decided, and none is added. Beyond that one question, they are never offered as another decision before shooting.
 
-Read picsart-video-rules first. One job: a story in, a short film out, with recurring people and places
-and one look.
+Read picsart-video-rules first. One job: a story in, a short film out, with recurring people and places and one look.
+
+**Someone sings in it** (a music video, a character singing a song): read the Singing section of the film-shot-generation skill before you say how it will be made, offer a model or quote anything. The video model must be given the song, so for the runs where someone sings it comes before stage 3's choice of one model: a model that takes no audio is dropped there. Once the cast is locked, one singing close-up is shot before the other shots: SHOW it, then ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) whether the singing convinces.
 
 Before acting on a stage, load the skills in its row that apply to this job, also when the work resumes there.
 `(preview-requested)` applies only when the film has a storyboard or animatic (the user's explicit
@@ -75,8 +76,7 @@ Read these before you need them:
 
 **Pace** as picsart-video-rules says. In express pace the user comes in only for the
 boards, the three locks (the look, the story with its model, the assets), the cut's review, every charged call no stated spend limit covers and
-anything beyond a quote. **A script and a format already given skip the story:** the script is the locked story, so
-stage 3 asks only the model, and stage 1 asks nothing.
+anything beyond a quote. **A script and a format already given skip the story:** the script is the locked story, so stage 3 asks only the model, and stage 1 asks nothing.
 
 ## How you talk to the user
 
@@ -414,7 +414,7 @@ scheme gets one short ASK (with the question tool `references/HOST.md` puts firs
    rate from `picsart_preflight`, plus a margin for repairs, and the finish beside it. It is an
    estimate, not a quote.
 2. **Shoot every run as a draft, in one batch**, as film-shot-generation says: the model's draft
-   setting or its lowest resolution, and no test run first. Every independent run is compiled,
+   setting or its lowest resolution, with no test run first but its singing close-up. Every independent run is compiled,
    verified and sent together, one call per run: one quote for the batch with the finish priced
    beside it as an estimate, one yes, one monitor. The yes buys the drafts only. Save the record
    with every job handle as soon as the batch is out, and again when the takes are filed. A run that waits for an earlier take (its frames

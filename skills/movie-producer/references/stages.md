@@ -114,7 +114,8 @@ Traps.
 - [ ] A forecast was given once, before the first video, at the draft rate with the finish beside
       it, and called an estimate.
 - [ ] Every independent run went out in one batch as a draft (the model's draft setting or lowest
-      resolution): no test run first, and the finish was not bought with it.
+      resolution): no test run first, except a singing close-up as film-shot-generation's Singing says,
+      and the finish was not bought with it.
 - [ ] Every charged dispatch was compiled, verified on its literal arguments, quoted, and bought on
       a yes, and its job handle is in the record.
 - [ ] Every take that landed had the cuts it actually made checked; the film so far was never
@@ -123,7 +124,7 @@ Traps.
 - [ ] The record was saved to the project folder when the batch went out, with every job handle, and
       again when the takes were filed: each run lists every scene it covers and the file it was filed as.
 
-Common mistakes: dispatching on the forecast; a test run first; the first batch at the finish
+Common mistakes: dispatching on the forecast; a test run first (a singing close-up is not one); the first batch at the finish
 settings; a review per take. The shooting
 traps are film-shot-generation'.
 

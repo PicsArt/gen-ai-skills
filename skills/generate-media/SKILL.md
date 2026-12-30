@@ -147,6 +147,11 @@ An edit skips this stage. For `picsart_generate`:
      request needs, and its sound when the video should be heard (picsart-video-rules, SPEND rule 9). Music for a video they give (an ad, a montage, a reel) follows the
      music-scoring skill: music models differ in how they hold a length.
 
+   **Someone sings in the video** (a music video, a character singing the user's song): before you
+   offer a plan, a price or a model, read the Singing section of the film-shot-generation skill. The
+   video model must be given the song. One singing close-up comes before the other shots: SHOW it,
+   then ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) whether the singing convinces.
+
    A video's model is offered once, with cheaper ones beside it, where the host says to, as
    film-shot-generation's `references/credit-offer.md` says.
 2. **Its settings.** For anything beyond `prompt`, read `picsart_model_params` for that model,
