@@ -153,6 +153,6 @@ lower edge; they stand 45 cm behind it and face the same way.
 
 ## Limits
 
-A list is built in seconds, and the script refuses one that could not be: a clip is 1 to 20 seconds in half seconds, a room at
+A list is built in seconds, and the script refuses one that could not be: a clip is 1 to 30 seconds in half seconds, a room at
 most 100 m to each side with lines at least 20 cm apart on its ground, 12 characters, 80 things, 30 lines for each of them, 200 m
 of ways together. Many people in the back are `crowd(9, x0, x1, z0, z1)`, who only stand there, or sit with `sits=True`.

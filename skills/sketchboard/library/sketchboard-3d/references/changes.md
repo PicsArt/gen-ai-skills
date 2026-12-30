@@ -68,7 +68,7 @@ and in the 3D they only turn if that helps: always a new 3D, never only a wish. 
 all these lines, so that nothing of it is dropped, but what they say in only one of them. Words the user typed go whole into one line; `look` says which. Everybody else keeps their places and their moments; who notices it gets a line on how they take it, as always. It doesn't fit into
 that time, or somebody is somewhere else then: do what comes nearest and say so in `say`.
 
-**A wish may change how long the clip is** ("let her wait three seconds longer", or what they want needs more time): put the new seconds, 1 to 20, into `ask.long` of `job.json`
+**A wish may change how long the clip is** ("let her wait three seconds longer", or what they want needs more time): put the new seconds, 1 to 30, into `ask.long` of `job.json`
 and build with `clip(<the new seconds>)`. The save has the clip too, `{"long": <the new seconds>}` for `clips/<clip>`, together with the file and the answer, and
 nothing else for the length: the server writes it into `builds/<clip>`, and Undo brings back both. `say` names the new length.
 

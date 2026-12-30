@@ -4,9 +4,10 @@ Draw a clip's 3D as one picture, to check it by eye.
 
     python3 scripts/draw_scene.py c2-1.json sheet.png [--wide 240]
 
-`c2-1.json` is the bundle clip_scene.py wrote. The sheet has two rows of six. Upper row: the
-clip's own camera at the start, at 20, 40, 60 and 80 % and at the end. Lower row: the middle of the clip from the
-left, from the right, from above, from the back, from near and from far. It prints one JSON line with the times.
+`c2-1.json` is the bundle clip_scene.py wrote. The sheet has rows of six. Upper row: the clip's
+own camera at the start, at 20, 40, 60 and 80 % and at the end; of a clip over 10 seconds two rows, twelve moments. Last
+row: the middle of the clip from the left, from the right, from above, from the back, from near and from far. It prints
+one JSON line with the times.
 
 Python 3.9 or later, the standard library only, offline.
 """
@@ -182,18 +183,20 @@ def main(argv: List[str]) -> int:
         return 1
     long = d['part']['to'] - d['part']['from']
     one = Drawer(d, wide)
-    times = [round(long * k, 2) for k in (0, 0.2, 0.4, 0.6, 0.8, 1)]
+    count = 6 if long <= 10 else 12   # of a long clip, or what happens falls between two pictures
+    times = [round(long * i / (count - 1), 2) for i in range(count)]
     half = long / 2
     cells = [one.picture(t) for t in times] + [one.picture(half, *v) for v in ((-60, 8), (60, 8), (0, 60, 1.4), (180, 10, 1.2), (0, 0, 0.6), (0, 15, 2))]
     gap, w, h = 4, one.w, one.h
     line = b'\x22' * (3 * (6 * w + 5 * gap))
     rows = b''
-    for r in (cells[:6], cells[6:]):
+    rowed = [cells[i:i + 6] for i in range(0, len(cells), 6)]
+    for r in rowed:
         for y in range(h):
             rows += b'\0' + (b'\x22' * 3 * gap).join(bytes(c[3 * w * y:3 * w * (y + 1)]) for c in r)
         rows += (b'\0' + line) * gap
     with open(argv[1], 'wb') as f:
-        f.write(png(6 * w + 5 * gap, 2 * (h + gap), rows))
+        f.write(png(6 * w + 5 * gap, len(rowed) * (h + gap), rows))
     print(json.dumps({'sheet': argv[1], 'upper': times, 'lower': ['from the left', 'from the right', 'from above', 'from the back', 'near', 'far'], 'lowerAt': half}))
     return 0
 

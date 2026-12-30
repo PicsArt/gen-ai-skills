@@ -17,8 +17,9 @@ The line only says how the camera moves: leave out the rest, or do it as scene o
    always in it: the line as one clear English sentence for the video model, as in SKILL.md, stage 3.
    **The change stays `working` in this save**, with `say` in its `answer`: after `ready` the answer can't be changed any more.
 3. `checks` in the answer says what the camera shows now: how it starts, who is in the picture, how it moves and ends. Is that what the line
-   says? Then hand it over: `ready` in a save of its own. If not, or when it says why it can't be done and what works: change the plan. After three tries it failed: say
-   why, and what would work.
+   says? Then hand it over: `ready` in a save of its own. If not, or when it says why it can't be done and what works: change the plan. After three plans, refused
+   ones too: does one come near to the line, hand that one over and say what is different. Only the plan that was saved last counts: was it
+   an earlier one, save that one once more before `ready`. Else it failed: say why, and what would work.
 
 - "Back how it was": Undo on the board. A smile, clothes, light: that is look, not camera.
 - **The same words once more:** the last one wasn't right for them. Take another side, height or way, and say what is different.
@@ -64,6 +65,11 @@ Leave out what the line doesn't say.
 
 - "Slower", "closer at the end", "a bit higher" are a `change`, not a new plan. "Slower" with no time left starts closer to the end.
 - `orbit` goes 40 to 90 degrees round; more is `half` or `circle`.
+- **Past several who stand or sit still** (along the stalls, the windows, the doors), in one long shot: `from` the first thing `to` the last one, each with a
+  `size`, by the names they have in the list of the 3D. Have they none there (windows that are part of one wall), build the 3D once more first, each of them a
+  thing of its own. What is between them passes by itself. Never from one character to the next: between two of them
+  nobody is in the picture for a moment, and the plan is refused or only turns on the spot. For the same reason not `slider`, a small slide to the side, and not
+  `tracking lateral`, which goes sideways along with somebody who walks.
 - "Goes with him": `"way": "with"`. "Follows him from behind": `follow behind`. "We see what he sees": `beside`. A shoulder in the picture: `over`.
 - `"all"` doesn't go together with `with`, `comes`, `zoom` and `whip pan`.
 - Somebody who lies: `front` is from the feet, `behind` from the head.
@@ -87,6 +93,7 @@ The plans, without their `told`:
 - "from the top like a drone, come down to the guard": `{"from": {"who": "guard", "height": "overhead"}, "to": {"who": "guard"}}`
 - "all three people, then closer to the boss": `{"from": {"who": "all"}, "to": {"who": "boss", "size": "CU"}}`
 - "quick zoom into his eyes": `{"to": {"who": "boss", "size": "face"}, "way": "zoom", "when": [1.5, 2.3]}`
+- "one long shot, the camera glides along the market stalls": `{"from": {"who": "orange stall", "size": "WS"}, "to": {"who": "cheese stall", "size": "WS"}}`
 - "go with the son and stop at the boss": `{"from": {"who": "son"}, "to": {"who": "boss"}, "way": "with"}`
 - "the camera lies on the floor and he comes to it": `{"from": {"who": "son", "height": "floor"}, "way": "comes"}`
 - "slower at the end and closer to her face": `{"change": {"end": {"pace": 0.6, "closer": 0.7}}}`

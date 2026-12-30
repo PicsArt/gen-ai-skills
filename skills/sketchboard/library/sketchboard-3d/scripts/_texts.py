@@ -47,14 +47,15 @@ def owned(acts: List[Doc], edits: List[Doc], on: str) -> int:
     return len(mine)
 
 
-def sentence(text: str, names: Dict[str, str], bad: List[str]) -> Optional[str]:
-    """The line `what: …`: one clean sentence, names as @key."""
+def sentence(text: str, names: Dict[str, str], bad: List[str], long: float) -> Optional[str]:
+    """The line `what: …`: clean sentences, names as @key. The longer the clip, the more it may tell."""
+    most = max(240, round(25 * long))
     for key, n in sorted(names.items(), key=lambda x: -len(x[1])):
         text = re.sub(rf'(?<![@\w]){re.escape(n)}(?!\w)', '@' + key, text)
     if re.search('[“”„«»「」"]', text):
         bad.append('what: no quotes in it. What somebody says stands in their own line')
-    elif len(text) > 240:
-        bad.append(f'what: {len(text)} letters, 240 at most')
+    elif len(text) > most:
+        bad.append(f'what: {len(text)} letters, {most} at most')
     else:
         return text
     return None
@@ -112,7 +113,7 @@ def write(text: str, d: Doc, ends: Doc, me: str, people: List[Doc], words: str =
         acts = A.numbered(A.tidy(acts, long, bad, place), used | {x['id'] for x in was})
         return [x if x.get('mine') else {**x, 'say': A.plain(x['say'], names), 'text': A.plain(x['text'], names)} for x in acts], new, bad
     acts, new, bad = lay(old, text, there, cut)
-    what = sentence(told[1].strip(), names, bad) if told else None if fresh else what_was
+    what = sentence(told[1].strip(), names, bad, long) if told else None if fresh else what_was
     if not told and not what:   # without it the AI video would get the user's words as typed
         bad.append("the line `what: …` is missing: the user's words as one clean English sentence, for the AI video")
     if bad:

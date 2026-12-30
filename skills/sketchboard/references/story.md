@@ -24,7 +24,7 @@ One document, `facts`, in the two steps of stage 2:
              "part": "Mara, about 12, a girl who looks for her dog", "outfit": "a round face with freckles, light skin, brown hair in two braids, slim; a blue rain jacket, faded blue jeans, yellow rubber boots"}],
  "places": [{"key": "kitchen", "name": "Kitchen", "look": "a small kitchen in the morning: a table with two chairs, an old stove, one window, one door"},
             {"key": "evening", "name": "Evening kitchen", "from": "kitchen", "look": "a small kitchen in the evening, the lamp on: a table with two chairs, an old stove, one window, one door"}],
- "clips": [{"n": "c1", "after": 0, "at": 1, "long": 4, "words": "Mara opens the kitchen door and calls her dog.", "who": ["mara"], "where": "kitchen", "faces": [], "gone": false}]}
+ "clips": [{"n": "c1", "after": 0, "at": 1, "long": 12, "words": "Mara opens the kitchen door and calls her dog. Nobody comes. She takes the leash and runs out.", "who": ["mara"], "where": "kitchen", "faces": [], "gone": false}]}
 ```
 
 In every story `length` is 0, `scenes` and `shots` are `[]` and `ai` is true; in every clip `after` is 0, `faces` is `[]` and `gone` is false.
@@ -34,21 +34,24 @@ The order is `at`: 1, 2, 3.
 
 - **The words are the user's.** Add nothing: no event, no character, no place, no reason, no ending. Leave nothing out.
 - A sentence that is only meant for you ("clip 3 has to start as this one ends") isn't part of the film: do it, and leave it out of `words`.
-- One clip is one clear action in one place, told in one sentence, at most three short ones, as close to the user's words as
-  possible. "He" at the start becomes the name. What somebody says stays word for word, in quotes.
-- A new clip begins where the place or the time changes, or the next action begins. **Another angle is no new clip:** the user puts a
-  second camera into the same one.
-- **A length the user writes counts first**, exactly: "for 12 seconds" is `long: 12`, and it doesn't go into `words`. From 1 to 20, in
-  half seconds. A length of the whole story is shared out over its clips. One clip longer than 20: two clips where something new
-  happens that a cut can stand on, together as long as they said; one steady action: one clip of 20. Say which in one sentence.
-- No length written: 4 or 6, up to 8 for a moment that needs its time. What is said must fit: letters divided by 14 are seconds, and one
-  second around it. Never longer to fill, never two actions in one.
-- `who`: everybody who is in that place at that moment, also who only stands there, comes in or leaves. Nobody: `[]`.
+- **One clip is one scene: everything that happens in one place and goes on without a break**, however many actions it has. A new clip begins
+  only where the place changes or time passes, or where the user wants one. The next action, somebody who comes in or speaks, another angle, a
+  cut, a camera that moves on: all of that stays in the same clip. Between two clips there is always a hard cut, and no camera goes from one into the next.
+  The next room is another place, and so is the inside of a house after its outside.
+- `words`: all that happens in the scene, in the story's order, as close to the user's words as possible. "He" at the start becomes the
+  name. What somebody says stays word for word, in quotes.
+- **A length the user writes counts first**, exactly: "for 12 seconds" is `long: 12`, and it doesn't go into `words`. From 1 to 30, in
+  half seconds. Lengths of single actions in one scene are added up. A length of the whole story is shared out over its clips.
+- No length written: 4 seconds for each action, which is mostly one sentence, up to 6 for one that needs its time, added up. What is said must fit: letters divided
+  by 14 are seconds, and one second around it. Never longer to fill.
+- A scene longer than 30 seconds: as many clips in the same place as it takes, each up to 30, parted where something new happens that a
+  cut can stand on, together as long as the scene is. One steady action: one clip of 30. Say which in one sentence.
+- `who`: everybody who is in that place at any moment of the clip, also who only stands there, comes in or leaves. Nobody: `[]`.
 - `goes`: `"other"` when time passes between a clip and the one before it in the same place ("an hour later"). Without it the clip goes
   on where that one ends, with the same characters in the same spots. **In a place made `from` that of the clip before it is the other way round:** by itself
   time has passed, and `"on"` says that the story goes straight on (the power fails, and the next clip is the same kitchen in the dark).
-- One or two sentences give one or two clips. A long story gives as many as it needs, up to 24. More: take the first part up to a
-  good end, and say so in one sentence.
+- A story in one place is one clip. A film has as many clips as it has scenes, up to 24. More: take the first part up to a good end, and
+  say so in one sentence.
 
 ## What goes to the video model
 
@@ -62,8 +65,8 @@ seen. Never "the same room as before", "Ada's coat" or "as in clip 2": that two 
 
 Everybody in the story is a character, and a character can be anything. In the document they stand under `people`.
 
-- `key`: one short word in small letters, the same for ever. `name`: what stands on the buttons, at most 16 letters. `the`: the name in
-  the middle of a sentence ("the boy"). `they`: He, She or They, as the story says it; an animal or a thing
+- `key`: one short word in small letters, the same for ever. `name`: what stands on the buttons, in the user's language,
+  at most 16 letters. `the`: the name in the middle of an English sentence ("the boy"). `they`: He, She or They, as the story says it; an animal or a thing
   is They, unless the story says he or she.
 - `paint` is all one sees of a character in the 3D, the colour of their main clothes or of what they are, `wears`, at most three words; of an animal or a thing what one sees: "brown fur". Far apart from each
   other, not very dark, and not the yellow of things: red `#d2472f`, blue `#2c6fd1`, green `#3c9a5f`, purple `#8a45c0`, brown
@@ -136,13 +139,11 @@ Mara and the dog come back into the kitchen, and her father laughs.*
 
 | Clip | Words | Who | Where | Seconds |
 |---|---|---|---|---|
-| 1 | Early in the morning Mara opens the kitchen door and calls her dog. | mara, father | morning | 4 |
-| 2 | Her father sits at the table and says "The gate was open all night." | father, mara | morning | 4 |
-| 3 | Mara takes the leash and runs out. | mara, father | morning | 4 |
-| 4 | In the park an old man on a bench looks up. "He went to the bridge," he says. | oldman, mara | park | 6 |
-| 5 | In the evening Mara and the dog come back into the kitchen, and her father laughs. | mara, dog, father | evening | 6 |
+| 1 | Early in the morning Mara opens the kitchen door and calls her dog. Her father sits at the table and says "The gate was open all night." Mara takes the leash and runs out. | mara, father | morning | 12 |
+| 2 | In the park an old man on a bench looks up. "He went to the bridge," he says. | oldman, mara | park | 6 |
+| 3 | In the evening Mara and the dog come back into the kitchen, and her father laughs. | mara, dog, father | evening | 6 |
 
-The father is in clip 1 because he sits there already; the dog isn't, she only calls it. The kitchen is there twice, `morning` and
+The morning is one clip with three actions: it stays in the kitchen and goes on. The dog isn't in it, she only calls it. The kitchen is there twice, `morning` and
 `evening`, which has `"from": "morning"` and names the same things. The way to the park is not told, so there is no clip of it.
 
 ## A wish in the chat, later
@@ -163,7 +164,8 @@ with `gone` is out. Save what changed, and say in one sentence what is new.
 
 - **A camera that is in the story already** ("Close on Ada and the kettle"): not in the clip's `words`. Build the clip's first 3D with it at once, `camera(closer=1.4, also='kettle')`,
   and say it in its `note`: "The camera is close on Ada and the kettle, as your story says." So before each first 3D look in `facts.story` for what it says about the camera there.
-  What one `camera(…)` can't do (it moves, "first over her shoulder, then his face"): a change of that clip with it in the same turn, right after its 3D, the line as they wrote it.
+  What one `camera(…)` can't do (it moves, it glides past them, "first over her shoulder, then his face"): a change of that clip with it in the same turn, right after its 3D,
+  the line as they wrote it. Until then `camera()` stands still and shows everybody, and the 3D's `note` says nothing about the camera.
 - **"Build the 3D of Clip 1":** the board does it with a tap. Asked for in the chat, begin the job yourself, always as `asked`, and then go on
   with it as stage 3 says. `set` `builds/c1` with `ifRev` 0:
 

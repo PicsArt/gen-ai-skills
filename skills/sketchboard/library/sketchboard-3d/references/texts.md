@@ -25,8 +25,8 @@ jon
 3.2-5 walks away | turns and walks away from @ada
 ```
 
-- **`what:`** is the user's words as one clean English sentence, and never missing: spelled right, nothing added, nothing left out, at most 240 letters,
-  no quotes. Somebody speaks in them: "and tells @jon that the train is gone"; the words themselves stand only in the line of
+- **`what:`** is the user's words in clean English, and never missing: one sentence, in a scene with several actions one for each, all in this one line.
+  Spelled right, nothing added, nothing left out, no quotes, at most 240 letters, in a clip longer than 10 seconds 25 for each second. Somebody speaks in them: "and tells @jon that the train is gone"; the words themselves stand only in the line of
   the one who says them. When they can't be told in other words without guessing ("Not yet."), "and speaks" is enough.
   A name isn't explained again ("winds up @tick", never "winds up the clock, @tick"): the board puts the name in itself, with
   its "the": "turns to @kettle", never "turns to the @kettle".
@@ -34,8 +34,8 @@ jon
   text, only when there is more to say: one sentence, and it too begins with what they do ("turns their eyes to @father", never "their
   eyes go to @father"). Characters are `@key`.
 - **How many:** everybody in the clip has a line, also who only listens, waits or looks on. Without one the video model hears that they
-  stay where they are, and they stand there like wood. Up to 6 seconds: what they do and one reaction for each, at most. Longer: one
-  more. One at a time for each, a second or longer; shorter things go together.
+  stay where they are, and they stand there like wood. Up to 6 seconds: what they do and one reaction for each, at most. A longer scene:
+  the same again for each further action, for whom it concerns. One at a time for each, a second or longer; shorter things go together.
 - **What they do:** the user's words, in their order, and what the 3D shows for them, in the plainest word. Who sits, kneels or lies at
   the start says so in their first line, and on what. A small thing somebody takes or puts down is in their line too.
 - **What changes in the clip** has its state before it in the first line of whoever it is ("stands still, eyes closed"), or of the place

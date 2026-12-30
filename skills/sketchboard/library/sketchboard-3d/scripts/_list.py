@@ -9,7 +9,7 @@ from typing import Any, Dict, List, Optional
 import _clip as E
 
 # No list can make the builder run for minutes: what costs time has a limit here, and `work` limits all of it together (people x seconds x blocks)
-MOST = {'statements': 400, 'items': 2000, 'copies': 200, 'text': 256, 'number': 1e5, 'seconds': 20, 'size': 10000, 'step': 20, 'people': 12, 'things': 80, 'blocks': 3000, 'crowd': 200, 'floors': 40,
+MOST = {'statements': 400, 'items': 2000, 'copies': 200, 'text': 256, 'number': 1e5, 'seconds': 30, 'size': 10000, 'step': 20, 'people': 12, 'things': 80, 'blocks': 3000, 'crowd': 200, 'floors': 40,
         'way': 20000, 'deeds': 30, 'work': 30000, 'upright': 70}
 
 
