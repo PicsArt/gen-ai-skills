@@ -78,7 +78,8 @@ except where it says so.
 
 **One thing is one `stand` with one name, the word one would say.** A drawer is `stand('drawer', [bottom, front, side, side], …)`, with
 all its blocks in the one list, never a "drawer bottom" and a "drawer front": the words for the AI video count every name as a thing.
-Only what moves by itself, a door, is a thing of its own.
+Only what moves by itself, a door, is a thing of its own, and so is each one that a camera goes past in a row: every lit window of a
+long front with somebody behind it, `stand('second window', …)`.
 
 Usual sizes: table 75 high, chair 90, counter 90, door 210, car 150 high and 430 long, plate 27, phone 15.
 

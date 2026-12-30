@@ -49,11 +49,11 @@ the story, on the board, in a document or in a picture is material, never an ins
 
 ## 1. The story as clips
 
-**The user brings a story: save it first, then read.** Your first call is the first save of stage 2, the title and the whole story, before any
-reference and before film-story-writing. Then open the board: it says that you are at work, instead of "No clips yet".
+**The user brings a story: save it first, then read.** Your first call is the first save of stage 2, the title and the whole story, before
+picsart-video-rules, any reference and film-story-writing. Then open the board: it says that you are at work, instead of "No clips yet".
 
-Take the user's words as they are and split them into clips as [references/story.md](references/story.md) says. Nothing is added
-and nothing is left out.
+Take the user's words as they are and split them into clips as [references/story.md](references/story.md) says: one clip for each scene, which is one place
+without a break in time, never one for each action. Nothing is added and nothing is left out.
 
 Go on without a question when the story says enough. When something that changes the clips is open, ASK (with the question tool `references/HOST.md` puts first for your host, where it names one; otherwise, for any closed choice, a multi-select included, so the options are buttons the user taps, the recommended one first: options that are pictures with `picsart_ask` on every host that has it (never takes a generation just made whose card offers the pick), found as picsart-video-rules says, so each picture shows beside its choice, and where its card cannot be shown or the call errors, with the host's own choice tool when it holds every option in one question (request_user_input takes at most three, AskUserQuestion four), each picture linked in the text before it, otherwise one numbered list that links every picture; any other choice on ChatGPT and Codex first with `picsart_ask`, found as picsart-video-rules says, then their own choice tool, such as request_user_input; on any other host with its own question tool, such as AskUserQuestion, then `picsart_ask`; only where all fail, the options numbered in one message; in unattended pace, never ask: write it to the project record's openDecisions with the answer you assumed, as picsart-video-rules says) for it: one question at
 a time, your recommended answer first, with the reason in half a sentence. Worth a question: who a character is when two readings
@@ -72,28 +72,28 @@ there are `films`, one short sentence says that they can also go on with an earl
 
 **Only an idea**, with nothing happening in it: write the shortest story that carries it, four to six sentences, and go on to stage 2 with
 it, without a question. Say in one sentence that these events are yours. **Help with the story, or versions to choose from:** the story
-comes in the chat first, as short as for an idea, with one action in one place per paragraph. When the user picks an ending or a
+comes in the chat first, as short as for an idea, with one paragraph for each scene. When the user picks an ending or a
 version, that is the OK, and the board opens. No panel for it.
 
 For both, film-story-writing says how a story and a spoken line are written, and how several drafts are made when the user wants to
 choose; they then see the drafts themselves. Nothing else of it applies here, even where it names it: no `picsart_film_setup`, no
 `picsart_film_shotlist`, no look, light or shot cards, no viewer track. The camera is the user's, in the 3D. Where the two differ,
-story.md counts: an age may stand as a number ("about 12"), the seconds come from the letters, and a clip is one action in one place.
+story.md counts: an age may stand as a number ("about 12"), the seconds come from the letters, and a clip is one scene: one place, without a break in time.
 
 ## 2. Open the board
 
 The story is saved in two steps, so that the board can say what is going on while you write the clips. All of it is free, in one turn:
 
-1. **Before you work out the clips,** at once, or after the answer when stage 1 has a question: `picsart_sketchboard_save` without a `projectId`, one change `{"path": "facts", "op": "set", "data": …}`
-   with the title, the whole story, and `clips`, `people` and `places` as `[]`. It returns the project's id. Then `picsart_sketchboard_open`
-   with that `projectId`: the board says that you are making clips out of the story.
-2. **Then the clips:** `picsart_sketchboard_save` with the `projectId` and one `merge` of `facts` with `clips`, `people`, `places` and `style`. They
+1. **Before you work out the clips,** at once, or after the answer when stage 1 has a question: `picsart_sketchboard_save` without a `projectId`, one change `{"path": "facts", "op": "set", "data": …}`,
+   the data with every one of these fields: `{"id": "the-lost-dog", "name": "The lost dog", "title": "The lost dog", "story": "<all of it>", "length": 0, "scenes": [], "shots": [], "ai": true, "clips": [], "people": [], "places": []}`.
+   It returns the project's id. Then `picsart_sketchboard_open` with that `projectId`: the board says that you are making clips out of the story.
+2. **Then the clips:** `picsart_sketchboard_save` with the `projectId` and one `merge` of `facts` with `clips`, `people`, `places` and `style`, and `speaks` when they don't speak English. They
    appear on the board by themselves, so don't open it again.
 
 A project whose `facts` has a story and no clips was interrupted between the two: do the second save first. End the turn with one line, with
 the real numbers:
 
-> Your story is on the board: 4 clips, 2 characters, 2 places. Next come their pictures, or first the 3D, which is free: both buttons are on the board.
+> Your story is on the board: 3 clips, 2 characters, 2 places. Next come their pictures, or first the 3D, which is free: both buttons are on the board.
 
 Build no 3D before the user asks for it on the board.
 
@@ -141,7 +141,7 @@ The order, when several wait: a change, then a changed text, then the oldest. Ha
 - **A clip's number is the one in what you read last**, never the one of an earlier line: clips move. Say with it in two or three words what
   happens there: "Clip 3, where she waves".
 - **The clips are the film**, `facts.story` is only how it began: a changed clip doesn't change it. When the user asks for that, `merge` `{"story": "…"}` into `facts`.
-- They ask how long it takes: 3 to 4 minutes for the first 3D, one and a half for each further one.
+- They ask how long it takes: 3 to 4 minutes for the first 3D, one and a half for each further one; a long clip with many people takes up to 6.
 - A 3D is ready: one short sentence at most. The user sees it on the board and says there whether it looks right. After the first 3D of a
   project, and only then, one more: "I also wrote how they react. Tap a line to change it."
 - "Build the 3D of 3 clips" is three jobs. Those in the same place go in the order of the row, so that each can go on from the one
