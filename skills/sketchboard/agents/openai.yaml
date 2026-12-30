@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sketchboard Director"
+  short_description: "Set the camera in a rough 3D, then make the AI video"
+  default_prompt: "Turn my story into clips I can direct in a rough 3D."

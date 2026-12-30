@@ -240,6 +240,7 @@ Use cases, the entry points a user asks for:
 | [`picsart-video-rules`](./skills/picsart-video-rules) | The rules every Picsart Video use case follows. |
 | [`recast`](./skills/recast) | Put the user's own characters, people or products into a video of theirs with Recast. |
 | [`recreate-video`](./skills/recreate-video) | Rebuild a reference video as an editable animated scene with its layout, timing and motion, with the user's own photos and text. |
+| [`sketchboard`](./skills/sketchboard) | Direct AI video clips in rough 3D. |
 
 Skills the use cases load:
 
