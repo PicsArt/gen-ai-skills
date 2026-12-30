@@ -284,6 +284,12 @@ A crayon morning cartoon: warm crayon texture, big shiny eyes and a sunny room. 
 
 Start from this preset: one animated story in the `crayon-morning` style of visual-styles (Crayon Morning), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
 
+## /animated-story-crayon-fable
+
+A crayon fable: long red noses, scratchy coats and a word that acts like a prop. The user gives: [who is in it and what happens]
+
+Start from this preset: one animated story in the `crayon-fable` style of visual-styles (Crayon Fable), taken as asked with no style picker; ask who is in it and what happens when the user has not said.
+
 ## /animated-story-clay-3d
 
 A 3D claymation: hand-sculpted plasticine figures in a clay world. The user gives: [who is in it and what happens]
