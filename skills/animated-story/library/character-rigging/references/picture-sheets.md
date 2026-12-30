@@ -37,8 +37,10 @@ Quote every batch with `picsart_preflight` and SPEND (the question itself carrie
      be its own area. A short gap in a wall (a hand lying on the thigh) is closed later by a seam. A base whose
      figure comes back as one or two big areas cannot be cut: draw the base again (a clearer outline or rim
      round every piece) before ordering anything else.
-   - **Any other edge** (a coloured line, no line): the tool returns one big area, so do not draw the base
-     again for that. Cut it by hand as [cut-any-edge.md](cut-any-edge.md) says.
+   - **A coloured line**: the same seed map, with the `edge` the style's page names, else `"fill"`, then the line's own
+     `{ "color": [r, g, b] }`.
+   - **No line, or a coloured line still in one or two big areas**: do not draw the base again. Cut it by hand as
+     [cut-any-edge.md](cut-any-edge.md) says, as for a style whose page asks for a hand cut.
 4. Then the base-action sheets and the poses on the list, in one batch.
 5. Look at every result before building on it: a sheet that moved, changed the face or the clothes, or came back
    on a grey background is drawn again, never used. The cut's `alignment` names a shifted sheet

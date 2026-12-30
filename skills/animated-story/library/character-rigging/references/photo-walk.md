@@ -4,6 +4,7 @@
 
 - [Color keys](#color-keys)
 - [A side-view photo, step by step](#a-side-view-photo-step-by-step)
+- [A front view, for gestures](#a-front-view-for-gestures)
 
 ## Color keys
 
@@ -198,3 +199,27 @@ with `picsart_scene_apply_preset`. Set `stride` 240 for a 320 rig-px leg, `lift`
 contact drop and rise to the leg's rest height at passing. Omit `bob` on a measured cut.
 It applies to the humanoid template and unmeasured rigs. At `stepDuration` 0.5, a 1450 px walk
 takes six steps and stops at 3.6 s. Leave about 0.4 s after the last step.
+
+## A front view, for gestures
+
+`rig: "humanoid-front"` cuts a person facing the camera, in trousers, who waves, points or idles; walks come from the
+side view. It is not proven on cartoon art yet: bend both elbows and raise both arms in the Gate before using it.
+
+**The picture.** Facing the camera, both arms straight and held clear of the body, open hands, legs apart, shoes
+showing, a plain backdrop, about 768 × 1376 px. Every edit keeps its aspect ratio; any picture with more pixels in
+total is refused.
+
+**The edits**, worded by the five rules above. Each key paints both sides: the image-left one magenta `[255,0,255]`,
+the image-right one cyan `[0,255,255]`.
+
+1. Both arms with their sleeves and hands, on the picture; then `edits.noarms`, an edit of that key with both removed.
+2. The head and neck, one magenta silhouette; both trouser legs; both shoes. All on the picture.
+3. Only for a coat, a shirt tail or a top the colour of the backdrop: `torso`, the top alone in magenta, on the
+   armless edit.
+4. Only for pointing: `edits.point`, the picture with the drawn hand's index finger out.
+
+**The call.** Pass only `image`, `rig` and `photo`: `edits`, `keys` and `dots`. Each of `keys.head`, `arm`, `leg` and `shoe`
+is `{ paint, color }`. One side is drawn and mirrored, so an asymmetric sleeve or shoe is lost: give `arm`, `leg` and
+`shoe` the same `color`, the better side's. `dots` are `[x, y]` in the picture's px: that side's `shoulder`, `elbow`,
+`wrist`, `hip`, `knee` and `ankle`, then `chin` (its bottom) and `crotch` (where the inner trouser edges part, below the
+hip and above the knee). On `photo_gate_failed`, make again only the picture it names.
