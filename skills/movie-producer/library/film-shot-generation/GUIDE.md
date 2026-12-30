@@ -25,7 +25,7 @@ before the step:
 
 ## The model
 
-One video model shoots the whole film, and the runs are packed against its ceiling, so choose it
+One video model shoots the whole film (only runs where someone sings may need another: Singing), and the runs are packed against its ceiling, so choose it
 before the shots are planned.
 
 1. Narrow the video models with `picsart_model_catalog`: `mode: "video"`, `purpose: "generate"`,
@@ -51,7 +51,7 @@ before the shots are planned.
 **Packing.** Read the model's ceiling and accepted durations with `picsart_model_params`; never
 from memory. Pack the ordered shots into the fewest runs that fit. A scene change, a climax, a
 close-up or a hunch that a shot works better alone is not a reason to start a run. Merge adjacent
-runs that fit together, and say which you merged.
+runs that fit together, and say which you merged. A singing run is never merged with one that is not (Singing).
 
 **Durations.** A shot's `sec` is its length in the cut. A run's generation length is the sum of its
 shots' `sec`, snapped up to a duration the model accepts. That is the run's `genSec`. The take
@@ -210,6 +210,52 @@ prompt.
 - Every line has a beat of silence after it inside its shot. A line running into the cut fails.
 - A shared run and a voice line do not guarantee one timbre across takes. Listen for it in review.
 
+## Singing
+
+When someone on screen sings, a person or a cartoon character, in a music video or in one scene.
+**The mouth follows a song only when the video model is given that song.** A prompt that only says
+"singing" makes a mouth that moves to nothing, and cutting it differently does not make it sing. A
+model that redraws the mouths to a clip's sound is a paid repair, never the plan.
+
+1. **The song is final first.** Its words, voices and cuts are approved before a singing shot is
+   quoted: a changed song makes those shots again.
+2. **The model takes audio.** For the runs where someone sings, keep only the models whose
+   `picsart_model_params` list `audioUrls`, and read how many seconds each accepts. "Makes sound"
+   is not enough: the model must take the audio together with everything else the run will send (its
+   references, its opening picture, its frame and length).
+   - `picsart_model_params` lists each input alone, never which ones shut each other out, so before you
+     offer the model `picsart_preflight` a run with the planned inputs together: a piece of the song no longer
+     than a run, and any picture you already have in place of each one not made yet. It is free and makes
+     nothing. An `errors` line saying an input "is not available here" means the two cannot go together.
+   - With only the whole song at hand, send that: an error about its length is not a refusal of the
+     model, because each run sends only its own piece.
+   - Some refuse `startFrame` beside `audioUrls`: there the opening picture goes first in `imageUrls`,
+     named as the start frame in the prompt, or another model shoots the run.
+   - Among the models that fit and hold the look, take the cheaper per second, and price the seconds
+     of singing at its rate before you offer a plan.
+   - Once the real inputs exist, `picsart_preflight` the run again with them before you quote it.
+3. **Each singing run gets its own piece of the song**, as `audioUrls` in `extra`: the seconds it
+   shows, as long as the run. It holds only singing shots: a shot with dialogue, or with a sound the cut
+   keeps, goes in a run of its own. Send the singing voice alone when you can separate it from the
+   music. The words sung there are the shot's `speech`, with a `delivery` that says they are sung; its
+   `audio` says that the supplied audio is that singer's voice, that the mouth sings exactly its
+   words in time and stays closed when it is silent, and that no other voice is added.
+4. **One singing close-up is shot first, alone.** It is one of the video's own runs, a short one with
+   the singing face close up, as a draft, so it is not bought twice. The user watches it with its piece
+   of the song and says whether the singing convinces. Quote the other singing runs only after that
+   yes. A first shot made without the song proves the look, never the singing.
+5. **Check it before you show it**: the take's sound matches its piece of the song, and stills at sung
+   words show the mouth open. Stills never prove the timing, so ask the user to watch it play.
+6. **In the cut the song plays once**, as one track. Every singing take is muted and starts where its
+   own piece of the song starts. A dance or wide take under the song is muted too, or music the model
+   made up plays over it. Dialogue and the sounds the cut keeps stay on.
+
+**When they will not really sing** (no model takes the song, the credits do not reach, the user
+prefers cheaper shots), say so before the quote, in plain words: "They will dance, but they won't
+sing: their mouths won't follow the words." Never soften it to "the lips may not match every word".
+Offer what does sing beside it, priced: a shorter video sung all the way, or singing in the key
+moments with wide dance shots between them.
+
 ## Dispatch and follow
 
 - `picsart_generate` is asynchronous, and a batch of runs goes out as picsart-video-rules says: one call
@@ -222,7 +268,7 @@ prompt.
 - **Runs are shot as drafts, all in one batch**: at the model's draft setting as
   `picsart_model_params` names it (Seedance 2.5's `draft: true`, 480p), or else its lowest
   resolution. The user sees the whole cut quickly, for a fraction of the finish. There is no test
-  run before the others. A run keeps its `genSec`, its compiled prompt and its references: the
+  run before the others, except the first singing close-up (Singing). A run keeps its `genSec`, its compiled prompt and its references: the
   finish uses them. A repair made while the draft cut is reviewed (an edit, an extend, a re-roll)
   is shot as a draft too, and finished with the rest. A model with neither a draft setting nor a
   lower resolution shoots at its finish settings, and its takes need no finish.
@@ -276,7 +322,9 @@ prompt.
 
 ## Traps
 
-- A run shot as a test before the others, unasked: it is bought twice.
+- A run shot as a test before the others, unasked: it is bought twice. A first singing close-up is one
+  of the video's own runs, so it is not.
+- Singing shots quoted before the model has been given the song.
 - The first batch shot at the finish settings when the model has a draft setting or a lower
   resolution: the user pays the full price before seeing the cut.
 - Finishing a take before the user approved the draft cut, or on the draft batch's yes.
